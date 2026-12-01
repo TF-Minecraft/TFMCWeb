@@ -132,6 +132,19 @@ class SiteStartTest(_CodesDb):
         self.assertEqual(caught.exception.reason, "cooldown")
         self.assertEqual(caught.exception.next_at, allowance["drink"]["next_at"])
 
+    def test_a_start_that_mints_reports_the_cooldown_it_starts(self) -> None:
+        allowance = self.codes.site_start_allowance(PLAYER, "main")
+        self.assertEqual(allowance["skin"]["starts_cooldown_days"], 21)
+        self.assertEqual(allowance["drink"]["starts_cooldown_days"], 21)
+        self.codes.start_site_session(PLAYER, "main", "skin")
+        # Reopening the unused skin code starts nothing.
+        allowance = self.codes.site_start_allowance(PLAYER, "main")
+        self.assertIsNone(allowance["skin"]["starts_cooldown_days"])
+
+    def test_a_rank_without_a_cooldown_starts_none(self) -> None:
+        self.rules(days=0)
+        self.assertIsNone(self.codes.site_start_allowance(PLAYER, "main")["skin"]["starts_cooldown_days"])
+
     def test_a_recent_token_create_mint_starts_the_cooldown(self) -> None:
         minted = datetime.now(timezone.utc) - timedelta(days=5)
         code_id = self.add_code("drink", minted)

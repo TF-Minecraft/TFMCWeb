@@ -936,7 +936,11 @@ def _site_start_rules(uuid: str, realm: str) -> int:
 
 
 def site_start_allowance(player_uuid: str, realm_id: str | None) -> dict:
-    """Whether Profile can start a skin and a drink now, and if not, why and until when."""
+    """Whether Profile can start a skin and a drink now, and if not, why and until when.
+
+    ``starts_cooldown_days`` is set when starting would mint a new code and so start
+    the shared clock; reusing an unused code starts nothing.
+    """
     uuid = (player_uuid or "").strip()
     realm = normalize_realm_id(realm_id)
     try:
@@ -949,8 +953,12 @@ def site_start_allowance(player_uuid: str, realm_id: str | None) -> dict:
     with database.connect() as conn:
         until = _cooldown_until(conn, uuid, days, now)
         for scope in ("skin", "drink"):
-            if until is None or _open_code(conn, uuid, realm, scope, now) is not None:
-                out[scope] = {"can_start": True, "reason": None, "next_at": None}
+            if _open_code(conn, uuid, realm, scope, now) is not None:
+                out[scope] = {"can_start": True, "reason": None, "next_at": None,
+                              "starts_cooldown_days": None}
+            elif until is None:
+                out[scope] = {"can_start": True, "reason": None, "next_at": None,
+                              "starts_cooldown_days": days or None}
             else:
                 out[scope] = {"can_start": False, "reason": "cooldown", "next_at": until}
     return out

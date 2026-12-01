@@ -89,7 +89,7 @@ function uiDevDashboard(): ProfileDashboard {
     drinks: [],
     custom_items: [],
     can_start: {
-      skin: { can_start: true, reason: null, next_at: null },
+      skin: { can_start: true, reason: null, next_at: null, starts_cooldown_days: 28 },
       drink: { can_start: false, reason: "cooldown", next_at: new Date(Date.now() + 3 * 86400000).toISOString() },
     },
   };

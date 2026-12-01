@@ -17,7 +17,7 @@ const link = "text-[var(--tfmc-accent)] hover:underline";
 export default function BrewingPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-01"
       title="Brewing"
       width="lg"
       intro="Brew drinks in a cauldron, then distil and age them when the recipe calls for it. Supporters (Noble rank and above) can also design their own drink on the website."
@@ -106,7 +106,12 @@ export default function BrewingPage() {
           <Link href="/profile?tab=drinks" className={link}>
             profile
           </Link>{" "}
-          and choose New drink, or run <code className={code}>/token create drink</code> in game for a code.
+          and choose New drink, or run <code className={code}>/token create drink</code> in game for a code. Skins and
+          drinks share one cooldown, which{" "}
+          <Link href="/wiki/server-features#uploads" className={link}>
+            depends on your rank
+          </Link>
+          .
         </li>
         <li>
           Fill in the recipe: ingredients from a fixed list, cooking time, distilling, barrel wood and age, difficulty
