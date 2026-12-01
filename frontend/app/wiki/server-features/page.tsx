@@ -10,7 +10,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function ServerFeaturesPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-01"
       title="Account & Website"
       intro="Link your Minecraft account to Discord, sign in to the website and see what supporter ranks unlock."
     >
@@ -50,14 +50,14 @@ export default function ServerFeaturesPage() {
         <Link href="/wiki/brewing#custom-drinks" className={link}>
           drink
         </Link>{" "}
-        on the website. They are for <RankName rank="Noble" /> rank and above, and both share one cooldown that depends
-        on your rank.
+        on the website. New skin and New drink on your profile do the same without a code. They are for{" "}
+        <RankName rank="Noble" /> rank and above, and skins and drinks share one cooldown.
       </p>
       <div className="mt-4">
         <DataTable
           columns={[
             { header: "Rank", nowrap: true },
-            { header: "Skin or drink code", align: "right" },
+            { header: "One skin or drink", align: "right" },
           ]}
           rows={[
             [<RankName key="commoner" rank="Commoner" />, "Not available"],

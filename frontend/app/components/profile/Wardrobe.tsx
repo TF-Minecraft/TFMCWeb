@@ -3,6 +3,7 @@
 import { useId, useState, type MouseEvent, type ReactNode } from "react";
 import {
   refusalText,
+  sharedWith,
   StartRefusedError,
   timeUntil,
   type StartAllowance,
@@ -164,9 +165,14 @@ export default function Wardrobe({ noun, items, allowance, onStart, codeForm, on
         <PlusMark />
         New {noun}
         <TileNote>
-          {refused.reason === "cooldown" && refused.next_at
-            ? `In ${timeUntil(refused.next_at)}`
-            : refusalText(noun, refused.reason!, refused.next_at)}
+          {refused.reason === "cooldown" && refused.next_at ? (
+            <>
+              In {timeUntil(refused.next_at)}
+              <span className="block">Shared with {sharedWith(noun)}s</span>
+            </>
+          ) : (
+            refusalText(noun, refused.reason!, refused.next_at)
+          )}
         </TileNote>
       </div>
     );
@@ -180,7 +186,14 @@ export default function Wardrobe({ noun, items, allowance, onStart, codeForm, on
       >
         <PlusMark />
         {starting ? "Opening…" : `New ${noun}`}
-        <TileNote />
+        <TileNote>
+          {allowance.starts_cooldown_days ? (
+            <>
+              Starts a {allowance.starts_cooldown_days}-day cooldown
+              <span className="block">Shared with {sharedWith(noun)}s</span>
+            </>
+          ) : null}
+        </TileNote>
       </button>
     );
   }

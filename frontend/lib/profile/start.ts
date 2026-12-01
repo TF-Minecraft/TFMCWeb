@@ -8,6 +8,8 @@ export type StartAllowance = {
   reason: StartRefusal | null;
   /** When the shared skin and drink cooldown ends; set only for "cooldown". */
   next_at: string | null;
+  /** Days of shared cooldown a start would begin; null when it reuses a code or there is none. */
+  starts_cooldown_days?: number | null;
 };
 
 export type StartAllowances = { skin: StartAllowance; drink: StartAllowance };
@@ -22,6 +24,10 @@ export function readAllowance(raw: unknown): StartAllowance | null {
     can_start: value.can_start === true,
     reason,
     next_at: typeof value.next_at === "string" ? value.next_at : null,
+    starts_cooldown_days:
+      typeof value.starts_cooldown_days === "number" && value.starts_cooldown_days > 0
+        ? Math.floor(value.starts_cooldown_days)
+        : null,
   };
 }
 
@@ -63,10 +69,17 @@ export function timeUntil(iso: string, now = Date.now()): string {
 
 export type StartNoun = "skin" | "drink";
 
+/** The other kind on the shared skin and drink clock. */
+export function sharedWith(noun: StartNoun): StartNoun {
+  return noun === "skin" ? "drink" : "skin";
+}
+
 export function refusalText(noun: StartNoun, reason: StartRefusal, nextAt: string | null): string {
   switch (reason) {
     case "cooldown":
-      return nextAt ? `Next ${noun} in ${timeUntil(nextAt)}` : `Your next ${noun} isn’t ready yet`;
+      return nextAt
+        ? `Shared cooldown with ${sharedWith(noun)}s: next ${noun} in ${timeUntil(nextAt)}`
+        : `Shared cooldown with ${sharedWith(noun)}s: your next ${noun} isn’t ready yet`;
     case "rank":
       return `Your rank can’t make ${noun}s`;
     case "join_server":

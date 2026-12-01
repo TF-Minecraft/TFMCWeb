@@ -17,7 +17,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function ArmourShopPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-01"
       title="Armour Shop"
       intro={
         <>The Armour Shop changes how your armour, weapons and tools look. A skin never changes an item&apos;s stats.</>
@@ -82,8 +82,8 @@ export default function ArmourShopPage() {
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>
           Get a code with <code className={code}>/token create skin</code>, or start a new skin from the Skins tab of
-          your website profile. How often you can do this{" "}
-          <Link href="/wiki/server-features" className={link}>
+          your website profile. Skins and drinks share one cooldown, which{" "}
+          <Link href="/wiki/server-features#uploads" className={link}>
             depends on your rank
           </Link>
           .

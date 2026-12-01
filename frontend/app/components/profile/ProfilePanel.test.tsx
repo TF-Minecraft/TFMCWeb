@@ -1179,14 +1179,37 @@ it("shows when the next skin is ready and keeps codes behind Use a code", async 
   );
   visit("skins");
   render(<ProfilePanel />);
-  expect(await screen.findByText("In 3 days")).toBeTruthy();
-  expect(screen.queryByRole("button", { name: "New skin" })).toBeNull();
+  const shared = await screen.findByText("Shared with drinks");
+  expect(shared.parentElement!.textContent).toBe("In 3 daysShared with drinks");
+  expect(screen.queryByRole("button", { name: /New skin/ })).toBeNull();
   const toggle = screen.getByRole("button", { name: "Use a code" });
   const form = document.getElementById(toggle.getAttribute("aria-controls")!)!;
   expect(form.hidden).toBe(true);
   fireEvent.click(toggle);
   expect(form.hidden).toBe(false);
   expect(form.textContent).toContain("/token create skin");
+});
+
+it("says a new drink starts the cooldown it shares with skins", async () => {
+  vi.mocked(getAccount).mockResolvedValue(account({ minecraft: linked() }));
+  vi.mocked(getProfileDashboard).mockResolvedValue(
+    wardrobe({ can_start: { skin: READY, drink: { ...READY, starts_cooldown_days: 28 } } }),
+  );
+  visit("drinks");
+  render(<ProfilePanel />);
+  const tile = await screen.findByRole("button", { name: /New drink/ });
+  expect(tile.textContent).toBe("+New drinkStarts a 28-day cooldownShared with skins");
+});
+
+it("explains a refused cooldown start", async () => {
+  vi.mocked(getAccount).mockResolvedValue(account({ minecraft: linked() }));
+  vi.mocked(getProfileDashboard).mockResolvedValue(wardrobe());
+  const nextAt = new Date(Date.now() + 3 * 86400000 - 60000).toISOString();
+  vi.mocked(startSkinFromProfile).mockRejectedValue(new StartRefusedError("cooldown", nextAt));
+  visit("skins");
+  render(<ProfilePanel />);
+  fireEvent.click(await screen.findByRole("button", { name: "New skin" }));
+  expect((await screen.findByRole("alert")).textContent).toBe("Shared cooldown with drinks: next skin in 3 days");
 });
 
 it("explains a refused start", async () => {
