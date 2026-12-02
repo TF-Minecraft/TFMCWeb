@@ -274,6 +274,27 @@ def test_staff_skins_and_no_wait_ranks_skip_the_cooldown(env, monkeypatch):
     assert testing.value("SELECT COUNT(*) FROM drink_submissions") == 1
 
 
+def test_a_submission_reads_its_cooldown_on_its_own_connection(env, monkeypatch):
+    """A submission holds a pooled connection; it must not borrow a second for the rank's days."""
+    from src.characters import web_entitlements
+
+    monkeypatch.undo()  # The real entitlement reader, against a stored row.
+    testing.execute("INSERT INTO web_entitlements (player_uuid, realm_id, skin_token_cooldown_days, updated_at) "
+                    "VALUES (%s, 'main', 21, now())", (PLAYER,))
+    issued = codes.issue_code(PLAYER, "drink")
+    code_id = testing.value("SELECT id FROM login_codes WHERE scope = 'drink'")
+    borrowed = []
+    real_connect = database.connect
+    monkeypatch.setattr(web_entitlements.database, "connect",
+                        lambda *a, **k: borrowed.append(1) or real_connect(*a, **k))
+    with real_connect() as conn:
+        assert codes.lock_code_for_submission(conn, code_id, "drink_submissions") is None
+        codes.mark_code_consumed(conn, code_id)
+    assert borrowed == [] and issued["scope"] == "drink"
+    assert cooldown_started() is not None
+    assert codes._cooldown_days(PLAYER, "main", None) == 21
+
+
 @pytest.mark.parametrize("seconds,said", [
     (30, "1 hour"), (3600, "1 hour"), (3601, "2 hours"), (47 * 3600, "47 hours"),
     (48 * 3600, "2 days"), (60 * 3600, "3 days"), (21 * 86400, "21 days"),

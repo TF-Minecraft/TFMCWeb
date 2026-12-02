@@ -162,10 +162,11 @@ def mark_code_consumed(conn, code_id: int) -> None:
     if str(row["scope"]).strip().lower() not in COOLDOWN_SCOPES:
         return
     uuid = str(row["player_uuid"])
-    until = _cooldown_until(conn, uuid, _cooldown_days(uuid, row["realm_id"]), now)
+    until = _cooldown_until(conn, uuid, _cooldown_days(uuid, row["realm_id"], conn), now)
     if until is not None:
         raise CooldownActive(until)
     conn.execute("UPDATE login_codes SET submitted_at = %s WHERE id = %s", (now, int(code_id)))
+    require_code_unexpired(row["expires_at"])
 
 
 def refund_cooldown(conn, code_id: int) -> None:
@@ -294,11 +295,14 @@ def _cooldown_started_at(conn, uuid: str) -> datetime | None:
     return row["last_at"] if row else None
 
 
-def _cooldown_days(uuid: str, realm_id: str | None) -> int:
-    """This player's days between skin and drink submissions; 0 or less means no wait."""
+def _cooldown_days(uuid: str, realm_id: str | None, conn) -> int:
+    """This player's days between skin and drink submissions; 0 or less means no wait.
+
+    Read on the caller's connection: a submission holding one must not wait for another.
+    """
     from src.characters.web_entitlements import resolve_web_entitlements
 
-    entitlements = resolve_web_entitlements(uuid, realm_id=normalize_realm_id(realm_id))
+    entitlements = resolve_web_entitlements(uuid, realm_id=normalize_realm_id(realm_id), conn=conn)
     return int(entitlements["skin_token_cooldown_days"])
 
 
@@ -765,9 +769,8 @@ def code_session_cooldown_until(session: dict) -> str | None:
     if str(session.get("scope") or "").strip().lower() not in COOLDOWN_SCOPES:
         return None
     uuid = str(session["player_uuid"])
-    days = _cooldown_days(uuid, session.get("realm_id"))
     with database.connect() as conn:
-        return _cooldown_until(conn, uuid, days, _utcnow())
+        return _cooldown_until(conn, uuid, _cooldown_days(uuid, session.get("realm_id"), conn), _utcnow())
 
 
 def code_session_open(session: dict) -> bool:
