@@ -1020,7 +1020,7 @@ def create_submission(
 
 
 def _rollback_submission(submission_id: str, *, pending_only: bool = False) -> bool:
-    """Delete a submission and free its code; False when there was none (or it was not pending)."""
+    """Delete a submission and free its code and cooldown; False when there was none (or it was not pending)."""
     with database.connect() as conn:
         row = conn.execute(
             "DELETE FROM skin_submissions WHERE id = %s AND (NOT %s OR status = 'pending') RETURNING code_id",
@@ -1029,7 +1029,7 @@ def _rollback_submission(submission_id: str, *, pending_only: bool = False) -> b
         if row is None:
             return False
         conn.execute(
-            "UPDATE login_codes SET redeemed_at = NULL WHERE id = %s",
+            "UPDATE login_codes SET redeemed_at = NULL, submitted_at = NULL WHERE id = %s",
             (row["code_id"],),
         )
     out = SKINS_DIR / submission_id
@@ -1063,7 +1063,7 @@ def rollback_pending_submission_if_unreferenced(
         ).fetchone()
         if row is None:
             return False
-        conn.execute("UPDATE login_codes SET redeemed_at = NULL WHERE id = %s", (row["code_id"],))
+        conn.execute("UPDATE login_codes SET redeemed_at = NULL, submitted_at = NULL WHERE id = %s", (row["code_id"],))
     out = SKINS_DIR / sid
     if out.exists():
         shutil.rmtree(out, ignore_errors=True)

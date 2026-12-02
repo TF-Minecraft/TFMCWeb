@@ -62,7 +62,7 @@ it("reads a code's wardrobe and whether it can start one", async () => {
   respond(200, { kind: "skin", items: [{ id: "a" }], can_start: { can_start: false, reason: "used" } });
   expect(await getCodeWardrobe("t")).toEqual({
     items: [{ id: "a" }],
-    can_start: { can_start: false, reason: "used", next_at: null, starts_cooldown_days: null },
+    can_start: { can_start: false, reason: "used", next_at: null, starts_cooldown_days: null, other_open: false },
   });
   respond(401, { detail: "Invalid or expired session" });
   await expect(getCodeWardrobe("t")).rejects.toMatchObject({ status: 401 });

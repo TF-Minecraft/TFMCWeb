@@ -46,10 +46,11 @@ class StartRoutesTest(unittest.TestCase):
 
 
 class CodeWardrobeTest(unittest.TestCase):
-    def wardrobe(self, scope: str, open_: bool = True) -> dict:
+    def wardrobe(self, scope: str, open_: bool = True, until: str | None = None) -> dict:
         session = {**SESSION, "scope": scope, "code_id": 7}
         with mock.patch.object(profile_routes, "get_session", return_value=session), \
                 mock.patch.object(profile_routes, "code_session_open", return_value=open_), \
+                mock.patch.object(profile_routes, "code_session_cooldown_until", return_value=until), \
                 mock.patch.object(profile_routes, "list_submissions_for_player", return_value=["s"]) as skins, \
                 mock.patch.object(profile_routes, "list_drink_submissions_for_player", return_value=["d"]) as drinks:
             out = profile_routes.get_code_wardrobe("Bearer x")
@@ -72,6 +73,14 @@ class CodeWardrobeTest(unittest.TestCase):
             {"can_start": False, "reason": "used", "next_at": None},
         )
         self.assertTrue(self.wardrobe("drink")["can_start"]["can_start"])
+
+    def test_an_unused_code_waits_for_the_shared_cooldown(self) -> None:
+        self.assertEqual(
+            self.wardrobe("drink", until="2026-12-14T22:18:10Z")["can_start"],
+            {"can_start": False, "reason": "cooldown", "next_at": "2026-12-14T22:18:10Z"},
+        )
+        self.assertEqual(self.wardrobe("skin", open_=False, until="2026-12-14T22:18:10Z")["can_start"]["reason"],
+                         "used")
 
     def test_profile_sessions_and_strangers_are_refused(self) -> None:
         with mock.patch.object(profile_routes, "get_session", return_value=SESSION):

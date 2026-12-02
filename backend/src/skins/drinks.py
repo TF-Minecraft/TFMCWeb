@@ -19,7 +19,14 @@ from src.text_validation import TextValidationError, assert_display_name, assert
 from src import database
 
 from . import db
-from .codes import CodeError, _parse_iso, api_time, lock_code_for_submission, mark_code_consumed
+from .codes import (
+    CodeError,
+    _parse_iso,
+    api_time,
+    lock_code_for_submission,
+    mark_code_consumed,
+    refund_cooldown,
+)
 from .discord_link import get_identity_status
 from .naming import SlugError, build_submission_id_for_realm, slugify_display_name
 
@@ -1072,9 +1079,12 @@ def deny_drink_submission(submission_id: str, reason: str) -> dict[str, Any]:
     with database.connect() as conn:
         # Deleted only while still pending, so an approval meanwhile is never undone.
         deleted = conn.execute(
-            "DELETE FROM drink_submissions WHERE id = %s AND status = 'pending' RETURNING id",
+            "DELETE FROM drink_submissions WHERE id = %s AND status = 'pending' RETURNING code_id",
             (submission_id,),
         ).fetchone()
+        if deleted is not None:
+            # A denied drink gives the shared skin and drink cooldown back.
+            refund_cooldown(conn, deleted["code_id"])
     if deleted is None:
         raise DrinkError("Only pending submissions can be denied")
 

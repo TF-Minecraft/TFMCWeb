@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from contextlib import nullcontext
 from typing import Any
 
 from src import database
@@ -149,12 +150,15 @@ def _empty_entitlements(*, realm_id: str = "main") -> dict[str, Any]:
 def get_web_entitlements(
     player_uuid: str,
     realm_id: str | None = None,
+    *,
+    conn=None,
 ) -> dict[str, Any] | None:
+    """The stored row, read on ``conn`` when the caller already holds a connection."""
     uuid = (player_uuid or "").strip().lower()
     if not uuid:
         return None
     realm = _normalize_realm(realm_id)
-    with database.connect() as conn:
+    with nullcontext(conn) if conn is not None else database.connect() as conn:
         row = conn.execute(
             """
             SELECT player_uuid, realm_id, name_colour_stops, allow_drink_texture,
@@ -378,10 +382,12 @@ def resolve_web_entitlements(
     *,
     staff: bool = False,
     realm_id: str | None = None,
+    conn=None,
 ) -> dict[str, Any]:
     """
     Primary reader for website gates.
     Read web_entitlements for (uuid, realm). Staff overrides skin caps/kinds.
+    Pass ``conn`` to read on a connection the caller holds instead of borrowing another.
     """
     uuid = (player_uuid or "").strip().lower()
     try:
@@ -391,7 +397,7 @@ def resolve_web_entitlements(
     if not uuid:
         out = _empty_entitlements(realm_id=realm)
     else:
-        row = get_web_entitlements(uuid, realm)
+        row = get_web_entitlements(uuid, realm, conn=conn)
         if row is not None:
             out = {
                 "name_colour_stops": int(row["name_colour_stops"]),

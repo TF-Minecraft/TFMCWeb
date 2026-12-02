@@ -13,14 +13,14 @@ End-to-end design for donator **custom BreweryX recipes**: token → website bre
 - Curated ingredient allowlist in DrinkBuilder synced to the site.
 - Optional custom potion PNG → IA `tfmc_drinks` with forced CMD; BreweryX `customModelData` matches.
 - Texture **reuse** across drinks (refcount); staff delete without orphaning shared skins.
-- **Shared mint cooldown** skin↔drink owned by **TFMCWeb**.
+- **Shared cooldown** skin↔drink owned by **TFMCWeb**, started by a submission.
 
 ## Locked product rules
 
 | Rule | Choice |
 |------|--------|
 | Start | **New drink** on `/profile?tab=drinks` (`POST /profile/drinks/start`), or `/token create drink` → scope `drink`, redeemed under the Drinks tab's Use a code or at [Profile sign-in](skins.md#signing-in-with-a-skin-or-drink-code). Same rules as skins: [Profile wardrobe](skins.md#profile-wardrobe) |
-| Shared cooldown | Skin + drink share one clock; cooldown days come from TFMCWeb config, synced as `skin_token_cooldown_days` |
+| Shared cooldown | Skin + drink share one clock, started when one is submitted and given back if staff deny it; cooldown days come from TFMCWeb config, synced as `skin_token_cooldown_days` |
 | Noble | Can mint drink; **color-only** (no custom texture upload/reuse) |
 | Gilded+ | Can upload texture **or** reuse an existing owned drink texture |
 | Ingredients | Allowlist in DrinkBuilder `ingredients.yml`; sync catalog to PS/web |

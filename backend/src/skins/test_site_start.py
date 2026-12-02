@@ -82,7 +82,12 @@ class _CodesDb(unittest.TestCase):
                  _iso(created), _iso(expires or created + timedelta(hours=48)), via),
             ).fetchone()["id"]
 
-    def consume(self, code_id: int) -> None:
+    def consume(self, code_id: int, submitted: datetime | None = None) -> None:
+        """A submission on the code, which started the cooldown at ``submitted`` (default now)."""
+        testing.execute(
+            "UPDATE login_codes SET submitted_at = %s WHERE id = %s",
+            (_iso(submitted or datetime.now(timezone.utc)), code_id),
+        )
         testing.execute(
             """
             INSERT INTO skin_submissions (id, player_uuid, code_id, kind, slug, display_name,
@@ -121,38 +126,52 @@ class SiteStartTest(_CodesDb):
         self.assertEqual(first["code_id"], second["code_id"])
         self.assertIsNone(self.codes.get_session(first["session_token"]))
 
-    def test_an_open_skin_code_holds_the_drink_clock(self) -> None:
+    def test_an_open_skin_code_holds_nothing(self) -> None:
         self.codes.start_site_session(PLAYER, "main", "skin")
+        self.assertIsNone(self.codes.get_cosmetic_mint_status(PLAYER)["last_mint_at"])
         allowance = self.codes.site_start_allowance(PLAYER, "main")
         self.assertTrue(allowance["skin"]["can_start"])
-        self.assertFalse(allowance["drink"]["can_start"])
-        self.assertEqual(allowance["drink"]["reason"], "cooldown")
-        with self.assertRaises(self.codes.SiteStartRefused) as caught:
-            self.codes.start_site_session(PLAYER, "main", "drink")
-        self.assertEqual(caught.exception.reason, "cooldown")
-        self.assertEqual(caught.exception.next_at, allowance["drink"]["next_at"])
+        self.assertTrue(allowance["drink"]["can_start"])
+        self.codes.start_site_session(PLAYER, "main", "drink")
 
-    def test_a_start_that_mints_reports_the_cooldown_it_starts(self) -> None:
+    def test_every_start_reports_the_cooldown_its_submission_starts(self) -> None:
+        allowance = self.codes.site_start_allowance(PLAYER, "main")
+        for scope in ("skin", "drink"):
+            self.assertEqual(allowance[scope]["starts_cooldown_days"], 21)
+            self.assertFalse(allowance[scope]["other_open"])
+        self.codes.start_site_session(PLAYER, "main", "skin")
+        # The open skin upload would wait if a drink were submitted first.
         allowance = self.codes.site_start_allowance(PLAYER, "main")
         self.assertEqual(allowance["skin"]["starts_cooldown_days"], 21)
-        self.assertEqual(allowance["drink"]["starts_cooldown_days"], 21)
+        self.assertFalse(allowance["skin"]["other_open"])
+        self.assertTrue(allowance["drink"]["other_open"])
+
+    def test_no_wait_ranks_are_never_warned_about_an_open_upload(self) -> None:
+        self.rules(days=0)
         self.codes.start_site_session(PLAYER, "main", "skin")
-        # Reopening the unused skin code starts nothing.
+        self.assertFalse(self.codes.site_start_allowance(PLAYER, "main")["drink"]["other_open"])
+
+    def test_an_open_code_is_not_reused_during_the_cooldown(self) -> None:
+        self.add_code("skin", datetime.now(timezone.utc) - timedelta(hours=1))
+        self.consume(self.add_code("drink", datetime.now(timezone.utc) - timedelta(hours=2)))
         allowance = self.codes.site_start_allowance(PLAYER, "main")
-        self.assertIsNone(allowance["skin"]["starts_cooldown_days"])
+        self.assertEqual(allowance["skin"]["reason"], "cooldown")
+        with self.assertRaises(self.codes.SiteStartRefused):
+            self.codes.start_site_session(PLAYER, "main", "skin")
 
     def test_a_rank_without_a_cooldown_starts_none(self) -> None:
         self.rules(days=0)
         self.assertIsNone(self.codes.site_start_allowance(PLAYER, "main")["skin"]["starts_cooldown_days"])
 
-    def test_a_recent_token_create_mint_starts_the_cooldown(self) -> None:
-        minted = datetime.now(timezone.utc) - timedelta(days=5)
+    def test_the_cooldown_runs_from_the_submission_not_the_code(self) -> None:
+        minted = datetime.now(timezone.utc) - timedelta(days=6)
+        submitted = minted + timedelta(days=1)
         code_id = self.add_code("drink", minted)
-        self.consume(code_id)
+        self.consume(code_id, submitted)
         with self.assertRaises(self.codes.SiteStartRefused) as caught:
             self.codes.start_site_session(PLAYER, "main", "skin")
         self.assertEqual(caught.exception.reason, "cooldown")
-        self.assertEqual(caught.exception.next_at, _iso(minted + timedelta(days=21)))
+        self.assertEqual(caught.exception.next_at, _iso(submitted + timedelta(days=21)))
 
     def test_an_unused_in_game_code_is_reused_instead_of_refused(self) -> None:
         code_id = self.add_code("skin", datetime.now(timezone.utc) - timedelta(hours=1))
@@ -160,9 +179,8 @@ class SiteStartTest(_CodesDb):
         self.assertEqual(out["code_id"], code_id)
 
     def test_codes_from_another_realm_are_not_reused(self) -> None:
-        self.add_code("skin", datetime.now(timezone.utc) - timedelta(hours=1), realm="dev")
-        with self.assertRaises(self.codes.SiteStartRefused):
-            self.codes.start_site_session(PLAYER, "main", "skin")
+        dev = self.add_code("skin", datetime.now(timezone.utc) - timedelta(hours=1), realm="dev")
+        self.assertNotEqual(self.codes.start_site_session(PLAYER, "main", "skin")["code_id"], dev)
 
     def test_a_site_code_that_lapsed_unused_frees_the_clock(self) -> None:
         created = datetime.now(timezone.utc) - timedelta(days=3)
@@ -170,7 +188,7 @@ class SiteStartTest(_CodesDb):
         self.assertIsNone(self.codes.get_cosmetic_mint_status(PLAYER)["last_mint_at"])
         self.assertTrue(self.codes.site_start_allowance(PLAYER, "main")["skin"]["can_start"])
 
-    def test_a_lapsed_site_code_counts_while_its_session_can_still_submit(self) -> None:
+    def test_an_unsubmitted_code_holds_nothing_even_with_a_session(self) -> None:
         created = datetime.now(timezone.utc) - timedelta(hours=49)
         code_id = self.add_code("drink", created, via="site", expires=created + timedelta(hours=48))
         testing.execute(
@@ -178,15 +196,15 @@ class SiteStartTest(_CodesDb):
             "VALUES ('h', %s, %s, %s, %s)",
             (code_id, PLAYER, _iso(datetime.now(timezone.utc) + timedelta(hours=6)), _iso(created)),
         )
-        self.assertEqual(self.codes.get_cosmetic_mint_status(PLAYER)["last_mint_at"], _iso(created))
-        with self.assertRaises(self.codes.SiteStartRefused):
-            self.codes.start_site_session(PLAYER, "main", "skin")
+        self.assertIsNone(self.codes.get_cosmetic_mint_status(PLAYER)["last_mint_at"])
+        self.codes.start_site_session(PLAYER, "main", "skin")
 
     def test_a_used_site_code_still_counts_after_it_expires(self) -> None:
         created = datetime.now(timezone.utc) - timedelta(days=3)
         code_id = self.add_code("skin", created, via="site", expires=created + timedelta(hours=48))
-        self.consume(code_id)
-        self.assertEqual(self.codes.get_cosmetic_mint_status(PLAYER)["last_mint_at"], _iso(created))
+        self.consume(code_id, created + timedelta(hours=1))
+        self.assertEqual(self.codes.get_cosmetic_mint_status(PLAYER)["last_mint_at"],
+                         _iso(created + timedelta(hours=1)))
 
     def test_an_in_game_code_that_lapsed_unused_frees_the_clock(self) -> None:
         created = datetime.now(timezone.utc) - timedelta(days=3)
@@ -197,7 +215,7 @@ class SiteStartTest(_CodesDb):
     def test_a_used_in_game_code_still_counts_after_it_expires(self) -> None:
         created = datetime.now(timezone.utc) - timedelta(days=3)
         code_id = self.add_code("skin", created, expires=created + timedelta(hours=48))
-        self.consume(code_id)
+        self.consume(code_id, created)
         self.assertEqual(self.codes.get_cosmetic_mint_status(PLAYER)["last_mint_at"], _iso(created))
 
     def test_a_staff_reset_clears_the_clock(self) -> None:

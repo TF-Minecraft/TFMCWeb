@@ -51,7 +51,7 @@ export default function ServerFeaturesPage() {
           drink
         </Link>{" "}
         on the website. New skin and New drink on your profile do the same without a code. They are for{" "}
-        <RankName rank="Noble" /> rank and above, and skins and drinks share one cooldown.
+        <RankName rank="Noble" /> rank and above. Skins and drinks share one cooldown, which starts when you submit one.
       </p>
       <div className="mt-4">
         <DataTable

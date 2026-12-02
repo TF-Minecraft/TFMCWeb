@@ -44,6 +44,8 @@ def items(scope, count=3):
         drink_catalog()
     made = []
     for i in range(count):
+        # Several submissions from one player: clear the shared cooldown each one starts.
+        testing.execute("UPDATE login_codes SET submitted_at = NULL")
         session = session_for(scope)
         if scope == "drink":
             item = submit_drink(session, f"Batch Brew {i}")()

@@ -23,7 +23,7 @@ export const serverFeaturesCommands: WikiCommandSet = {
     {
       command: "/token create <skin|drink>",
       description: "Gives you a one-time code to upload your own skin or drink on the website.",
-      notes: "Noble rank and above. Skin and drink codes share one cooldown.",
+      notes: "Noble rank and above. Skins and drinks share one cooldown, started when you submit one.",
     },
     {
       command: "/patreon [unlink]",

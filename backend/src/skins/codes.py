@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import math
 import os
 import re
 import secrets
@@ -124,7 +125,14 @@ def lock_code_for_submission(conn, code_id: int, consumed_by: str) -> str | None
     used. Returns why the code cannot be used ("missing", "revoked", "expired",
     "used"), or None. Re-check expiry after acquiring the lock, even when the
     upload session itself is still live.
+
+    It first takes the owner's cosmetic_mint_lock, before the code row as Profile's start
+    does, so mark_code_consumed can check and start the shared cooldown.
     """
+    owner = conn.execute("SELECT player_uuid FROM login_codes WHERE id = %s", (int(code_id),)).fetchone()
+    if owner is None:
+        return "missing"
+    database.advisory_lock(conn, cosmetic_mint_lock(str(owner["player_uuid"])))
     row = conn.execute("SELECT revoked, expires_at FROM login_codes WHERE id = %s FOR UPDATE", (int(code_id),)).fetchone()
     if row is None:
         return "missing"
@@ -140,10 +148,34 @@ def lock_code_for_submission(conn, code_id: int, consumed_by: str) -> str | None
 
 
 def mark_code_consumed(conn, code_id: int) -> None:
-    """Spend the held code, rechecking expiry after the submission's other writes."""
-    row = conn.execute("UPDATE login_codes SET redeemed_at = %s, code_plaintext = NULL WHERE id = %s RETURNING expires_at",
-                       (_utcnow(), int(code_id))).fetchone()
+    """Spend the held code, rechecking expiry after the submission's other writes.
+
+    A skin or drink submission starts the shared cooldown here, or is refused with
+    CooldownActive while it still runs. Call after lock_code_for_submission.
+    """
+    row = conn.execute(
+        "UPDATE login_codes SET redeemed_at = %s, code_plaintext = NULL WHERE id = %s "
+        "RETURNING expires_at, player_uuid, scope, realm_id",
+        (_utcnow(), int(code_id)),
+    ).fetchone()
+    now = require_code_unexpired(row["expires_at"])
+    if str(row["scope"]).strip().lower() not in COOLDOWN_SCOPES:
+        return
+    uuid = str(row["player_uuid"])
+    until = _cooldown_until(conn, uuid, _cooldown_days(uuid, row["realm_id"], conn), now)
+    if until is not None:
+        raise CooldownActive(until)
+    conn.execute("UPDATE login_codes SET submitted_at = %s WHERE id = %s", (now, int(code_id)))
     require_code_unexpired(row["expires_at"])
+
+
+def refund_cooldown(conn, code_id: int) -> None:
+    """A denied or rolled-back submission no longer holds the shared cooldown.
+
+    This needs no cosmetic_mint_lock: it only makes the clock earlier, so at worst a
+    submission checking at the same moment is refused, never let through.
+    """
+    conn.execute("UPDATE login_codes SET submitted_at = NULL WHERE id = %s", (int(code_id),))
 
 
 def require_code_unexpired(expires_at: datetime) -> datetime:
@@ -216,66 +248,75 @@ MINTED_VIA_SITE = "site"
 # A Profile code an admin's view-as opened; view_session_id names the view's user session.
 MINTED_VIA_STAFF_VIEW = "staff_view"
 
-# Codes that lapsed unused never started anything, so they don't hold the clock,
-# whether Profile or /token create made them. A session normally ends with its code;
-# while one outlives it, the code keeps counting.
-_COUNTS_TOWARD_COOLDOWN = """
-    NOT (
-        c.expires_at <= %(now)s
-        AND NOT EXISTS (SELECT 1 FROM code_sessions se WHERE se.code_id = c.id AND se.expires_at > %(now)s)
-        AND NOT EXISTS (SELECT 1 FROM skin_submissions s WHERE s.code_id = c.id)
-        AND NOT EXISTS (SELECT 1 FROM drink_submissions d WHERE d.code_id = c.id)
-    )
-"""
+# Skins and drinks share one cooldown; staff skin codes and lore uploads have none.
+COOLDOWN_SCOPES = frozenset({"skin", "drink"})
 
 
-def _last_cosmetic_mint(conn, uuid: str, now: datetime) -> datetime | None:
-    reset_row = conn.execute(
+class CooldownActive(CodeError):
+    """A skin or drink submission refused while the shared cooldown runs, until ``next_at``."""
+
+    def __init__(self, next_at: str) -> None:
+        super().__init__(
+            "Skins and drinks share a cooldown. You can submit again in "
+            f"{_time_until(_parse_iso(next_at), _utcnow())}."
+        )
+        self.next_at = next_at
+
+
+def _time_until(when: datetime, now: datetime) -> str:
+    """"3 days", "5 hours" or "1 hour", as Profile's timeUntil says it; never less than an hour."""
+    hours = max(1, math.ceil((when - now).total_seconds() / 3600))
+    if hours < 48:
+        return "1 hour" if hours == 1 else f"{hours} hours"
+    return f"{math.floor(hours / 24 + 0.5)} days"  # Math.round, not banker's rounding
+
+
+def _cooldown_started_at(conn, uuid: str) -> datetime | None:
+    """When the player's shared skin and drink cooldown last started, or None.
+
+    The clock runs from a code's submission (``submitted_at``), so a code from
+    Profile or /token create that was never submitted holds nothing, and a denied
+    submission gives its time back. Only submissions after the latest staff reset
+    (``cosmetic_mint_resets``) count.
+    """
+    row = conn.execute(
         """
-        SELECT MAX(reset_at) AS reset_at
-        FROM cosmetic_mint_resets
-        WHERE LOWER(player_uuid) = LOWER(%s)
+        SELECT MAX(c.submitted_at) AS last_at
+        FROM login_codes c
+        WHERE LOWER(c.player_uuid) = LOWER(%(uuid)s)
+          AND LOWER(c.scope) IN ('skin', 'drink')
+          AND c.submitted_at > COALESCE(
+              (SELECT MAX(r.reset_at) FROM cosmetic_mint_resets r
+               WHERE LOWER(r.player_uuid) = LOWER(%(uuid)s)),
+              '-infinity'::timestamptz)
         """,
-        (uuid,),
+        {"uuid": uuid},
     ).fetchone()
-    reset_at = reset_row["reset_at"] if reset_row else None
-    if reset_at:
-        row = conn.execute(
-            f"""
-            SELECT MAX(c.created_at) AS last_at
-            FROM login_codes c
-            WHERE LOWER(c.player_uuid) = LOWER(%(uuid)s)
-              AND LOWER(c.scope) IN ('skin', 'drink')
-              AND c.created_at > %(reset_at)s
-              AND {_COUNTS_TOWARD_COOLDOWN}
-            """,
-            {"uuid": uuid, "reset_at": reset_at, "now": now},
-        ).fetchone()
-    else:
-        row = conn.execute(
-            f"""
-            SELECT MAX(c.created_at) AS last_at
-            FROM login_codes c
-            WHERE LOWER(c.player_uuid) = LOWER(%(uuid)s)
-              AND LOWER(c.scope) IN ('skin', 'drink')
-              AND {_COUNTS_TOWARD_COOLDOWN}
-            """,
-            {"uuid": uuid, "now": now},
-        ).fetchone()
     return row["last_at"] if row else None
 
 
-def get_cosmetic_mint_status(player_uuid: str) -> dict:
-    """Last mint across shared cosmetic scopes (skin + drink) for TFMCWeb cooldown.
+def _cooldown_days(uuid: str, realm_id: str | None, conn) -> int:
+    """This player's days between skin and drink submissions; 0 or less means no wait.
 
-    Staff resets (``cosmetic_mint_resets``) clear the clock: only mints after the
-    latest reset count toward cooldown.
+    Read on the caller's connection: a submission holding one must not wait for another.
+    """
+    from src.characters.web_entitlements import resolve_web_entitlements
+
+    entitlements = resolve_web_entitlements(uuid, realm_id=normalize_realm_id(realm_id), conn=conn)
+    return int(entitlements["skin_token_cooldown_days"])
+
+
+def get_cosmetic_mint_status(player_uuid: str) -> dict:
+    """When the shared skin and drink cooldown last started, for /token create.
+
+    ``last_mint_at`` keeps its name for TFMCWebBridge, but it is the newest counted
+    submission, not the newest code.
     """
     uuid = (player_uuid or "").strip()
     if not uuid:
         raise CodeError("player_uuid is required")
     with database.connect() as conn:
-        last_at = _last_cosmetic_mint(conn, uuid, _utcnow())
+        last_at = _cooldown_started_at(conn, uuid)
     return {"last_mint_at": api_time(last_at), "player_uuid": uuid}
 
 
@@ -316,8 +357,8 @@ def issue_code(
     if not status.get("eligible"):
         raise CodeError("Link Discord in-game with /linkdiscord first")
 
-    # Mint cooldown for skin/drink is owned by TFMCWeb (shared clock).
-    # This endpoint only checks Discord eligibility and inserts the code.
+    # The shared skin/drink cooldown starts when a code is submitted (mark_code_consumed);
+    # TFMCWebBridge checks it before /token create. This only checks Discord eligibility.
 
     plaintext = generate_plaintext_code()
 
@@ -720,6 +761,18 @@ def redeem_sign_in_code(plaintext: str, remember_me: bool = False) -> dict:
     return redeem_profile_code(code, remember_me=remember_me)
 
 
+def code_session_cooldown_until(session: dict) -> str | None:
+    """When a skin or drink code session can submit, if the shared cooldown holds it now.
+
+    The code still opens its wardrobe meanwhile; mark_code_consumed refuses the submission.
+    """
+    if str(session.get("scope") or "").strip().lower() not in COOLDOWN_SCOPES:
+        return None
+    uuid = str(session["player_uuid"])
+    with database.connect() as conn:
+        return _cooldown_until(conn, uuid, _cooldown_days(uuid, session.get("realm_id"), conn), _utcnow())
+
+
 def code_session_open(session: dict) -> bool:
     """True while a skin or drink code session can still submit: its code is unused and not revoked."""
     with database.connect() as conn:
@@ -907,10 +960,10 @@ def _cooldown_until(conn, uuid: str, days: int, now: datetime) -> str | None:
     """When the shared skin and drink clock frees up, or None when it already has."""
     if days <= 0:
         return None
-    last_at = _last_cosmetic_mint(conn, uuid, now)
+    last_at = _cooldown_started_at(conn, uuid)
     if last_at is None:
         return None
-    # The clock runs from the minted time as clients have always seen it, to the second.
+    # The clock runs from the submission time as clients see it, to the second.
     unlock = _parse_iso(_iso(last_at)) + timedelta(days=days)
     return _iso(unlock) if unlock > now else None
 
@@ -938,8 +991,10 @@ def _site_start_rules(uuid: str, realm: str) -> int:
 def site_start_allowance(player_uuid: str, realm_id: str | None) -> dict:
     """Whether Profile can start a skin and a drink now, and if not, why and until when.
 
-    ``starts_cooldown_days`` is set when starting would mint a new code and so start
-    the shared clock; reusing an unused code starts nothing.
+    Starting holds nothing: the shared cooldown starts when the upload is submitted
+    (``starts_cooldown_days``). While it runs neither can start, not even to reuse an
+    unused code, since its submission would be refused. ``other_open`` warns that the
+    other kind has an upload in progress that the cooldown would hold up.
     """
     uuid = (player_uuid or "").strip()
     realm = normalize_realm_id(realm_id)
@@ -952,13 +1007,13 @@ def site_start_allowance(player_uuid: str, realm_id: str | None) -> dict:
     out: dict[str, dict] = {}
     with database.connect() as conn:
         until = _cooldown_until(conn, uuid, days, now)
-        for scope in ("skin", "drink"):
-            if _open_code(conn, uuid, realm, scope, now) is not None:
+        open_ = {scope: _open_code(conn, uuid, realm, scope, now) is not None for scope in ("skin", "drink")}
+        for scope, other in (("skin", "drink"), ("drink", "skin")):
+            if until is None:
+                # other_open: the other kind has an upload not yet submitted, and submitting
+                # this one would leave it waiting for the cooldown.
                 out[scope] = {"can_start": True, "reason": None, "next_at": None,
-                              "starts_cooldown_days": None}
-            elif until is None:
-                out[scope] = {"can_start": True, "reason": None, "next_at": None,
-                              "starts_cooldown_days": days or None}
+                              "starts_cooldown_days": days or None, "other_open": open_[other] and days > 0}
             else:
                 out[scope] = {"can_start": False, "reason": "cooldown", "next_at": until}
     return out
@@ -967,8 +1022,9 @@ def site_start_allowance(player_uuid: str, realm_id: str | None) -> dict:
 def start_site_session(player_uuid: str, realm_id: str | None, scope: str) -> dict:
     """A skin or drink upload session from Profile, in place of a /token create code.
 
-    Reuses an unused code when there is one; otherwise records a new site code, which
-    starts the shared cooldown just as /token create would.
+    Reuses an unused code when there is one; otherwise records a new site code. Neither
+    starts the shared cooldown, which its submission does, but a start is refused while
+    the cooldown runs.
     """
     uuid = (player_uuid or "").strip()
     if not uuid:
@@ -980,58 +1036,65 @@ def start_site_session(player_uuid: str, realm_id: str | None, scope: str) -> di
     days = _site_start_rules(uuid, realm)
 
     session_token = secrets.token_urlsafe(32)
-    # Two clicks, or a click and a TFMCWeb mint, can't both pass the cooldown and mint twice.
+    # Two clicks, or a click and a TFMCWeb mint, can't both find no open code and mint twice.
     with database.transaction(lock=cosmetic_mint_lock(uuid)) as conn:
         now = _utcnow()
-        row = _open_code(conn, uuid, realm, scope, now)
-        if row is not None:
-            # Match every redemption path: code first, then sessions. Selection
-            # was only a hint; revalidate after waiting, using a fresh snapshot.
-            row = conn.execute("SELECT * FROM login_codes WHERE id = %s FOR UPDATE", (row["id"],)).fetchone()
-            now = _utcnow()
-            if (row is None or row["revoked"] or row["expires_at"] <= now
-                    or _code_is_consumed(conn, row["id"], scope)):
-                row = None
-        if row is None:
-            now = _utcnow()
-            until = _cooldown_until(conn, uuid, days, now)
-            if until is not None:
-                raise SiteStartRefused("cooldown", until)
-            row = conn.execute(
-                """
-                INSERT INTO login_codes (
-                    code_hash, code_plaintext, player_uuid, scope, realm_id,
-                    created_at, expires_at, redeemed_at, revoked, minted_via
-                ) VALUES (%s, NULL, %s, %s, %s, %s, %s, NULL, false, %s)
-                RETURNING *
-                """,
-                (
-                    hash_secret(f"site-{scope}:{secrets.token_urlsafe(32)}"),
-                    uuid,
-                    scope,
-                    realm,
-                    now,
-                    _parse_iso(_iso(now + timedelta(hours=_code_ttl_hours()))),
-                    MINTED_VIA_SITE,
-                ),
-            ).fetchone()
-        try:
-            with conn.transaction():
-                now = _prepare_skin_drink_redeem(conn, row["id"], row["expires_at"])
-                session_expires_at = _iso(row["expires_at"])
-                conn.execute(
+        until = _cooldown_until(conn, uuid, days, now)
+        if until is not None:
+            raise SiteStartRefused("cooldown", until)
+        reuse = True
+        while True:
+            row = _open_code(conn, uuid, realm, scope, now) if reuse else None
+            if row is not None:
+                # Match every redemption path: code first, then sessions. Selection
+                # was only a hint; revalidate after waiting, using a fresh snapshot.
+                row = conn.execute("SELECT * FROM login_codes WHERE id = %s FOR UPDATE", (row["id"],)).fetchone()
+                now = _utcnow()
+                if (row is None or row["revoked"] or row["expires_at"] <= now
+                        or _code_is_consumed(conn, row["id"], scope)):
+                    row = None
+            minted = row is None
+            if minted:
+                now = _utcnow()
+                row = conn.execute(
                     """
-                    INSERT INTO code_sessions (token_hash, code_id, player_uuid, expires_at, created_at)
-                    VALUES (%s, %s, %s, %s, %s)
+                    INSERT INTO login_codes (
+                        code_hash, code_plaintext, player_uuid, scope, realm_id,
+                        created_at, expires_at, redeemed_at, revoked, minted_via
+                    ) VALUES (%s, NULL, %s, %s, %s, %s, %s, NULL, false, %s)
+                    RETURNING *
                     """,
-                    (hash_secret(session_token), row["id"], row["player_uuid"],
-                     _parse_iso(session_expires_at), now),
-                )
-                require_code_unexpired(row["expires_at"])
-        except CodeError as exc:
-            # Restore old sessions before computing the existing 409 response.
-            until = _cooldown_until(conn, uuid, days, _utcnow())
-            raise SiteStartRefused("cooldown", until) from exc
+                    (
+                        hash_secret(f"site-{scope}:{secrets.token_urlsafe(32)}"),
+                        uuid,
+                        scope,
+                        realm,
+                        now,
+                        _parse_iso(_iso(now + timedelta(hours=_code_ttl_hours()))),
+                        MINTED_VIA_SITE,
+                    ),
+                ).fetchone()
+            try:
+                with conn.transaction():
+                    now = _prepare_skin_drink_redeem(conn, row["id"], row["expires_at"])
+                    session_expires_at = _iso(row["expires_at"])
+                    conn.execute(
+                        """
+                        INSERT INTO code_sessions (token_hash, code_id, player_uuid, expires_at, created_at)
+                        VALUES (%s, %s, %s, %s, %s)
+                        """,
+                        (hash_secret(session_token), row["id"], row["player_uuid"],
+                         _parse_iso(session_expires_at), now),
+                    )
+                    require_code_unexpired(row["expires_at"])
+                break
+            except CodeError:
+                # The savepoint gave the reused code its old sessions back. It ran out
+                # while this waited, and holds no cooldown, so start a fresh code instead.
+                if minted:
+                    raise
+                reuse = False
+                now = _utcnow()
 
     if scope == "drink":
         return _drink_session_payload(row, session_token, session_expires_at)

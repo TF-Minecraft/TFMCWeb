@@ -8,8 +8,10 @@ export type StartAllowance = {
   reason: StartRefusal | null;
   /** When the shared skin and drink cooldown ends; set only for "cooldown". */
   next_at: string | null;
-  /** Days of shared cooldown a start would begin; null when it reuses a code or there is none. */
+  /** Days of shared cooldown submitting would begin; null when the rank has none. */
   starts_cooldown_days?: number | null;
+  /** The other kind has an upload not yet submitted, which submitting this one would hold up. */
+  other_open?: boolean;
 };
 
 export type StartAllowances = { skin: StartAllowance; drink: StartAllowance };
@@ -28,6 +30,7 @@ export function readAllowance(raw: unknown): StartAllowance | null {
       typeof value.starts_cooldown_days === "number" && value.starts_cooldown_days > 0
         ? Math.floor(value.starts_cooldown_days)
         : null,
+    other_open: value.other_open === true,
   };
 }
 

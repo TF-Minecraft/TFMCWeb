@@ -82,7 +82,8 @@ export default function ArmourShopPage() {
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>
           Get a code with <code className={code}>/token create skin</code>, or start a new skin from the Skins tab of
-          your website profile. Skins and drinks share one cooldown, which{" "}
+          your website profile. Skins and drinks share one cooldown. It starts when you submit, and a denied skin gives
+          it back. How long it lasts{" "}
           <Link href="/wiki/server-features#uploads" className={link}>
             depends on your rank
           </Link>

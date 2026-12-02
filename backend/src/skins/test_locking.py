@@ -110,10 +110,10 @@ def race(gate, first, second, kinds):
 # --------------------
 
 def test_a_skin_code_is_consumed_by_one_submission(env, monkeypatch):
-    """Two uploads on one code session: the second waits on the code row, then sees it used."""
+    """Two uploads on one code session: the second waits on the player's cosmetic lock, then sees it used."""
     session = session_for("skin")
     gate = Gate(monkeypatch, "INSERT INTO skin_submissions")
-    one, two = race(gate, submit_skin(session, "Test Sword"), submit_skin(session, "Other Blade"), ROW)
+    one, two = race(gate, submit_skin(session, "Test Sword"), submit_skin(session, "Other Blade"), ADVISORY)
     made, errors = outcome(one, two)
     assert len(made) == 1 and [str(e) for e in errors] == ["This code already has an active submission"]
     assert testing.value("SELECT COUNT(*) FROM skin_submissions") == 1
@@ -124,7 +124,7 @@ def test_a_drink_code_is_consumed_by_one_submission(env, monkeypatch):
     drink_catalog()
     session = session_for("drink")
     gate = Gate(monkeypatch, "INSERT INTO drink_submissions")
-    one, two = race(gate, submit_drink(session, "First Brew"), submit_drink(session, "Second Brew"), ROW)
+    one, two = race(gate, submit_drink(session, "First Brew"), submit_drink(session, "Second Brew"), ADVISORY)
     made, errors = outcome(one, two)
     assert len(made) == 1 and [str(e) for e in errors] == ["Code has already been used"]
     assert testing.value("SELECT COUNT(*) FROM drink_submissions") == 1
@@ -161,18 +161,18 @@ def test_a_submission_rechecks_expiry_after_its_code_lock_wait(env, scope):
 
 
 # --------------------
-# D: the shared skin and drink mint clock
+# D: the shared skin and drink cooldown
 # --------------------
 
-def test_a_site_start_waits_for_a_tfmcweb_mint(env):
-    """A Profile start checks the cooldown under cosmetic_mint:<uuid>; a mint holding it is seen."""
-    def mint(conn):
+def test_a_site_start_waits_for_a_submission(env):
+    """A Profile start checks the cooldown under cosmetic_mint:<uuid>; a submission holding it is seen."""
+    def submit(conn):
         database.advisory_lock(conn, codes.cosmetic_mint_lock(PLAYER.upper()))
         conn.execute(
-            "INSERT INTO login_codes (code_hash, player_uuid, scope, created_at, expires_at) "
-            "VALUES ('tfmcweb', %s, 'drink', now(), now() + interval '2 days')", (PLAYER,))
+            "INSERT INTO login_codes (code_hash, player_uuid, scope, created_at, expires_at, submitted_at) "
+            "VALUES ('tfmcweb', %s, 'drink', now(), now() + interval '2 days', now())", (PLAYER,))
 
-    run = held(mint, lambda: codes.start_site_session(PLAYER, "main", "skin"), ADVISORY)
+    run = held(submit, lambda: codes.start_site_session(PLAYER, "main", "skin"), ADVISORY)
     assert isinstance(run.error, codes.SiteStartRefused) and run.error.reason == "cooldown"
     assert testing.value("SELECT COUNT(*) FROM login_codes WHERE scope = 'skin'") == 0
 
@@ -194,6 +194,114 @@ def test_every_mint_path_takes_the_cosmetic_mint_lock(env):
     assert under_lock(lambda: codes.issue_code(PLAYER, "skin"))["scope"] == "skin"
     under_lock(lambda: codes.reset_cosmetic_mint_cooldowns(PLAYER))
     assert under_lock(lambda: codes.start_site_session(PLAYER, "main", "drink"))["scope"] == "drink"
+
+
+def cooldown_started() -> str | None:
+    return codes.get_cosmetic_mint_status(PLAYER)["last_mint_at"]
+
+
+def test_a_submission_starts_the_shared_cooldown(env):
+    """Both uploads opened while free: the first submitted starts the clock and the other waits."""
+    drink_catalog()
+    skin, drink = session_for("skin"), session_for("drink")
+    assert cooldown_started() is None
+    submit_skin(skin, "Test Sword")()
+    assert testing.value("SELECT submitted_at IS NOT NULL FROM login_codes WHERE id = %s", (skin["code_id"],))
+    assert cooldown_started() is not None
+    with pytest.raises(drinks.DrinkError, match=r"^Skins and drinks share a cooldown\. "
+                                                r"You can submit again in 21 days\.$"):
+        submit_drink(drink, "Late Brew")()
+    assert testing.value("SELECT COUNT(*) FROM drink_submissions") == 0
+    assert testing.value("SELECT submitted_at FROM login_codes WHERE id = %s", (drink["code_id"],)) is None
+
+
+def test_a_skin_waits_for_a_drinks_cooldown(env):
+    drink_catalog()
+    skin, drink = session_for("skin"), session_for("drink")
+    submit_drink(drink, "First Brew")()
+    with pytest.raises(submissions.SubmissionError, match="share a cooldown"):
+        submit_skin(skin, "Late Sword")()
+    assert testing.value("SELECT COUNT(*) FROM skin_submissions") == 0
+
+
+def test_a_code_session_shows_when_the_cooldown_lets_it_submit(env):
+    drink_catalog()
+    skin = session_for("skin")
+    assert codes.code_session_cooldown_until(skin) is None
+    submit_drink(session_for("drink"), "First Brew")()
+    until = codes._iso(codes._parse_iso(cooldown_started()) + timedelta(days=21))
+    assert codes.code_session_cooldown_until(skin) == until
+    assert codes.code_session_cooldown_until({**skin, "scope": "skin_staff"}) is None
+
+
+@pytest.mark.parametrize("scope", ["skin", "drink"])
+def test_a_denied_submission_gives_the_cooldown_back(env, scope):
+    drink_catalog()
+    session = session_for(scope)
+    if scope == "drink":
+        made = submit_drink(session, "Denied Brew")()
+        drinks.deny_drink_submission(made["id"], "Too strong")
+    else:
+        made = submit_skin(session, "Denied Sword")()
+        submissions.deny_submission(made["id"], "Too shiny")
+    assert cooldown_started() is None
+    other = "skin" if scope == "drink" else "drink"
+    assert codes.site_start_allowance(PLAYER, "main")[other]["can_start"]
+
+
+def test_a_revoked_live_drink_keeps_the_cooldown(env):
+    drink_catalog()
+    made = submit_drink(session_for("drink"), "Live Brew")()
+    started = cooldown_started()
+    drinks.approve_drink_submission(made["id"])
+    drinks.revoke_drink_submission(made["id"])
+    assert cooldown_started() == started
+
+
+def test_staff_skins_and_no_wait_ranks_skip_the_cooldown(env, monkeypatch):
+    staff = codes.issue_code(PLAYER, "skin_staff")
+    code_id = testing.value("SELECT id FROM login_codes WHERE scope = 'skin_staff'")
+    with database.connect() as conn:
+        assert codes.lock_code_for_submission(conn, code_id, "skin_submissions") is None
+        codes.mark_code_consumed(conn, code_id)
+    assert staff["scope"] == "skin_staff" and cooldown_started() is None
+
+    monkeypatch.setattr("src.characters.web_entitlements.resolve_web_entitlements",
+                        lambda *args, **kwargs: {**ENTITLEMENTS, "skin_token_cooldown_days": 0})
+    drink_catalog()
+    submit_skin(session_for("skin"), "First Sword")()
+    submit_drink(session_for("drink"), "Then A Brew")()
+    assert testing.value("SELECT COUNT(*) FROM drink_submissions") == 1
+
+
+def test_a_submission_reads_its_cooldown_on_its_own_connection(env, monkeypatch):
+    """A submission holds a pooled connection; it must not borrow a second for the rank's days."""
+    from src.characters import web_entitlements
+
+    monkeypatch.undo()  # The real entitlement reader, against a stored row.
+    testing.execute("INSERT INTO web_entitlements (player_uuid, realm_id, skin_token_cooldown_days, updated_at) "
+                    "VALUES (%s, 'main', 21, now())", (PLAYER,))
+    issued = codes.issue_code(PLAYER, "drink")
+    code_id = testing.value("SELECT id FROM login_codes WHERE scope = 'drink'")
+    borrowed = []
+    real_connect = database.connect
+    monkeypatch.setattr(web_entitlements.database, "connect",
+                        lambda *a, **k: borrowed.append(1) or real_connect(*a, **k))
+    with real_connect() as conn:
+        assert codes.lock_code_for_submission(conn, code_id, "drink_submissions") is None
+        codes.mark_code_consumed(conn, code_id)
+    assert borrowed == [] and issued["scope"] == "drink"
+    assert cooldown_started() is not None
+    assert codes._cooldown_days(PLAYER, "main", None) == 21
+
+
+@pytest.mark.parametrize("seconds,said", [
+    (30, "1 hour"), (3600, "1 hour"), (3601, "2 hours"), (47 * 3600, "47 hours"),
+    (48 * 3600, "2 days"), (60 * 3600, "3 days"), (21 * 86400, "21 days"),
+])
+def test_cooldown_waits_read_like_profile(seconds, said):
+    now = datetime(2026, 12, 2, tzinfo=timezone.utc)
+    assert codes._time_until(now + timedelta(seconds=seconds), now) == said
 
 
 # --------------------
@@ -495,6 +603,7 @@ def test_times_leave_in_the_api_form(env):
     issued = codes.issue_code(PLAYER, "skin")
     assert issued["expires_at"].endswith("Z") and len(issued["expires_at"]) == 20
     session = codes.get_session(codes.redeem_code(issued["code"])["session_token"])
+    testing.execute("UPDATE login_codes SET submitted_at = now()")
     status = discord_link.get_identity_status(PLAYER)
     for value in (session["expires_at"], session["created_at"], status["linked_at"],
                   codes.get_cosmetic_mint_status(PLAYER)["last_mint_at"]):
@@ -632,10 +741,11 @@ def test_round1_site_reuse_revalidates_selected_code(env, monkeypatch, scope, ch
     finally:
         release.set()
         run.join()
-    assert isinstance(run.error, codes.SiteStartRefused) and run.error.reason == "cooldown"
-    assert testing.value("SELECT COUNT(*) FROM code_sessions") == 0
+    # An unsubmitted code holds no cooldown, so the start makes a fresh code instead.
+    assert run.error is None and run.value["code_id"] != code_id
+    assert testing.value("SELECT COUNT(*) FROM code_sessions") == 1
     if change == "consumed":
-        assert testing.value("SELECT redeemed_at FROM login_codes") is not None
+        assert testing.value("SELECT redeemed_at FROM login_codes WHERE id = %s", (code_id,)) is not None
 
 
 @pytest.mark.parametrize("scope", ["skin", "drink"])

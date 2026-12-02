@@ -107,7 +107,7 @@ export default function BrewingPage() {
             profile
           </Link>{" "}
           and choose New drink, or run <code className={code}>/token create drink</code> in game for a code. Skins and
-          drinks share one cooldown, which{" "}
+          drinks share one cooldown. It starts when you submit, and a denied drink gives it back. How long it lasts{" "}
           <Link href="/wiki/server-features#uploads" className={link}>
             depends on your rank
           </Link>
@@ -146,8 +146,8 @@ export default function BrewingPage() {
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        Skins and drinks share one wait, which starts when you take the code. If you never use the code, or staff turn
-        the drink down, the wait is cancelled once the code expires.
+        Skins and drinks share one wait, which starts when you submit. Opening a new drink or taking a code costs
+        nothing, and if staff turn the drink down, you get the wait back.
       </p>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>

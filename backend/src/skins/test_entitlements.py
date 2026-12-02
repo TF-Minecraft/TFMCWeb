@@ -98,18 +98,19 @@ class EntitlementsTest(unittest.TestCase):
 
 @pytest.mark.usefixtures("postgres")
 class MintCooldownTest(unittest.TestCase):
-    """TFMCWeb owns the shared cosmetic mint cooldown."""
+    """TFMCWeb owns the shared skin and drink cooldown, which submissions start."""
 
     def setUp(self) -> None:
         patch = mock.patch("src.skins.discord_link.get_identity_status", return_value={"eligible": True})
         patch.start()
         self.addCleanup(patch.stop)
 
-    def mint(self, scope: str, created_at: str) -> None:
+    def mint(self, scope: str, created_at: str, submitted: bool = True) -> None:
+        """A code made at ``created_at``, and submitted then too unless ``submitted`` is False."""
         testing.execute(
-            "INSERT INTO login_codes (code_hash, player_uuid, scope, created_at, expires_at) "
-            "VALUES (%s, 'player-1', %s, %s, '2099-01-01T00:00:00Z')",
-            (f"hash-{scope}-{created_at}", scope, created_at),
+            "INSERT INTO login_codes (code_hash, player_uuid, scope, created_at, expires_at, submitted_at) "
+            "VALUES (%s, 'player-1', %s, %s, '2099-01-01T00:00:00Z', %s)",
+            (f"hash-{scope}-{created_at}", scope, created_at, created_at if submitted else None),
         )
 
     def test_issue_skin_ignores_rank_disallow_meta(self) -> None:
@@ -143,6 +144,8 @@ class MintCooldownTest(unittest.TestCase):
         self.mint("skin", "2026-01-10T08:00:00Z")
         self.mint("drink", "2026-01-15T12:00:00Z")
         self.mint("profile", "2026-01-20T12:00:00Z")
+        self.mint("skin_staff", "2026-01-21T12:00:00Z")
+        self.mint("skin", "2026-01-22T12:00:00Z", submitted=False)
         out = codes.get_cosmetic_mint_status("player-1")
         self.assertEqual(out["last_mint_at"], "2026-01-15T12:00:00Z")
 

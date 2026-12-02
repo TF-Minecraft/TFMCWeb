@@ -72,7 +72,8 @@ def test_identity_status(api):
 
 
 def test_cosmetic_mint_status(api):
-    code("drink", created_at="2026-01-15T12:00:00.250Z")
+    code("drink", created_at="2026-01-10T00:00:00Z", submitted_at="2026-01-15T12:00:00.250Z")
+    code("skin", "SKIN-0000-0000", created_at="2026-02-15T12:00:00Z")  # never submitted
     code("profile", "PROF-0000-0000", created_at="2026-02-15T12:00:00Z")
     response = api.get("/skins/plugin/cosmetic-mint-status", params={"player_uuid": PLAYER}, headers=PLUGIN)
     assert response.content == body({"last_mint_at": "2026-01-15T12:00:00Z", "player_uuid": PLAYER})

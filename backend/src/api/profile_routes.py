@@ -13,6 +13,7 @@ from src.skins.codes import (
     REDEEMABLE_SKIN_SCOPES,
     CodeError,
     SiteStartRefused,
+    code_session_cooldown_until,
     code_session_open,
     get_session,
     redeem_sign_in_code,
@@ -110,8 +111,9 @@ def get_code_wardrobe(authorization: str | None = Header(default=None)):
     else:
         raise HTTPException(status_code=403, detail="Skin or drink session required")
     open_ = code_session_open(session)
-    return {
-        "kind": kind,
-        "items": items,
-        "can_start": {"can_start": open_, "reason": None if open_ else "used", "next_at": None},
-    }
+    until = code_session_cooldown_until(session) if open_ else None
+    if until is not None:
+        can_start = {"can_start": False, "reason": "cooldown", "next_at": until}
+    else:
+        can_start = {"can_start": open_, "reason": None if open_ else "used", "next_at": None}
+    return {"kind": kind, "items": items, "can_start": can_start}
