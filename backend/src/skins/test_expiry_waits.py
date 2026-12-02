@@ -54,21 +54,21 @@ def test_session_replacement_rechecks_expiry_after_deletion_wait(env, scope, pat
         lambda: redeem(issued["code"]))
     run = expires_while_blocked(expiry, lambda c: c.execute("SELECT id FROM code_sessions FOR UPDATE"), fn)
     if path == "site":
-        assert isinstance(run.error, codes.SiteStartRefused) and run.error.reason == "cooldown"
-        assert run.error.next_at is not None
+        # The reused code ran out and holds no cooldown, so the start opens a fresh code.
+        assert run.error is None and run.value["code_id"] != old["code_id"]
+        assert testing.value("SELECT COUNT(*) FROM code_sessions WHERE code_id = %s", (old["code_id"],)) == 1
     else:
         assert isinstance(run.error, codes.CodeError) and str(run.error) == "Code has expired"
-    assert testing.value("SELECT COUNT(*) FROM code_sessions") == 1
+        assert testing.value("SELECT COUNT(*) FROM code_sessions") == 1
     assert codes.get_session(old["session_token"]) is not None
-    assert testing.value("SELECT redeemed_at FROM login_codes") == old_redeemed
+    assert testing.value("SELECT redeemed_at FROM login_codes WHERE id = %s", (old["code_id"],)) == old_redeemed
 
 
 @pytest.mark.parametrize("scope,route", [("skin", "skins"), ("drink", "drinks")])
-def test_site_expiry_returns_existing_409_bytes_after_session_wait(env, scope, route):
+def test_site_start_opens_a_fresh_code_when_the_reused_one_runs_out(env, scope, route):
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
     from src.api.profile_routes import profile_router
-    from src.skins.test_api_formats import body
 
     issued = codes.issue_code(PLAYER, scope)
     redeem = codes.redeem_drink_code if scope == "drink" else codes.redeem_code
@@ -83,12 +83,10 @@ def test_site_expiry_returns_existing_409_bytes_after_session_wait(env, scope, r
         lambda: client.post(f"/profile/{route}/start", headers={
             "Authorization": "Bearer " + profile["session_token"]}))
     assert run.error is None
-    assert run.value.status_code == 409
-    next_at = codes._iso(testing.value("SELECT created_at FROM login_codes WHERE id = %s", (old["code_id"],))
-                         + timedelta(days=21))
-    assert run.value.content == body({"detail": {"reason": "cooldown", "next_at": next_at}})
+    assert run.value.status_code == 200, run.value.content
+    assert run.value.json()["code_id"] != old["code_id"]
     assert codes.get_session(old["session_token"]) is not None
-    assert testing.value("SELECT COUNT(*) FROM code_sessions") == 2
+    assert testing.value("SELECT COUNT(*) FROM code_sessions") == 3
 
 
 def test_profile_redemption_rechecks_expiry_after_session_insert_wait(env):

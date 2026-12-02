@@ -189,8 +189,12 @@ export default function Wardrobe({ noun, items, allowance, onStart, codeForm, on
         <TileNote>
           {allowance.starts_cooldown_days ? (
             <>
-              Starts a {allowance.starts_cooldown_days}-day cooldown
-              <span className="block">Shared with {sharedWith(noun)}s</span>
+              Submitting starts a {allowance.starts_cooldown_days}-day cooldown
+              <span className="block">
+                {allowance.other_open
+                  ? `Your open ${sharedWith(noun)} upload would have to wait`
+                  : `Shared with ${sharedWith(noun)}s`}
+              </span>
             </>
           ) : null}
         </TileNote>

@@ -81,7 +81,7 @@ sequenceDiagram
 | Storage | Hash of code (SHA-256); plaintext shown once in-game |
 | Lifetime | Code row expiry; **session 8h** after redeem |
 | Consumption | Code marked used **on successful submit**, not on redeem |
-| Mint cooldown | Shared with drink. TFMCWeb applies it to `/token create`; TFMCWeb applies the same rule to Profile starts |
+| Cooldown | Shared with drink and started by a submission. TFMCWeb applies it to `/token create`, Profile starts and the submission itself |
 | Allowed kinds | Per-rank additive `skin-kinds` whitelist |
 
 **Command gate:** TFMCWeb LP `tfmcweb.token.create`. **Staff (`skin_staff`):** bypasses mint cooldown and upload gates.
@@ -217,15 +217,22 @@ the `/token create` rules:
 | Discord link in good standing | `discord` |
 | Rank perks synced from TFMCWeb (`web_entitlements`) | `join_server` |
 | `skin_token_cooldown_days` is not -1 | `rank` |
-| Last skin or drink code is older than the cooldown | `cooldown`, with `next_at` |
+| Last skin or drink submission is older than the cooldown | `cooldown`, with `next_at` |
 
 A refusal is a 409 whose `detail` is `{ "reason", "next_at" }`. An unused,
 unexpired code of the same scope and realm is reused, whether Profile or
 `/token create` made it. Otherwise the start records a new code with no plaintext
-and `login_codes.minted_via = 'site'`, which starts the shared cooldown. A skin or drink
-code that expires without a submission stops counting once no session from it can
-still upload, whether Profile or `/token create` made it, so a code that lapses
-unused costs nothing. A used code keeps counting after it expires. Source: [`codes.py`](../../../backend/src/skins/codes.py).
+and `login_codes.minted_via = 'site'`.
+
+**The shared cooldown starts on submit, not on the code.** Submitting a skin or drink
+stamps `login_codes.submitted_at` ([`mark_code_consumed`](../../../backend/src/skins/codes.py)),
+which refuses the submission while the cooldown still runs. A code that is never
+submitted holds nothing, so opening New skin or New drink costs nothing. A denied
+submission clears its stamp and gives the cooldown back; a staff revoke of a live one
+keeps it. Staff resets (`cosmetic_mint_resets`) still clear the clock. `staff` skin
+codes (`skin_staff`) never start it. `can_start` also carries `other_open` when the
+other kind has an unsubmitted upload that submitting this one would hold up; the card
+warns about it. Source: [`codes.py`](../../../backend/src/skins/codes.py).
 
 A skin or drink session, started here or from a code, ends when its code does. If it
 has ended by the time the player submits, the API answers 401 and the form starts it
@@ -265,7 +272,8 @@ It shows to signed-out visitors, and under **Enter code** to a Discord account w
 Minecraft link. Each code
 follows its own redeem rules: a profile code is spent on redeem; a skin or drink
 code stays usable until a submission consumes it. Redeeming mints nothing, so the
-shared cooldown and `minted_via` are unchanged.
+shared cooldown and `minted_via` are unchanged. While the cooldown runs, a skin or drink
+code still opens its wardrobe, but `GET /profile/wardrobe` says `cooldown` with `next_at`.
 
 | Code | Opens |
 |------|-------|

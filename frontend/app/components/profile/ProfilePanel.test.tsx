@@ -1190,7 +1190,7 @@ it("shows when the next skin is ready and keeps codes behind Use a code", async 
   expect(form.textContent).toContain("/token create skin");
 });
 
-it("says a new drink starts the cooldown it shares with skins", async () => {
+it("says submitting a new drink starts the cooldown it shares with skins", async () => {
   vi.mocked(getAccount).mockResolvedValue(account({ minecraft: linked() }));
   vi.mocked(getProfileDashboard).mockResolvedValue(
     wardrobe({ can_start: { skin: READY, drink: { ...READY, starts_cooldown_days: 28 } } }),
@@ -1198,7 +1198,20 @@ it("says a new drink starts the cooldown it shares with skins", async () => {
   visit("drinks");
   render(<ProfilePanel />);
   const tile = await screen.findByRole("button", { name: /New drink/ });
-  expect(tile.textContent).toBe("+New drinkStarts a 28-day cooldownShared with skins");
+  expect(tile.textContent).toBe("+New drinkSubmitting starts a 28-day cooldownShared with skins");
+});
+
+it("warns that an open skin upload would wait for the drink's cooldown", async () => {
+  vi.mocked(getAccount).mockResolvedValue(account({ minecraft: linked() }));
+  vi.mocked(getProfileDashboard).mockResolvedValue(
+    wardrobe({ can_start: { skin: READY, drink: { ...READY, starts_cooldown_days: 28, other_open: true } } }),
+  );
+  visit("drinks");
+  render(<ProfilePanel />);
+  const tile = await screen.findByRole("button", { name: /New drink/ });
+  expect(tile.textContent).toBe(
+    "+New drinkSubmitting starts a 28-day cooldownYour open skin upload would have to wait",
+  );
 });
 
 it("explains a refused cooldown start", async () => {
