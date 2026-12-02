@@ -218,8 +218,7 @@ export default function FactionsPage() {
         rows={factionTitles.map((t) => [t.title, t.formedFrom, t.prestige])}
       />
       <p className={`mt-3 ${body}`}>
-        Only your highest title adds prestige. You can&apos;t form or claim another County once you hold as many
-        Counties as you have active members.
+        Only your highest title adds prestige. The number of members doesn&apos;t limit how many Counties you can hold.
       </p>
       <p className={`mt-3 ${body}`}>
         Titles that already exist on the map are claimed from the Titles menu once you hold enough of their provinces.
@@ -503,24 +502,23 @@ export default function FactionsPage() {
 
       <WikiSectionHeading id="inactivity">Inactivity</WikiSectionHeading>
       <p className={body}>
-        A member who stays offline for 4 weeks is marked inactive. They stay in their guild, and playing again makes
-        them active.
+        A player who doesn&apos;t log in for 4 weeks, on any of their characters, is removed from their faction and
+        guild. Their characters keep everything they carry. Playing any character keeps all of that player&apos;s
+        characters active, and they are told what happened the next time they log in.
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
+        <li>A guild left with no members disbands, and the money in its bank is lost.</li>
+        <li>A faction left with no members closes. A faction at war closes once the war is over.</li>
         <li>
-          An inactive member adds no prestige and doesn&apos;t count towards limits based on member numbers: new County
-          claims, levy caps, guild stability shares and movement strength.
+          When a guild&apos;s leader is removed, the next member of the guild takes over. When a faction&apos;s leader
+          is removed, the next member of the faction takes over, or an election is held if the faction elects its
+          leader.
         </li>
-        <li>
-          They give up council seats, candidacies, votes and their place in the succession. They also lose the
-          leadership of a movement or cause and an appointed Spymaster post.
-        </li>
-        <li>A faction leader stays leader, and a guild leader keeps the guild.</li>
       </ul>
       <p className={`mt-3 ${body}`}>
-        If every member is inactive, the faction slowly loses prestige. Once it can no longer hold its land, it loses
-        provinces too, with the capital last. Inactive guilds keep their upgrade levels, but the output from those
-        upgrades fades while they stay inactive.
+        While every member of a faction at war is away, the faction slowly loses prestige. Once it can no longer hold
+        its land, it loses provinces too, with the capital last. Its guilds keep their upgrade levels, but the output
+        from those upgrades fades until someone returns.
       </p>
 
       <WikiSectionHeading

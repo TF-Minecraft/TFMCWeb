@@ -91,11 +91,11 @@ export default function DowsingPage() {
         node at 50% and 4 to reach 100%. Changing the node type takes 40% off.
       </p>
       <p className={`mt-3 ${body}`}>
-        A member who has been offline for 4 weeks is{" "}
+        A member whose player hasn&apos;t logged in for 4 weeks is{" "}
         <Link href="/wiki/factions#inactivity" className={link}>
-          inactive
+          removed from the guild
         </Link>{" "}
-        and doesn&apos;t count.
+        and no longer counts.
       </p>
 
       <WikiSectionHeading id="levels">Levels and upkeep</WikiSectionHeading>
