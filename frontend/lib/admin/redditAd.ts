@@ -30,7 +30,8 @@ export type RedditAd = {
 };
 
 export type RedditAdInput = Pick<RedditAd, "enabled" | "title" | "body"> & {
-  subreddits: Pick<RedditSubreddit, "name" | "title" | "flair" | "post_url">[];
+  /** Leave post_url out to keep the stored link. */
+  subreddits: (Pick<RedditSubreddit, "name" | "title" | "flair"> & { post_url?: string })[];
 };
 
 const ERRORS: Record<string, string> = {

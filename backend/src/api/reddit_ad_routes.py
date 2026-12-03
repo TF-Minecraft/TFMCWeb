@@ -44,7 +44,8 @@ class SubredditIn(BaseModel):
     name: str = Field(max_length=60)
     title: str = Field(default="", max_length=store.MAX_TITLE)
     flair: str = Field(default="", max_length=64)
-    post_url: str = Field(default="", max_length=500)
+    # Left out: keep the stored link (the bot may have saved a newer one since the panel loaded).
+    post_url: str | None = Field(default=None, max_length=500)
 
 
 class AdIn(BaseModel):
@@ -96,9 +97,10 @@ def save_links(body: LinksIn, request: Request, x_staff_key: str | None = Header
 
 
 @reddit_ad_router.post("/staff/images")
-async def add_image(request: Request, file: UploadFile = File(...)):
+def add_image(request: Request, file: UploadFile = File(...)):
+    # Sync on purpose: FastAPI runs it in a worker thread, so decoding and the database stay off the event loop.
     require_staff_account(request, CAPABILITY, write=True)
-    data = await file.read(store.MAX_IMAGE_BYTES + 1)
+    data = file.file.read(store.MAX_IMAGE_BYTES + 1)
     try:
         return store.add_image(file.filename or "image", data)
     except store.RedditAdError as e:

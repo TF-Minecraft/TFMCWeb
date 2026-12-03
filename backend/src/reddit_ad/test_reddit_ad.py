@@ -124,6 +124,12 @@ def test_mod_saves_the_ad_and_keeps_links_of_kept_subreddits(app, database):
         ("smp", "[Java] TFMC", ""),
     ]
     assert ad["subreddits"][0]["post_url"] == "" and ad["subreddits"][0]["posted_at"] is None
+    # A row sent without a link keeps the stored one, even if the bot saved it after the panel loaded.
+    link = "https://www.reddit.com/r/smp/comments/new1/x/"
+    client(app).post("/reddit-ad/staff/links", json={"links": [{"subreddit": "smp", "url": link}]}, headers=BOT)
+    stale = ad_body(subreddits=[{"name": "mcservers"}, {"name": "smp", "title": "[Java] TFMC"}], title="Changed")
+    ad = client(app, token).put("/reddit-ad/staff", json=stale, headers=ORIGIN).json()
+    assert ad["subreddits"][1]["post_url"] == link and ad["subreddits"][1]["posted_at"]
     # A row sent back with its link keeps the link and its time.
     keep = ad_body(subreddits=[{"name": "MinecraftServer", "post_url": before["MinecraftServer"]["post_url"]}])
     ad = client(app, token).put("/reddit-ad/staff", json=keep, headers=ORIGIN).json()

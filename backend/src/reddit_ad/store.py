@@ -109,7 +109,8 @@ def save_ad(*, enabled: bool, title: str, body: str, subreddits: list[dict], act
         seen.add(name.lower())
         sub_title = str(sub.get("title") or "").strip()
         flair = str(sub.get("flair") or "").strip()
-        post_url = str(sub.get("post_url") or "").strip()
+        # None: keep the stored link, so a save never undoes a link the bot recorded meanwhile.
+        post_url = None if sub.get("post_url") is None else str(sub["post_url"]).strip()
         if len(sub_title) > MAX_TITLE:
             raise RedditAdError("title_too_long")
         if len(flair) > 64:
@@ -130,6 +131,8 @@ def save_ad(*, enabled: bool, title: str, body: str, subreddits: list[dict], act
         conn.execute("DELETE FROM reddit_ad_subreddits")
         for position, sub in enumerate(cleaned, start=1):
             before = old.get(sub["name"].lower())
+            if sub["post_url"] is None:
+                sub["post_url"] = before["post_url"] if before else ""
             same_link = before is not None and before["post_url"] == sub["post_url"]
             conn.execute(
                 "INSERT INTO reddit_ad_subreddits (name, position, title, flair, post_url, posted_at) "
