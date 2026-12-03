@@ -109,8 +109,11 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
           .map((row) => {
             const name = row.name.trim().replace(/^\/?r\//i, "");
             const loaded = saved.subreddits.find((sub) => sub.name.toLowerCase() === name.toLowerCase());
-            // Send a link only when staff changed it, so a save never undoes one the bot recorded meanwhile.
-            const post_url = loaded && loaded.post_url === row.post_url ? undefined : row.post_url;
+            // Send a link only when staff changed it, so a save never undoes one saved meanwhile.
+            // A renamed row drops a link that names another subreddit instead of failing the save.
+            const forThisSub = row.post_url.toLowerCase().includes(`/r/${name.toLowerCase()}/`);
+            const post_url =
+              loaded && loaded.post_url === row.post_url ? undefined : !loaded && !forThisSub ? "" : row.post_url;
             return {
               name,
               title: row.title,

@@ -30,6 +30,8 @@ MAX_SUBMIT_URL = 7000
 ACCESS_DAYS = 7
 # Someone who opened a subreddit this recently is shown as posting it.
 CLAIM_MINUTES = 10
+LINKS_LOCK = "reddit_ad:links"
+RUNS_LOCK = "reddit_ad:runs"
 
 SUBREDDIT_RE = re.compile(r"^[A-Za-z0-9_]{2,21}$")
 _POST_PATH_RE = re.compile(r"^/r/([A-Za-z0-9_]{2,21})/(comments|s)/([A-Za-z0-9_]+)(?:/([^/?#\s]*))?")
@@ -59,8 +61,11 @@ def parse_post_url(raw: str) -> tuple[str, str] | None:
         return None
     if "://" not in text:
         text = "https://" + text
-    parts = urlsplit(text)
-    host = (parts.hostname or "").lower()
+    try:
+        parts = urlsplit(text)
+        host = (parts.hostname or "").lower()
+    except ValueError:  # e.g. an unmatched "[" in the host
+        return None
     if parts.scheme not in ("http", "https") or not (host == "reddit.com" or host.endswith(".reddit.com")):
         return None
     match = _POST_PATH_RE.match(parts.path)
@@ -70,7 +75,8 @@ def parse_post_url(raw: str) -> tuple[str, str] | None:
     path = f"/r/{sub}/{kind.lower()}/{post_id}"
     if kind.lower() == "comments":
         path += f"/{slug}/" if slug else ""
-    return sub, f"https://www.reddit.com{path}"
+    clean = f"https://www.reddit.com{path}"
+    return (sub, clean) if len(clean) <= 500 else None
 
 
 def post_url_ok(name: str, url: str) -> bool:
@@ -202,6 +208,8 @@ def save_ad(*, enabled: bool, title: str, body: str, subreddits: list[dict], act
         })
 
     with database.connect() as conn:
+        # record_post writes the same links; one at a time, so neither undoes the other.
+        database.advisory_lock(conn, LINKS_LOCK)
         conn.execute(
             "UPDATE reddit_ad SET enabled = %s, title = %s, body = %s, updated_at = now(), updated_by = %s WHERE id",
             (bool(enabled), title, body, actor),
@@ -281,7 +289,8 @@ def _run_detail(conn, run_id: str, *, viewer: str = "") -> dict:
     if run is None:
         raise NotFound("run_not_found")
     ad = _ad_row(conn)
-    subs = {row["name"]: row for row in _subreddits(conn)}
+    # By lower-case name: staff may re-case a subreddit in the panel while a run is open.
+    subs = {row["name"].lower(): row for row in _subreddits(conn)}
     images = _images(conn)
     fresh = datetime.now(timezone.utc) - timedelta(minutes=CLAIM_MINUTES)
     posts = conn.execute(
@@ -291,7 +300,7 @@ def _run_detail(conn, run_id: str, *, viewer: str = "") -> dict:
     ).fetchall()
     out = []
     for post in posts:
-        sub = subs.get(post["subreddit"], {})
+        sub = subs.get(post["subreddit"].lower(), {})
         title = sub.get("title") or ad["title"]
         body = sub.get("body") or ad["body"]
         claimed = bool(post["claimed_by"]) and not post["post_url"] and post["claimed_at"] and post["claimed_at"] >= fresh
@@ -327,6 +336,7 @@ def _run_detail(conn, run_id: str, *, viewer: str = "") -> dict:
 def start_run() -> dict:
     """Open this week's run for every listed subreddit, replacing any run still open."""
     with database.connect() as conn:
+        database.advisory_lock(conn, RUNS_LOCK)
         ad = _ad_row(conn)
         names = [row["name"] for row in conn.execute(
             "SELECT name FROM reddit_ad_subreddits ORDER BY position, name").fetchall()]
@@ -427,6 +437,7 @@ def record_post(run_id: str, url: str, name: str) -> dict:
         raise RedditAdError("bad_post_url")
     sub, clean = parsed
     with database.connect() as conn:
+        database.advisory_lock(conn, LINKS_LOCK)
         _open_run(conn, run_id)
         row = conn.execute(
             "SELECT subreddit FROM reddit_ad_run_posts WHERE run_id = %s AND lower(subreddit) = lower(%s)",
@@ -442,7 +453,7 @@ def record_post(run_id: str, url: str, name: str) -> dict:
             (clean, name, run_id, name_in_ad),
         )
         conn.execute(
-            "UPDATE reddit_ad_subreddits SET post_url = %s, posted_at = now() WHERE name = %s",
+            "UPDATE reddit_ad_subreddits SET post_url = %s, posted_at = now() WHERE lower(name) = lower(%s)",
             (clean, name_in_ad),
         )
         left = conn.execute(

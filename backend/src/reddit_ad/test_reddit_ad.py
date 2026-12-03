@@ -83,7 +83,8 @@ def test_parse_post_url():
     assert store.parse_post_url("reddit.com/r/smp/s/AbCdEf123?share_id=x") == (
         "smp", "https://www.reddit.com/r/smp/s/AbCdEf123")
     for bad in ("https://redd.it/1xaj6os", "https://evil.example/r/smp/comments/1/", "https://www.reddit.com/r/smp/",
-                "not a link", "https://notreddit.com/r/smp/comments/1/", ""):
+                "not a link", "https://notreddit.com/r/smp/comments/1/", "", "https://[reddit.com/r/smp/comments/abc/",
+                "reddit.com/r/smp/comments/a/" + "x" * 472):
         assert store.parse_post_url(bad) is None, bad
 
 
@@ -319,3 +320,30 @@ def test_image_limit(app, database, monkeypatch):
     files = {"file": ("b.png", png(), "image/png")}
     res = client(app, token).post("/reddit-ad/staff/images", files=files, headers=ORIGIN)
     assert res.json() == {"detail": "too_many_images"}
+
+
+def test_a_replaced_run_takes_no_writes_from_the_page(app, database):
+    token = mod(database)
+    old = start(app)
+    start(app)
+    res = client(app, token).post("/reddit-ad/run/post", json={"url": "https://www.reddit.com/r/smp/comments/a/", "run_id": old["id"]}, headers=ORIGIN)
+    assert res.status_code == 409 and res.json() == {"detail": "run_closed"}
+    res = client(app, token).post("/reddit-ad/run/claim", json={"subreddit": "smp", "run_id": old["id"]}, headers=ORIGIN)
+    assert res.status_code == 409
+
+
+def test_recasing_a_subreddit_keeps_its_settings_in_an_open_run(app, database):
+    run = start(app)
+    token = mod(database)
+    ad = client(app).get("/reddit-ad/staff", headers=BOT).json()
+    subs = [{k: s[k] for k in ("name", "title", "body", "flair", "images")} for s in ad["subreddits"]]
+    for sub in subs:
+        if sub["name"] == "smp":
+            sub["name"] = "SMP"
+    client(app, token).put("/reddit-ad/staff", json={"enabled": True, "title": ad["title"], "body": ad["body"], "subreddits": subs}, headers=ORIGIN)
+    detail = {s["name"]: s for s in client(app).get(f"/reddit-ad/staff/runs/{run['id']}", headers=BOT).json()["subreddits"]}
+    assert detail["smp"]["body"].endswith("(/tfmc)")
+    who = token_for(app, run["id"])
+    client(app).post("/reddit-ad/run/post", json={"url": "https://www.reddit.com/r/smp/comments/new/"}, headers=who)
+    saved = {s["name"]: s for s in client(app).get("/reddit-ad/staff", headers=BOT).json()["subreddits"]}
+    assert saved["SMP"]["post_url"] == "https://www.reddit.com/r/smp/comments/new"

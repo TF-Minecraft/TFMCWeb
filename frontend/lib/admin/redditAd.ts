@@ -161,10 +161,11 @@ export function getRun(token: string | null): Promise<RedditRun> {
   return runRequest("/reddit-ad/run", token);
 }
 
-export function claimSubreddit(token: string | null, subreddit: string): Promise<RedditRun> {
-  return runRequest("/reddit-ad/run/claim", token, { subreddit });
+/** run_id: the run on screen, so a write for a week that was replaced meanwhile is refused. */
+export function claimSubreddit(token: string | null, subreddit: string, runId: string): Promise<RedditRun> {
+  return runRequest("/reddit-ad/run/claim", token, { subreddit, run_id: runId });
 }
 
-export function savePostLink(token: string | null, url: string): Promise<RedditRun> {
-  return runRequest("/reddit-ad/run/post", token, { url });
+export function savePostLink(token: string | null, url: string, runId: string): Promise<RedditRun> {
+  return runRequest("/reddit-ad/run/post", token, { url, run_id: runId });
 }

@@ -72,12 +72,21 @@ function ImagesStep({ run }: { run: RedditRun }) {
     Promise.all(
       images.map(async (image) => {
         const res = await fetch(redditImageUrl(image));
+        if (!res.ok) throw new Error(`image ${image.id}: ${res.status}`);
         const blob = await res.blob();
         return new File([blob], image.filename, { type: image.content_type });
       }),
     )
-      .then((loaded) => live && setFiles(loaded))
-      .catch(() => live && setFiles([]));
+      .then((loaded) => {
+        if (!live) return;
+        setFiles(loaded);
+        setNote(null);
+      })
+      .catch(() => {
+        if (!live) return;
+        setFiles([]);
+        setNote("Couldn’t load the images. Reload the page to try again.");
+      });
     return () => {
       live = false;
     };
@@ -155,7 +164,7 @@ function PostCard({
     window.open(sub.submit_url, "_blank", "noopener");
     setOpened(true);
     copying.then((ok) => setCopied(ok ? "text" : "failed"));
-    claimSubreddit(token, sub.name).catch(() => {});
+    claimSubreddit(token, sub.name, run.id).catch(() => {});
   }
 
   async function save(url: string) {
@@ -163,7 +172,7 @@ function PostCard({
     setSaving(true);
     setError(null);
     try {
-      const next = await savePostLink(token, url.trim());
+      const next = await savePostLink(token, url.trim(), run.id);
       onSaved(next, sub.name);
     } catch (err) {
       setError(message(err));
@@ -318,11 +327,15 @@ export default function RedditPostingPage() {
     };
   }, []);
 
+  // Bumped by every save: a refresh that started before it must not show the older state.
+  const generation = useRef(0);
+
   const load = useCallback(async () => {
     if (token === undefined) return;
+    const asked = generation.current;
     try {
       const next = await getRun(token);
-      if (live.current) {
+      if (live.current && asked === generation.current) {
         setRun(next);
         setError(null);
       }
@@ -363,6 +376,11 @@ export default function RedditPostingPage() {
         {run.posted} of {run.total} posted
         {run.status === "open" ? " · about 25 seconds each" : ""}
       </p>
+      {error ? (
+        <p className={`mt-2 ${errorClass}`} role="alert">
+          Couldn’t refresh: {error} The page shows the last known state.
+        </p>
+      ) : null}
       {saved ? (
         <p className="mt-2 text-sm text-[#b8e0b0]" role="status">
           r/{saved} saved. Thanks!
@@ -387,6 +405,7 @@ export default function RedditPostingPage() {
           sub={current}
           token={token ?? null}
           onSaved={(next, name) => {
+            generation.current += 1;
             setRun(next);
             setSaved(name);
             setPicked(null);

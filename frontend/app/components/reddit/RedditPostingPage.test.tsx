@@ -84,7 +84,7 @@ it("copies the subreddit's text and opens Reddit in the same tap", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Copy text & open r/smp" }));
   expect(writeText).toHaveBeenCalledWith("Text for smp");
   expect(window.open).toHaveBeenCalledWith("https://www.reddit.com/r/smp/submit?title=TFMC", "_blank", "noopener");
-  expect(claimSubreddit).toHaveBeenCalledWith("tok123", "smp");
+  expect(claimSubreddit).toHaveBeenCalledWith("tok123", "smp", "abcdef123456");
   expect(await screen.findByText(/Text copied/)).toBeTruthy();
 });
 
@@ -103,7 +103,7 @@ it("saves the pasted link and moves on", async () => {
   render(<RedditPostingPage />);
   await screen.findByRole("heading", { name: "r/smp" });
   await act(async () => fireEvent.click(screen.getByRole("button", { name: "Paste link" })));
-  expect(savePostLink).toHaveBeenCalledWith("tok123", link);
+  expect(savePostLink).toHaveBeenCalledWith("tok123", link, "abcdef123456");
   expect(await screen.findByText("r/smp saved. Thanks!")).toBeTruthy();
   // Only mcservers is left, so it is shown even though someone else opened it.
   expect(screen.getByRole("heading", { name: "r/mcservers" })).toBeTruthy();

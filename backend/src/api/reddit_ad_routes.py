@@ -192,10 +192,18 @@ def skip_run(run_id: str, body: PersonIn, x_staff_key: str | None = Header(defau
 
 class ClaimIn(BaseModel):
     subreddit: str = Field(max_length=60)
+    # The run on the page: a write for a run that has since been replaced is refused.
+    run_id: str | None = Field(default=None, max_length=20)
 
 
 class PostIn(BaseModel):
     url: str = Field(max_length=500)
+    run_id: str | None = Field(default=None, max_length=20)
+
+
+def _same_run(run_id: str, shown: str | None) -> None:
+    if shown is not None and shown != run_id:
+        raise HTTPException(status_code=409, detail="run_closed")
 
 
 @reddit_ad_router.get("/run")
@@ -210,6 +218,7 @@ def posting_run(request: Request, x_reddit_ad_token: str | None = Header(default
 @reddit_ad_router.post("/run/claim")
 def posting_claim(body: ClaimIn, request: Request, x_reddit_ad_token: str | None = Header(default=None, alias=HEADER_TOKEN)):
     run_id, name = _poster(request, x_reddit_ad_token, write=True)
+    _same_run(run_id, body.run_id)
     try:
         return store.claim(run_id, body.subreddit, name)
     except store.NotFound as e:
@@ -221,6 +230,7 @@ def posting_claim(body: ClaimIn, request: Request, x_reddit_ad_token: str | None
 @reddit_ad_router.post("/run/post")
 def posting_link(body: PostIn, request: Request, x_reddit_ad_token: str | None = Header(default=None, alias=HEADER_TOKEN)):
     run_id, name = _poster(request, x_reddit_ad_token, write=True)
+    _same_run(run_id, body.run_id)
     try:
         return store.record_post(run_id, body.url, name)
     except store.NotFound as e:
