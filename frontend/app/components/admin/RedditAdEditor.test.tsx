@@ -25,9 +25,10 @@ const AD: RedditAd = {
       body: "",
       flair: "",
       images: false,
+      note: "",
       post_url: "https://www.reddit.com/r/mcservers/comments/1/a/",
     },
-    { name: "smp", title: "", body: "No links", flair: "Java", images: true, post_url: "" },
+    { name: "smp", title: "", body: "No links", flair: "Java", images: true, note: "!approve", post_url: "" },
   ],
 };
 
@@ -77,9 +78,9 @@ it("saves edits, dropping empty rows and r/ prefixes", async () => {
     body: "Join us",
     // Unchanged links are left out so the server keeps whatever the bot saved meanwhile.
     subreddits: [
-      { name: "mcservers", title: "", body: "", flair: "", images: false },
-      { name: "smp", title: "", body: "No links", flair: "Java", images: true },
-      { name: "MinecraftServer", title: "", body: "", flair: "", images: true, post_url: "" },
+      { name: "mcservers", title: "", body: "", flair: "", images: false, note: "" },
+      { name: "smp", title: "", body: "No links", flair: "Java", images: true, note: "!approve" },
+      { name: "MinecraftServer", title: "", body: "", flair: "", images: true, note: "", post_url: "" },
     ],
   });
 });
@@ -97,6 +98,7 @@ it("sends a post link staff edited", async () => {
     body: "No links",
     flair: "Java",
     images: true,
+    note: "!approve",
     post_url: link,
   });
 });

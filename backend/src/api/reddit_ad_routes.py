@@ -75,6 +75,8 @@ class SubredditIn(BaseModel):
     body: str = Field(default="", max_length=store.MAX_BODY)
     flair: str = Field(default="", max_length=64)
     images: bool = True
+    # Shown on the posting page, e.g. a subreddit's automod step.
+    note: str = Field(default="", max_length=500)
     # Left out: keep the stored link (one may have been saved since the panel loaded).
     post_url: str | None = Field(default=None, max_length=500)
 

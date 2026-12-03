@@ -13,8 +13,9 @@ from src.auth.test_admin import ORIGIN, account, client
 from src.reddit_ad import store
 
 BOT = {"X-Staff-Key": "bot-key"}
-SEEDED = ["MinecraftServer", "MinecraftRoleplay", "mcservers", "MinecraftServerFinder",
-          "MinecraftServers", "MinecraftServerShare", "smp"]
+# r/mcservers goes last: its automod holds a post with the website link until !approve (0017).
+SEEDED = ["MinecraftServer", "MinecraftRoleplay", "MinecraftServerFinder",
+          "MinecraftServers", "MinecraftServerShare", "smp", "mcservers"]
 
 
 @pytest.fixture
@@ -50,7 +51,7 @@ def ad_body(**overrides):
         "body": "Join us!\n\n**IP:** play.tfminecraft.net",
         "subreddits": [
             {"name": "mcservers", "flair": "Java", "images": False},
-            {"name": "r/smp", "title": "[Java] TFMC", "body": "No links here."},
+            {"name": "r/smp", "title": "[Java] TFMC", "body": "No links here.", "note": "Comment !approve"},
         ],
     }
     body.update(overrides)
@@ -118,8 +119,13 @@ def test_migration_seeds_the_last_posted_ad(app):
     assert "tfminecraft.net" not in subs["MinecraftServers"]["body"] and subs["MinecraftServers"]["body"]
     assert subs["MinecraftServer"]["body"] == "" and subs["MinecraftServer"]["flair"] == "Advertising"
     assert subs["MinecraftRoleplay"]["title"].startswith("TFMC [Java]")
-    assert [n for n, s in subs.items() if not s["images"]] == ["mcservers", "MinecraftServers"]
+    assert [n for n, s in subs.items() if not s["images"]] == ["MinecraftServers", "mcservers"]
     assert all(s["post_url"].startswith(f"https://www.reddit.com/r/{n}/comments/") for n, s in subs.items())
+    assert subs["mcservers"]["note"].startswith("Automod holds this post") and "!approve" in subs["mcservers"]["note"]
+    assert [n for n, s in subs.items() if s["note"]] == ["mcservers"]
+    # The website link goes to the four subreddits whose automod allows it.
+    linked = [n for n, s in subs.items() if "tfminecraft.net" in (s["body"] or ad["body"])]
+    assert linked == ["MinecraftServer", "MinecraftRoleplay", "MinecraftServerFinder", "mcservers"]
 
 
 def test_needs_a_staff_account_or_the_bot_key(app, database):
@@ -144,6 +150,7 @@ def test_mod_saves_the_ad_and_keeps_stored_links(app, database):
         ("mcservers", "", "", "Java", False),
         ("smp", "[Java] TFMC", "No links here.", "", True),
     ]
+    assert ad["subreddits"][1]["note"] == "Comment !approve"
     # Rows sent without a link keep the stored one.
     assert ad["subreddits"][0]["post_url"] == before["mcservers"]["post_url"]
     # An empty link sent on purpose clears it; a pasted share link is cleaned.
@@ -174,6 +181,7 @@ def test_bot_starts_a_run_with_each_subreddits_text(app):
     assert subs["MinecraftRoleplay"]["title"].startswith("TFMC [Java]")
     assert urlsplit(subs["smp"]["submit_url"]).path == "/r/smp/submit"
     assert subs["mcservers"]["images"] is False and subs["mcservers"]["flair"] == "Roleplay"
+    assert subs["mcservers"]["note"].startswith("Automod holds") and run["subreddits"][-1]["name"] == "mcservers"
     # The previous links stay as the voting text's links until replaced.
     assert subs["smp"]["post_url"].endswith("/1xaj8nm/tfmc_roleplay_vanilla_whitelist_medieval_fantasy/")
     assert not subs["smp"]["posted"]
@@ -336,7 +344,7 @@ def test_recasing_a_subreddit_keeps_its_settings_in_an_open_run(app, database):
     run = start(app)
     token = mod(database)
     ad = client(app).get("/reddit-ad/staff", headers=BOT).json()
-    subs = [{k: s[k] for k in ("name", "title", "body", "flair", "images")} for s in ad["subreddits"]]
+    subs = [{k: s[k] for k in ("name", "title", "body", "flair", "images", "note")} for s in ad["subreddits"]]
     for sub in subs:
         if sub["name"] == "smp":
             sub["name"] = "SMP"

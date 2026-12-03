@@ -20,6 +20,7 @@ function sub(name: string, extra: Partial<RunSubreddit> = {}): RunSubreddit {
     body: `Text for ${name}`,
     flair: "",
     images: true,
+    note: "",
     submit_url: `https://www.reddit.com/r/${name}/submit?title=TFMC`,
     post_url: "",
     posted: false,
@@ -46,7 +47,12 @@ const RUN: RedditRun = {
       posted_by: "Drefvelin",
       post_url: "https://www.reddit.com/r/MinecraftServer/comments/1/",
     }),
-    sub("mcservers", { claimed_by: "Drefvelin", flair: "Roleplay", images: false }),
+    sub("mcservers", {
+      claimed_by: "Drefvelin",
+      flair: "Roleplay",
+      images: false,
+      note: "Comment !approve on your post.",
+    }),
     sub("smp"),
   ],
 };
@@ -109,6 +115,7 @@ it("saves the pasted link and moves on", async () => {
   expect(screen.getByRole("heading", { name: "r/mcservers" })).toBeTruthy();
   expect(screen.getByText("Roleplay")).toBeTruthy();
   expect(screen.getByText("Text only, no images")).toBeTruthy();
+  expect(screen.getByText("Comment !approve on your post.")).toBeTruthy();
   expect(screen.getByText(/2\. \[r\/smp\]\(https:\/\/www\.reddit\.com\/r\/smp\/s\/Abc\)/)).toBeTruthy();
 });
 

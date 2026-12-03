@@ -38,8 +38,10 @@ def tag(slug: str) -> str:
 
 # Made by the preview's own migrations and never copied: the war and lore notification outboxes'
 # identities (copying Dev's row would clash with the preview's own, and the bot would take the
-# preview for Dev).
-NOT_COPIED = ("schema_migrations", "war_notification_outbox", "lore_notification_outbox")
+# preview for Dev), and the Reddit ad and its subreddits, which migration 0016 inserts (Dev's rows
+# would clash with them and the restore would fail).
+NOT_COPIED = ("schema_migrations", "war_notification_outbox", "lore_notification_outbox",
+              "reddit_ad", "reddit_ad_subreddits")
 
 
 def site_tables(url: str) -> list[str]:

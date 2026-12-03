@@ -1,5 +1,7 @@
 """Real database isolation, credential scrub and recoverable preview teardown."""
+import re
 import uuid
+from pathlib import Path
 
 import psycopg
 import pytest
@@ -140,5 +142,16 @@ def test_site_tables_are_dev_tables_without_precedent_patch_notes_history_or_out
         everything = {row[0] for row in conn.execute("SELECT tablename FROM pg_tables WHERE schemaname='public'")}
     tables = preview.site_tables(scratch_database)
     assert tables == sorted(tables) and {"login_codes", "users", "admin_audit"} <= set(tables)
-    assert set(everything) - set(tables) == {"schema_migrations", "war_notification_outbox", "lore_notification_outbox"} | {
+    assert set(everything) - set(tables) == {"schema_migrations", "war_notification_outbox", "lore_notification_outbox",
+                                             "reddit_ad", "reddit_ad_subreddits"} | {
         name for name in everything if name.startswith(("precedent_", "patchnote_"))}
+
+
+def test_tables_a_migration_fills_are_not_copied_from_dev():
+    # A preview's own migrations already put these rows in; restoring Dev's copy on top
+    # fails on the duplicate keys and the preview never starts.
+    filled = set()
+    for path in sorted((Path(preview.__file__).parent / "migrations").glob("*.sql")):
+        filled.update(re.findall(r"INSERT\s+INTO\s+([a-z_][a-z0-9_]*)", path.read_text(), re.IGNORECASE))
+    assert filled, "expected some migrations to insert rows"
+    assert filled - set(preview.NOT_COPIED) == set()
