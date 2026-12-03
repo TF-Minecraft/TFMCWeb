@@ -123,6 +123,12 @@ def test_mod_saves_the_ad_and_keeps_links_of_kept_subreddits(app, database):
         ("mcservers", "", "Java"),
         ("smp", "[Java] TFMC", ""),
     ]
+    # mcservers was sent without a link, so it keeps the one from the migration.
+    assert ad["subreddits"][0]["post_url"] == before["mcservers"]["post_url"]
+    assert ad["subreddits"][1]["post_url"] == before["smp"]["post_url"]
+    # An empty link sent on purpose clears it.
+    cleared = ad_body(subreddits=[{"name": "mcservers", "post_url": ""}, {"name": "smp", "title": "[Java] TFMC"}])
+    ad = client(app, token).put("/reddit-ad/staff", json=cleared, headers=ORIGIN).json()
     assert ad["subreddits"][0]["post_url"] == "" and ad["subreddits"][0]["posted_at"] is None
     # A row sent without a link keeps the stored one, even if the bot saved it after the panel loaded.
     link = "https://www.reddit.com/r/smp/comments/new1/x/"
@@ -151,7 +157,7 @@ def test_bot_saves_post_links(app, database):
     assert res.status_code == 200, res.text
     subs = {s["name"]: s for s in res.json()["subreddits"]}
     assert subs["smp"]["post_url"] == link and subs["smp"]["posted_at"]
-    assert subs["mcservers"]["post_url"] == ""
+    assert subs["mcservers"]["post_url"].startswith("https://www.reddit.com/r/mcservers/comments/1xaj97o/")
     for bad, detail in (
         ({"subreddit": "unknown", "url": link}, "unknown_subreddit"),
         ({"subreddit": "mcservers", "url": link}, "bad_post_url"),
