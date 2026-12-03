@@ -180,6 +180,7 @@ from src.api.war_history_routes import war_history_router
 from src.api.patreon_routes import patreon_router
 from src.api.auth_routes import auth_router
 from src.api.diagnostic_routes import diagnostic_router
+from src.api.reddit_ad_routes import reddit_ad_router
 from src.api import admin_routes
 
 app.include_router(map_router)
@@ -211,4 +212,5 @@ app.include_router(war_history_router)
 app.include_router(patreon_router)
 app.include_router(auth_router)
 app.include_router(diagnostic_router)
+app.include_router(reddit_ad_router)
 admin_routes.install(app)
