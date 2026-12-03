@@ -19,8 +19,15 @@ const AD: RedditAd = {
   updated_by: "",
   images: [],
   subreddits: [
-    { name: "mcservers", title: "", flair: "", post_url: "https://www.reddit.com/r/mcservers/comments/1/a/" },
-    { name: "smp", title: "", flair: "Java", post_url: "" },
+    {
+      name: "mcservers",
+      title: "",
+      body: "",
+      flair: "",
+      images: false,
+      post_url: "https://www.reddit.com/r/mcservers/comments/1/a/",
+    },
+    { name: "smp", title: "", body: "No links", flair: "Java", images: true, post_url: "" },
   ],
 };
 
@@ -70,9 +77,9 @@ it("saves edits, dropping empty rows and r/ prefixes", async () => {
     body: "Join us",
     // Unchanged links are left out so the server keeps whatever the bot saved meanwhile.
     subreddits: [
-      { name: "mcservers", title: "", flair: "" },
-      { name: "smp", title: "", flair: "Java" },
-      { name: "MinecraftServer", title: "", flair: "", post_url: "" },
+      { name: "mcservers", title: "", body: "", flair: "", images: false },
+      { name: "smp", title: "", body: "No links", flair: "Java", images: true },
+      { name: "MinecraftServer", title: "", body: "", flair: "", images: true, post_url: "" },
     ],
   });
 });
@@ -87,7 +94,9 @@ it("sends a post link staff edited", async () => {
   expect(vi.mocked(saveRedditAd).mock.calls[0][0].subreddits[1]).toEqual({
     name: "smp",
     title: "",
+    body: "No links",
     flair: "Java",
+    images: true,
     post_url: link,
   });
 });

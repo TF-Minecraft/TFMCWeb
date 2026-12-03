@@ -1,16 +1,20 @@
-"""Reddit ad: panel edits, the bot's key, post links, images and the Reddit submit link."""
+"""Reddit ad: panel edits, weekly runs, personal posting links, claims, post links, skips and images."""
 import io
+from datetime import datetime, timedelta, timezone
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from fastapi import FastAPI
 from PIL import Image
 
+from src import database
 from src.api import auth_routes, reddit_ad_routes
 from src.auth.test_admin import ORIGIN, account, client
 from src.reddit_ad import store
 
 BOT = {"X-Staff-Key": "bot-key"}
+SEEDED = ["MinecraftServer", "MinecraftRoleplay", "mcservers", "MinecraftServerFinder",
+          "MinecraftServers", "MinecraftServerShare", "smp"]
 
 
 @pytest.fixture
@@ -45,28 +49,50 @@ def ad_body(**overrides):
         "title": "TFMC | Roleplay | Vanilla",
         "body": "Join us!\n\n**IP:** play.tfminecraft.net",
         "subreddits": [
-            {"name": "mcservers", "flair": "Java"},
-            {"name": "r/smp", "title": "[Java] TFMC"},
+            {"name": "mcservers", "flair": "Java", "images": False},
+            {"name": "r/smp", "title": "[Java] TFMC", "body": "No links here."},
         ],
     }
     body.update(overrides)
     return body
 
 
+def start(app) -> dict:
+    res = client(app).post("/reddit-ad/staff/runs", headers=BOT)
+    assert res.status_code == 200, res.text
+    return res.json()
+
+
+def token_for(app, run_id, discord_id="111", name="Shaymin") -> dict:
+    res = client(app).post(f"/reddit-ad/staff/runs/{run_id}/access",
+                           json={"discord_user_id": discord_id, "name": name}, headers=BOT)
+    assert res.status_code == 200, res.text
+    return {"X-Reddit-Ad-Token": res.json()["token"]}
+
+
 # --------------------
 # Pure helpers
 # --------------------
+
+def test_parse_post_url():
+    assert store.parse_post_url(
+        "https://www.reddit.com/r/MinecraftServer/comments/1xaj6os/tfmc_roleplay/?utm_source=share&utm_medium=web"
+    ) == ("MinecraftServer", "https://www.reddit.com/r/MinecraftServer/comments/1xaj6os/tfmc_roleplay/")
+    assert store.parse_post_url("https://old.reddit.com/r/mcservers/comments/1xaj97o") == (
+        "mcservers", "https://www.reddit.com/r/mcservers/comments/1xaj97o")
+    assert store.parse_post_url("reddit.com/r/smp/s/AbCdEf123?share_id=x") == (
+        "smp", "https://www.reddit.com/r/smp/s/AbCdEf123")
+    for bad in ("https://redd.it/1xaj6os", "https://evil.example/r/smp/comments/1/", "https://www.reddit.com/r/smp/",
+                "not a link", "https://notreddit.com/r/smp/comments/1/", ""):
+        assert store.parse_post_url(bad) is None, bad
+
 
 def test_submit_url_fills_title_and_text():
     url = store.submit_url("smp", "TFMC & friends", "Line one\nLine two")
     parts = urlsplit(url)
     assert parts.netloc == "www.reddit.com" and parts.path == "/r/smp/submit"
     assert parse_qs(parts.query) == {"title": ["TFMC & friends"], "text": ["Line one\nLine two"], "selftext": ["true"]}
-
-
-def test_submit_url_drops_text_too_long_for_an_address():
-    url = store.submit_url("smp", "TFMC", "x" * 10000)
-    assert parse_qs(urlsplit(url).query) == {"title": ["TFMC"]}
+    assert parse_qs(urlsplit(store.submit_url("smp", "TFMC", "x" * 10000)).query) == {"title": ["TFMC"]}
 
 
 def test_subreddit_names():
@@ -77,25 +103,22 @@ def test_subreddit_names():
             store.clean_subreddit_name(bad)
 
 
-def test_post_links_must_be_for_that_subreddit():
-    assert store.post_url_ok("smp", "https://www.reddit.com/r/smp/comments/1/x/")
-    assert store.post_url_ok("smp", "https://www.reddit.com/r/SMP/s/AbC")
-    assert not store.post_url_ok("smp", "https://www.reddit.com/r/mcservers/comments/1/x/")
-    assert not store.post_url_ok("smp", "https://evil.example/r/smp/")
-
-
 # --------------------
-# Routes
+# The ad
 # --------------------
 
-def test_migration_seeds_the_current_subreddits(app):
+def test_migration_seeds_the_last_posted_ad(app):
     ad = client(app).get("/reddit-ad/staff", headers=BOT).json()
-    assert [sub["name"] for sub in ad["subreddits"]] == [
-        "MinecraftServer", "MinecraftRoleplay", "mcservers", "MinecraftServerFinder",
-        "MinecraftServers", "MinecraftServerShare", "smp",
-    ]
-    assert all(sub["post_url"].startswith(f"https://www.reddit.com/r/{sub['name']}/comments/") for sub in ad["subreddits"])
-    assert ad["enabled"] is True and ad["title"] == "" and ad["images"] == []
+    subs = {sub["name"]: sub for sub in ad["subreddits"]}
+    assert list(subs) == SEEDED
+    assert ad["enabled"] is True and ad["title"].startswith("TFMC [Roleplay]")
+    assert "Custom vehicle plugin" in ad["body"] and "discord.com/invite/tfmc" in ad["body"]
+    assert subs["smp"]["body"].endswith("Message me to join our Discord! (/tfmc)")
+    assert "tfminecraft.net" not in subs["MinecraftServers"]["body"] and subs["MinecraftServers"]["body"]
+    assert subs["MinecraftServer"]["body"] == "" and subs["MinecraftServer"]["flair"] == "Advertising"
+    assert subs["MinecraftRoleplay"]["title"].startswith("TFMC [Java]")
+    assert [n for n, s in subs.items() if not s["images"]] == ["mcservers", "MinecraftServers"]
+    assert all(s["post_url"].startswith(f"https://www.reddit.com/r/{n}/comments/") for n, s in subs.items())
 
 
 def test_needs_a_staff_account_or_the_bot_key(app, database):
@@ -108,38 +131,26 @@ def test_needs_a_staff_account_or_the_bot_key(app, database):
 
 def test_only_the_panel_edits_the_ad(app, database):
     assert client(app).put("/reddit-ad/staff", json=ad_body(), headers={**BOT, **ORIGIN}).status_code == 401
-    token = mod(database)
-    assert client(app, token).put("/reddit-ad/staff", json=ad_body()).json() == {"detail": "bad_origin"}
+    assert client(app, mod(database)).put("/reddit-ad/staff", json=ad_body()).json() == {"detail": "bad_origin"}
 
 
-def test_mod_saves_the_ad_and_keeps_links_of_kept_subreddits(app, database):
+def test_mod_saves_the_ad_and_keeps_stored_links(app, database):
     token = mod(database)
     before = {s["name"]: s for s in client(app).get("/reddit-ad/staff", headers=BOT).json()["subreddits"]}
-    res = client(app, token).put("/reddit-ad/staff", json=ad_body(), headers=ORIGIN)
-    assert res.status_code == 200, res.text
-    ad = res.json()
+    ad = client(app, token).put("/reddit-ad/staff", json=ad_body(), headers=ORIGIN).json()
     assert ad["title"] == "TFMC | Roleplay | Vanilla" and ad["updated_by"] == "mod"
-    assert [(s["name"], s["title"], s["flair"]) for s in ad["subreddits"]] == [
-        ("mcservers", "", "Java"),
-        ("smp", "[Java] TFMC", ""),
+    assert [(s["name"], s["title"], s["body"], s["flair"], s["images"]) for s in ad["subreddits"]] == [
+        ("mcservers", "", "", "Java", False),
+        ("smp", "[Java] TFMC", "No links here.", "", True),
     ]
-    # mcservers was sent without a link, so it keeps the one from the migration.
+    # Rows sent without a link keep the stored one.
     assert ad["subreddits"][0]["post_url"] == before["mcservers"]["post_url"]
-    assert ad["subreddits"][1]["post_url"] == before["smp"]["post_url"]
-    # An empty link sent on purpose clears it.
-    cleared = ad_body(subreddits=[{"name": "mcservers", "post_url": ""}, {"name": "smp", "title": "[Java] TFMC"}])
-    ad = client(app, token).put("/reddit-ad/staff", json=cleared, headers=ORIGIN).json()
+    # An empty link sent on purpose clears it; a pasted share link is cleaned.
+    edited = ad_body(subreddits=[{"name": "mcservers", "post_url": ""},
+                                 {"name": "smp", "post_url": "https://reddit.com/r/smp/s/Abc?x=1"}])
+    ad = client(app, token).put("/reddit-ad/staff", json=edited, headers=ORIGIN).json()
     assert ad["subreddits"][0]["post_url"] == "" and ad["subreddits"][0]["posted_at"] is None
-    # A row sent without a link keeps the stored one, even if the bot saved it after the panel loaded.
-    link = "https://www.reddit.com/r/smp/comments/new1/x/"
-    client(app).post("/reddit-ad/staff/links", json={"links": [{"subreddit": "smp", "url": link}]}, headers=BOT)
-    stale = ad_body(subreddits=[{"name": "mcservers"}, {"name": "smp", "title": "[Java] TFMC"}], title="Changed")
-    ad = client(app, token).put("/reddit-ad/staff", json=stale, headers=ORIGIN).json()
-    assert ad["subreddits"][1]["post_url"] == link and ad["subreddits"][1]["posted_at"]
-    # A row sent back with its link keeps the link and its time.
-    keep = ad_body(subreddits=[{"name": "MinecraftServer", "post_url": before["MinecraftServer"]["post_url"]}])
-    ad = client(app, token).put("/reddit-ad/staff", json=keep, headers=ORIGIN).json()
-    assert ad["subreddits"][0]["post_url"] == before["MinecraftServer"]["post_url"]
+    assert ad["subreddits"][1]["post_url"] == "https://www.reddit.com/r/smp/s/Abc"
 
 
 def test_bad_ads_are_refused(app, database):
@@ -150,33 +161,132 @@ def test_bad_ads_are_refused(app, database):
     assert client(app, token).put("/reddit-ad/staff", json=wrong, headers=ORIGIN).json() == {"detail": "bad_post_url"}
 
 
-def test_bot_saves_post_links(app, database):
-    client(app, mod(database)).put("/reddit-ad/staff", json=ad_body(), headers=ORIGIN)
-    link = "https://www.reddit.com/r/smp/comments/abc123/tfmc/"
-    res = client(app).post("/reddit-ad/staff/links", json={"links": [{"subreddit": "SMP", "url": link}]}, headers=BOT)
+# --------------------
+# Weekly runs
+# --------------------
+
+def test_bot_starts_a_run_with_each_subreddits_text(app):
+    run = start(app)
+    assert run["status"] == "open" and run["posted"] == 0 and run["total"] == 7
+    subs = {s["name"]: s for s in run["subreddits"]}
+    assert subs["smp"]["body"].endswith("(/tfmc)") and subs["mcservers"]["body"] == subs["MinecraftServer"]["body"]
+    assert subs["MinecraftRoleplay"]["title"].startswith("TFMC [Java]")
+    assert urlsplit(subs["smp"]["submit_url"]).path == "/r/smp/submit"
+    assert subs["mcservers"]["images"] is False and subs["mcservers"]["flair"] == "Roleplay"
+    # The previous links stay as the voting text's links until replaced.
+    assert subs["smp"]["post_url"].endswith("/1xaj8nm/tfmc_roleplay_vanilla_whitelist_medieval_fantasy/")
+    assert not subs["smp"]["posted"]
+
+
+def test_a_new_run_replaces_the_open_one(app):
+    first = start(app)
+    second = start(app)
+    assert client(app).get(f"/reddit-ad/staff/runs/{first['id']}", headers=BOT).json()["status"] == "replaced"
+    assert client(app).get(f"/reddit-ad/staff/runs/{second['id']}", headers=BOT).json()["status"] == "open"
+
+
+def test_switched_off_ad_does_not_start(app, database):
+    client(app, mod(database)).put("/reddit-ad/staff", json=ad_body(enabled=False), headers=ORIGIN)
+    assert client(app).post("/reddit-ad/staff/runs", headers=BOT).json() == {"detail": "ad_off"}
+
+
+def test_run_routes_need_the_bot_key(app, database):
+    run = start(app)
+    token = mod(database)
+    for method, path in (("post", "/reddit-ad/staff/runs"), ("get", f"/reddit-ad/staff/runs/{run['id']}")):
+        assert getattr(client(app, token), method)(path, headers=ORIGIN).status_code == 401
+    res = client(app).post(f"/reddit-ad/staff/runs/{run['id']}/access",
+                           json={"discord_user_id": "1", "name": "x"}, headers={"X-Staff-Key": "wrong"})
+    assert res.status_code == 401
+
+
+def test_staff_post_from_their_personal_link(app):
+    run = start(app)
+    shaymin = token_for(app, run["id"], "111", "Shaymin")
+    dref = token_for(app, run["id"], "222", "Drefvelin")
+    page = client(app).get("/reddit-ad/run", headers=shaymin).json()
+    assert page["id"] == run["id"] and page["viewer"] == "Shaymin"
+
+    # Opening a subreddit shows others who is posting it.
+    client(app).post("/reddit-ad/run/claim", json={"subreddit": "smp"}, headers=shaymin)
+    seen = {s["name"]: s for s in client(app).get("/reddit-ad/run", headers=dref).json()["subreddits"]}
+    assert seen["smp"]["claimed_by"] == "Shaymin" and seen["mcservers"]["claimed_by"] == ""
+
+    # The link names the subreddit; app share links work, tracking is dropped.
+    res = client(app).post("/reddit-ad/run/post", json={"url": "https://www.reddit.com/r/SMP/s/Zz9?utm=1"}, headers=shaymin)
     assert res.status_code == 200, res.text
-    subs = {s["name"]: s for s in res.json()["subreddits"]}
-    assert subs["smp"]["post_url"] == link and subs["smp"]["posted_at"]
-    assert subs["mcservers"]["post_url"].startswith("https://www.reddit.com/r/mcservers/comments/1xaj97o/")
-    for bad, detail in (
-        ({"subreddit": "unknown", "url": link}, "unknown_subreddit"),
-        ({"subreddit": "mcservers", "url": link}, "bad_post_url"),
-    ):
-        res = client(app).post("/reddit-ad/staff/links", json={"links": [bad]}, headers=BOT)
-        assert res.json() == {"detail": detail}
+    after = {s["name"]: s for s in res.json()["subreddits"]}
+    assert after["smp"] | {"posted_at": None} == after["smp"] | {
+        "posted": True, "post_url": "https://www.reddit.com/r/smp/s/Zz9", "posted_by": "Shaymin",
+        "claimed_by": "", "posted_at": None,
+    }
+    assert res.json()["posted"] == 1 and res.json()["status"] == "open"
+    # It is also the subreddit's latest link for the panel and the next weeks.
+    ad = {s["name"]: s for s in client(app).get("/reddit-ad/staff", headers=BOT).json()["subreddits"]}
+    assert ad["smp"]["post_url"] == "https://www.reddit.com/r/smp/s/Zz9"
+
+    for bad, detail in (("https://redd.it/abc", "bad_post_url"),
+                        ("https://www.reddit.com/r/other/comments/1/x/", "unknown_subreddit")):
+        assert client(app).post("/reddit-ad/run/post", json={"url": bad}, headers=dref).json() == {"detail": detail}
 
 
-def test_open_sends_staff_to_reddit_with_the_subreddit_title(app, database):
-    client(app, mod(database)).put("/reddit-ad/staff", json=ad_body(), headers=ORIGIN)
-    res = client(app).get("/reddit-ad/open/SMP", follow_redirects=False)
-    assert res.status_code == 302
-    query = parse_qs(urlsplit(res.headers["location"]).query)
-    assert urlsplit(res.headers["location"]).path == "/r/smp/submit"
-    assert query["title"] == ["[Java] TFMC"] and query["text"] == [ad_body()["body"]]
-    res = client(app).get("/reddit-ad/open/mcservers", follow_redirects=False)
-    assert parse_qs(urlsplit(res.headers["location"]).query)["title"] == ["TFMC | Roleplay | Vanilla"]
-    assert client(app).get("/reddit-ad/open/nope", follow_redirects=False).status_code == 404
+def test_the_run_is_done_when_every_subreddit_has_a_link(app):
+    run = start(app)
+    who = token_for(app, run["id"])
+    for name in SEEDED:
+        res = client(app).post("/reddit-ad/run/post", json={"url": f"https://www.reddit.com/r/{name}/comments/n{name[:3].lower()}/"}, headers=who)
+    assert res.json()["status"] == "done" and res.json()["posted"] == 7
+    # A closed run takes no more links, and its links can't be handed out again.
+    res = client(app).post("/reddit-ad/run/post", json={"url": "https://www.reddit.com/r/smp/comments/again/"}, headers=who)
+    assert res.status_code == 409 and res.json() == {"detail": "run_closed"}
+    res = client(app).post(f"/reddit-ad/staff/runs/{run['id']}/access", json={"discord_user_id": "1", "name": "x"}, headers=BOT)
+    assert res.json() == {"detail": "run_closed"}
 
+
+def test_skip_names_who_skipped(app):
+    run = start(app)
+    res = client(app).post(f"/reddit-ad/staff/runs/{run['id']}/skip", json={"discord_user_id": "222", "name": "Drefvelin"}, headers=BOT)
+    assert res.json()["status"] == "skipped" and res.json()["skipped_by"] == "Drefvelin"
+    late = client(app).post(f"/reddit-ad/staff/runs/{run['id']}/access", json={"discord_user_id": "1", "name": "x"}, headers=BOT)
+    assert late.status_code == 409 and late.json() == {"detail": "run_closed"}
+    again = client(app).post(f"/reddit-ad/staff/runs/{run['id']}/skip", json={"discord_user_id": "1", "name": "x"}, headers=BOT)
+    assert again.status_code == 409
+
+
+def test_posting_links_are_checked(app):
+    run = start(app)
+    assert client(app).get("/reddit-ad/run", headers={"X-Reddit-Ad-Token": "made-up"}).json() == {"detail": "bad_link"}
+    who = token_for(app, run["id"])
+    assert client(app).get("/reddit-ad/run", headers=who).status_code == 200
+    with database.connect() as conn:
+        conn.execute("UPDATE reddit_ad_access SET expires_at = now() - interval '1 minute'")
+    assert client(app).get("/reddit-ad/run", headers=who).status_code == 401
+
+
+def test_signed_in_staff_can_use_the_posting_page(app, database):
+    token = mod(database)
+    assert client(app, token).get("/reddit-ad/run").json() == {"detail": "no_open_run"}
+    run = start(app)
+    page = client(app, token).get("/reddit-ad/run").json()
+    assert page["id"] == run["id"] and page["viewer"] == "mod"
+    assert client(app, token).post("/reddit-ad/run/claim", json={"subreddit": "smp"}).json() == {"detail": "bad_origin"}
+    assert client(app, token).post("/reddit-ad/run/claim", json={"subreddit": "smp"}, headers=ORIGIN).status_code == 200
+
+
+def test_old_claims_fade(app):
+    run = start(app)
+    who = token_for(app, run["id"])
+    client(app).post("/reddit-ad/run/claim", json={"subreddit": "smp"}, headers=who)
+    with database.connect() as conn:
+        conn.execute("UPDATE reddit_ad_run_posts SET claimed_at = %s",
+                     (datetime.now(timezone.utc) - timedelta(minutes=store.CLAIM_MINUTES + 1),))
+    subs = {s["name"]: s for s in client(app).get("/reddit-ad/run", headers=who).json()["subreddits"]}
+    assert subs["smp"]["claimed_by"] == ""
+
+
+# --------------------
+# Images
+# --------------------
 
 def test_images_upload_serve_and_delete(app, database):
     token = mod(database)
@@ -189,11 +299,11 @@ def test_images_upload_serve_and_delete(app, database):
     served = client(app).get(image["url"])
     assert served.status_code == 200 and served.headers["content-type"] == "image/png" and served.content == png()
     assert client(app).get("/reddit-ad/staff", headers=BOT).json()["images"] == [image]
+    assert start(app)["images"] == [image]
     bad = client(app, token).post(
         "/reddit-ad/staff/images", files={"file": ("x.png", b"not an image", "image/png")}, headers=ORIGIN
     )
     assert bad.json() == {"detail": "bad_image"}
-    # The bot's key can't upload.
     assert client(app).post(
         "/reddit-ad/staff/images", files={"file": ("b.png", png(), "image/png")}, headers={**BOT, **ORIGIN}
     ).status_code == 401

@@ -22,7 +22,7 @@ This section is the product and technical reference for **TFMCWeb**. Technical d
    - [integrations/rail.md](integrations/rail.md) - staff rail network
    - [integrations/servers.md](integrations/servers.md) - staff plugin versions on Main and Dev
    - [integrations/luckperms.md](integrations/luckperms.md) - staff permission policy and plugin protocol
-   - [integrations/reddit-ad.md](integrations/reddit-ad.md) - weekly Reddit ad: staff panel template and the bot's post links
+   - [integrations/reddit-ad.md](integrations/reddit-ad.md) - weekly Reddit ad: staff panel, posting page and the bot's weekly run
    - [lore/README.md](lore/README.md) - staff lore panel: characters, storylines, events, availability, lore map
 3. [flows/journeys.md](flows/journeys.md) - end-to-end player and staff journeys
 4. [ops/local-dev.md](ops/local-dev.md) - run the site locally

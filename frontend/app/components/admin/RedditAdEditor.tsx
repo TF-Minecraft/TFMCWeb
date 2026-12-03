@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { type FormEvent, useRef, useState } from "react";
 
 import { adminErrorMessage } from "@/lib/admin/api";
@@ -27,17 +28,19 @@ import {
   rowClass,
 } from "./ui";
 
-type Row = Pick<RedditSubreddit, "name" | "title" | "flair" | "post_url">;
+type Row = Pick<RedditSubreddit, "name" | "title" | "body" | "flair" | "images" | "post_url">;
 
 function message(err: unknown): string {
   return redditAdErrorMessage(err) ?? adminErrorMessage(err);
 }
 
 function toRows(ad: RedditAd): Row[] {
-  return ad.subreddits.map(({ name, title, flair, post_url }) => ({
+  return ad.subreddits.map(({ name, title, body, flair, images, post_url }) => ({
     name,
     title,
+    body,
     flair,
+    images,
     post_url,
   }));
 }
@@ -72,8 +75,13 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
     body !== saved.body ||
     JSON.stringify(rows) !== JSON.stringify(toRows(saved));
 
-  function edit(index: number, field: keyof Row, value: string) {
+  function edit(index: number, field: Exclude<keyof Row, "images">, value: string) {
     setRows((current) => current.map((row, i) => (i === index ? { ...row, [field]: value } : row)));
+    setNotice(null);
+  }
+
+  function setRow(index: number, patch: Partial<Row>) {
+    setRows((current) => current.map((row, i) => (i === index ? { ...row, ...patch } : row)));
     setNotice(null);
   }
 
@@ -103,7 +111,14 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
             const loaded = saved.subreddits.find((sub) => sub.name.toLowerCase() === name.toLowerCase());
             // Send a link only when staff changed it, so a save never undoes one the bot recorded meanwhile.
             const post_url = loaded && loaded.post_url === row.post_url ? undefined : row.post_url;
-            return { name, title: row.title, flair: row.flair, ...(post_url === undefined ? {} : { post_url }) };
+            return {
+              name,
+              title: row.title,
+              body: row.body,
+              flair: row.flair,
+              images: row.images,
+              ...(post_url === undefined ? {} : { post_url }),
+            };
           }),
       });
       setSaved(ad);
@@ -165,9 +180,13 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
         <fieldset disabled={saving} className="m-0 min-w-0 border-0 p-0">
           <h2 className={headingClass}>Weekly Reddit ad</h2>
           <p className={`mt-1 ${mutedClass}`}>
-            Every week the Discord bot posts this ad to #bot-feed with a button for each subreddit. Any staff member
-            opens a button, posts on Reddit, and pastes the link back. The bot then posts the links message for the
-            voting text.
+            Every Saturday the Discord bot asks staff in #bot-feed to post this ad. <strong>Post the ad</strong> there
+            gives each staff member their own link to the{" "}
+            <Link href="/reddit-post" className="text-[var(--tfmc-accent)] underline-offset-2 hover:underline">
+              posting page
+            </Link>
+            , which copies each subreddit&apos;s text and collects the post links. The bot then posts the links message
+            for the voting text.
           </p>
           {saved.updated_at ? (
             <p className={`mt-1 ${mutedClass}`}>
@@ -208,8 +227,8 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
           <div className="mt-6">
             <h3 className={labelClass}>Subreddits</h3>
             <p className={`mt-1 ${mutedClass}`}>
-              Own title is only for subreddits that want a different title format. The post link is updated by the bot
-              when staff paste a new one.
+              Own title and own text are only for subreddits with their own rules, such as no links. Untick Images for
+              text-only subreddits. The post link updates when staff post from the posting page.
             </p>
             <ul className={`mt-2 ${rowClass}`}>
               {rows.map((row, index) => (
@@ -230,6 +249,19 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
                       placeholder="Own title (optional)"
                       onChange={(e) => edit(index, "title", e.target.value)}
                     />
+                    <details open={Boolean(row.body)} className="text-sm">
+                      <summary className="cursor-pointer text-xs text-[var(--tfmc-stone)]">
+                        {row.body ? "Own text" : "Own text (optional)"}
+                      </summary>
+                      <textarea
+                        className={`${inputClass} mt-1 min-h-[8rem] w-full font-mono text-xs sm:text-xs`}
+                        aria-label={`Own text for subreddit ${index + 1}`}
+                        value={row.body}
+                        maxLength={40000}
+                        placeholder="Empty: the ad's text"
+                        onChange={(e) => edit(index, "body", e.target.value)}
+                      />
+                    </details>
                     <input
                       className={`${inputClass} font-mono text-xs sm:text-xs`}
                       aria-label={`Post link for subreddit ${index + 1}`}
@@ -238,14 +270,24 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
                       onChange={(e) => edit(index, "post_url", e.target.value)}
                     />
                   </div>
-                  <input
-                    className={inputClass}
-                    aria-label={`Flair for subreddit ${index + 1}`}
-                    value={row.flair}
-                    maxLength={64}
-                    placeholder="Flair"
-                    onChange={(e) => edit(index, "flair", e.target.value)}
-                  />
+                  <div className="flex flex-col gap-2">
+                    <input
+                      className={inputClass}
+                      aria-label={`Flair for subreddit ${index + 1}`}
+                      value={row.flair}
+                      maxLength={64}
+                      placeholder="Flair"
+                      onChange={(e) => edit(index, "flair", e.target.value)}
+                    />
+                    <label className="flex items-center gap-2 text-xs text-[var(--tfmc-cream)]">
+                      <input
+                        type="checkbox"
+                        checked={row.images}
+                        onChange={(e) => setRow(index, { images: e.target.checked })}
+                      />
+                      Images
+                    </label>
+                  </div>
                   <div className="flex gap-2">
                     <button
                       type="button"
@@ -280,7 +322,12 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
               type="button"
               className={`mt-2 ${pagerClass}`}
               disabled={rows.length >= 20}
-              onClick={() => setRows((current) => [...current, { name: "", title: "", flair: "", post_url: "" }])}
+              onClick={() =>
+                setRows((current) => [
+                  ...current,
+                  { name: "", title: "", body: "", flair: "", images: true, post_url: "" },
+                ])
+              }
             >
               Add subreddit
             </button>
