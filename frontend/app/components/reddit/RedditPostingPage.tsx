@@ -62,11 +62,15 @@ function ImagesStep({ run }: { run: RedditRun }) {
   const [files, setFiles] = useState<File[]>([]);
   const [note, setNote] = useState<string | null>(null);
 
+  // The page refreshes every few seconds with a new list; only a real change should download again.
+  const imagesKey = JSON.stringify(run.images);
+
   // Fetched up front: the share sheet must open within the tap, with no download in between.
   useEffect(() => {
     let live = true;
+    const images = JSON.parse(imagesKey) as RedditRun["images"];
     Promise.all(
-      run.images.map(async (image) => {
+      images.map(async (image) => {
         const res = await fetch(redditImageUrl(image));
         const blob = await res.blob();
         return new File([blob], image.filename, { type: image.content_type });
@@ -77,7 +81,7 @@ function ImagesStep({ run }: { run: RedditRun }) {
     return () => {
       live = false;
     };
-  }, [run.images]);
+  }, [imagesKey]);
 
   async function save() {
     setNote(null);
