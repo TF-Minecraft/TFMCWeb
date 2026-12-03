@@ -140,6 +140,15 @@ function ImagesStep({ run }: { run: RedditRun }) {
   );
 }
 
+/** A subreddit's own step, such as commenting !approve for its automod. */
+function Reminder({ note }: { note: string }) {
+  return (
+    <p className="mt-4 rounded-sm border border-[#e8c48a] bg-[color-mix(in_srgb,#e8c48a_12%,transparent)] p-3 text-sm text-[var(--tfmc-cream)]">
+      <strong className="text-[#e8c48a]">Remember:</strong> {note}
+    </p>
+  );
+}
+
 function PostCard({
   run,
   sub,
@@ -218,6 +227,7 @@ function PostCard({
         <dt className="text-[var(--tfmc-stone)]">Title</dt>
         <dd className="break-words text-[var(--tfmc-cream)]">{sub.title}</dd>
       </dl>
+      {sub.note ? <Reminder note={sub.note} /> : null}
 
       <button type="button" className={`mt-5 w-full py-3 text-base ${buttonClass}`} onClick={openReddit}>
         Copy text &amp; open r/{sub.name}

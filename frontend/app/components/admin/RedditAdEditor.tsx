@@ -28,19 +28,20 @@ import {
   rowClass,
 } from "./ui";
 
-type Row = Pick<RedditSubreddit, "name" | "title" | "body" | "flair" | "images" | "post_url">;
+type Row = Pick<RedditSubreddit, "name" | "title" | "body" | "flair" | "images" | "note" | "post_url">;
 
 function message(err: unknown): string {
   return redditAdErrorMessage(err) ?? adminErrorMessage(err);
 }
 
 function toRows(ad: RedditAd): Row[] {
-  return ad.subreddits.map(({ name, title, body, flair, images, post_url }) => ({
+  return ad.subreddits.map(({ name, title, body, flair, images, note, post_url }) => ({
     name,
     title,
     body,
     flair,
     images,
+    note,
     post_url,
   }));
 }
@@ -120,6 +121,7 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
               body: row.body,
               flair: row.flair,
               images: row.images,
+              note: row.note,
               ...(post_url === undefined ? {} : { post_url }),
             };
           }),
@@ -266,6 +268,14 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
                       />
                     </details>
                     <input
+                      className={inputClass}
+                      aria-label={`Reminder for subreddit ${index + 1}`}
+                      value={row.note}
+                      maxLength={500}
+                      placeholder="Reminder on the posting page (optional)"
+                      onChange={(e) => edit(index, "note", e.target.value)}
+                    />
+                    <input
                       className={`${inputClass} font-mono text-xs sm:text-xs`}
                       aria-label={`Post link for subreddit ${index + 1}`}
                       value={row.post_url}
@@ -328,7 +338,7 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
               onClick={() =>
                 setRows((current) => [
                   ...current,
-                  { name: "", title: "", body: "", flair: "", images: true, post_url: "" },
+                  { name: "", title: "", body: "", flair: "", images: true, note: "", post_url: "" },
                 ])
               }
             >

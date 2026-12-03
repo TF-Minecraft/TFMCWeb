@@ -8,10 +8,12 @@ Staff keep the server's Reddit ad in **Staff panel → Reddit** (`/admin/reddit`
 |-------|-------|
 | Post it every week | Off: the bot's weekly run is refused (`ad_off`). |
 | Title, text | Reddit markdown. Used for every subreddit without its own. |
-| Subreddits | Ordered, up to 20. Each has an optional own title and own text (for subreddits with their own rules, such as no links), the flair to pick, whether it takes images, and its latest post link. |
+| Subreddits | Ordered, up to 20; the posting page offers them in this order. Each has an optional own title and own text (for subreddits with their own rules, such as no links), the flair to pick, whether it takes images, an optional reminder shown on its posting card, and its latest post link. |
 | Images | Up to 10 PNG/JPEG/GIF/WebP images, 8 MB each, saved on upload. |
 
-Migration `0016_reddit_ad.sql` seeds the ad as it was last posted (December 2026): the text, r/smp's no-links text, r/MinecraftServers' and r/MinecraftServerShare's text without the website line, the Java titles, flairs, the two text-only subreddits, and the seven post links. The two images are added after deploy.
+Migration `0016_reddit_ad.sql` seeds the ad as it was last posted (December 2026): the text, r/smp's no-links text, r/MinecraftServers' and r/MinecraftServerShare's text without the website line, the Java titles, flairs, the two text-only subreddits, and the seven post links. The two images are added after deploy. Migration `0017_reddit_ad_notes.sql` adds the reminders and moves r/mcservers last with the reminder to comment `!approve` on the post.
+
+Why the texts differ: the staff member who posted the ad found that automod starts removing posts with the website link after about the third subreddit, especially from low-karma accounts. Only r/MinecraftServer, r/MinecraftRoleplay and r/MinecraftServerFinder get it, plus r/mcservers last: its automod holds the post until the author comments `!approve` on it.
 
 ## The week
 

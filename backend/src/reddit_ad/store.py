@@ -132,6 +132,7 @@ def _sub_row(row: dict) -> dict:
         "body": row["body"],
         "flair": row["flair"],
         "images": row["images"],
+        "note": row["note"],
         "post_url": row["post_url"],
         "posted_at": _iso(row["posted_at"]),
     }
@@ -139,7 +140,8 @@ def _sub_row(row: dict) -> dict:
 
 def _subreddits(conn) -> list[dict]:
     rows = conn.execute(
-        "SELECT name, title, body, flair, images, post_url, posted_at FROM reddit_ad_subreddits ORDER BY position, name"
+        "SELECT name, title, body, flair, images, note, post_url, posted_at FROM reddit_ad_subreddits "
+        "ORDER BY position, name"
     ).fetchall()
     return [_sub_row(row) for row in rows]
 
@@ -189,6 +191,7 @@ def save_ad(*, enabled: bool, title: str, body: str, subreddits: list[dict], act
         sub_title = str(sub.get("title") or "").strip()
         sub_body = str(sub.get("body") or "").strip()
         flair = str(sub.get("flair") or "").strip()
+        note = str(sub.get("note") or "").strip()
         # None: keep the stored link, so a save never undoes a link saved meanwhile.
         post_url = None if sub.get("post_url") is None else str(sub["post_url"]).strip()
         if len(sub_title) > MAX_TITLE:
@@ -197,6 +200,8 @@ def save_ad(*, enabled: bool, title: str, body: str, subreddits: list[dict], act
             raise RedditAdError("body_too_long")
         if len(flair) > 64:
             raise RedditAdError("flair_too_long")
+        if len(note) > 500:
+            raise RedditAdError("note_too_long")
         if post_url:
             parsed = parse_post_url(post_url)
             if parsed is None or parsed[0].lower() != name.lower():
@@ -204,7 +209,7 @@ def save_ad(*, enabled: bool, title: str, body: str, subreddits: list[dict], act
             post_url = parsed[1]
         cleaned.append({
             "name": name, "title": sub_title, "body": sub_body, "flair": flair,
-            "images": bool(sub.get("images", True)), "post_url": post_url,
+            "images": bool(sub.get("images", True)), "note": note, "post_url": post_url,
         })
 
     with database.connect() as conn:
@@ -225,10 +230,10 @@ def save_ad(*, enabled: bool, title: str, body: str, subreddits: list[dict], act
                 sub["post_url"] = before["post_url"] if before else ""
             same_link = before is not None and before["post_url"] == sub["post_url"]
             conn.execute(
-                "INSERT INTO reddit_ad_subreddits (name, position, title, body, flair, images, post_url, posted_at) "
-                "VALUES (%s, %s, %s, %s, %s, %s, %s, CASE WHEN %s THEN %s::timestamptz WHEN %s <> '' THEN now() END)",
+                "INSERT INTO reddit_ad_subreddits (name, position, title, body, flair, images, note, post_url, posted_at) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, CASE WHEN %s THEN %s::timestamptz WHEN %s <> '' THEN now() END)",
                 (
-                    sub["name"], position, sub["title"], sub["body"], sub["flair"], sub["images"], sub["post_url"],
+                    sub["name"], position, sub["title"], sub["body"], sub["flair"], sub["images"], sub["note"], sub["post_url"],
                     same_link, before["posted_at"] if before else None, sub["post_url"],
                 ),
             )
@@ -310,6 +315,7 @@ def _run_detail(conn, run_id: str, *, viewer: str = "") -> dict:
             "body": body,
             "flair": sub.get("flair", ""),
             "images": sub.get("images", True),
+            "note": sub.get("note", ""),
             "submit_url": submit_url(post["subreddit"], title, body),
             # The latest link for the voting text: this week's, or the one before.
             "post_url": post["post_url"] or sub.get("post_url", ""),

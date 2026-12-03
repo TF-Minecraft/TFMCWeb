@@ -11,6 +11,8 @@ export type RedditSubreddit = {
   flair: string;
   /** Text-only subreddits get no images. */
   images: boolean;
+  /** Shown on the posting page, e.g. an automod step. */
+  note: string;
   post_url: string;
   posted_at?: string | null;
 };
@@ -35,7 +37,9 @@ export type RedditAd = {
 
 export type RedditAdInput = Pick<RedditAd, "enabled" | "title" | "body"> & {
   /** Leave post_url out to keep the stored link. */
-  subreddits: (Pick<RedditSubreddit, "name" | "title" | "body" | "flair" | "images"> & { post_url?: string })[];
+  subreddits: (Pick<RedditSubreddit, "name" | "title" | "body" | "flair" | "images" | "note"> & {
+    post_url?: string;
+  })[];
 };
 
 const ERRORS: Record<string, string> = {
@@ -49,6 +53,7 @@ const ERRORS: Record<string, string> = {
   bad_image_size: "Images can be up to 8 MB.",
   too_many_images: "The ad can have up to 10 images.",
   image_not_found: "That image was already removed.",
+  note_too_long: "A reminder can be up to 500 characters.",
   bad_post_url: "That isn’t a Reddit post link. On Reddit, use Share, then Copy link.",
   unknown_subreddit: "That post is in a subreddit this ad doesn’t go to.",
   run_closed: "This week’s ad is already finished or skipped.",
@@ -118,6 +123,7 @@ export type RunSubreddit = {
   body: string;
   flair: string;
   images: boolean;
+  note: string;
   submit_url: string;
   post_url: string;
   posted: boolean;
