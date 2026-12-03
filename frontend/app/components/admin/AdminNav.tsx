@@ -15,6 +15,7 @@ const LINKS = [
   { href: "/admin/commands", label: "Commands", key: "commands" },
   { href: "/admin/precedent", label: "Precedent", key: "precedent" },
   { href: "/admin/codes", label: "Codes", key: "codes" },
+  { href: "/admin/reddit", label: "Reddit", key: "reddit" },
   { href: "/admin/servers", label: "Servers", key: "servers" },
   { href: "/admin/diagnostics", label: "Diagnostics", key: "diagnostics" },
   { href: "/admin/database", label: "Database", key: "database" },
