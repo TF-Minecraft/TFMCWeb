@@ -15,7 +15,7 @@ The panel also shows the links message for the voting text with a Copy button.
 
 ## Weekly flow
 
-1. At the configured day and hour (default Saturday 15:00 Europe/Berlin) the cog reads `GET /reddit-ad/staff` and posts to `#bot-feed`: a header with the images, the title, the text (split over several messages past 1,900 characters), then the subreddit list with one button per subreddit and **Add post links**.
+1. At the configured day and hour (default Saturday 18:00 Europe/Berlin, when ads on these subreddits score best) the cog reads `GET /reddit-ad/staff` and posts to `#bot-feed`: a header with the images, the title, the text (split over several messages past 1,900 characters), then the subreddit list with one button per subreddit and **Add post links**.
 2. A subreddit button opens `GET /reddit-ad/open/<name>`, which redirects to `https://www.reddit.com/r/<name>/submit` with `title` (the subreddit's own title, or the ad's) and `text` filled in. When the address would pass 7,000 characters only the title is filled in, and staff copy the text from Discord (**Copy Text** on the message).
 3. **Add post links** (Staff role) opens a box for one or more links. `/r/<sub>/comments/…` and the app's `/r/<sub>/s/…` share links are both accepted; tracking query strings are dropped. The cog saves them with `POST /reddit-ad/staff/links`.
 4. After the first link that week the cog posts the links message in `#bot-feed` and edits it as more links arrive. Subreddits not reposted that week keep their previous link.
