@@ -57,7 +57,16 @@ import {
   isChronicleDayFileMissing,
   type ChronicleIndex,
 } from "../../lib/map/chronicleData";
-import { MapAccessError, fetchMapJson, isAbortError, mapRequiresAuth, staffMapAccessReason } from "@/lib/map/api";
+import {
+  MapAccessError,
+  fetchMapJson,
+  isAbortError,
+  mapApiUrl,
+  mapRequiresAuth,
+  staffMapAccessReason,
+} from "@/lib/map/api";
+import { tileUrl, useTileManifest } from "../../hooks/useTileManifest";
+import TileLayer from "../map/TileLayer";
 import MapAccessGate, { type MapAccessGateReason } from "../map/MapAccessGate";
 import MapAuthImage from "../map/MapAuthImage";
 import MapMarkerLayer from "../map/MapMarkerLayer";
@@ -365,6 +374,59 @@ export default function ChronicleStudio({ mapId }: { mapId: MapId }) {
     restingZoom: true,
   });
   const geometry = useMapGeometry(mapId, authToken);
+
+  /**
+   * The parchment as tiles, like the live map: only the tiles on screen, at the
+   * level the zoom needs. The single base image is a 6400px PNG (~34 MB) that
+   * took most of the page's download and ~160 MB of decoded memory. Staff maps
+   * need a bearer token per request, so they keep the single image.
+   */
+  const baseTileState = useTileManifest(mapId, "base", !mapRequiresAuth(mapId, maps));
+  const baseTiles = baseTileState.manifest;
+  useEffect(() => {
+    if (!baseTiles) return;
+    setMapSize((current) =>
+      current.w === baseTiles.width && current.h === baseTiles.height
+        ? current
+        : { w: baseTiles.width, h: baseTiles.height },
+    );
+  }, [baseTiles]);
+  // The settled view the tiles fetch for, a new object only when it changes.
+  const tileView = useMemo(
+    () => ({
+      displayScale: viewport.displayScale,
+      translateX: viewport.translateX,
+      translateY: viewport.translateY,
+      viewportW: viewport.viewportSize.w,
+      viewportH: viewport.viewportSize.h,
+    }),
+    [viewport.displayScale, viewport.translateX, viewport.translateY, viewport.viewportSize.w, viewport.viewportSize.h],
+  );
+  /**
+   * With tiles on screen there is no decoded base `<img>` for the GIF. The export
+   * loads the full image once, on demand, and keeps it for the next export of the
+   * same map.
+   */
+  const exportBaseRef = useRef<{ mapId: MapId; image: HTMLImageElement | null } | null>(null);
+  const loadExportBaseImage = useCallback(async (): Promise<HTMLImageElement | null> => {
+    if (baseImageRef.current) return baseImageRef.current;
+    if (exportBaseRef.current?.mapId === mapId) return exportBaseRef.current.image;
+    const src = mapApiUrl(`/${mapId}/map`);
+    const attempt = (cors: boolean) =>
+      new Promise<HTMLImageElement | null>((resolve) => {
+        const img = new Image();
+        if (cors) img.crossOrigin = "anonymous";
+        img.decoding = "async";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    // Same fallback as the on-screen image: without CORS the export still runs,
+    // it just leaves the parchment out.
+    const image = (await attempt(true)) ?? (await attempt(false));
+    exportBaseRef.current = { mapId, image };
+    return image;
+  }, [mapId]);
   // Names need neighbor + centroid files. Missing files leave names off rather
   // than drawing an empty layer; loading still reports supported so the build
   // waits instead of claiming the map has no geometry.
@@ -1617,6 +1679,8 @@ export default function ChronicleStudio({ mapId }: { mapId: MapId }) {
     gifAbortRef.current = controller;
 
     try {
+      const baseImage = await loadExportBaseImage();
+      if (controller.signal.aborted) return;
       const { bytes, baseMapOmitted } = await exportChronicleGif({
         frames: built.map((frame) => ({
           day: frame.day,
@@ -1626,7 +1690,7 @@ export default function ChronicleStudio({ mapId }: { mapId: MapId }) {
         size: gifSize,
         mapW: mapSize.w,
         mapH: mapSize.h,
-        baseImage: baseImageRef.current,
+        baseImage,
         fillOpacity: CHRONICLE_FILL_OPACITY,
         delayMs: chronicleGifDelayMs(speed),
         loop,
@@ -1655,7 +1719,19 @@ export default function ChronicleStudio({ mapId }: { mapId: MapId }) {
       exportingRef.current = false;
       setGifStatus(null);
     }
-  }, [gifSize, gifStampDay, gifLogo, gifDiscordLink, gifCorner, mapSize, speed, loop, geometry.centroids, displayName]);
+  }, [
+    gifSize,
+    gifStampDay,
+    gifLogo,
+    gifDiscordLink,
+    gifCorner,
+    mapSize,
+    speed,
+    loop,
+    geometry.centroids,
+    displayName,
+    loadExportBaseImage,
+  ]);
 
   const focusOptions = useMemo(() => chronicleFocusOptions(previewNation), [previewNation]);
 
@@ -1966,38 +2042,53 @@ export default function ChronicleStudio({ mapId }: { mapId: MapId }) {
         fill
         capturesTouch
       >
-        <MapAuthImage
-          mapId={mapId}
-          path={`/${mapId}/map`}
-          sessionToken={authToken}
-          alt={`${displayName} base map`}
-          className="pointer-events-none block h-full w-full"
-          // The GIF export composites this exact decoded image, and a
-          // canvas it taints can never be read back. Asking for it with
-          // CORS costs nothing when the header is there — it is the same
-          // request, so the ~34 MB asset is not fetched twice — and the
-          // `onError` swap below covers the case where it is not.
-          crossOrigin={baseCorsFailed ? undefined : "anonymous"}
-          onError={() => {
-            // Idempotent on purpose: the bare retry this triggers can fail
-            // again (a genuinely missing asset), and React bails out of a
-            // set to the value already held, so there is no render loop.
-            setBaseCorsFailed(true);
-          }}
-          imgRef={(node) => {
-            baseImageRef.current = node;
-          }}
-          onLoad={(event) => {
-            const img = event.currentTarget;
-            if (img.naturalWidth > 0 && img.naturalHeight > 0) {
-              setMapSize((current) =>
-                current.w === img.naturalWidth && current.h === img.naturalHeight
-                  ? current
-                  : { w: img.naturalWidth, h: img.naturalHeight },
-              );
-            }
-          }}
-        />
+        {baseTiles ? (
+          <TileLayer
+            manifest={baseTiles}
+            onTileError={baseTileState.refresh}
+            tileUrl={(level, x, y) => tileUrl(mapId, "base", baseTiles, level, x, y)}
+            view={tileView}
+          />
+        ) : baseTileState.status === "loading" ? (
+          <img
+            src={mapApiUrl(`/${mapId}/map/preview`)}
+            alt={`${displayName} base map preview`}
+            className="pointer-events-none block h-full w-full"
+          />
+        ) : (
+          <MapAuthImage
+            mapId={mapId}
+            path={`/${mapId}/map`}
+            sessionToken={authToken}
+            alt={`${displayName} base map`}
+            className="pointer-events-none block h-full w-full"
+            // The GIF export composites this exact decoded image, and a
+            // canvas it taints can never be read back. Asking for it with
+            // CORS costs nothing when the header is there — it is the same
+            // request, so the ~34 MB asset is not fetched twice — and the
+            // `onError` swap below covers the case where it is not.
+            crossOrigin={baseCorsFailed ? undefined : "anonymous"}
+            onError={() => {
+              // Idempotent on purpose: the bare retry this triggers can fail
+              // again (a genuinely missing asset), and React bails out of a
+              // set to the value already held, so there is no render loop.
+              setBaseCorsFailed(true);
+            }}
+            imgRef={(node) => {
+              baseImageRef.current = node;
+            }}
+            onLoad={(event) => {
+              const img = event.currentTarget;
+              if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                setMapSize((current) =>
+                  current.w === img.naturalWidth && current.h === img.naturalHeight
+                    ? current
+                    : { w: img.naturalWidth, h: img.naturalHeight },
+                );
+              }
+            }}
+          />
+        )}
         <canvas
           ref={canvasRef}
           className="pointer-events-none absolute inset-0 z-[12] h-full w-full"
