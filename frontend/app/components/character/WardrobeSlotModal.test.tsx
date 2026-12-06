@@ -11,7 +11,7 @@ vi.mock("../../../lib/characters/wardrobeSkin", () => ({
   assertWardrobeSkinPng: vi.fn().mockResolvedValue(undefined),
   WARDROBE_INVALID_PNG_MESSAGE: "Invalid PNG",
 }));
-vi.mock("../../../lib/skins/steveMannequin", () => ({
+vi.mock("../../../lib/skins/armModel", () => ({
   inferArmModel: vi.fn(),
 }));
 vi.mock("../../../lib/characters/api", async (importOriginal) => ({

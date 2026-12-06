@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type * as THREE from "three";
+import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { loadThree } from "../shared/loadThree";
 import LoadingSkeleton, { Skeleton } from "../shared/LoadingSkeleton";
 import { wikiBlockPreviewHeight } from "./wikiStyles";
 
@@ -36,8 +37,9 @@ export default function SimpleCubeViewer({
     let controls: OrbitControls | null = null;
 
     async function init() {
+      const { THREE, OrbitControls } = await loadThree();
       const mount = mountRef.current;
-      if (!mount) return;
+      if (disposed || !mount) return;
 
       const width = mount.clientWidth;
       const height = mount.clientHeight;

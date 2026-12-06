@@ -3,8 +3,12 @@
  *
  *   import { Callout, CommandTable, SeeAlso, WikiPage } from "@/app/components/wiki";
  *
- * The 3D viewers and the keyboard are intentionally NOT re-exported. They pull
- * in three.js and are client components, so pages import those directly.
+ * Client components ("use client") are intentionally NOT re-exported: the 3D
+ * viewers, the galleries, the keyboard and WikiSearch. A server component that
+ * imports this barrel ships every client component re-exported here to the
+ * browser, used or not, and the galleries pull in three.js and the whole wiki
+ * dataset (~200 KB gzipped). The wiki layout imports the barrel, so one client
+ * export here lands on every guide page. Import them from their own files.
  */
 
 export { default as Callout } from "./Callout";
@@ -13,21 +17,11 @@ export type { CalloutProps, CalloutVariant } from "./Callout";
 export { default as CommandTable } from "./CommandTable";
 export type { CommandAccess, CommandRow, CommandTableProps } from "./CommandTable";
 
-export { default as CompanionPetGallery } from "./CompanionPetGallery";
-
-export { default as CropGallery } from "./CropGallery";
-export type { CropGalleryItem } from "./CropGallery";
-
 export { default as DataTable } from "./DataTable";
 export type { DataTableAlign, DataTableCell, DataTableColumn, DataTableProps } from "./DataTable";
 
-export { default as FurnitureGallery } from "./FurnitureGallery";
-export { default as WoodworkingGallery } from "./WoodworkingGallery";
-
 export { default as ItemChip } from "./ItemChip";
 export type { ItemChipProps } from "./ItemChip";
-export { default as ItemGallery } from "./ItemGallery";
-export type { ItemGalleryItem } from "./ItemGallery";
 
 export { default as RankName } from "./RankName";
 export type { DonorRank, RankNameProps } from "./RankName";
@@ -46,8 +40,6 @@ export type { WikiPageProps, WikiPageWidth } from "./WikiPage";
 
 export { default as WikiItemLink, WikiItemText } from "./WikiItemLink";
 export type { WikiItemLinkProps, WikiItemTextProps } from "./WikiItemLink";
-
-export { default as WikiSearch } from "./WikiSearch";
 
 export { default as WikiSectionHeading } from "./WikiSectionHeading";
 export type { WikiSectionHeadingProps } from "./WikiSectionHeading";

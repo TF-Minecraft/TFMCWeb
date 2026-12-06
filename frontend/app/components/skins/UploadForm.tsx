@@ -55,7 +55,6 @@ import ArmorPreview from "./ArmorPreview";
 import NameColourPicker from "../shared/NameColourPicker";
 import { DISPLAY_NAME_HINT, displayNameError } from "../../../lib/textValidation";
 import { GRIP_Y_DEFAULT, GRIP_Y_MAX, GRIP_Y_MIN } from "../../../lib/skins/flatItemDisplay";
-import { assertVanillaJavaBlockModelFile } from "../../../lib/skins/javaModel";
 
 const MAX_SETS = ARMOR_TYPES.length;
 
@@ -471,6 +470,8 @@ export default function UploadForm({
     ) {
       if (!file) throw new Error(`Missing ${label}`);
       if (isModelField(field)) {
+        // javaModel imports three.js; load it only when a model is checked.
+        const { assertVanillaJavaBlockModelFile } = await import("../../../lib/skins/javaModel");
         await assertVanillaJavaBlockModelFile(file);
       } else {
         const animation = mcmetaAllowed(field) ? mcmeta : null;

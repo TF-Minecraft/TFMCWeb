@@ -1,13 +1,6 @@
 import Link from "next/link";
-import {
-  Callout,
-  DataTable,
-  ItemGallery,
-  SeeAlso,
-  WikiItemLink,
-  WikiPage,
-  WikiSectionHeading,
-} from "@/app/components/wiki";
+import { Callout, DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import ItemGallery from "@/app/components/wiki/ItemGallery";
 import { gemSocketTypes, gemStats, goldMaterials, goldTools, jewelleryProjects } from "../data/gem-infusion";
 
 const link = "text-[var(--tfmc-accent)] hover:underline";

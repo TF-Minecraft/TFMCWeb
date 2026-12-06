@@ -99,12 +99,18 @@ describe("public wiki page entry points", () => {
   });
 
   it("keeps top-level pages on the shared component barrel", () => {
+    // Client components stay out of the barrel (see the next test), so pages import them directly.
     const deliberateDirectImports = new Set([
+      "CompanionPetGallery",
       "CraftingGrid",
+      "CropGallery",
+      "FurnitureGallery",
       "InstrumentKeyboard",
+      "ItemGallery",
       "SimpleCubeViewer",
       "StationModelViewer",
       "WikiModelViewer",
+      "WoodworkingGallery",
     ]);
 
     for (const { href } of discoveredPages) {
@@ -120,5 +126,21 @@ describe("public wiki page entry points", () => {
 
     expect(wikiComponents.WikiPage).toBeTypeOf("function");
     expect(wikiComponents.SeeAlso).toBeTypeOf("function");
+  });
+
+  it("keeps client components out of the shared component barrel", () => {
+    // The wiki layout imports the barrel, so every client component it re-exports
+    // ships to every guide page, with whatever it imports (three.js, the dataset).
+    const componentsDir = join(process.cwd(), "app", "components", "wiki");
+    const barrel = readFileSync(join(componentsDir, "index.ts"), "utf8");
+    const reExported = [...barrel.matchAll(/^export (?!type)[^;]*from\s+["']\.\/([^"']+)["']/gm)].map(
+      (match) => match[1],
+    );
+    expect(reExported.length).toBeGreaterThan(0);
+    const clientModules = reExported.filter((name) => {
+      const file = [".tsx", ".ts"].map((ext) => join(componentsDir, name + ext)).find((path) => existsSync(path));
+      return file !== undefined && /^\s*["']use client["']/.test(readFileSync(file, "utf8"));
+    });
+    expect(clientModules, "client components re-exported by the wiki barrel").toEqual([]);
   });
 });

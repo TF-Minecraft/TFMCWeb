@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { DataTable, FurnitureGallery, SeeAlso, StationLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { DataTable, SeeAlso, StationLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import FurnitureGallery from "@/app/components/wiki/FurnitureGallery";
 import { carriableFurniture, furniture, furnitureRecipes } from "../data/furniture";
 
 const link = "text-[var(--tfmc-accent)] hover:underline";

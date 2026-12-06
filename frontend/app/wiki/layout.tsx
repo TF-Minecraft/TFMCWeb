@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { WikiSearch } from "@/app/components/wiki";
+import WikiSearch from "@/app/components/wiki/WikiSearch";
 import WikiNavigation from "@/app/components/wiki/WikiNavigation";
 import { navItemsForCategory, overviewNavItem, populatedCategories } from "./data";
 

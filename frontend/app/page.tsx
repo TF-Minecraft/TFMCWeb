@@ -54,9 +54,13 @@ export default function HubPage() {
 
       <div className="relative z-10 flex w-full max-w-4xl flex-col items-center text-center">
         <h1 className="animate-hub-rise">
+          {/* 1x screens take the 256px logo the header already loaded. Every page
+              prefetches this one (the header links Home), so the image's
+              preload rides along to every page. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/logo-512.webp"
+            srcSet="/logo-256.webp 1x, /logo-512.webp 2x"
             alt="TFMC"
             width={256}
             height={256}

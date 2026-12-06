@@ -29,7 +29,6 @@ import {
   pairBudgetHint,
   type SkinKind,
 } from "../../../lib/skins/sizes";
-import { assertVanillaJavaBlockModelFile } from "../../../lib/skins/javaModel";
 
 const DISPLAY_NAME_MAX = 24;
 
@@ -186,6 +185,15 @@ export default function LoreItemEditor({
   const [use3d, setUse3d] = useState(false);
   const [pickedSkinId, setPickedSkinId] = useState<string>(item.draft.existing_skin_id || "");
   const [localError, setLocalError] = useState<string | null>(null);
+  const [checkingModel, setCheckingModel] = useState(false);
+  // A model check can outlive the editor (Back to kit); its submit must not land.
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   const [previewTexture, setPreviewTexture] = useState<File | null>(null);
   const [previewTextureSigned, setPreviewTextureSigned] = useState<File | null>(null);
   const [previewModelFile, setPreviewModelFile] = useState<File | null>(null);
@@ -538,6 +546,7 @@ export default function LoreItemEditor({
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (checkingModel) return;
     setLocalError(null);
     if (nameErr) {
       setLocalError(nameErr);
@@ -567,13 +576,21 @@ export default function LoreItemEditor({
     }
     const effective3d = skinMode === "upload" && allows3d && use3d;
     if (effective3d && threeDKind && textureFile && modelFile) {
+      // Submit and reset stay disabled while the model is checked: the check can
+      // wait on the network, and a second submit or a reset meanwhile would race it.
+      setCheckingModel(true);
       try {
         assert3dPairBudgets(threeDKind, { texture: textureFile, model: modelFile }, resolvedPairBytes);
+        // javaModel imports three.js; load it only when a model is checked.
+        const { assertVanillaJavaBlockModelFile } = await import("../../../lib/skins/javaModel");
         await assertVanillaJavaBlockModelFile(modelFile);
       } catch (err) {
         setLocalError(err instanceof Error ? err.message : "Invalid 3D files");
         return;
+      } finally {
+        setCheckingModel(false);
       }
+      if (!mountedRef.current) return;
     }
     await onSubmit({
       displayName: displayName.trim(),
@@ -880,7 +897,7 @@ export default function LoreItemEditor({
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            disabled={submitting || deleting || submitBlocked || !isDirty}
+            disabled={submitting || checkingModel || deleting || submitBlocked || !isDirty}
             className="rounded-sm bg-[var(--tfmc-moss)] px-4 py-2 text-sm text-[var(--tfmc-cream)] disabled:opacity-50"
           >
             {submitting ? "Submitting…" : "Submit item"}
@@ -897,7 +914,7 @@ export default function LoreItemEditor({
                 }
                 void onDelete?.();
               }}
-              disabled={submitting || deleting}
+              disabled={submitting || checkingModel || deleting}
               className="rounded-sm border border-[color-mix(in_srgb,#e8a0a0_55%,transparent)] px-4 py-2 text-sm text-[#e8a0a0] disabled:opacity-50"
             >
               {deleting ? "Resetting…" : "Reset to default"}

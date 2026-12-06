@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { CropGallery, DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import CropGallery from "@/app/components/wiki/CropGallery";
 import { cropPlantModels } from "../data/crop-plant-models";
 
 const body = "text-sm text-[var(--tfmc-mist)]";

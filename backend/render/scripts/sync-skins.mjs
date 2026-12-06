@@ -7,6 +7,7 @@ const sourceDir = path.join(renderRoot, "../../frontend/lib/skins");
 const destDir = path.join(renderRoot, "src/skins");
 
 const files = [
+  "armModel.ts",
   "displayTransform.ts",
   "extrudeItem.ts",
   "javaModel.ts",

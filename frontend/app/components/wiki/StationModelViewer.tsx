@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type * as THREE from "three";
+import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { loadThree, type ThreeModule } from "../shared/loadThree";
 import LoadingSkeleton, { Skeleton } from "../shared/LoadingSkeleton";
 import {
   createStationTextureAnimation,
@@ -83,7 +84,11 @@ export function faceUvCoordinates(face: Face): Array<[number, number]> {
   }
 }
 
-export function buildGeometryForElement(el: Element, textureKeys: string[]) {
+export function buildGeometryForElement(
+  el: Element,
+  textureKeys: string[],
+  THREE: Pick<ThreeModule, "BoxGeometry" | "Vector3">,
+) {
   const [x1, y1, z1] = el.from;
   const [x2, y2, z2] = el.to;
   const sizeX = (x2 - x1) / 16;
@@ -184,6 +189,9 @@ export default function StationModelViewer({
       const mount = mountRef.current;
       if (!mount) return;
       const mounted = mount;
+      // three downloads while the model does.
+      const three = loadThree();
+      three.catch(() => {});
 
       let model: BlockModel;
       try {
@@ -194,6 +202,7 @@ export default function StationModelViewer({
         if (!disposed && !abortController.signal.aborted) setError("Could not load model.");
         return;
       }
+      const { THREE, OrbitControls } = await three;
       if (disposed) return;
 
       const width = mount.clientWidth;
@@ -285,7 +294,7 @@ export default function StationModelViewer({
       const group = new THREE.Group();
 
       for (const el of model.elements) {
-        const { geo, center } = buildGeometryForElement(el, textureKeys);
+        const { geo, center } = buildGeometryForElement(el, textureKeys, THREE);
         geometries.add(geo);
         const mesh = new THREE.Mesh(geo, meshMaterials);
         // An inverted box (from > to) is the Blockbench trick for interior faces, e.g. the inside of

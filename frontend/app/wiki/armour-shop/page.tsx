@@ -1,13 +1,6 @@
 import Link from "next/link";
-import {
-  DataTable,
-  CommandTable,
-  ItemGallery,
-  RankName,
-  SeeAlso,
-  WikiPage,
-  WikiSectionHeading,
-} from "@/app/components/wiki";
+import { DataTable, CommandTable, RankName, SeeAlso, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import ItemGallery from "@/app/components/wiki/ItemGallery";
 import { armourShopCommands, customSkinRanks, skinScrolls } from "../data/armour-shop";
 
 const link = "text-[var(--tfmc-accent)] hover:underline";
