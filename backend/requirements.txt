@@ -1,7 +1,9 @@
 fastapi
 # GZipMiddleware(exclude_content_types=) in server.py needs starlette 1.5+
 starlette>=1.5
-uvicorn
+# [standard] brings uvloop and httptools: a faster event loop and HTTP parser
+# for the single uvicorn process that serves every API request.
+uvicorn[standard]
 numpy
 pillow
 python-multipart

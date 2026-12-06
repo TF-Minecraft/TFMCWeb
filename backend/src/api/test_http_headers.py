@@ -8,6 +8,7 @@ way; only error payloads stay on `no-store`.
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 import tempfile
@@ -268,6 +269,46 @@ class CompiledProvincesEtagTest(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(200, second.status_code)
         self.assertNotEqual(etag, second.headers["etag"])
+
+
+class CompiledProvincesGzipTest(unittest.IsolatedAsyncioTestCase):
+    async def test_serves_the_body_gzipped_once_to_clients_that_take_gzip(self) -> None:
+        import gzip as gzip_module
+
+        from src.api import data_routes
+
+        data_routes.clear_province_cache("main")
+        self.addCleanup(data_routes.clear_province_cache, "main")
+        payload = {str(i): {"province_id": str(i), "terrain": "plains"} for i in range(200)}
+
+        with patch("src.api.data_routes.ensure_map_access", **_GATE):
+            with patch("src.api.data_routes.build_compiled_provinces", return_value=payload) as build:
+                gzipped = await data_routes.get_compiled_provinces("main", None, None, "gzip, deflate, br")
+                plain = await data_routes.get_compiled_provinces("main", None, None, None)
+                refused = await data_routes.get_compiled_provinces("main", None, None, "gzip;q=0, br")
+
+        self.assertEqual(1, build.call_count)
+        self.assertEqual("gzip", gzipped.headers["content-encoding"])
+        self.assertEqual("Accept-Encoding", gzipped.headers["vary"])
+        self.assertEqual(plain.body, gzip_module.decompress(gzipped.body))
+        self.assertEqual(payload, json.loads(plain.body))
+        self.assertNotIn("content-encoding", plain.headers)
+        self.assertNotIn("content-encoding", refused.headers)
+        # Both representations revalidate against the same tag.
+        self.assertEqual(gzipped.headers["etag"], plain.headers["etag"])
+
+
+class AcceptsGzipTest(unittest.TestCase):
+    def test_parses_codings_and_quality(self) -> None:
+        from src.api.http_headers import accepts_gzip
+
+        self.assertTrue(accepts_gzip("gzip"))
+        self.assertTrue(accepts_gzip("br, GZIP;q=0.5"))
+        self.assertTrue(accepts_gzip("*"))
+        self.assertFalse(accepts_gzip("gzip;q=0"))
+        self.assertFalse(accepts_gzip("br, zstd"))
+        self.assertFalse(accepts_gzip(""))
+        self.assertFalse(accepts_gzip(None))
 
 
 class MarkersEtagTest(unittest.IsolatedAsyncioTestCase):

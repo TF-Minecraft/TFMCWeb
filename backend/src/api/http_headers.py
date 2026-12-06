@@ -161,6 +161,54 @@ def conditional_json_response(
     return add_revalidate(add_cors(response))
 
 
+def accepts_gzip(accept_encoding: object) -> bool:
+    """Whether an `Accept-Encoding` header admits gzip (`q=0` refuses it)."""
+    value = _header_str(accept_encoding)
+    if not value:
+        return False
+    for item in value.split(","):
+        coding, _, params = item.strip().partition(";")
+        if coding.strip().lower() not in ("gzip", "*"):
+            continue
+        quality = params.strip().lower()
+        if quality.startswith("q="):
+            try:
+                return float(quality[2:]) > 0
+            except ValueError:
+                return False
+        return True
+    return False
+
+
+def conditional_precompressed_json_response(
+    *,
+    body: bytes,
+    gzip_body: bytes,
+    etag: str,
+    if_none_match: object = None,
+    accept_encoding: object = None,
+) -> Response:
+    """`conditional_json_response` for a body gzipped once, ahead of time.
+
+    For large cached payloads: the GZip middleware would otherwise re-compress
+    the same bytes on every request, on the event loop. A response that already
+    carries `Content-Encoding` passes through the middleware untouched; clients
+    that do not take gzip get the plain body.
+    """
+    if_none_match = _header_str(if_none_match)
+    if if_none_match and _matches_etag(if_none_match, etag):
+        return _not_modified_response(etag)
+
+    if accepts_gzip(accept_encoding):
+        response = Response(content=gzip_body, media_type="application/json")
+        response.headers["Content-Encoding"] = "gzip"
+    else:
+        response = Response(content=body, media_type="application/json")
+    response.headers["Vary"] = "Accept-Encoding"
+    response.headers["ETag"] = etag
+    return add_revalidate(add_cors(response))
+
+
 def _not_modified_response(etag: str) -> Response:
     """Bodiless 304 carrying the tag the client should keep revalidating with."""
     not_modified = Response(status_code=304)
