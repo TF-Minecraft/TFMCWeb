@@ -407,7 +407,7 @@ export default function ChronicleStudio({ mapId }: { mapId: MapId }) {
    * loads the full image once, on demand, and keeps it for the next export of the
    * same map.
    */
-  const exportBaseRef = useRef<{ mapId: MapId; image: HTMLImageElement | null } | null>(null);
+  const exportBaseRef = useRef<{ mapId: MapId; image: HTMLImageElement } | null>(null);
   const loadExportBaseImage = useCallback(async (): Promise<HTMLImageElement | null> => {
     if (baseImageRef.current) return baseImageRef.current;
     if (exportBaseRef.current?.mapId === mapId) return exportBaseRef.current.image;
@@ -424,7 +424,8 @@ export default function ChronicleStudio({ mapId }: { mapId: MapId }) {
     // Same fallback as the on-screen image: without CORS the export still runs,
     // it just leaves the parchment out.
     const image = (await attempt(true)) ?? (await attempt(false));
-    exportBaseRef.current = { mapId, image };
+    // A failed load is not kept, so the next export tries again.
+    if (image) exportBaseRef.current = { mapId, image };
     return image;
   }, [mapId]);
   // Names need neighbor + centroid files. Missing files leave names off rather
