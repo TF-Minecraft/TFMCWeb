@@ -25,7 +25,7 @@ describe("StationModelViewer multi-texture models", () => {
       new THREE.MeshBasicMaterial({ side: THREE.FrontSide }),
     ];
     for (const el of sheets) {
-      const { geo } = buildGeometryForElement(el, ["2"]);
+      const { geo } = buildGeometryForElement(el, ["2"], THREE);
       const mesh = new THREE.Mesh(geo, materials);
       for (const side of [-1, 1]) {
         // Off the diagonal to avoid hitting both triangles within one face.
@@ -51,6 +51,7 @@ describe("StationModelViewer multi-texture models", () => {
         faces: { up: face },
       },
       [],
+      THREE,
     );
     expect(geo.groups).toEqual([{ start: 12, count: 6, materialIndex: 0 }]);
     const material = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });

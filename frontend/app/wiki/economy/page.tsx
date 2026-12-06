@@ -3,12 +3,12 @@ import {
   Callout,
   CommandTable,
   DataTable,
-  ItemGallery,
   SeeAlso,
   WikiItemText,
   WikiPage,
   WikiSectionHeading,
 } from "@/app/components/wiki";
+import ItemGallery from "@/app/components/wiki/ItemGallery";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { denarCoins, denarCommands, marketBlockRecipe, marketGoods } from "../data/economy";
 

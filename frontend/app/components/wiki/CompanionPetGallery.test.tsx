@@ -2,6 +2,8 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import CompanionPetGallery from "./CompanionPetGallery";
+import ItemChip from "./ItemChip";
+import StationLink from "./StationLink";
 
 vi.mock("./WikiModelViewer", () => ({
   default: ({ label, modelUrl }: { label: string; modelUrl: string }) => (
@@ -10,7 +12,15 @@ vi.mock("./WikiModelViewer", () => ({
 }));
 
 it("lets readers choose any companion while mounting only its preview", () => {
-  render(<CompanionPetGallery />);
+  render(
+    <CompanionPetGallery
+      station={
+        <StationLink name="Animal Station">
+          <ItemChip name="Animal Station" texture="/wiki/thumbnails/stations/animal-station.webp" link={false} />
+        </StationLink>
+      }
+    />,
+  );
   const select = screen.getByRole("combobox", { name: "Meet the companions" });
   expect(screen.getAllByRole("option").map((option) => option.textContent)).toEqual([
     "Beagle",

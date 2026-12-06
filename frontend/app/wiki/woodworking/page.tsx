@@ -6,8 +6,8 @@ import {
   WikiItemLink,
   WikiPage,
   WikiSectionHeading,
-  WoodworkingGallery,
 } from "@/app/components/wiki";
+import WoodworkingGallery from "@/app/components/wiki/WoodworkingGallery";
 import Link from "next/link";
 import {
   woodworkingActions,

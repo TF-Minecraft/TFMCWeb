@@ -2,7 +2,7 @@ import Link from "next/link";
 
 import { materialCatalog, slugify } from "@/app/wiki/data";
 
-import { cx, wikiPixelIcon } from "./wikiStyles";
+import ItemChipLabel from "./ItemChipLabel";
 
 export interface ItemChipProps {
   /**
@@ -32,15 +32,7 @@ export default function ItemChip({ name, texture, link, className }: ItemChipPro
   const icon = texture ?? entry?.texture;
   const shouldLink = link ?? Boolean(entry);
 
-  const body = (
-    <span className={cx("inline-flex items-center gap-1.5 align-middle", className)}>
-      {icon ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={icon} alt="" aria-hidden="true" className={cx("h-4 w-4 shrink-0", wikiPixelIcon)} />
-      ) : null}
-      <span className="text-[var(--tfmc-cream)]">{name}</span>
-    </span>
-  );
+  const body = <ItemChipLabel name={name} icon={icon} className={className} />;
 
   if (!shouldLink) return body;
 

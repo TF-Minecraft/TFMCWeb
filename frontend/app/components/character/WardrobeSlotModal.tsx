@@ -6,8 +6,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { CharactersApiError, fetchMaskedTemplateBlob } from "../../../lib/characters/api";
 import { composeMaskedFromBase } from "../../../lib/characters/maskedCompose";
 import { assertWardrobeSkinPng, WARDROBE_INVALID_PNG_MESSAGE } from "../../../lib/characters/wardrobeSkin";
-import type { ArmModel } from "../../../lib/skins/steveMannequin";
-import { inferArmModel } from "../../../lib/skins/steveMannequin";
+import type { ArmModel } from "../../../lib/skins/armModel";
+import { inferArmModel } from "../../../lib/skins/armModel";
 import FancyCheckbox from "../skins/FancyCheckbox";
 import SkinMannequinPreview from "./SkinMannequinPreview";
 

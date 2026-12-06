@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import type * as THREE from "three";
+import type { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { loadThree } from "../shared/loadThree";
 import LoadingSkeleton from "../shared/LoadingSkeleton";
 import {
   buildModelBuffers,
@@ -111,6 +112,9 @@ export default function WikiModelViewer({
     async function init() {
       const mount = mountRef.current;
       if (!mount) return;
+      // three downloads while the model does.
+      const three = loadThree();
+      three.catch(() => {});
 
       let model: WikiBlockModel;
       try {
@@ -130,6 +134,8 @@ export default function WikiModelViewer({
         if (!disposed) setError("Preview unavailable.");
         return;
       }
+      const { THREE, OrbitControls } = await three;
+      if (disposed) return;
 
       // ---- materials, one per referenced texture key ----
       const keys = referencedTextureKeys(model);

@@ -1,12 +1,16 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { companionPetTypes } from "@/app/wiki/data/companion-pets";
 import WikiModelViewer from "./WikiModelViewer";
-import StationLink from "./StationLink";
-import ItemChip from "./ItemChip";
+import ItemChipLabel from "./ItemChipLabel";
 
-export default function CompanionPetGallery() {
+/**
+ * `station` is the Animal Station link, rendered by the server page: StationLink
+ * and ItemChip import the whole wiki dataset, which a client component would
+ * ship to the browser.
+ */
+export default function CompanionPetGallery({ station }: { station: ReactNode }) {
   const selectId = useId();
   const [selectedId, setSelectedId] = useState(companionPetTypes[0].id);
   const pet = companionPetTypes.find((candidate) => candidate.id === selectedId)!;
@@ -29,11 +33,7 @@ export default function CompanionPetGallery() {
         ))}
       </select>
       <p aria-live="polite" aria-atomic="true" className="mb-4 text-sm text-[var(--tfmc-mist)]">
-        Hatch {pet.name} with a <ItemChip name={pet.egg} texture={pet.eggTexture} link={false} />. Craft it at the{" "}
-        <StationLink name="Animal Station">
-          <ItemChip name="Animal Station" texture="/wiki/thumbnails/stations/animal-station.webp" link={false} />
-        </StationLink>
-        .{" "}
+        Hatch {pet.name} with a <ItemChipLabel name={pet.egg} icon={pet.eggTexture} />. Craft it at the {station}.{" "}
         {pet.unlock === "Pet Master" ? (
           <>
             Requires the <strong>Pet Master</strong> profession perk.

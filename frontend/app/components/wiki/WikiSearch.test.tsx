@@ -27,6 +27,19 @@ function successfulFetch(index = entries) {
 }
 
 describe("WikiSearch", () => {
+  it("loads the index once, when a reader reaches for the box", async () => {
+    successfulFetch();
+    render(<WikiSearch />);
+    const input = screen.getByRole("combobox");
+    expect(fetch).not.toHaveBeenCalled();
+
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "steel" } });
+    await screen.findByRole("option", { name: /Steel Ingot/ });
+    fireEvent.focus(input);
+    expect(fetch).toHaveBeenCalledOnce();
+  });
+
   it("stays quiet for an empty query, then links matching items and commands", async () => {
     successfulFetch();
     render(<WikiSearch />);

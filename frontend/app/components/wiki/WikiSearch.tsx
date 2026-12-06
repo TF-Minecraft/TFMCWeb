@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { normalizeSearchText, searchWikiIndex, type WikiSearchEntry } from "@/lib/wikiSearch";
 import LoadingSkeleton from "../shared/LoadingSkeleton";
@@ -100,8 +101,15 @@ export default function WikiSearch() {
     };
   }, []);
 
-  useEffect(() => {
+  // The index is ~170 KB gzipped, so it loads when a reader reaches for the box
+  // (hover, focus or typing), not with every guide page. A failed load retries
+  // on the next attempt.
+  const loadController = useRef<AbortController | null>(null);
+  const loadIndex = useCallback(() => {
+    if (loadController.current) return;
     const controller = new AbortController();
+    loadController.current = controller;
+    setLoadState("loading");
     fetch("/wiki/search-index.json", { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error("Search index unavailable");
@@ -113,10 +121,11 @@ export default function WikiSearch() {
       })
       .catch((error: unknown) => {
         if (error instanceof DOMException && error.name === "AbortError") return;
+        loadController.current = null;
         setLoadState("error");
       });
-    return () => controller.abort();
   }, []);
+  useEffect(() => () => loadController.current?.abort(), []);
 
   useEffect(() => {
     setActiveIndex(results.length ? 0 : -1);
@@ -168,10 +177,15 @@ export default function WikiSearch() {
         aria-controls={isOpen ? listId : undefined}
         aria-activedescendant={activeIndex >= 0 ? `${listId}-${activeIndex}` : undefined}
         onChange={(event) => {
+          loadIndex();
           setQuery(event.target.value);
           setDismissed(false);
         }}
-        onFocus={() => setDismissed(false)}
+        onPointerEnter={loadIndex}
+        onFocus={() => {
+          loadIndex();
+          setDismissed(false);
+        }}
         onKeyDown={onKeyDown}
         className="w-full rounded-md border border-[color-mix(in_srgb,var(--tfmc-stone)_45%,transparent)] bg-[var(--tfmc-forest-deep)] px-3 py-2 text-sm text-[var(--tfmc-cream)] outline-none placeholder:text-[var(--tfmc-stone)] focus:border-[var(--tfmc-mist)]"
       />
@@ -194,7 +208,7 @@ export default function WikiSearch() {
             <ul id={listId} role="listbox" aria-label="Guide search results">
               {results.map((result, index) => (
                 <li key={`${result.href}:${result.sectionTitle ?? result.pageTitle}`}>
-                  <a
+                  <Link
                     ref={(node) => {
                       resultRefs.current[index] = node;
                     }}
@@ -202,6 +216,8 @@ export default function WikiSearch() {
                     role="option"
                     aria-selected={index === activeIndex}
                     href={result.href}
+                    prefetch={false}
+                    onClick={() => setDismissed(true)}
                     onMouseEnter={() => setActiveIndex(index)}
                     className={`block rounded px-3 py-2 ${index === activeIndex ? "bg-[color-mix(in_srgb,var(--tfmc-cream)_10%,transparent)]" : ""}`}
                   >
@@ -214,7 +230,7 @@ export default function WikiSearch() {
                     <span className="mt-0.5 block line-clamp-2 text-xs leading-relaxed text-[var(--tfmc-stone)]">
                       {highlightSearchText(result.snippet, query)}
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

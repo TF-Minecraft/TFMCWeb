@@ -29,7 +29,6 @@ import {
   pairBudgetHint,
   type SkinKind,
 } from "../../../lib/skins/sizes";
-import { assertVanillaJavaBlockModelFile } from "../../../lib/skins/javaModel";
 
 const DISPLAY_NAME_MAX = 24;
 
@@ -569,6 +568,8 @@ export default function LoreItemEditor({
     if (effective3d && threeDKind && textureFile && modelFile) {
       try {
         assert3dPairBudgets(threeDKind, { texture: textureFile, model: modelFile }, resolvedPairBytes);
+        // javaModel imports three.js; load it only when a model is checked.
+        const { assertVanillaJavaBlockModelFile } = await import("../../../lib/skins/javaModel");
         await assertVanillaJavaBlockModelFile(modelFile);
       } catch (err) {
         setLocalError(err instanceof Error ? err.message : "Invalid 3D files");

@@ -3,13 +3,13 @@ import {
   CommandTable,
   DataTable,
   ItemChip,
-  ItemGallery,
   SeeAlso,
   StationLink,
   WikiPage,
   WikiItemLink,
   WikiSectionHeading,
 } from "@/app/components/wiki";
+import ItemGallery from "@/app/components/wiki/ItemGallery";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import Link from "next/link";
 import {

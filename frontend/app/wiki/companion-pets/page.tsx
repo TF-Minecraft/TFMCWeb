@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   Callout,
-  CompanionPetGallery,
   DataTable,
   ItemChip,
   SeeAlso,
@@ -10,6 +9,7 @@ import {
   WikiPage,
   WikiSectionHeading,
 } from "@/app/components/wiki";
+import CompanionPetGallery from "@/app/components/wiki/CompanionPetGallery";
 import WikiModelViewer from "@/app/components/wiki/WikiModelViewer";
 import { companionPetTypes, petHousePreview } from "@/app/wiki/data/companion-pets";
 
@@ -47,7 +47,7 @@ export default function CompanionPetsPage() {
         </a>
         : Friendly, Playful, Shy, Territorial or Grumpy.
       </p>
-      <CompanionPetGallery />
+      <CompanionPetGallery station={<AnimalStation />} />
       <p className={`mt-3 ${body}`}>
         Craft the eggs at the <AnimalStation />. Half of them (10) need the Forager perk{" "}
         <Link href="/wiki/classes#professions" className={link}>
