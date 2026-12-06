@@ -106,8 +106,12 @@ async def get_base_map(
         path, "original", accept, if_none_match, if_modified_since
     )
 
+# Plain `def`, so FastAPI runs it in the threadpool: the first call after a
+# restart decodes provinces.png (6400x6400) and reads the province metadata,
+# which would otherwise freeze every other request for the better part of a
+# second. Hovering in province mode calls this repeatedly.
 @map_router.get("/{map_name}/province/{coords}/meta")
-async def get_province_meta(
+def get_province_meta(
     map_name: str,
     coords: str,
     authorization: str | None = Header(default=None),

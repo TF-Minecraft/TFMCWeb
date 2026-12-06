@@ -20,13 +20,12 @@ export type TooltipProvince = {
 };
 
 /**
- * Normalises a stored day's per-guild trade into the same ratio map the live
- * payload ships as `trade_shares`.
+ * Normalises per-guild trade into a ratio map (`trade_shares`), for stored
+ * days and for the live `/compiled_data/provinces` payload, which sends only
+ * `trade` (shipping the ratios too made it a third bigger).
  *
- * The two shapes are genuinely different: live gives
- * `trade_shares: { Lantan: 1.0 }` (already a ratio), while a stored day gives
- * `trade: { Lantan: { trade: 0.73, production: 0.0 } }` (raw magnitudes). Only
- * the `trade` leg is summed, matching what the backend normalises live.
+ * Input is `trade: { Lantan: { trade: 0.73, production: 0.0 } }` (raw
+ * magnitudes); the result is `{ Lantan: 1.0 }`. Only the `trade` leg is summed.
  *
  * Every read is shape-checked: this is unvalidated JSON out of an immutable
  * stored file, and there is no error boundary under `app/`.
@@ -217,8 +216,12 @@ export function useProvinceHover({
         }
       }
 
-      if ((mapType === "trade" || mapType === "prosperity") && data.trade_shares) {
-        const entries = Object.entries(data.trade_shares as Record<string, number>).sort((a, b) => b[1] - a[1]);
+      // Stored days carry `trade_shares`; the live payload sends only `trade`
+      // and the shares are worked out here.
+      const tradeShares: Record<string, number> | undefined =
+        data.trade_shares ?? (data.trade ? storedTradeShares(data.trade) : undefined);
+      if ((mapType === "trade" || mapType === "prosperity") && tradeShares) {
+        const entries = Object.entries(tradeShares).sort((a, b) => b[1] - a[1]);
 
         let used = 0;
         const max = Math.min(5, entries.length);

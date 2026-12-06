@@ -2,12 +2,15 @@ from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 import asyncio
+import gzip
 import json, logging, os, time
 
 from .http_headers import (
     add_no_cache,
     conditional_file_response,
     conditional_json_response,
+    conditional_precompressed_json_response,
+    make_etag,
     map_asset_cache,
     PRIVATE_CACHE,
 )
@@ -111,7 +114,7 @@ def build_compiled_provinces(map_name: str):
             except (TypeError, ValueError):
                 p = {}
         trade = p.get("trade") or {}
-        shares, dom, ratio = compute_trade_shares(trade)
+        _, dom, ratio = compute_trade_shares(trade)
         inf = infest.get(pid)
         if inf is None:
             try:
@@ -125,7 +128,8 @@ def build_compiled_provinces(map_name: str):
             "prosperity": p.get("prosperity", 0),
             "trade": trade,
             "trade_total": sum(v.get("trade", 0) for v in trade.values()),
-            "trade_shares": shares,
+            # No `trade_shares`: it was a third of this ~1.7 MB payload and the
+            # map derives it from `trade` (storedTradeShares in useProvinceHover).
             "dominant_guild": dom,
             "dominance_ratio": ratio,
             "infestation_severity": inf.get("severity") if inf else None,
@@ -134,36 +138,60 @@ def build_compiled_provinces(map_name: str):
         }
     return out
 
+def _build_province_cache_entry(map_name: str, now: float) -> dict:
+    """Compiled provinces, serialized, tagged and gzipped once per rebuild.
+
+    The body is ~1.7 MB of JSON. Built per request, the hash and the GZip
+    middleware's level-9 deflate cost ~90 ms of event-loop time on every full
+    response; here it is paid once per `CACHE_TTL`, off the loop. The ETag is a
+    hash of the body, so a TTL rollover that produces identical data keeps the
+    same tag and the client revalidates into a 304 instead of re-downloading.
+    """
+    data = build_compiled_provinces(map_name)
+    body = json.dumps(data, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    return {
+        "ts": now,
+        "data": data,
+        "body": body,
+        "etag": make_etag(body.decode("utf-8")),
+        # mtime=0 keeps the bytes, and so the response, identical across rebuilds.
+        "gzip": gzip.compress(body, compresslevel=6, mtime=0),
+    }
+
+
+_province_rebuild_lock = asyncio.Lock()
+
+
 @data_router.get("/{map_name}/compiled_data/provinces")
 async def get_compiled_provinces(
     map_name: str,
     authorization: str | None = Header(default=None),
     if_none_match: str | None = Header(default=None),
+    accept_encoding: str | None = Header(default=None),
 ):
     # ensure_map_access normalises (strip + lower) before its registry lookup,
     # so "/%20MaIn/..." is granted as "main". Every downstream filesystem, cache
     # and database key below must use that normalised id, or an attacker-chosen
     # path segment reaches validate_map/open() and 500s instead of 404ing.
     map_name = ensure_map_access(map_name, authorization).id
-    now = time.time()
     cached = _province_cache.get(map_name)
 
-    if not cached or now - cached["ts"] >= CACHE_TTL:
-        data = build_compiled_provinces(map_name)
-        # Serialize once per rebuild and keep the bytes: the ETag is a hash of
-        # the body, so a TTL rollover that produces identical data keeps the
-        # same tag and the client revalidates into a 304 instead of
-        # re-downloading ~185KB it already has.
-        cached = {
-            "ts": now,
-            "data": data,
-            "body": json.dumps(data, sort_keys=True, ensure_ascii=False),
-        }
-        _province_cache[map_name] = cached
+    if not cached or time.time() - cached["ts"] >= CACHE_TTL:
+        # One rebuild at a time: requests arriving mid-rebuild wait for it
+        # instead of each starting their own.
+        async with _province_rebuild_lock:
+            now = time.time()
+            cached = _province_cache.get(map_name)
+            if not cached or now - cached["ts"] >= CACHE_TTL:
+                cached = await run_in_threadpool(_build_province_cache_entry, map_name, now)
+                _province_cache[map_name] = cached
 
-    return conditional_json_response(
+    return conditional_precompressed_json_response(
         body=cached["body"],
+        gzip_body=cached["gzip"],
+        etag=cached["etag"],
         if_none_match=if_none_match,
+        accept_encoding=accept_encoding,
     )
 
 @data_router.get("/{map_name}/data/province_label_grid_bin")
@@ -189,6 +217,10 @@ async def get_province_label_grid_bin(
     except OSError:
         return add_no_cache(JSONResponse({"error": "Data not found"}, 404))
 
+def _markers_body(map_name: str) -> str:
+    return json.dumps(build_markers_response(map_name), sort_keys=True, ensure_ascii=False)
+
+
 @data_router.get("/{map_name}/data/markers")
 async def get_map_markers(
     map_name: str,
@@ -201,11 +233,9 @@ async def get_map_markers(
     # on. Hash the built payload instead: still cheap next to the JSON encode,
     # and the tag changes the instant any input does, so a marker upload is
     # picked up as immediately as it was under no-store.
-    payload = build_markers_response(map_name)
-    return conditional_json_response(
-        body=json.dumps(payload, sort_keys=True, ensure_ascii=False),
-        if_none_match=if_none_match,
-    )
+    # Built off the event loop: several file reads and a JSON encode per request.
+    body = await run_in_threadpool(_markers_body, map_name)
+    return conditional_json_response(body=body, if_none_match=if_none_match)
 
 # Same body for both 404 paths below, and deliberately free of the caller's
 # input: this route is public.
@@ -355,7 +385,8 @@ async def get_map_name_data(
     # its keep: province_centroids/province_neighbors are 60-80 KB of static
     # geometry that must keep 304ing on an mtime.
     if file in REGION_MODES:
-        joined = _join_overlay_metadata(map_name, file, path)
+        # Off the event loop: two JSON parses, the join and an encode.
+        joined = await run_in_threadpool(_join_overlay_metadata, map_name, file, path)
         if joined is not None:
             return conditional_json_response(
                 body=joined,
@@ -419,6 +450,12 @@ async def _refresh_coalition_map(map_name: str) -> None:
         warm_map_tiles(map_name)
     except Exception:
         logger.warning("Coalition map redraw failed for map '%s'", map_name, exc_info=True)
+
+
+def _write_upload(path: str, payload: object) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
 
 
 @data_router.post("/{map_name}/data/upload/{mode}")
@@ -567,9 +604,10 @@ async def upload_region_data(
     if path is None:
         raise HTTPException(status_code=400, detail="Invalid upload mode")
 
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+    # Off the event loop: indented json.dump runs Python's pure-Python encoder,
+    # ~70 ms for a province_data-sized upload, and SimpleFactions sends several
+    # of these every 5 minutes per map.
+    await run_in_threadpool(_write_upload, path, payload)
 
     if mode_norm == "map_markers":
         # Same stamp as the ledger branch. Nation, titles, and other modes

@@ -144,9 +144,14 @@ EXCLUDED_FROM_GZIP = (
     "video/*",
 )
 
+# Level 6, not Starlette's default 9: compression runs on the event loop, and 9
+# costs 2.5-3x the CPU for ~4% smaller JSON (e.g. 5.5 ms vs 1.9 ms for the
+# province centroids), stalling every other request meanwhile. Large cached
+# payloads are gzipped once ahead of time instead (compiled provinces).
 app.add_middleware(
     GZipMiddleware,
     minimum_size=1000,
+    compresslevel=6,
     exclude_content_types=EXCLUDED_FROM_GZIP,
 )
 
