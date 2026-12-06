@@ -186,6 +186,14 @@ export default function LoreItemEditor({
   const [pickedSkinId, setPickedSkinId] = useState<string>(item.draft.existing_skin_id || "");
   const [localError, setLocalError] = useState<string | null>(null);
   const [checkingModel, setCheckingModel] = useState(false);
+  // A model check can outlive the editor (Back to kit); its submit must not land.
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
   const [previewTexture, setPreviewTexture] = useState<File | null>(null);
   const [previewTextureSigned, setPreviewTextureSigned] = useState<File | null>(null);
   const [previewModelFile, setPreviewModelFile] = useState<File | null>(null);
@@ -582,6 +590,7 @@ export default function LoreItemEditor({
       } finally {
         setCheckingModel(false);
       }
+      if (!mountedRef.current) return;
     }
     await onSubmit({
       displayName: displayName.trim(),
