@@ -1,7 +1,109 @@
-import { arrangeNote, SECTION_LABELS, type PublicBullet } from "@/lib/patchnotes/notes";
+import { arrangeNote, SECTION_LABELS, type PublicBullet, type PublishedPost } from "@/lib/patchnotes/notes";
+import { parseInline, parsePost } from "@/lib/patchnotes/post";
 
 const detailsClass =
   "rounded-md border border-[color-mix(in_srgb,var(--tfmc-cream)_14%,transparent)] bg-[color-mix(in_srgb,var(--tfmc-forest-deep)_35%,transparent)]";
+
+function InlineText({ text }: { text: string }) {
+  return (
+    <>
+      {parseInline(text).map((segment, index) => {
+        if (segment.type === "bold") {
+          return (
+            <strong key={index} className="font-semibold text-[var(--tfmc-cream)]">
+              {segment.text}
+            </strong>
+          );
+        }
+        if (segment.type === "code") {
+          return (
+            <code
+              key={index}
+              className="rounded bg-[color-mix(in_srgb,var(--tfmc-cream)_10%,transparent)] px-1.5 py-0.5 font-mono text-[0.9em] text-[var(--tfmc-cream)]"
+            >
+              {segment.text}
+            </code>
+          );
+        }
+        return <span key={index}>{segment.text}</span>;
+      })}
+    </>
+  );
+}
+
+export function PostArticle({ post }: { post: PublishedPost }) {
+  const parsed = parsePost(post.messages);
+  return (
+    <article className="mt-6 space-y-4 text-[var(--tfmc-stone)]">
+      {parsed.blocks.map((block, index) => {
+        if (block.type === "h1") {
+          return (
+            <h2 key={index} className="pt-6 font-[family-name:var(--font-fraunces)] text-2xl text-[var(--tfmc-cream)]">
+              <InlineText text={block.text} />
+            </h2>
+          );
+        }
+        if (block.type === "h2") {
+          return (
+            <h3 key={index} className="pt-3 font-[family-name:var(--font-fraunces)] text-xl text-[var(--tfmc-cream)]">
+              <InlineText text={block.text} />
+            </h3>
+          );
+        }
+        if (block.type === "h3") {
+          return (
+            <h4
+              key={index}
+              className="pt-2 font-[family-name:var(--font-fraunces)] text-base font-semibold text-[var(--tfmc-cream)]"
+            >
+              <InlineText text={block.text} />
+            </h4>
+          );
+        }
+        if (block.type === "note") {
+          return (
+            <p key={index} className="text-sm text-[color-mix(in_srgb,var(--tfmc-stone)_80%,transparent)]">
+              <InlineText text={block.text} />
+            </p>
+          );
+        }
+        if (block.type === "ul") {
+          return (
+            <ul key={index} className="list-disc space-y-2 pl-5 leading-relaxed">
+              {block.items.map((item, itemIndex) => (
+                <li key={itemIndex}>
+                  <InlineText text={item} />
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        return (
+          <p key={index} className="leading-relaxed">
+            <InlineText text={block.text} />
+          </p>
+        );
+      })}
+
+      {post.webExtras.length > 0 ? (
+        <details className={`${detailsClass} mt-8`}>
+          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[var(--tfmc-cream)]">
+            Smaller &amp; technical changes ({post.webExtras.length})
+          </summary>
+          <div className="border-t border-[color-mix(in_srgb,var(--tfmc-cream)_10%,transparent)] px-4 py-3">
+            <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--tfmc-stone)]">
+              {post.webExtras.map((extra, index) => (
+                <li key={index}>
+                  <InlineText text={extra} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      ) : null}
+    </article>
+  );
+}
 
 function BulletList({ bullets }: { bullets: readonly PublicBullet[] }) {
   return (

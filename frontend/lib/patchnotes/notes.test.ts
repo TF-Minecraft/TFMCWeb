@@ -29,7 +29,7 @@ describe("groupBullets", () => {
 });
 
 describe("arrangeNote", () => {
-  it("puts a summary first, groups the changes, and leaves fixes and technical apart", () => {
+  it("groups changes by topic without manufacturing duplicate highlights", () => {
     const note = arrangeNote([
       { id: "mage", section: "adjusted", body: "Mage gear now scales by ingot tier." },
       { id: "station", section: "new", body: "Added a weapon station." },
@@ -37,20 +37,20 @@ describe("arrangeNote", () => {
       { id: "plugin", section: "technical", body: "Rebuilt a plugin" },
       { id: "price", section: "adjusted", body: "Lowered a price" },
     ]);
-    expect(note.highlights.map((bullet) => bullet.id)).toEqual(["mage", "station", "price"]);
+    expect(note.highlights).toEqual([]);
     expect(note.topics.map((topic) => topic.label)).toEqual(["Classes", "Crafting", "Other"]);
     expect(note.topics[0].bullets.map((bullet) => bullet.id)).toEqual(["mage"]);
     expect(note.fixes.map((bullet) => bullet.id)).toEqual(["door"]);
     expect(note.technical.map((bullet) => bullet.id)).toEqual(["plugin"]);
   });
 
-  it("uses a marked highlight instead of the first changes", () => {
+  it("shows marked highlights once and omits them from topic groups", () => {
     const note = arrangeNote([
       { id: "mage", section: "adjusted", body: "Mage gear now scales by ingot tier.", highlight: true },
       { id: "food", section: "adjusted", body: "Food recipes changed." },
     ]);
     expect(note.highlights.map((bullet) => bullet.id)).toEqual(["mage"]);
-    expect(note.topics.map((topic) => topic.id)).toEqual(["classes", "crafting"]);
+    expect(note.topics.map((topic) => topic.id)).toEqual(["crafting"]);
   });
 
   it("keeps an explicit topic ahead of the guess", () => {

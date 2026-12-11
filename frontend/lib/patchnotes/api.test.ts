@@ -90,6 +90,33 @@ describe("loadPublishedWeek", () => {
     expect(notes.week.bullets.map((bullet) => bullet.body)).toEqual(["Visible"]);
   });
 
+  it("loads a published weekly post even when there are no bullets", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "http://api.test");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              week: "2026-W50",
+              bullets: [],
+              post: {
+                messages: ["# Update 5.12\n-# Week of 7 December 2026\nShort summary."],
+                web_extras: ["Faster map loading."],
+                source: "writer",
+              },
+            }),
+            { status: 200 },
+          ),
+      ),
+    );
+    const notes = await loadPublishedWeek("2026-W50");
+    expect(notes.ok).toBe(true);
+    if (!notes.ok) return;
+    expect(notes.week.post?.messages).toHaveLength(1);
+    expect(notes.week.post?.webExtras).toEqual(["Faster map loading."]);
+  });
+
   it("treats an unknown week as missing", async () => {
     vi.stubEnv("NEXT_PUBLIC_API_URL", "http://api.test");
     vi.stubGlobal(
@@ -129,6 +156,37 @@ describe("loadPublishedWeekIndex", () => {
       weeks: [
         { week: "2026-W39", label: "Week of 21 September 2026" },
         { week: "2026-W38", label: "Week of 14 September 2026" },
+      ],
+    });
+  });
+
+  it("reads post titles and leads from index summaries when present", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "http://api.test");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              weeks: ["2026-W50"],
+              summaries: {
+                "2026-W50": { title: "Update 5.12", lead: "Public containers now have daily limits." },
+              },
+            }),
+            { status: 200 },
+          ),
+      ),
+    );
+    const notes = await loadPublishedWeekIndex();
+    expect(notes).toEqual({
+      ok: true,
+      weeks: [
+        {
+          week: "2026-W50",
+          label: "Week of 7 December 2026",
+          title: "Update 5.12",
+          lead: "Public containers now have daily limits.",
+        },
       ],
     });
   });

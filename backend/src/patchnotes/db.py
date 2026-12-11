@@ -441,6 +441,7 @@ def migrate() -> None:
         # Who wrote the post and what to look at, and the version it replaced.
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS report JSONB")
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS previous JSONB")
+        cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS web_extras JSONB")
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS patchnote_week_meta (
@@ -569,19 +570,21 @@ def list_published_notes(
 
 
 def list_published_weeks() -> list[str]:
-    """ISO week keys that have at least one approved bullet, newest first."""
+    """ISO week keys that have an approved post or approved bullet, newest first."""
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
             """
             SELECT week
-            FROM patchnote_bullets
-            WHERE status = 'approved'
-              AND NOT EXISTS (
-                  SELECT 1 FROM patchnote_week_status
-                  WHERE patchnote_week_status.week = patchnote_bullets.week
-                    AND patchnote_week_status.postponed
-              )
-            GROUP BY week
+            FROM (
+                SELECT week FROM patchnote_bullets WHERE status = 'approved'
+                UNION
+                SELECT week FROM patchnote_posts WHERE status = 'approved'
+            ) AS published
+            WHERE NOT EXISTS (
+                SELECT 1 FROM patchnote_week_status
+                WHERE patchnote_week_status.week = published.week
+                  AND patchnote_week_status.postponed
+            )
             ORDER BY week DESC
             """
         )
@@ -1453,15 +1456,19 @@ def get_facts(week: str) -> dict[str, Any] | None:
         return dict(row) if row else None
 
 
-_POST_COLUMNS = "week, messages, source, status, updated_at, report, previous IS NOT NULL AS has_previous"
+_POST_COLUMNS = "week, messages, web_extras, source, status, updated_at, report, previous IS NOT NULL AS has_previous"
 _POST_VERSION = (
-    "jsonb_build_object('messages', patchnote_posts.messages, 'source', patchnote_posts.source, "
-    "'report', patchnote_posts.report)"
+    "jsonb_build_object('messages', patchnote_posts.messages, 'web_extras', patchnote_posts.web_extras, "
+    "'source', patchnote_posts.source, 'report', patchnote_posts.report)"
 )
 
 
 def save_post(
-    week: str, messages: list[str], source: str, report: dict[str, Any] | None = None
+    week: str,
+    messages: list[str],
+    source: str,
+    report: dict[str, Any] | None = None,
+    web_extras: list[str] | None = None,
 ) -> dict[str, Any]:
     """Store the week's Discord post as a draft and keep the version it replaces.
 
@@ -1472,14 +1479,24 @@ def save_post(
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
             f"""
-            INSERT INTO patchnote_posts (week, messages, source, status, report) VALUES (%s, %s, %s, 'draft', %s)
-            ON CONFLICT (week) DO UPDATE SET messages = EXCLUDED.messages, source = EXCLUDED.source,
+            INSERT INTO patchnote_posts (week, messages, web_extras, source, status, report)
+            VALUES (%s, %s, %s, %s, 'draft', %s)
+            ON CONFLICT (week) DO UPDATE SET messages = EXCLUDED.messages,
+                web_extras = COALESCE(EXCLUDED.web_extras, patchnote_posts.web_extras),
+                source = EXCLUDED.source,
                 report = EXCLUDED.report, status = 'draft', updated_at = now(),
                 previous = CASE WHEN patchnote_posts.messages = EXCLUDED.messages
+                    AND patchnote_posts.web_extras IS NOT DISTINCT FROM COALESCE(EXCLUDED.web_extras, patchnote_posts.web_extras)
                     THEN patchnote_posts.previous ELSE {_POST_VERSION} END
             RETURNING {_POST_COLUMNS}
             """,
-            (parse_week(week), Jsonb(messages), source, Jsonb(report) if report else None),
+            (
+                parse_week(week),
+                Jsonb(messages),
+                Jsonb(web_extras) if web_extras is not None else None,
+                source,
+                Jsonb(report) if report else None,
+            ),
         )
         return dict(cur.fetchone())
 
@@ -1489,7 +1506,9 @@ def restore_post(week: str) -> dict[str, Any] | None:
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
             f"""
-            UPDATE patchnote_posts SET messages = previous->'messages', source = previous->>'source',
+            UPDATE patchnote_posts SET messages = previous->'messages',
+                web_extras = NULLIF(previous->'web_extras', 'null'::jsonb),
+                source = previous->>'source',
                 report = NULLIF(previous->'report', 'null'::jsonb), previous = {_POST_VERSION},
                 status = 'draft', updated_at = now()
             WHERE week = %s AND previous IS NOT NULL
@@ -1506,6 +1525,50 @@ def get_post(week: str) -> dict[str, Any] | None:
         cur.execute(f"SELECT {_POST_COLUMNS} FROM patchnote_posts WHERE week = %s", (parse_week(week),))
         row = cur.fetchone()
         return dict(row) if row else None
+
+
+def get_published_post(week: str) -> dict[str, Any] | None:
+    """Return a week's composed post only when it is approved and not postponed."""
+    week_key = parse_week(week)
+    with _connect() as conn, _cursor(conn) as cur:
+        cur.execute(
+            f"""
+            SELECT {_POST_COLUMNS}
+            FROM patchnote_posts
+            WHERE week = %s
+              AND status = 'approved'
+              AND NOT EXISTS (
+                  SELECT 1 FROM patchnote_week_status
+                  WHERE patchnote_week_status.week = patchnote_posts.week
+                    AND patchnote_week_status.postponed
+              )
+            """,
+            (week_key,),
+        )
+        row = cur.fetchone()
+        return dict(row) if row else None
+
+
+def list_published_posts(weeks: list[str]) -> dict[str, dict[str, Any]]:
+    """Approved composed posts keyed by week, for the public index."""
+    if not weeks:
+        return {}
+    with _connect() as conn, _cursor(conn) as cur:
+        cur.execute(
+            f"""
+            SELECT {_POST_COLUMNS}
+            FROM patchnote_posts
+            WHERE week = ANY(%s)
+              AND status = 'approved'
+              AND NOT EXISTS (
+                  SELECT 1 FROM patchnote_week_status
+                  WHERE patchnote_week_status.week = patchnote_posts.week
+                    AND patchnote_week_status.postponed
+              )
+            """,
+            (weeks,),
+        )
+        return {row["week"]: dict(row) for row in cur.fetchall()}
 
 
 def recent_posts(week: str, limit: int = 4) -> list[list[str]]:

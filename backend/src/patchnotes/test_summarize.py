@@ -91,6 +91,15 @@ class SummarizePushTest(unittest.TestCase):
         notes = summarize_push(_push("chore: Bump pytest from 8.0 to 8.1"))
         self.assertEqual(notes.drafts, [])
         self.assertEqual(notes.withheld, 0)
+        for internal in (
+            "Manifest: small_car.bbmodel checksum after the 2.5-block hitbox",
+            "Add TFMC build scaffolding",
+            "Import original RuleQuiz source",
+            "Weekly Reddit ad: staff panel tab and a posting page",
+            "Declare wars and set demands from the console",
+        ):
+            notes = summarize_push(_push(internal))
+            self.assertEqual((notes.drafts, notes.withheld), ([], 0), internal)
 
     def test_withholds_lore_secrets_exploits_and_permissions(self) -> None:
         for message in (

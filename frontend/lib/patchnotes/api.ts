@@ -1,4 +1,12 @@
-import { isSectionName, isWeekKey, weekLabel, type PublicBullet, type WeekNotes } from "./notes";
+import {
+  isSectionName,
+  isWeekKey,
+  weekLabel,
+  type PublicBullet,
+  type PublishedPost,
+  type WeekIndexEntry,
+  type WeekNotes,
+} from "./notes";
 
 export type PublishedNotes = { ok: true; weeks: WeekNotes[]; hasMore: boolean } | { ok: false };
 
@@ -28,18 +36,32 @@ function readBullet(value: unknown): PublicBullet | null {
   };
 }
 
+function readPost(value: unknown): PublishedPost | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const row = value as Record<string, unknown>;
+  if (!Array.isArray(row.messages)) return undefined;
+  const messages = row.messages.filter((item): item is string => typeof item === "string" && item.trim() !== "");
+  if (messages.length === 0) return undefined;
+  const webExtras = Array.isArray(row.web_extras)
+    ? row.web_extras.filter((item): item is string => typeof item === "string" && item.trim() !== "")
+    : [];
+  const source = typeof row.source === "string" && row.source.trim() !== "" ? row.source : undefined;
+  return { messages, webExtras, ...(source ? { source } : {}) };
+}
+
 function readWeek(value: unknown): WeekNotes | null {
   if (!value || typeof value !== "object") return null;
   const row = value as Record<string, unknown>;
   if (typeof row.week !== "string" || !isWeekKey(row.week) || !Array.isArray(row.bullets)) return null;
   const bullets = row.bullets.map(readBullet).filter((bullet): bullet is PublicBullet => bullet !== null);
-  if (bullets.length === 0) return null;
-  return { week: row.week, label: weekLabel(row.week), bullets };
+  const post = readPost(row.post);
+  if (bullets.length === 0 && !post) return null;
+  return { week: row.week, label: weekLabel(row.week), bullets, ...(post ? { post } : {}) };
 }
 
 export type PublishedWeek = { ok: true; week: WeekNotes } | { ok: false; missing: boolean };
 
-export type PublishedWeekIndex = { ok: true; weeks: { week: string; label: string }[] } | { ok: false };
+export type PublishedWeekIndex = { ok: true; weeks: WeekIndexEntry[] } | { ok: false };
 
 /** Weeks that have published notes, newest first. The index does not need the lines. */
 export async function loadPublishedWeekIndex(): Promise<PublishedWeekIndex> {
@@ -55,10 +77,24 @@ export async function loadPublishedWeekIndex(): Promise<PublishedWeekIndex> {
     if (!body || typeof body !== "object" || !Array.isArray((body as { weeks?: unknown }).weeks)) {
       return { ok: false };
     }
-    const weeks: { week: string; label: string }[] = [];
-    for (const entry of (body as { weeks: unknown[] }).weeks) {
+    const record = body as { weeks: unknown[]; summaries?: unknown };
+    const summaries =
+      record.summaries && typeof record.summaries === "object"
+        ? (record.summaries as Record<string, unknown>)
+        : undefined;
+    const weeks: WeekIndexEntry[] = [];
+    for (const entry of record.weeks) {
       if (typeof entry !== "string" || !isWeekKey(entry)) return { ok: false };
-      weeks.push({ week: entry, label: weekLabel(entry) });
+      const rawSummary = summaries?.[entry];
+      const summary = rawSummary && typeof rawSummary === "object" ? (rawSummary as Record<string, unknown>) : null;
+      const title = typeof summary?.title === "string" && summary.title.trim() ? summary.title.trim() : undefined;
+      const lead = typeof summary?.lead === "string" && summary.lead.trim() ? summary.lead.trim() : undefined;
+      weeks.push({
+        week: entry,
+        label: weekLabel(entry),
+        ...(title ? { title } : {}),
+        ...(lead ? { lead } : {}),
+      });
     }
     return { ok: true, weeks };
   } catch {

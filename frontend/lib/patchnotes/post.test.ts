@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+
+import { formatArrows, parseInline, parsePost } from "./post";
+
+describe("formatArrows", () => {
+  it("turns Discord ASCII arrows into typographic arrows", () => {
+    expect(formatArrows("cooldown 20 --> 17 s")).toBe("cooldown 20 \u2192 17 s");
+  });
+});
+
+describe("parseInline", () => {
+  it("splits bold and inline code safely", () => {
+    expect(parseInline("Use `/class` for **Mage** (20 --> 17 s).")).toEqual([
+      { type: "text", text: "Use " },
+      { type: "code", text: "/class" },
+      { type: "text", text: " for " },
+      { type: "bold", text: "Mage" },
+      { type: "text", text: " (20 \u2192 17 s)." },
+    ]);
+  });
+});
+
+describe("parsePost", () => {
+  it("extracts title, week line, headings, lists and drops the Discord website footer", () => {
+    const parsed = parsePost([
+      [
+        "# Update 5.12",
+        "-# Week of 7 December 2026",
+        "Public containers now limit daily takes.",
+        "",
+        "# Gameplay Changes",
+        "## Thievery",
+        "- **Outsiders** have a daily limit.",
+        "- **Stocked containers** can't be broken.",
+      ].join("\n"),
+      [
+        "## Exploring",
+        "-# Side note.",
+        "-# Smaller and technical changes are on the website: <https://www.tfminecraft.net/updates/2026-W50>",
+      ].join("\n"),
+    ]);
+
+    expect(parsed.title).toBe("Update 5.12");
+    expect(parsed.subtitle).toBeNull();
+    expect(parsed.weekLine).toBe("Week of 7 December 2026");
+    expect(parsed.blocks).toEqual([
+      { type: "p", text: "Public containers now limit daily takes." },
+      { type: "h1", text: "Gameplay Changes" },
+      { type: "h2", text: "Thievery" },
+      {
+        type: "ul",
+        items: ["**Outsiders** have a daily limit.", "**Stocked containers** can't be broken."],
+      },
+      { type: "h2", text: "Exploring" },
+      { type: "note", text: "Side note." },
+    ]);
+  });
+});
