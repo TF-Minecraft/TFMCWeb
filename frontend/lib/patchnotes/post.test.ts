@@ -57,13 +57,49 @@ describe("parsePost", () => {
       {
         type: "ul",
         items: [
-          { text: "**Outsiders** have a daily limit.", depth: 0 },
-          { text: "Includes items taken from public chests.", depth: 1 },
-          { text: "**Stocked containers** can't be broken.", depth: 0 },
+          {
+            text: "**Outsiders** have a daily limit.",
+            children: [{ text: "Includes items taken from public chests.", children: [] }],
+          },
+          { text: "**Stocked containers** can't be broken.", children: [] },
         ],
       },
       { type: "h2", text: "Exploring" },
       { type: "note", text: "Side note." },
+    ]);
+  });
+
+  it("nests bullets three levels deep and steps back out", () => {
+    const parsed = parsePost([
+      [
+        "- Fishing",
+        "  - Rods",
+        "    - Oak rods cast further.",
+        "    - Iron rods reel faster.",
+        "  - Bait lasts longer.",
+        "- Cooking",
+        "      - Over-indented bullet stays one level below its parent.",
+      ].join("\n"),
+    ]);
+
+    const leaf = (text: string) => ({ text, children: [] });
+    expect(parsed.blocks).toEqual([
+      {
+        type: "ul",
+        items: [
+          {
+            text: "Fishing",
+            children: [
+              {
+                text: "Rods",
+                children: [leaf("Oak rods cast further."), leaf("Iron rods reel faster.")],
+              },
+              leaf("Bait lasts longer."),
+            ],
+          },
+          { text: "Cooking", children: [leaf("Over-indented bullet stays one level below its parent.")] },
+        ],
+      },
     ]);
   });
 });

@@ -1938,11 +1938,13 @@ class PatchNotes(commands.Cog):
     async def _approve_week_review(self, interaction: discord.Interaction, week: str) -> None:
         if await self._keep_undo_cancel(interaction, week):
             return
+        approved_post: dict | None = None
         try:
             await self.auto_approve_week(week)
             post = await self.fetch_post(week)
             if self.post_ready(post):
                 await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
+                approved_post = post
         except Exception as exc:
             await interaction.followup.send(str(exc)[:300], ephemeral=True)
             return
@@ -1959,7 +1961,11 @@ class PatchNotes(commands.Cog):
             )
             return
         try:
-            await self.publish_week(week)
+            if approved_post is not None:
+                # Send exactly the version just approved; a re-fetch could pick up a newer unapproved draft.
+                await self.publish_post(week, approved_post)
+            else:
+                await self.publish_week(week)
         except Exception:
             logger.exception("Approved %s but the weekly message was not updated", week)
             await interaction.followup.send(

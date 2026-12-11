@@ -2,7 +2,7 @@
 
 export type ListItem = {
   text: string;
-  depth: number;
+  children: ListItem[];
 };
 
 export type PostBlock =
@@ -84,6 +84,8 @@ export function parsePost(messages: readonly string[]): ParsedPost {
   let headerOpen = true;
   let paragraphLines: string[] = [];
   let listItems: ListItem[] = [];
+  // Open ancestors of the next bullet: stack[d] is the last item placed at depth d.
+  let listStack: ListItem[] = [];
 
   const flushParagraph = () => {
     if (paragraphLines.length > 0) {
@@ -97,6 +99,7 @@ export function parsePost(messages: readonly string[]): ParsedPost {
       blocks.push({ type: "ul", items: listItems });
       listItems = [];
     }
+    listStack = [];
   };
 
   for (const raw of rawLines) {
@@ -145,7 +148,15 @@ export function parsePost(messages: readonly string[]): ParsedPost {
     } else if (BULLET_RE.test(line)) {
       flushParagraph();
       const leadingSpaces = raw.length - raw.trimStart().length;
-      listItems.push({ text: line.replace(BULLET_RE, "").trim(), depth: leadingSpaces >= 2 ? 1 : 0 });
+      // Two spaces per level; a bullet can sit at most one level below the previous one.
+      const depth = Math.min(Math.floor(leadingSpaces / 2), listStack.length);
+      const item: ListItem = { text: line.replace(BULLET_RE, "").trim(), children: [] };
+      if (depth === 0) {
+        listItems.push(item);
+      } else {
+        listStack[depth - 1].children.push(item);
+      }
+      listStack = [...listStack.slice(0, depth), item];
     } else {
       flushList();
       paragraphLines.push(line);

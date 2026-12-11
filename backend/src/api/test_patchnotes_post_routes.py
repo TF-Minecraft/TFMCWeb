@@ -237,6 +237,18 @@ class PostRoutesTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         set_act.assert_called_once_with("2026-W41", "Act 1")
 
+    def test_approve_rejects_a_bad_expected_timestamp(self) -> None:
+        url = "/patchnotes/staff/weeks/2026-W41/post/approve"
+        with mock.patch(f"{_ROUTES}.approve_post", return_value=True) as approve:
+            for bad in ("   ", "", "yesterday", "2026-13-45T00:00:00"):
+                response = self.client.post(url, json={"expected_updated_at": bad}, headers=_HEADERS)
+                self.assertEqual(response.status_code, 422, bad)
+            approve.assert_not_called()
+            stamp = "2026-12-10T18:00:00+00:00"
+            response = self.client.post(url, json={"expected_updated_at": f" {stamp} "}, headers=_HEADERS)
+        self.assertEqual(response.status_code, 200)
+        approve.assert_called_once_with("2026-W41", expected_updated_at=stamp)
+
     def test_claim_gives_the_writer_the_facts(self) -> None:
         with mock.patch(f"{_ROUTES}.claim_job", return_value=_job(status="running")), mock.patch(
             f"{_ROUTES}.get_facts", return_value={"facts": _FACTS}
@@ -334,6 +346,36 @@ class PostRoutesTest(unittest.TestCase):
             "22222222-2222-2222-2222-222222222222", error="The rewrite agent hit its usage limit."
         )
         self.assertEqual(save.call_args.args[2], "fallback")
+
+
+class PostSummaryTest(unittest.TestCase):
+    def _summary(self, text: str):
+        from src.api.patchnotes_routes import _post_summary
+
+        return _post_summary({"messages": [text]})
+
+    def test_update_title_with_subtitle_keeps_the_lead(self) -> None:
+        summary = self._summary("# Update 5.12\n-# Week of 7 December\n## Fishing overhaul\nIntro sentence.")
+        self.assertEqual(summary, {"title": "Update 5.12", "lead": "Intro sentence."})
+
+    def test_update_title_with_subtitle_and_no_intro(self) -> None:
+        summary = self._summary("# Update 5.12\n## Fishing overhaul\n- **Rods** cast further.")
+        self.assertEqual(summary, {"title": "Update 5.12", "lead": ""})
+        summary = self._summary("# Update 5.12\n-# Week of 7 December\n\n# Gameplay Changes\nBody text.")
+        self.assertEqual(summary, {"title": "Update 5.12", "lead": ""})
+
+    def test_named_title_joins_the_subtitle(self) -> None:
+        summary = self._summary("# Winter Festival\n## Snow returns\nIntro sentence.")
+        self.assertEqual(summary, {"title": "Winter Festival — Snow returns", "lead": "Intro sentence."})
+
+
+class PublicPostTest(unittest.TestCase):
+    def test_hidden_name_wrapped_across_indented_lines_drops_the_paragraph(self) -> None:
+        from src.api.patchnotes_routes import _public_post
+
+        with mock.patch(f"{_ROUTES}.names_hidden", side_effect=lambda text: "Red Stone" in text):
+            cleaned = _public_post({"messages": ["# Update 5.12\n\nFound the Red\n  Stone vault.\n\nKept line."]})
+        self.assertEqual(cleaned["messages"], ["# Update 5.12\n\nKept line."])
 
 
 if __name__ == "__main__":

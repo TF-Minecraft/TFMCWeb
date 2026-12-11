@@ -337,7 +337,8 @@ def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
     for raw in post.get("messages") or []:
         kept_paragraphs: list[str] = []
         for paragraph in re.split(r"\n\s*\n", str(raw)):
-            if names_hidden(paragraph):
+            # Collapse wrapped lines so a hidden name split across lines ("Red\n  Stone") still matches.
+            if names_hidden(" ".join(paragraph.split())):
                 continue
             kept_lines = [line for line in paragraph.splitlines() if not names_hidden(line)]
             joined = "\n".join(kept_lines).strip()
@@ -380,8 +381,7 @@ def _post_summary(post: dict[str, Any] | None) -> dict[str, str] | None:
                 title = line[3:].strip()
             elif not title.lower().startswith("update "):
                 title = f"{title} — {line[3:].strip()}"
-            else:
-                break
+            # An `Update N` headline keeps its `## ` subtitle out of the title; the lead may still follow.
             continue
         if line.startswith("-#"):
             continue
@@ -1472,6 +1472,20 @@ def staff_remove_player_note(note_id: int):
 
 class ApprovePostBody(BaseModel):
     expected_updated_at: str | None = Field(default=None, max_length=64)
+
+    @field_validator("expected_updated_at")
+    @classmethod
+    def _expected_timestamp(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        text = value.strip()
+        if not text:
+            raise ValueError("expected_updated_at must be an ISO-8601 timestamp")
+        try:
+            datetime.fromisoformat(text)
+        except ValueError as e:
+            raise ValueError("expected_updated_at must be an ISO-8601 timestamp") from e
+        return text
 
 
 @patchnotes_router.post("/staff/weeks/{week}/post/approve", dependencies=[Depends(_staff_guard)])

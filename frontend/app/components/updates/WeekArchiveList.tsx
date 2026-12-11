@@ -1,5 +1,5 @@
 import { arrangeNote, SECTION_LABELS, type PublicBullet, type PublishedPost } from "@/lib/patchnotes/notes";
-import { parseInline, parsePost } from "@/lib/patchnotes/post";
+import { parseInline, parsePost, type ListItem } from "@/lib/patchnotes/post";
 
 const detailsClass =
   "rounded-md border border-[color-mix(in_srgb,var(--tfmc-cream)_14%,transparent)] bg-[color-mix(in_srgb,var(--tfmc-forest-deep)_35%,transparent)]";
@@ -44,6 +44,19 @@ function InlineText({ text }: { text: string }) {
         return <span key={index}>{segment.text}</span>;
       })}
     </>
+  );
+}
+
+function PostList({ items, nested = false }: { items: readonly ListItem[]; nested?: boolean }) {
+  return (
+    <ul className={nested ? "mt-2 list-[circle] space-y-2 pl-5" : "list-disc space-y-2 pl-5 leading-relaxed"}>
+      {items.map((item, index) => (
+        <li key={index}>
+          <InlineText text={item.text} />
+          {item.children.length > 0 ? <PostList items={item.children} nested /> : null}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -95,15 +108,7 @@ export function PostArticle({
           );
         }
         if (block.type === "ul") {
-          return (
-            <ul key={index} className="list-disc space-y-2 pl-5 leading-relaxed">
-              {block.items.map((item, itemIndex) => (
-                <li key={itemIndex} className={item.depth > 0 ? "ml-5 list-[circle]" : undefined}>
-                  <InlineText text={item.text} />
-                </li>
-              ))}
-            </ul>
-          );
+          return <PostList key={index} items={block.items} />;
         }
         return (
           <p key={index} className="leading-relaxed">
