@@ -73,7 +73,14 @@ def _post(**overrides):
 class PostRoutesTest(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(app)
-        for name, value in (("migrate", None), ("patch_label", "5.3"), ("get_act", None), ("recent_posts", []), ("list_player_notes", [])):
+        for name, value in (
+            ("migrate", None),
+            ("patch_label", "5.3"),
+            ("get_act", None),
+            ("recent_posts", []),
+            ("list_player_notes", []),
+            ("get_facts", None),
+        ):
             patcher = mock.patch(f"{_ROUTES}.{name}", return_value=value)
             self.addCleanup(patcher.stop)
             patcher.start()
@@ -237,7 +244,7 @@ class PostRoutesTest(unittest.TestCase):
         body = response.json()
         self.assertIn("Start with `# Update 5.3`.", body["prompt"])
         self.assertIn("Juggernaut (changed): max_health.base: 30 --> 28", body["prompt"])
-        self.assertEqual(body["schema"]["required"], ["messages"])
+        self.assertEqual(body["schema"]["required"], ["messages", "web_extras"])
 
     def test_writer_result_is_stored_as_a_draft(self) -> None:
         output = json.dumps({"messages": ["# Update 5.3\nHi @here", "# 🔧 Fixes\n- Fixed knockouts"]})
@@ -251,7 +258,9 @@ class PostRoutesTest(unittest.TestCase):
             )
         self.assertEqual(response.status_code, 200)
         # Short messages are joined, and an older worker does not say who wrote it.
-        save.assert_called_once_with("2026-W41", ["# Update 5.3\nHi\n\n# Fixes\n- Fixed knockouts"], "writer", None)
+        save.assert_called_once_with(
+            "2026-W41", ["# Update 5.3\nHi\n\n# Fixes\n- Fixed knockouts"], "writer", None, web_extras=None
+        )
         finish.assert_called_once_with("22222222-2222-2222-2222-222222222222", changed=1)
 
     def test_staff_learn_who_wrote_it_and_which_numbers_to_check(self) -> None:
@@ -266,7 +275,7 @@ class PostRoutesTest(unittest.TestCase):
                 f"{_ROUTES}.save_post"
             ) as save, mock.patch(f"{_ROUTES}.finish_job", return_value=_job(status="done")):
                 self.assertEqual(self.client.post(url, json=body, headers=_HEADERS).status_code, 200)
-            save.assert_called_once_with("2026-W41", stored, "writer", report)
+            save.assert_called_once_with("2026-W41", stored, "writer", report, web_extras=None)
         with mock.patch(f"{_ROUTES}.get_post", return_value=_post(report=report, has_previous=True)), mock.patch(
             f"{_ROUTES}.latest_job", return_value=_job(status="done")
         ):
