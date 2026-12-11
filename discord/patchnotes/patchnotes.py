@@ -1129,8 +1129,11 @@ class PatchNotes(commands.Cog):
         except Exception:
             logger.exception("Could not mark the %s post approved", week)
 
-    async def _approve_post_strict(self, week: str) -> None:
-        status, text, data = await self.api_request("POST", f"/patchnotes/staff/weeks/{week}/post/approve")
+    async def _approve_post_strict(self, week: str, *, expected_updated_at: str | None = None) -> None:
+        payload = {"expected_updated_at": expected_updated_at} if expected_updated_at else None
+        status, text, data = await self.api_request(
+            "POST", f"/patchnotes/staff/weeks/{week}/post/approve", payload
+        )
         if status != 200:
             raise RuntimeError(f"Could not approve the post of {week}: {_api_detail(data, text)}")
 
@@ -1900,7 +1903,7 @@ class PatchNotes(commands.Cog):
             async with self._week_lock:
                 if not await self.is_cancelled(week):
                     try:
-                        await self._approve_post_strict(week)
+                        await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
                         await self.publish_post(week, post, ping=False)
                     except Exception:
                         logger.exception("Rewrote %s but #updates was not refreshed", week)
@@ -1939,7 +1942,7 @@ class PatchNotes(commands.Cog):
             await self.auto_approve_week(week)
             post = await self.fetch_post(week)
             if self.post_ready(post):
-                await self._approve_post_strict(week)
+                await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
         except Exception as exc:
             await interaction.followup.send(str(exc)[:300], ephemeral=True)
             return
@@ -2356,7 +2359,7 @@ class PatchNotes(commands.Cog):
             await self.auto_approve_week(week)
             post = await self.fetch_post(week)
             if self.post_ready(post):
-                await self._approve_post_strict(week)
+                await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
                 await self.publish_post(week, post)
             else:
                 await self.publish_week(week)
@@ -2453,7 +2456,7 @@ class PatchNotes(commands.Cog):
                 continue
             if self.post_ready(post):
                 try:
-                    await self._approve_post_strict(week)
+                    await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
                     await self.publish_post(week, post)
                 except Exception:
                     logger.exception("Could not post the weekly update for %s", week)

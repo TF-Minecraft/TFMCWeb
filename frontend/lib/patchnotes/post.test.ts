@@ -37,6 +37,7 @@ describe("parsePost", () => {
         "# Gameplay Changes",
         "## Thievery",
         "- **Outsiders** have a daily limit.",
+        "  - Includes items taken from public chests.",
         "- **Stocked containers** can't be broken.",
       ].join("\n"),
       [
@@ -55,7 +56,11 @@ describe("parsePost", () => {
       { type: "h2", text: "Thievery" },
       {
         type: "ul",
-        items: ["**Outsiders** have a daily limit.", "**Stocked containers** can't be broken."],
+        items: [
+          { text: "**Outsiders** have a daily limit.", depth: 0 },
+          { text: "Includes items taken from public chests.", depth: 1 },
+          { text: "**Stocked containers** can't be broken.", depth: 0 },
+        ],
       },
       { type: "h2", text: "Exploring" },
       { type: "note", text: "Side note." },

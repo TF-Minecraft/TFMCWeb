@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
@@ -329,12 +330,20 @@ def published_notes(limit: int = 8, before: str | None = None):
 
 
 def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
-    """Published composed post stripped of any hidden-word lines."""
+    """Published composed post stripped of any hidden-word lines or paragraphs."""
     if not post or not post.get("messages"):
         return None
     messages: list[str] = []
     for raw in post.get("messages") or []:
-        text = "\n".join(line for line in str(raw).splitlines() if not names_hidden(line)).strip()
+        kept_paragraphs: list[str] = []
+        for paragraph in re.split(r"\n\s*\n", str(raw)):
+            if names_hidden(paragraph):
+                continue
+            kept_lines = [line for line in paragraph.splitlines() if not names_hidden(line)]
+            joined = "\n".join(kept_lines).strip()
+            if joined:
+                kept_paragraphs.append(joined)
+        text = "\n\n".join(kept_paragraphs).strip()
         if text:
             messages.append(text)
     if not messages:
@@ -342,7 +351,7 @@ def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
     extras = [
         str(raw).strip()
         for raw in post.get("web_extras") or []
-        if str(raw).strip() and not names_hidden(str(raw))
+        if isinstance(raw, str) and raw.strip() and not names_hidden(raw)
     ]
     return {
         "messages": messages,
@@ -361,6 +370,9 @@ def _post_summary(post: dict[str, Any] | None) -> dict[str, str] | None:
     lead = ""
     for line in lines:
         if line.startswith("# "):
+            if title:
+                # A second `# ` starts the first body section, so there is no intro paragraph.
+                break
             title = line[2:].strip()
             continue
         if line.startswith("## "):
@@ -368,9 +380,13 @@ def _post_summary(post: dict[str, Any] | None) -> dict[str, str] | None:
                 title = line[3:].strip()
             elif not title.lower().startswith("update "):
                 title = f"{title} — {line[3:].strip()}"
+            else:
+                break
             continue
-        if line.startswith("-#") or line.startswith("#") or line.startswith("- "):
+        if line.startswith("-#"):
             continue
+        if line.startswith("#") or line.startswith("- "):
+            break
         lead = line
         break
     if not title and not lead:
@@ -1217,12 +1233,14 @@ def _retry_at(job: dict[str, Any], now: datetime | None = None) -> datetime | No
 
 def _post_report(body: JobResultBody, messages: list[str], *, truncated: bool = False) -> dict[str, Any] | None:
     """Who wrote the post and which of its lines staff should look at."""
-    if not body.writer:
+    if not body.writer and not truncated:
         return None
-    text = "\n".join(messages)
-    cleaned = [[clean_message(line), numbers] for line, numbers in body.unconfirmed]
-    lines = [item for item in cleaned if item[0] and item[0] in text]
-    report: dict[str, Any] = {"writer": body.writer, "checks": body.checks, "unconfirmed": lines[:_MAX_UNCONFIRMED]}
+    report: dict[str, Any] = {}
+    if body.writer:
+        text = "\n".join(messages)
+        cleaned = [[clean_message(line), numbers] for line, numbers in body.unconfirmed]
+        lines = [item for item in cleaned if item[0] and item[0] in text]
+        report.update({"writer": body.writer, "checks": body.checks, "unconfirmed": lines[:_MAX_UNCONFIRMED]})
     if truncated:
         report["truncated"] = True
     return report
@@ -1452,15 +1470,22 @@ def staff_remove_player_note(note_id: int):
     return {"removed": note_id}
 
 
+class ApprovePostBody(BaseModel):
+    expected_updated_at: str | None = Field(default=None, max_length=64)
+
+
 @patchnotes_router.post("/staff/weeks/{week}/post/approve", dependencies=[Depends(_staff_guard)])
-def staff_week_post_approve(week: str):
+def staff_week_post_approve(week: str, body: ApprovePostBody | None = None):
     week_key = _week_or_400(week)
+    expected = body.expected_updated_at.strip() if body and body.expected_updated_at else None
     try:
         migrate()
-        approved = approve_post(week_key)
+        approved = approve_post(week_key, expected_updated_at=expected) if expected else approve_post(week_key)
     except (PatchnotesDBError, PatchnotesConfigError, database.Error) as e:
         logger.exception("staff_week_post_approve failed")
         raise HTTPException(status_code=502, detail=_client_detail(e)) from e
+    if expected and not approved:
+        raise HTTPException(status_code=409, detail="The post changed while approving; retry.")
     return {"week": week_key, "approved": approved}
 
 

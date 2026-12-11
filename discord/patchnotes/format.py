@@ -369,14 +369,16 @@ def writer_name(writer: str) -> str:
 def writer_lines(post: dict, *, rewritten: bool = False) -> list[str]:
     """Who wrote the post, how it was checked and what staff should look at."""
     report = post.get("report")
-    if not isinstance(report, dict) or not report.get("writer"):
+    if not isinstance(report, dict) or (not report.get("writer") and not report.get("truncated")):
         return []
-    writer, checks = str(report["writer"]), int(report.get("checks") or 0)
-    times = {0: "not checked", 1: "checked once"}.get(checks, f"checked {checks} times")
-    line = f"{'Rewritten' if rewritten else 'Written'} by {writer_name(writer)}, {times}."
-    if not checks or (not rewritten and not writer.startswith("claude:")):
-        line += " Please read it more closely than usual."
-    lines = [line]
+    lines: list[str] = []
+    if report.get("writer"):
+        writer, checks = str(report["writer"]), int(report.get("checks") or 0)
+        times = {0: "not checked", 1: "checked once"}.get(checks, f"checked {checks} times")
+        line = f"{'Rewritten' if rewritten else 'Written'} by {writer_name(writer)}, {times}."
+        if not checks or (not rewritten and not writer.startswith("claude:")):
+            line += " Please read it more closely than usual."
+        lines.append(line)
     if report.get("truncated"):
         lines.append("Some server changes were trimmed to fit the prompt, so check whether anything big is missing.")
     doubtful = [item for item in report.get("unconfirmed") or [] if isinstance(item, list) and len(item) == 2]

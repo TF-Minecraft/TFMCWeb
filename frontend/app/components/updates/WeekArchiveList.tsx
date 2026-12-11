@@ -55,6 +55,7 @@ export function PostArticle({
   fallbackBullets?: readonly PublicBullet[];
 }) {
   const parsed = parsePost(post.messages);
+  const hasH1 = parsed.blocks.some((block) => block.type === "h1");
   const extras =
     post.webExtras.length > 0
       ? post.webExtras
@@ -62,14 +63,14 @@ export function PostArticle({
   return (
     <article className="mt-6 space-y-4 text-[var(--tfmc-stone)]">
       {parsed.blocks.map((block, index) => {
-        if (block.type === "h1") {
+        if (block.type === "h1" || (!hasH1 && block.type === "h2")) {
           return (
             <h2 key={index} className="pt-6 font-[family-name:var(--font-fraunces)] text-2xl text-[var(--tfmc-cream)]">
               <InlineText text={block.text} />
             </h2>
           );
         }
-        if (block.type === "h2") {
+        if (block.type === "h2" || (!hasH1 && block.type === "h3")) {
           return (
             <h3 key={index} className="pt-3 font-[family-name:var(--font-fraunces)] text-xl text-[var(--tfmc-cream)]">
               <InlineText text={block.text} />
@@ -97,8 +98,8 @@ export function PostArticle({
           return (
             <ul key={index} className="list-disc space-y-2 pl-5 leading-relaxed">
               {block.items.map((item, itemIndex) => (
-                <li key={itemIndex}>
-                  <InlineText text={item} />
+                <li key={itemIndex} className={item.depth > 0 ? "ml-5 list-[circle]" : undefined}>
+                  <InlineText text={item.text} />
                 </li>
               ))}
             </ul>

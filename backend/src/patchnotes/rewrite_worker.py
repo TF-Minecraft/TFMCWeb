@@ -262,7 +262,7 @@ def _without_hidden(output: str) -> str:
         ]
     if isinstance(answer.get("web_extras"), list):
         answer["web_extras"] = [
-            str(item) for item in answer["web_extras"] if not words.search(str(item))
+            item for item in answer["web_extras"] if isinstance(item, str) and not words.search(item)
         ]
     for key in ("lines", "add"):
         if isinstance(answer.get(key), list):

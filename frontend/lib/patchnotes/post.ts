@@ -1,12 +1,17 @@
 /** Parse a composed weekly Discord post into safe, structured blocks for the web page. */
 
+export type ListItem = {
+  text: string;
+  depth: number;
+};
+
 export type PostBlock =
   | { type: "h1"; text: string }
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
   | { type: "note"; text: string }
-  | { type: "ul"; items: string[] };
+  | { type: "ul"; items: ListItem[] };
 
 export type ParsedPost = {
   title: string | null;
@@ -78,7 +83,7 @@ export function parsePost(messages: readonly string[]): ParsedPost {
   const blocks: PostBlock[] = [];
   let headerOpen = true;
   let paragraphLines: string[] = [];
-  let listItems: string[] = [];
+  let listItems: ListItem[] = [];
 
   const flushParagraph = () => {
     if (paragraphLines.length > 0) {
@@ -139,7 +144,8 @@ export function parsePost(messages: readonly string[]): ParsedPost {
       blocks.push({ type: "note", text: line.slice(3).trim() });
     } else if (BULLET_RE.test(line)) {
       flushParagraph();
-      listItems.push(line.replace(BULLET_RE, "").trim());
+      const leadingSpaces = raw.length - raw.trimStart().length;
+      listItems.push({ text: line.replace(BULLET_RE, "").trim(), depth: leadingSpaces >= 2 ? 1 : 0 });
     } else {
       flushList();
       paragraphLines.push(line);

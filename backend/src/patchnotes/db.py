@@ -1608,22 +1608,38 @@ def recent_posts(week: str, limit: int = 4) -> list[list[str]]:
         return [list(row["messages"]) for row in cur.fetchall()]
 
 
-def approve_post(week: str) -> bool:
+def approve_post(week: str, *, expected_updated_at: str | None = None) -> bool:
     with _connect() as conn, _cursor(conn) as cur:
-        cur.execute(
-            """
-            UPDATE patchnote_posts
-            SET status = 'approved',
-                published = jsonb_build_object(
-                    'messages', messages,
-                    'web_extras', web_extras,
-                    'source', source
-                ),
-                updated_at = now()
-            WHERE week = %s
-            """,
-            (parse_week(week),),
-        )
+        if expected_updated_at:
+            cur.execute(
+                """
+                UPDATE patchnote_posts
+                SET status = 'approved',
+                    published = jsonb_build_object(
+                        'messages', messages,
+                        'web_extras', web_extras,
+                        'source', source
+                    ),
+                    updated_at = now()
+                WHERE week = %s AND updated_at = %s::timestamptz
+                """,
+                (parse_week(week), expected_updated_at),
+            )
+        else:
+            cur.execute(
+                """
+                UPDATE patchnote_posts
+                SET status = 'approved',
+                    published = jsonb_build_object(
+                        'messages', messages,
+                        'web_extras', web_extras,
+                        'source', source
+                    ),
+                    updated_at = now()
+                WHERE week = %s
+                """,
+                (parse_week(week),),
+            )
         return cur.rowcount > 0
 
 
