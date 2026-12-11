@@ -12,7 +12,7 @@ _PAIR = re.compile(rf"(?<![\w.,])({_NUMBER})([^\d\n>|;]{{0,24}}?)-->[^\d\n|;-]{{
 # Facts and commit subjects also write transitions directly as `3 to 2.5` or `20 -> 17`.
 _UNIT = r"(?:\s*(?:%|s|sec|seconds?|m|min|minutes?|h|hours?|blocks?|days?))?"
 _FACT_PAIR = re.compile(
-    rf"(?<![\w.,])({_NUMBER})(?:{_UNIT}\s*(?:->|\bto\b)\s+|[^\d\n>|;]{{0,24}}?-->[^\d\n|;-]{{0,12}}?)({_NUMBER})",
+    rf"(?<![\w.,])({_NUMBER})(?:{_UNIT}\s*(?:->\s*|\bto\b\s+)|[^\d\n>|;]{{0,24}}?-->[^\d\n|;-]{{0,12}}?)({_NUMBER})",
     re.IGNORECASE,
 )
 # The same change in another unit: shares and percentages, ticks, minutes and hours.

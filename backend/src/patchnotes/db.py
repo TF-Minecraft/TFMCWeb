@@ -445,6 +445,17 @@ def migrate() -> None:
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS published JSONB")
         cur.execute(
             """
+            UPDATE patchnote_posts
+            SET published = jsonb_build_object(
+                'messages', messages,
+                'web_extras', web_extras,
+                'source', source
+            )
+            WHERE status = 'approved' AND published IS NULL
+            """
+        )
+        cur.execute(
+            """
             CREATE TABLE IF NOT EXISTS patchnote_week_meta (
                 week TEXT PRIMARY KEY,
                 act TEXT,
