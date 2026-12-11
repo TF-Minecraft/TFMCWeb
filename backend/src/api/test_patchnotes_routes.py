@@ -56,9 +56,14 @@ def _row(**overrides):
 class PatchnotesRoutesTest(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(app)
-        patcher = mock.patch("src.api.patchnotes_routes.migrate")
-        self.addCleanup(patcher.stop)
-        patcher.start()
+        for name, value in (
+            ("migrate", None),
+            ("get_published_post", None),
+            ("list_published_posts", {}),
+        ):
+            patcher = mock.patch(f"src.api.patchnotes_routes.{name}", return_value=value)
+            self.addCleanup(patcher.stop)
+            patcher.start()
 
     def tearDown(self) -> None:
         self.client.close()
@@ -411,9 +416,14 @@ def _signed_push(message: str, secret: str = "hook-secret") -> tuple[bytes, dict
 class GithubWebhookTest(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(app)
-        patcher = mock.patch("src.api.patchnotes_routes.migrate")
-        self.addCleanup(patcher.stop)
-        patcher.start()
+        for name, value in (
+            ("migrate", None),
+            ("get_published_post", None),
+            ("list_published_posts", {}),
+        ):
+            patcher = mock.patch(f"src.api.patchnotes_routes.{name}", return_value=value)
+            self.addCleanup(patcher.stop)
+            patcher.start()
 
     def tearDown(self) -> None:
         self.client.close()
@@ -469,9 +479,14 @@ class GithubWebhookTest(unittest.TestCase):
 class PreviewRouteTest(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(app)
-        patcher = mock.patch("src.api.patchnotes_routes.migrate")
-        self.addCleanup(patcher.stop)
-        patcher.start()
+        for name, value in (
+            ("migrate", None),
+            ("get_published_post", None),
+            ("list_published_posts", {}),
+        ):
+            patcher = mock.patch(f"src.api.patchnotes_routes.{name}", return_value=value)
+            self.addCleanup(patcher.stop)
+            patcher.start()
 
     def tearDown(self) -> None:
         self.client.close()
@@ -520,9 +535,14 @@ class PreviewRouteTest(unittest.TestCase):
 class FolderRouteTest(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(app)
-        patcher = mock.patch("src.api.patchnotes_routes.migrate")
-        self.addCleanup(patcher.stop)
-        patcher.start()
+        for name, value in (
+            ("migrate", None),
+            ("get_published_post", None),
+            ("list_published_posts", {}),
+        ):
+            patcher = mock.patch(f"src.api.patchnotes_routes.{name}", return_value=value)
+            self.addCleanup(patcher.stop)
+            patcher.start()
 
     def tearDown(self) -> None:
         self.client.close()
@@ -580,9 +600,14 @@ class FolderRouteTest(unittest.TestCase):
 class WeekActionRouteTest(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(app)
-        patcher = mock.patch("src.api.patchnotes_routes.migrate")
-        self.addCleanup(patcher.stop)
-        patcher.start()
+        for name, value in (
+            ("migrate", None),
+            ("get_published_post", None),
+            ("list_published_posts", {}),
+        ):
+            patcher = mock.patch(f"src.api.patchnotes_routes.{name}", return_value=value)
+            self.addCleanup(patcher.stop)
+            patcher.start()
 
     def tearDown(self) -> None:
         self.client.close()
@@ -646,9 +671,14 @@ def _job(**overrides):
 class ReviewRoutesTest(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(app)
-        patcher = mock.patch("src.api.patchnotes_routes.migrate")
-        self.addCleanup(patcher.stop)
-        patcher.start()
+        for name, value in (
+            ("migrate", None),
+            ("get_published_post", None),
+            ("list_published_posts", {}),
+        ):
+            patcher = mock.patch(f"src.api.patchnotes_routes.{name}", return_value=value)
+            self.addCleanup(patcher.stop)
+            patcher.start()
 
     def tearDown(self) -> None:
         self.client.close()

@@ -64,7 +64,7 @@ describe("Week page", () => {
     expect(html).toContain("All updates");
     expect(html).toContain("rounded-sm border");
     expect(html).toContain("Week of 21 September 2026");
-    expect(html).toContain("Highlights");
+    expect(html).not.toContain("Highlights");
     expect(html).toContain("Crafting");
     expect(html).toContain("Added a station");
     expect(html).toContain("Bug fixes");
@@ -76,10 +76,40 @@ describe("Week page", () => {
     expect(html).not.toContain(">New<");
     expect(html).not.toContain(">Adjusted<");
     expect(html).not.toContain("<details open");
-    expect(html.indexOf("Highlights")).toBeLessThan(html.indexOf("Crafting"));
     expect(html.indexOf("Crafting")).toBeLessThan(html.indexOf("Bug fixes"));
     expect(html.indexOf("Bug fixes")).toBeLessThan(html.indexOf("<details"));
     expect(html.indexOf("<details")).toBeLessThan(html.indexOf("Rebuilt a plugin"));
+  });
+
+  it("renders a composed weekly post and its smaller & technical changes drawer", () => {
+    const composed: WeekNotes = {
+      week: "2026-W50",
+      label: "Week of 7 December 2026",
+      bullets: [{ id: "raw-1", section: "adjusted", body: "SimpleFactions: raw commit" }],
+      post: {
+        messages: [
+          [
+            "# Update 5.12",
+            "-# Week of 7 December 2026",
+            "Public containers now limit daily takes.",
+            "",
+            "# Gameplay Changes",
+            "- **Small Car** is narrower, 3 --> 2.5 blocks wide.",
+            "-# Smaller and technical changes are on the website: <https://www.tfminecraft.net/updates/2026-W50>",
+          ].join("\n"),
+        ],
+        webExtras: ["Faster map tile loading."],
+        source: "writer",
+      },
+    };
+    const html = renderToStaticMarkup(<WeekPageView notes={composed} />);
+    expect(html).toContain("Update 5.12");
+    expect(html).toContain("Week of 7 December 2026");
+    expect(html).toContain("3 \u2192 2.5");
+    expect(html).toContain("Smaller &amp; technical changes (1)");
+    expect(html).toContain("Faster map tile loading.");
+    expect(html).not.toContain("SimpleFactions: raw commit");
+    expect(html).not.toContain("Smaller and technical changes are on the website");
   });
 
   it("renders bullet text instead of HTML", () => {

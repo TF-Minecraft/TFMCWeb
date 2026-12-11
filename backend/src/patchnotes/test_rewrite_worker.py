@@ -127,8 +127,20 @@ class WritersTest(unittest.TestCase):
         self.assertIn("you may also look things up", calls[1][1]["input"])
         self.assertNotIn("you may also look things up", calls[0][1]["input"])
         self.assertEqual([kwargs["user"] for _, kwargs in calls], [1, 1])
-        self.assertEqual(["DISABLE_PROMPT_CACHING" in kwargs["env"] for _, kwargs in calls], [True, False])
+        # Multi-pass runs keep prompt caching enabled across passes so the shared prompt prefix is reused.
+        self.assertEqual(["DISABLE_PROMPT_CACHING" in kwargs["env"] for _, kwargs in calls], [False, False])
         fill.assert_called_once_with(calls[1][1]["cwd"], "2026-W41")
+
+    def test_single_pass_claude_still_disables_prompt_caching(self) -> None:
+        replies = [_claude_reply(structured_output={"lines": ["draft"]})]
+        _, calls = self._run(_CLAUDE, replies)
+        self.assertEqual(["DISABLE_PROMPT_CACHING" in kwargs["env"] for _, kwargs in calls], [True])
+
+    def test_without_hidden_filters_web_extras_too(self) -> None:
+        raw = json.dumps({"messages": ["# Update\n- Public line"], "web_extras": ["Public tweak", "Moonpath detail"]})
+        with mock.patch.dict("os.environ", {"PATCHNOTES_HIDDEN_WORDS": "moon path"}):
+            cleaned = json.loads(worker._without_hidden(raw))
+        self.assertEqual(cleaned["web_extras"], ["Public tweak"])
 
     def test_a_failed_lookup_check_is_repeated_without_configs(self) -> None:
         replies = [_claude_reply(structured_output={"lines": ["draft"]}), subprocess.TimeoutExpired("claude", 1),

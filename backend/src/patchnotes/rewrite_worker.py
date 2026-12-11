@@ -158,7 +158,9 @@ def _run(command: list[str], prompt: str, env: dict[str, str], directory: str, t
         raise WriterError(f"could not start ({type(exc).__name__})") from exc
 
 
-def _run_codex(model: str, prompt: str, schema: dict, directory: str, timeout: float, lookup: bool) -> str:
+def _run_codex(
+    model: str, prompt: str, schema: dict, directory: str, timeout: float, lookup: bool, cache: bool = False
+) -> str:
     root = Path(directory)
     schema_path, output_path = root / "schema.json", root / "out.json"
     schema_path.write_text(json.dumps(schema), encoding="utf-8")
@@ -176,11 +178,13 @@ def _run_codex(model: str, prompt: str, schema: dict, directory: str, timeout: f
     return output
 
 
-def _run_claude(model: str, prompt: str, schema: dict, directory: str, timeout: float, lookup: bool) -> str:
+def _run_claude(
+    model: str, prompt: str, schema: dict, directory: str, timeout: float, lookup: bool, cache: bool = False
+) -> str:
     env, identity = _claude_env(directory), _claude_user()
     if identity:
         os.chown(directory, identity["user"], identity["group"])
-    if not lookup:
+    if not lookup and not cache:
         # A single call never reads its own cache, so writing one only costs more usage.
         env["DISABLE_PROMPT_CACHING"] = "1"
     # Reads outside the working directory need approval, which dontAsk refuses.
@@ -217,6 +221,9 @@ def _usable(output: str, schema: dict) -> bool:
     properties = schema.get("properties") or {}
     for key in schema.get("required", ()):
         item = value.get(key)
+        # `web_extras` is required in the schema for strict Codex output, but a writer that omits it still succeeds.
+        if key == "web_extras" and item is None:
+            continue
         if item is None or ((properties.get(key) or {}).get("type") == "array" and not isinstance(item, list)):
             return False
         # A post needs text. An empty list of line edits is a normal answer.
@@ -253,6 +260,10 @@ def _without_hidden(output: str) -> str:
             "\n".join(line for line in str(message).splitlines() if not words.search(line))
             for message in answer["messages"]
         ]
+    if isinstance(answer.get("web_extras"), list):
+        answer["web_extras"] = [
+            item for item in answer["web_extras"] if isinstance(item, str) and not words.search(item)
+        ]
     for key in ("lines", "add"):
         if isinstance(answer.get(key), list):
             answer[key] = [
@@ -262,7 +273,9 @@ def _without_hidden(output: str) -> str:
     return json.dumps(answer, ensure_ascii=False)
 
 
-def _attempt(cli: str, model: str, prompt: str, schema: dict, timeout: float, week: str | None = None) -> str:
+def _attempt(
+    cli: str, model: str, prompt: str, schema: dict, timeout: float, week: str | None = None, cache: bool = False
+) -> str:
     with tempfile.TemporaryDirectory(prefix="patchnotes-rewrite-", ignore_cleanup_errors=True) as directory:
         started = time.monotonic()
         # Only the account that cannot read anything else gets to read files.
@@ -273,7 +286,7 @@ def _attempt(cli: str, model: str, prompt: str, schema: dict, timeout: float, we
         if lookup:
             prompt = f"{prompt}\n\n{_LOOKUP}"
             timeout = max(1.0, timeout - (time.monotonic() - started))
-        output = _RUNNERS[cli](model, prompt, schema, directory, timeout, lookup)
+        output = _RUNNERS[cli](model, prompt, schema, directory, timeout, lookup, cache)
     if not _usable(output, schema):
         raise WriterError("the output does not fit the schema")
     return output
@@ -297,7 +310,7 @@ def _improved(
         logger.warning("No time left to improve the draft")
         return None
     try:
-        output = _attempt(cli, model, f"{improve}\n\n{draft}", schema, timeout)
+        output = _attempt(cli, model, f"{improve}\n\n{draft}", schema, timeout, cache=True)
     except Exception as exc:
         logger.warning("Improving the draft failed: %s", exc)
         return None
@@ -322,7 +335,7 @@ def _checked(
             logger.warning("No time left to check the draft")
             break
         try:
-            output = _attempt(cli, model, prompt, schema, timeout, lookup_week)
+            output = _attempt(cli, model, prompt, schema, timeout, lookup_week, cache=True)
         except WriterError as exc:
             logger.warning("Checking the draft failed: %s", exc)
             if exc.limit:
@@ -367,7 +380,7 @@ def run_job(
             logger.warning("No time left for writer %s:%s", cli, model)
             continue
         try:
-            output = _attempt(cli, model, prompt, schema, timeout)
+            output = _attempt(cli, model, prompt, schema, timeout, cache=bool(improve or review))
             logger.info("Writer %s:%s finished the job", cli, model)
             checks = 0
             if improve:

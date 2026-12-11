@@ -8,10 +8,24 @@ export type PublicBullet = {
   highlight?: boolean;
 };
 
+export type PublishedPost = {
+  messages: string[];
+  webExtras: string[];
+  source?: string;
+};
+
+export type WeekIndexEntry = {
+  week: string;
+  label: string;
+  title?: string;
+  lead?: string;
+};
+
 export type WeekNotes = {
   week: string;
   label: string;
   bullets: PublicBullet[];
+  post?: PublishedPost;
 };
 
 export const SECTION_ORDER = ["new", "fixed", "adjusted", "technical"] as const;
@@ -146,16 +160,17 @@ function summaryLines(bullets: readonly PublicBullet[]): PublicBullet[] {
   const visible = bullets.filter((bullet) => bullet.section !== "technical");
   const flagged = visible.filter((bullet) => bullet.highlight === true);
   if (flagged.length > 0) return flagged.slice(0, HIGHLIGHT_LIMIT);
-  const changes = visible.filter((bullet) => bullet.section === "new" || bullet.section === "adjusted");
-  if (changes.length > 0) return changes.slice(0, HIGHLIGHT_LIMIT);
-  return visible.filter((bullet) => bullet.section === "fixed").slice(0, HIGHLIGHT_LIMIT);
+  return [];
 }
 
-/** Highlights, then one group per topic, then bug fixes. Technical stays separate. */
+/** Highlights (when explicitly marked), then one group per topic, then bug fixes. Technical stays separate. */
 export function arrangeNote(bullets: readonly PublicBullet[]): ArrangedNote {
-  const fixes = bullets.filter((bullet) => bullet.section === "fixed");
+  const highlights = summaryLines(bullets);
+  const highlightedIds = new Set(highlights.map((bullet) => bullet.id));
+  const remaining = bullets.filter((bullet) => !highlightedIds.has(bullet.id));
+  const fixes = remaining.filter((bullet) => bullet.section === "fixed");
   const technical = bullets.filter((bullet) => bullet.section === "technical");
-  const changes = bullets.filter((bullet) => bullet.section === "new" || bullet.section === "adjusted");
+  const changes = remaining.filter((bullet) => bullet.section === "new" || bullet.section === "adjusted");
   const buckets = new Map<string, PublicBullet[]>();
   for (const bullet of changes) {
     const topic = topicFor(bullet);
@@ -170,5 +185,5 @@ export function arrangeNote(bullets: readonly PublicBullet[]): ArrangedNote {
   }
   const other = buckets.get("other");
   if (other && other.length > 0) topics.push({ id: "other", label: "Other", bullets: other });
-  return { highlights: summaryLines(bullets), topics, fixes, technical };
+  return { highlights, topics, fixes, technical };
 }

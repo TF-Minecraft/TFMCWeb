@@ -47,6 +47,12 @@ class NumberCheckTest(unittest.TestCase):
     def test_pairs_need_a_number_on_both_sides(self) -> None:
         self.assertEqual(pairs("none --> 5; 3 --> removed; 0.15 --> 0.2 per second"), {(0.15, 0.2)})
 
+    def test_commit_style_to_and_arrow_changes_confirm_post_pairs(self) -> None:
+        prompt = "Rules\n\nFacts:\n\n- Small Car hitbox 3 to 2.5 blocks wide\n- Cooldown 20 -> 17 s\n- Reach level 10 to unlock 3 slots"
+        self.assertEqual(unconfirmed(["- **Small Car** is narrower, 3 --> 2.5 blocks wide.", "- Cooldown 20 --> 17 s"], prompt), [])
+        # Prose like "level 10 to unlock 3" must not confirm a bogus 10 --> 3 pair.
+        self.assertEqual(unconfirmed(["- Cooldown 10 --> 3 s"], prompt), [("- Cooldown 10 --> 3 s", "10 --> 3")])
+
 
 if __name__ == "__main__":
     unittest.main()

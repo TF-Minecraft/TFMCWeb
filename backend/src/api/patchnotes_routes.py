@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Literal
@@ -22,11 +23,14 @@ from src.patchnotes.compose import (
     POST_SCHEMA,
     clean_message,
     compose_prompt,
+    facts_truncated,
     feedback_review_prompt,
     review_prompt,
     fallback_messages,
     improve_prompt,
     messages_from_response,
+    render_facts,
+    web_extras_from_response,
 )
 from src.patchnotes.db import (
     POST_JOB_KINDS,
@@ -63,6 +67,7 @@ from src.patchnotes.db import (
     get_folder,
     get_job,
     get_post,
+    get_published_post,
     get_week_status,
     insert_bullet,
     insert_sourced_bullet,
@@ -73,6 +78,7 @@ from src.patchnotes.db import (
     list_open_bullets,
     list_pending,
     list_published_notes,
+    list_published_posts,
     list_published_weeks,
     list_review_weeks,
     list_sync_tasks,
@@ -323,29 +329,104 @@ def published_notes(limit: int = 8, before: str | None = None):
     }
 
 
+def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
+    """Published composed post stripped of any hidden-word lines or paragraphs."""
+    if not post or not post.get("messages"):
+        return None
+    messages: list[str] = []
+    for raw in post.get("messages") or []:
+        kept_paragraphs: list[str] = []
+        for paragraph in re.split(r"\n\s*\n", str(raw)):
+            # Collapse wrapped lines so a hidden name split across lines ("Red\n  Stone") still matches.
+            if names_hidden(" ".join(paragraph.split())):
+                continue
+            kept_lines = [line for line in paragraph.splitlines() if not names_hidden(line)]
+            joined = "\n".join(kept_lines).strip()
+            if joined:
+                kept_paragraphs.append(joined)
+        text = "\n\n".join(kept_paragraphs).strip()
+        if text:
+            messages.append(text)
+    if not messages:
+        return None
+    extras = [
+        str(raw).strip()
+        for raw in post.get("web_extras") or []
+        if isinstance(raw, str) and raw.strip() and not names_hidden(raw)
+    ]
+    return {
+        "messages": messages,
+        "web_extras": extras,
+        "source": post.get("source"),
+    }
+
+
+def _post_summary(post: dict[str, Any] | None) -> dict[str, str] | None:
+    """Extract the headline and opening lead sentence from a published post for the index."""
+    cleaned = _public_post(post)
+    if not cleaned:
+        return None
+    lines = [line.strip() for line in cleaned["messages"][0].splitlines() if line.strip()]
+    title = ""
+    lead = ""
+    for line in lines:
+        if line.startswith("# "):
+            if title:
+                # A second `# ` starts the first body section, so there is no intro paragraph.
+                break
+            title = line[2:].strip()
+            continue
+        if line.startswith("## "):
+            if not title:
+                title = line[3:].strip()
+            elif not title.lower().startswith("update "):
+                title = f"{title} — {line[3:].strip()}"
+            # An `Update N` headline keeps its `## ` subtitle out of the title; the lead may still follow.
+            continue
+        if line.startswith("-#"):
+            continue
+        if line.startswith("#") or line.startswith("- "):
+            break
+        lead = line
+        break
+    if not title and not lead:
+        return None
+    return {"title": title, "lead": lead}
+
+
 @patchnotes_router.get("/weeks")
 def published_weeks():
-    """Weeks that have at least one approved bullet, newest first."""
+    """Weeks that have an approved post or bullet, newest first."""
     try:
         migrate()
         weeks = list_published_weeks()
+        posts = list_published_posts(weeks)
     except (PatchnotesDBError, PatchnotesConfigError) as e:
         logger.exception("published_weeks failed")
         raise HTTPException(status_code=502, detail=_client_detail(e)) from e
-    return {"weeks": weeks}
+    summaries: dict[str, dict[str, str]] = {}
+    for week, post in posts.items():
+        summary = _post_summary(post)
+        if summary:
+            summaries[week] = summary
+    return {"weeks": weeks, "summaries": summaries}
 
 
 @patchnotes_router.get("/weeks/{week}")
 def published_week(week: str):
-    """Approved bullets for one week. Pending and denied rows are omitted."""
+    """Approved bullets and published weekly post for one week."""
     week_key = _week_or_400(week)
     try:
         migrate()
         bullets = list_approved(week_key)
+        post = _public_post(get_published_post(week_key))
     except (PatchnotesDBError, PatchnotesConfigError) as e:
         logger.exception("published_week failed")
         raise HTTPException(status_code=502, detail=_client_detail(e)) from e
-    return {"week": week_key, "bullets": _public_bullets(bullets)}
+    payload: dict[str, Any] = {"week": week_key, "bullets": _public_bullets(bullets)}
+    if post is not None:
+        payload["post"] = post
+    return payload
 
 
 _WEBHOOK_MAX_BYTES = 1_000_000
@@ -1114,9 +1195,11 @@ def _post_prompts(job: dict[str, Any]) -> tuple[str, str | None, str]:
     stored = get_facts(week)
     feedback = (job.get("feedback") or "").strip() or None
     previous = None
+    previous_extras = None
     if feedback:
         post = get_post(week)
         previous = list(post["messages"]) if post else None
+        previous_extras = list(post.get("web_extras") or []) if post else None
     prompt = compose_prompt(
         stored["facts"] if stored else {},
         week=week,
@@ -1124,12 +1207,13 @@ def _post_prompts(job: dict[str, Any]) -> tuple[str, str | None, str]:
         act=get_act(week),
         page_url=_page_url(),
         previous=previous,
+        previous_extras=previous_extras,
         feedback=feedback,
         examples=recent_posts(week),
         notes=_note_lines(week),
     )
     if previous and feedback:
-        return prompt, None, feedback_review_prompt(previous, feedback)
+        return prompt, None, feedback_review_prompt(previous, feedback, previous_extras)
     return prompt, improve_prompt(prompt), review_prompt(prompt)
 
 
@@ -1147,14 +1231,19 @@ def _retry_at(job: dict[str, Any], now: datetime | None = None) -> datetime | No
     return moment if moment <= friday(job["week"], *_LAST_RETRY) else None
 
 
-def _post_report(body: JobResultBody, messages: list[str]) -> dict[str, Any] | None:
+def _post_report(body: JobResultBody, messages: list[str], *, truncated: bool = False) -> dict[str, Any] | None:
     """Who wrote the post and which of its lines staff should look at."""
-    if not body.writer:
+    if not body.writer and not truncated:
         return None
-    text = "\n".join(messages)
-    cleaned = [[clean_message(line), numbers] for line, numbers in body.unconfirmed]
-    lines = [item for item in cleaned if item[0] and item[0] in text]
-    return {"writer": body.writer, "checks": body.checks, "unconfirmed": lines[:_MAX_UNCONFIRMED]}
+    report: dict[str, Any] = {}
+    if body.writer:
+        text = "\n".join(messages)
+        cleaned = [[clean_message(line), numbers] for line, numbers in body.unconfirmed]
+        lines = [item for item in cleaned if item[0] and item[0] in text]
+        report.update({"writer": body.writer, "checks": body.checks, "unconfirmed": lines[:_MAX_UNCONFIRMED]})
+    if truncated:
+        report["truncated"] = True
+    return report
 
 
 def _save_fallback(week: str) -> dict[str, Any] | None:
@@ -1165,7 +1254,7 @@ def _save_fallback(week: str) -> dict[str, Any] | None:
         stored["facts"], week=week, label=patch_label(week), act=get_act(week), page_url=_page_url(),
         notes=_note_lines(week),
     )
-    return save_post(week, messages, "fallback")
+    return save_post(week, messages, "fallback", web_extras=[])
 
 
 def _finish_post_job(job: dict[str, Any], body: JobResultBody) -> dict[str, Any]:
@@ -1177,8 +1266,18 @@ def _finish_post_job(job: dict[str, Any], body: JobResultBody) -> dict[str, Any]
     try:
         if body.error is not None or body.retry:
             raise FeedbackError((body.error or "").strip()[:300] or "The rewrite agent failed.")
-        messages = messages_from_response(_json_object(body.output or ""), pack=not job.get("feedback"))
-        save_post(job["week"], messages, "writer", _post_report(body, messages))
+        payload = _json_object(body.output or "")
+        messages = messages_from_response(payload, pack=not job.get("feedback"))
+        web_extras = web_extras_from_response(payload) if "web_extras" in payload else None
+        stored = get_facts(job["week"])
+        truncated = bool(stored and facts_truncated(render_facts(stored["facts"])))
+        save_post(
+            job["week"],
+            messages,
+            "writer",
+            _post_report(body, messages, truncated=truncated),
+            web_extras=web_extras,
+        )
         return finish_job(job_id, changed=len(messages))
     except (FeedbackError, ValueError) as e:
         row = finish_job(job_id, error=str(e)[:300])
@@ -1193,6 +1292,7 @@ def _post_payload(week: str, post: dict[str, Any] | None, job: dict[str, Any] | 
         "label": patch_label(week),
         "act": get_act(week),
         "messages": list(post["messages"]) if post else [],
+        "web_extras": list(post["web_extras"]) if post and post.get("web_extras") else [],
         "source": post["source"] if post else None,
         "status": post["status"] if post else "composing",
         "updated_at": _iso(post.get("updated_at")) if post else None,
@@ -1370,15 +1470,36 @@ def staff_remove_player_note(note_id: int):
     return {"removed": note_id}
 
 
+class ApprovePostBody(BaseModel):
+    expected_updated_at: str | None = Field(default=None, max_length=64)
+
+    @field_validator("expected_updated_at")
+    @classmethod
+    def _expected_timestamp(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        text = value.strip()
+        if not text:
+            raise ValueError("expected_updated_at must be an ISO-8601 timestamp")
+        try:
+            datetime.fromisoformat(text)
+        except ValueError as e:
+            raise ValueError("expected_updated_at must be an ISO-8601 timestamp") from e
+        return text
+
+
 @patchnotes_router.post("/staff/weeks/{week}/post/approve", dependencies=[Depends(_staff_guard)])
-def staff_week_post_approve(week: str):
+def staff_week_post_approve(week: str, body: ApprovePostBody | None = None):
     week_key = _week_or_400(week)
+    expected = body.expected_updated_at.strip() if body and body.expected_updated_at else None
     try:
         migrate()
-        approved = approve_post(week_key)
+        approved = approve_post(week_key, expected_updated_at=expected) if expected else approve_post(week_key)
     except (PatchnotesDBError, PatchnotesConfigError, database.Error) as e:
         logger.exception("staff_week_post_approve failed")
         raise HTTPException(status_code=502, detail=_client_detail(e)) from e
+    if expected and not approved:
+        raise HTTPException(status_code=409, detail="The post changed while approving; retry.")
     return {"week": week_key, "approved": approved}
 
 

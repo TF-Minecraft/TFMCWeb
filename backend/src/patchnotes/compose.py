@@ -68,11 +68,15 @@ Voice: a staff member who plays here, telling the community what changed this we
 - A reason must come from the notes, a developer description or an earlier post. With no reason, go straight to the
   bullets. Never fill in a sentence that only repeats the bullets below it.
 - No hype, no marketing words, no "we are excited", nothing that reads like a changelog or a generated list.
+- Never use filler words or AI phrasing like "streamlined", "notable", "various", "across the board",
+  "ensuring", "a number of", "until now", "with the changes above", or "brought in line with".
+  State how things work today directly instead of repeating "no longer" or "now" in every sentence.
 
 Structure, in this order:
 1. Title. {title_rule} Then `-# {week_line}` on its own line.
    Add a `## ` subtitle naming the biggest change only when one change clearly stands out. Most weeks need none.
-   Then one or two sentences with the three or four things players will talk about, named concretely.
+   Then one short sentence naming the 1 or 2 headline changes of the week (skip the intro on a routine
+   week instead of cramming every section below into a summary sentence).
 2. `# <act> Changes`, for example `# Act 2 Changes`: only when an act starts this week, meaning an act
    change week or a week whose facts show a class cap rising to the next act's cap. It holds the act
    changes described in "The Act System" below. Leave it out on every other week.
@@ -84,8 +88,12 @@ Structure, in this order:
 6. End with exactly this line: `-# Smaller and technical changes are on the website: <{page_url}>`
 
 Rules:
-- Use `## ` and `### ` subheadings inside a section to group related changes, bullets with `- `, and
-  **bold** for the thing that changed. `-# ` is small text for side notes.
+- Use `## ` and `### ` subheadings only when a topic has two or more related changes; skip redundant
+  subheadings for a single change. When a topic has only one change, write a short plain paragraph
+  (1-3 sentences) instead of a single bullet. `-# ` is small text for side notes.
+- Use **bold** sparingly — mainly when scanning a list of 3+ different items, skills or classes. Never
+  start every bullet with `**Bold Subject**` or `**Bold Subject:**`, and don't bold something a heading
+  already names.
 - Group changes by what a player does with them, the biggest first. A subheading can start with a sentence when
   there is a reason or something to know.
 - When many values moved by the same share, say the share once and give the old and new numbers of the ones players
@@ -132,8 +140,13 @@ Rules:
 - Split the post into Discord messages in order. Each message must stay under 1900 characters.
   Start a new message at a heading, never in the middle of a list.
 - Section headings are fixed. Leave a section out only when nothing belongs in it.
+- Also include `"web_extras"`: a JSON list of short, plain-English bullets for the smaller gameplay tweaks,
+  minor fixes and player-visible technical improvements (such as faster website pages or map loads) that were
+  left out of `"messages"`. Leave out anything already covered in `"messages"`, anything hidden, staff-only,
+  admin or console tools, build scaffolding, internal manifests, and spelling/capitalisation fixes. Never prefix
+  bullets with a plugin or repo name. Return `[]` when nothing extra belongs on the website.
 
-Return one JSON object and nothing else: {{"messages": ["first message", "second message"]}}
+Return one JSON object and nothing else: {{"messages": ["first message", "second message"], "web_extras": ["short bullet"]}}
 """
 
 _GLOSSARY = """Reading the facts:
@@ -181,8 +194,11 @@ _ACT_SYSTEM = """The Act System:
 POST_SCHEMA = {
     "type": "object",
     "additionalProperties": False,
-    "properties": {"messages": {"type": "array", "items": {"type": "string"}}},
-    "required": ["messages"],
+    "properties": {
+        "messages": {"type": "array", "items": {"type": "string"}},
+        "web_extras": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["messages", "web_extras"],
 }
 
 
@@ -301,6 +317,11 @@ def render_facts(facts: dict[str, Any], budget: int = _FACTS_BUDGET) -> str:
     return text or "No changes were found this week."
 
 
+def facts_truncated(rendered: str) -> bool:
+    """True when render_facts() clipped a file or the overall facts to fit its budget."""
+    return "(more changes in this file)" in rendered or "(more changes were left out to fit)" in rendered
+
+
 def compose_prompt(
     facts: dict[str, Any],
     *,
@@ -309,6 +330,7 @@ def compose_prompt(
     act: str | None,
     page_url: str,
     previous: list[str] | None = None,
+    previous_extras: list[str] | None = None,
     feedback: str | None = None,
     examples: list[list[str]] | None = None,
     notes: list[str] | None = None,
@@ -343,31 +365,39 @@ def compose_prompt(
         parts += [
             "Current post:",
             json.dumps(previous, ensure_ascii=False),
+            "Current website smaller & technical changes (`web_extras`):",
+            json.dumps(previous_extras or [], ensure_ascii=False),
             "Staff feedback on the current post. It is an instruction, not new wording, unless staff clearly "
             "give a sentence to publish. Apply every point of it. Staff know the server: what they state is true "
             "even when the facts do not show it, and it wins over the facts and the rules on length, structure "
             "and what to leave out. The rules on mentions, hidden things and message size still apply. Keep every line "
-            "the feedback is not about exactly as it is in the current post:",
+            "and `web_extras` item the feedback is not about exactly as it is in the current post:",
             feedback,
         ]
     return "\n\n".join(parts)
 
 
-def feedback_review_prompt(previous: list[str], feedback: str) -> str:
+def feedback_review_prompt(
+    previous: list[str], feedback: str, previous_extras: list[str] | None = None
+) -> str:
     """The second pass of a rewrite after staff feedback. The worker puts the draft after it.
 
     It leaves the facts out: staff decide what is true here, and the call stays small.
     """
     return "\n\n".join([
         "Answer from this message only. A weekly update post was rewritten after staff feedback. Check the draft "
-        'below and return the corrected post as one JSON object and nothing else: {"messages": ["first", "second"]}\n'
+        'below and return the corrected post as one JSON object and nothing else: {"messages": ["first", "second"], "web_extras": []}\n'
         "- Every point of the staff feedback is applied, everywhere it fits. What staff state counts as true.\n"
         "- Every line of the current post that the feedback is not about is still there, word for word.\n"
+        "- Every `web_extras` item the feedback is not about is still there, word for word; drop or revise only what "
+        "contradicts the feedback or is already in `messages`.\n"
         "- A number is the same as in the current post, unless the feedback is about it or asks for new details.\n"
         "- Each message stays under 1900 characters, with no mentions, emojis or em dashes.\n"
         "Change nothing else.",
         "Current post:",
         json.dumps(previous, ensure_ascii=False),
+        "Current website smaller & technical changes (`web_extras`):",
+        json.dumps(previous_extras or [], ensure_ascii=False),
         "Staff feedback:",
         feedback,
         "Draft:",
@@ -388,11 +418,15 @@ def improve_prompt(prompt: str) -> str:
         "- Make every line clear to someone who has not followed the week. A number says what it is, such as a "
         "cooldown. Cut settings players never think about and lines that only a few would care about.\n"
         "- Rewrite a sentence that only repeats the bullets below it, gives a reason nothing supports, or sounds like "
-        "a generated list. Vary bullets that all follow one pattern. Match the voice of the earlier posts.\n"
+        "a generated list. Collapse 1-bullet subheadings into short plain paragraphs, strip repetitive `**Bold**` "
+        "bullet openers, cut stiff phrases like \"until now\" or \"with the changes above\", and match the voice "
+        "of a staff member talking directly to players.\n"
         f"- Count the words. When it is over about {TARGET_WORDS}, shorten: cut what few players would miss, such as "
         "small extras of a new feature, before anything that changes how people play. "
         f"At most {TARGET_MESSAGES} messages.\n"
-        "- Keep what is already good, and use only what the facts and notes support.",
+        "- Keep what is already good, and use only what the facts and notes support.\n"
+        "- Also tighten `web_extras`: plain English, no plugin/repo prefixes, no internal or staff items, and nothing "
+        "already covered in `messages`.",
         "Draft:",
     ])
 
@@ -411,7 +445,9 @@ def review_prompt(prompt: str) -> str:
         "announced and any step in between.\n"
         "- Check who each effect reaches, and that a stat several classes or items share is not given to one of them.\n"
         "- Apply every rule again: nothing hidden, nothing staff-only, no chances, roll counts or creature stats.\n"
-        "- Keep the wording of every line that is already right. Keep the order and the message limits.",
+        "- Apply the same hidden, staff-only and deduplication rules to `web_extras`.\n"
+        "- Keep the wording of every line that is already right; only rewrite when fixing a fact, number or rule "
+        "violation. Keep the order and the message limits.",
         "Draft:",
     ])
 
@@ -492,10 +528,48 @@ def messages_from_response(payload: dict[str, Any], *, pack: bool = False) -> li
     return messages
 
 
+_MAX_WEB_EXTRAS = 40
+_LEADING_BULLET = re.compile(r"^\s*[-*•]+\s*")
+
+
+def web_extras_from_response(payload: dict[str, Any]) -> list[str]:
+    """Clean, deduplicated plain-English bullets for the website's smaller & technical section."""
+    raw = payload.get("web_extras")
+    if not isinstance(raw, list):
+        return []
+    extras: list[str] = []
+    seen: set[str] = set()
+    for item in raw:
+        if not isinstance(item, str):
+            continue
+        cleaned = " ".join(_LEADING_BULLET.sub("", clean_message(item)).split())
+        if not cleaned or unsafe_line(cleaned):
+            continue
+        key = cleaned.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        extras.append(cleaned)
+        if len(extras) >= _MAX_WEB_EXTRAS:
+            break
+    return extras
+
+
+_INTERNAL_SUBJECT = re.compile(
+    r"(?i)(^manifest:|build scaffolding|import original|initial import|"
+    r"\bstaff panel\b|\bfrom the console\b|\breddit ad\b)"
+)
+
+
 def _plain_subject(subject: str) -> str:
     """A commit subject without its `fix:` prefix, or empty for technical work."""
     kind, text = _split_conventional(subject)
-    if _KIND_SECTION.get(kind) == "technical" or _NOT_PLAYER_FACING.search(text) or _TEST_WORK.search(text):
+    if (
+        _KIND_SECTION.get(kind) == "technical"
+        or _NOT_PLAYER_FACING.search(text)
+        or _TEST_WORK.search(text)
+        or _INTERNAL_SUBJECT.search(text)
+    ):
         return ""
     return text[:1].upper() + text[1:]
 

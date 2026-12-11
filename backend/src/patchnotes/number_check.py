@@ -9,6 +9,12 @@ import re
 
 _NUMBER = r"-?\d[\d,]*(?:\.\d+)?"
 _PAIR = re.compile(rf"(?<![\w.,])({_NUMBER})([^\d\n>|;]{{0,24}}?)-->[^\d\n|;-]{{0,12}}?({_NUMBER})")
+# Facts and commit subjects also write transitions directly as `3 to 2.5` or `20 -> 17`.
+_UNIT = r"(?:\s*(?:%|s|sec|seconds?|m|min|minutes?|h|hours?|blocks?|days?))?"
+_FACT_PAIR = re.compile(
+    rf"(?<![\w.,])({_NUMBER})(?:{_UNIT}\s*(?:->\s*|\bto\b\s+)|[^\d\n>|;]{{0,24}}?-->[^\d\n|;-]{{0,12}}?)({_NUMBER})",
+    re.IGNORECASE,
+)
 # The same change in another unit: shares and percentages, ticks, minutes and hours.
 _SCALES = (1.0, 100.0, 0.01, 20.0, 0.05, 60.0, 1 / 60, 24.0, 1 / 24)
 
@@ -21,10 +27,14 @@ def pairs(text: str) -> set[tuple[float, float]]:
     return {(_value(old), _value(new)) for old, _, new in _PAIR.findall(text)}
 
 
+def _fact_section(prompt: str) -> str:
+    starts = [prompt.find(heading) for heading in ("\n\nStaff notes for this week", "\n\nFacts:")]
+    return prompt[min([start for start in starts if start >= 0], default=0):]
+
+
 def _changes(prompt: str) -> set[tuple[float, float]]:
     """The number changes in the staff notes and the facts. The rules and earlier posts before them do not count."""
-    starts = [prompt.find(heading) for heading in ("\n\nStaff notes for this week", "\n\nFacts:")]
-    return pairs(prompt[min([start for start in starts if start >= 0], default=0):])
+    return {(_value(old), _value(new)) for old, new in _FACT_PAIR.findall(_fact_section(prompt))}
 
 
 def _earlier(prompt: str) -> set[tuple[float, float]]:
@@ -51,7 +61,7 @@ def _known(
 
 
 def unconfirmed(messages: list, prompt: str) -> list[tuple[str, str]]:
-    """Each line of the post with the number changes on it that the facts and notes do not show."""
+    """Each line of the post with number changes the facts and notes do not show."""
     changes, earlier = _changes(prompt), _earlier(prompt)
     found: list[tuple[str, str]] = []
     for message in messages:

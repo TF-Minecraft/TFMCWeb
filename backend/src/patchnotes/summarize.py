@@ -33,6 +33,11 @@ _CONVENTIONAL = re.compile(
 )
 _SKIP_KINDS = {"docs", "test", "ci", "chore", "build", "style"}
 _BUMP = re.compile(r"(?i)^(bump|update)\b.+\bfrom\b.+\bto\b")
+# Internal/scaffolding/staff-only subjects that never belong on the public updates page.
+_SKIP_SUBJECT = re.compile(
+    r"(?i)(^manifest:|build scaffolding|import original|initial import|"
+    r"\bstaff panel\b|\bfrom the console\b|\badmin (?:reset|strikes?|commands?)\b|\breddit ad\b)"
+)
 _KIND_SECTION = {
     "feat": "new",
     "feature": "new",
@@ -202,7 +207,7 @@ def _draft_commit(full_name: str, label: str, commit: object) -> tuple[Draft | N
     cleaned = player_text(text)
     if cleaned is None or HIDDEN_SUBJECT.search(subject):
         return None, False
-    if kind in _SKIP_KINDS or _BUMP.match(cleaned):
+    if kind in _SKIP_KINDS or _BUMP.match(cleaned) or _SKIP_SUBJECT.search(cleaned):
         return None, True
     section = "technical" if label.lower() in _TECHNICAL_REPOS else _section(kind, cleaned)
     body = f"{label}: {cleaned}"

@@ -35,6 +35,7 @@ from .format import (
     post_test_end,
     post_test_notice,
     post_title,
+    web_extras_review,
     postponement_message,
     review_notice,
     review_parts,
@@ -1059,6 +1060,9 @@ class PatchNotes(commands.Cog):
         for content in post_messages(post, self.ping_mention()):
             message = await channel.send(content, allowed_mentions=discord.AllowedMentions.none())
             sent.append(message.id)
+        for content in web_extras_review(post):
+            message = await channel.send(content, allowed_mentions=discord.AllowedMentions.none())
+            sent.append(message.id)
         view = await self._review_view(week)
         self.bot.add_view(view)
         control = await channel.send(
@@ -1121,9 +1125,17 @@ class PatchNotes(commands.Cog):
 
     async def approve_post(self, week: str) -> None:
         try:
-            await self.api_request("POST", f"/patchnotes/staff/weeks/{week}/post/approve")
+            await self._approve_post_strict(week)
         except Exception:
             logger.exception("Could not mark the %s post approved", week)
+
+    async def _approve_post_strict(self, week: str, *, expected_updated_at: str | None = None) -> None:
+        payload = {"expected_updated_at": expected_updated_at} if expected_updated_at else None
+        status, text, data = await self.api_request(
+            "POST", f"/patchnotes/staff/weeks/{week}/post/approve", payload
+        )
+        if status != 200:
+            raise RuntimeError(f"Could not approve the post of {week}: {_api_detail(data, text)}")
 
     async def publish_post(self, week: str, post: dict, *, ping: bool = True) -> None:
         """Send or edit the post in #updates. Only a first send pings."""
@@ -1891,6 +1903,7 @@ class PatchNotes(commands.Cog):
             async with self._week_lock:
                 if not await self.is_cancelled(week):
                     try:
+                        await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
                         await self.publish_post(week, post, ping=False)
                     except Exception:
                         logger.exception("Rewrote %s but #updates was not refreshed", week)
@@ -1925,12 +1938,16 @@ class PatchNotes(commands.Cog):
     async def _approve_week_review(self, interaction: discord.Interaction, week: str) -> None:
         if await self._keep_undo_cancel(interaction, week):
             return
+        approved_post: dict | None = None
         try:
             await self.auto_approve_week(week)
+            post = await self.fetch_post(week)
+            if self.post_ready(post):
+                await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
+                approved_post = post
         except Exception as exc:
             await interaction.followup.send(str(exc)[:300], ephemeral=True)
             return
-        await self.approve_post(week)
         try:
             due = publish_due(week, datetime.now(timezone.utc), self.zone)
         except ValueError:
@@ -1944,7 +1961,11 @@ class PatchNotes(commands.Cog):
             )
             return
         try:
-            await self.publish_week(week)
+            if approved_post is not None:
+                # Send exactly the version just approved; a re-fetch could pick up a newer unapproved draft.
+                await self.publish_post(week, approved_post)
+            else:
+                await self.publish_week(week)
         except Exception:
             logger.exception("Approved %s but the weekly message was not updated", week)
             await interaction.followup.send(
@@ -2342,8 +2363,12 @@ class PatchNotes(commands.Cog):
             return
         try:
             await self.auto_approve_week(week)
-            await self.approve_post(week)
-            await self.publish_week(week)
+            post = await self.fetch_post(week)
+            if self.post_ready(post):
+                await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
+                await self.publish_post(week, post)
+            else:
+                await self.publish_week(week)
         except Exception:
             logger.exception("Undid the cancel for %s but the post was not sent", week)
             # A cancel after 18:00 marked the week done; reopen it so the poller retries.
@@ -2429,6 +2454,20 @@ class PatchNotes(commands.Cog):
                 await self.auto_approve_week(week)
             except Exception:
                 logger.exception("Could not auto-approve %s", week)
+                continue
+            try:
+                post = await self.fetch_post(week)
+            except Exception:
+                logger.exception("Could not load the weekly post for %s", week)
+                continue
+            if self.post_ready(post):
+                try:
+                    await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
+                    await self.publish_post(week, post)
+                except Exception:
+                    logger.exception("Could not post the weekly update for %s", week)
+                    continue
+                await self._mark_published(week)
                 continue
             try:
                 bullets = await self.fetch_week(week)

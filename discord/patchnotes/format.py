@@ -369,14 +369,18 @@ def writer_name(writer: str) -> str:
 def writer_lines(post: dict, *, rewritten: bool = False) -> list[str]:
     """Who wrote the post, how it was checked and what staff should look at."""
     report = post.get("report")
-    if not isinstance(report, dict) or not report.get("writer"):
+    if not isinstance(report, dict) or (not report.get("writer") and not report.get("truncated")):
         return []
-    writer, checks = str(report["writer"]), int(report.get("checks") or 0)
-    times = {0: "not checked", 1: "checked once"}.get(checks, f"checked {checks} times")
-    line = f"{'Rewritten' if rewritten else 'Written'} by {writer_name(writer)}, {times}."
-    if not checks or (not rewritten and not writer.startswith("claude:")):
-        line += " Please read it more closely than usual."
-    lines = [line]
+    lines: list[str] = []
+    if report.get("writer"):
+        writer, checks = str(report["writer"]), int(report.get("checks") or 0)
+        times = {0: "not checked", 1: "checked once"}.get(checks, f"checked {checks} times")
+        line = f"{'Rewritten' if rewritten else 'Written'} by {writer_name(writer)}, {times}."
+        if not checks or (not rewritten and not writer.startswith("claude:")):
+            line += " Please read it more closely than usual."
+        lines.append(line)
+    if report.get("truncated"):
+        lines.append("Some server changes were trimmed to fit the prompt, so check whether anything big is missing.")
     doubtful = [item for item in report.get("unconfirmed") or [] if isinstance(item, list) and len(item) == 2]
     if doubtful:
         lines.append("These numbers match no change in the server files, so check them:")
@@ -417,6 +421,37 @@ def post_review_notice(
     lines.append(CANCEL_LINE)
     lines.append("If nobody acts, the post goes out at 18:00.")
     return "\n".join(lines)[:DISCORD_LIMIT]
+
+
+def web_extras_review(post: dict) -> list[str]:
+    """Review-only copy of the website's smaller & technical changes, chunked for Discord."""
+    raw = [str(item).strip() for item in post.get("web_extras") or [] if str(item).strip()]
+    if not raw:
+        return []
+    header = "-# Website only (smaller & technical changes):"
+    chunks: list[str] = []
+    current = header
+    for item in raw:
+        line = f"- {item}"
+        if len(current) + 1 + len(line) <= DISCORD_LIMIT:
+            current += "\n" + line
+            continue
+        if current and current != header:
+            chunks.append(current)
+            current = ""
+        prefix = f"{header}\n" if current == header else ""
+        current = ""
+        text = prefix + line
+        while len(text) > DISCORD_LIMIT:
+            cut = text.rfind(" ", 0, DISCORD_LIMIT)
+            if cut <= 0:
+                cut = DISCORD_LIMIT
+            chunks.append(text[:cut].rstrip())
+            text = text[cut:].lstrip()
+        current = text
+    if current:
+        chunks.append(current)
+    return chunks
 
 
 def post_review_controls(post: dict) -> str:
