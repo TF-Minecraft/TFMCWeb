@@ -68,13 +68,15 @@ Voice: a staff member who plays here, telling the community what changed this we
 - A reason must come from the notes, a developer description or an earlier post. With no reason, go straight to the
   bullets. Never fill in a sentence that only repeats the bullets below it.
 - No hype, no marketing words, no "we are excited", nothing that reads like a changelog or a generated list.
-- Never use filler words like "streamlined", "notable", "various", "across the board", "ensuring", or
-  "a number of". Vary how bullets open so they don't all start with **Bold noun**: ...
+- Never use filler words or AI phrasing like "streamlined", "notable", "various", "across the board",
+  "ensuring", "a number of", "until now", "with the changes above", or "brought in line with".
+  State how things work today directly instead of repeating "no longer" or "now" in every sentence.
 
 Structure, in this order:
 1. Title. {title_rule} Then `-# {week_line}` on its own line.
    Add a `## ` subtitle naming the biggest change only when one change clearly stands out. Most weeks need none.
-   Then one or two sentences with the three or four things players will talk about, named concretely.
+   Then one short sentence naming the 1 or 2 headline changes of the week (skip the intro on a routine
+   week instead of cramming every section below into a summary sentence).
 2. `# <act> Changes`, for example `# Act 2 Changes`: only when an act starts this week, meaning an act
    change week or a week whose facts show a class cap rising to the next act's cap. It holds the act
    changes described in "The Act System" below. Leave it out on every other week.
@@ -86,8 +88,12 @@ Structure, in this order:
 6. End with exactly this line: `-# Smaller and technical changes are on the website: <{page_url}>`
 
 Rules:
-- Use `## ` and `### ` subheadings inside a section to group related changes, bullets with `- `, and
-  **bold** for the thing that changed. `-# ` is small text for side notes.
+- Use `## ` and `### ` subheadings only when a topic has two or more related changes; skip redundant
+  subheadings for a single change. When a topic has only one change, write a short plain paragraph
+  (1-3 sentences) instead of a single bullet. `-# ` is small text for side notes.
+- Use **bold** sparingly — mainly when scanning a list of 3+ different items, skills or classes. Never
+  start every bullet with `**Bold Subject**` or `**Bold Subject:**`, and don't bold something a heading
+  already names.
 - Group changes by what a player does with them, the biggest first. A subheading can start with a sentence when
   there is a reason or something to know.
 - When many values moved by the same share, say the share once and give the old and new numbers of the ones players
@@ -412,7 +418,9 @@ def improve_prompt(prompt: str) -> str:
         "- Make every line clear to someone who has not followed the week. A number says what it is, such as a "
         "cooldown. Cut settings players never think about and lines that only a few would care about.\n"
         "- Rewrite a sentence that only repeats the bullets below it, gives a reason nothing supports, or sounds like "
-        "a generated list. Vary bullets that all follow one pattern. Match the voice of the earlier posts.\n"
+        "a generated list. Collapse 1-bullet subheadings into short plain paragraphs, strip repetitive `**Bold**` "
+        "bullet openers, cut stiff phrases like \"until now\" or \"with the changes above\", and match the voice "
+        "of a staff member talking directly to players.\n"
         f"- Count the words. When it is over about {TARGET_WORDS}, shorten: cut what few players would miss, such as "
         "small extras of a new feature, before anything that changes how people play. "
         f"At most {TARGET_MESSAGES} messages.\n"
