@@ -27,7 +27,7 @@ export type InlineSegment =
   | { type: "code"; text: string }
   | { type: "link"; text: string; href: string };
 
-const FOOTER_RE = /^-#\s*Smaller and technical changes are on the website\b/i;
+const FOOTER_RE = /^-#\s*(?:Smaller (?:and technical )?changes are|Read) on the website\b/i;
 const INLINE_RE =
   /(\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)\n]+\)|<https?:\/\/[^\s>\n]+>|\*[^*\n]+\*)/g;
 const BULLET_RE = /^(?:[-*\u2022])\s+/;

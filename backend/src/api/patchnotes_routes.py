@@ -380,7 +380,7 @@ def _post_summary(post: dict[str, Any] | None) -> dict[str, str] | None:
             if not title:
                 title = line[3:].strip()
             elif not title.lower().startswith("update "):
-                title = f"{title} — {line[3:].strip()}"
+                title = f"{title}: {line[3:].strip()}"
             # An `Update N` headline keeps its `## ` subtitle out of the title; the lead may still follow.
             continue
         if line.startswith("-#"):

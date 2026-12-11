@@ -366,7 +366,7 @@ class PostSummaryTest(unittest.TestCase):
 
     def test_named_title_joins_the_subtitle(self) -> None:
         summary = self._summary("# Winter Festival\n## Snow returns\nIntro sentence.")
-        self.assertEqual(summary, {"title": "Winter Festival — Snow returns", "lead": "Intro sentence."})
+        self.assertEqual(summary, {"title": "Winter Festival: Snow returns", "lead": "Intro sentence."})
 
 
 class PublicPostTest(unittest.TestCase):

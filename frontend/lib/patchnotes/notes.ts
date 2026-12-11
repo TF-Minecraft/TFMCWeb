@@ -56,17 +56,21 @@ export function isoWeekMonday(year: number, week: number): Date {
   return new Date(weekOneMonday + (week - 1) * 7 * 24 * 60 * 60 * 1000);
 }
 
+/** Friday of an ISO week (the weekly update release day), in UTC. */
+export function isoWeekFriday(year: number, week: number): Date {
+  return new Date(isoWeekMonday(year, week).getTime() + 4 * 24 * 60 * 60 * 1000);
+}
+
 export function weekLabel(week: string): string {
   const match = WEEK_RE.exec(week);
   if (!match) return week;
-  const monday = isoWeekMonday(Number(match[1]), Number(match[2]));
-  const formatted = new Intl.DateTimeFormat("en-GB", {
+  const friday = isoWeekFriday(Number(match[1]), Number(match[2]));
+  return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
     timeZone: "UTC",
-  }).format(monday);
-  return `Week of ${formatted}`;
+  }).format(friday);
 }
 
 export function isSectionName(value: string): value is SectionName {

@@ -81,21 +81,24 @@ describe("Week page", () => {
     expect(html.indexOf("<details")).toBeLessThan(html.indexOf("Rebuilt a plugin"));
   });
 
-  it("renders a composed weekly post and its smaller & technical changes drawer", () => {
+  it("renders a composed weekly post and its smaller changes drawer without falling back to raw commits", () => {
     const composed: WeekNotes = {
       week: "2026-W50",
-      label: "Week of 7 December 2026",
-      bullets: [{ id: "raw-1", section: "adjusted", body: "SimpleFactions: raw commit" }],
+      label: "11 December 2026",
+      bullets: [
+        { id: "raw-1", section: "adjusted", body: "SimpleFactions: raw commit" },
+        { id: "raw-tech", section: "technical", body: "TFMCWeb: internal commit" },
+      ],
       post: {
         messages: [
           [
             "# Update 5.12",
-            "-# Week of 7 December 2026",
+            "-# 11 December 2026",
             "Public containers now limit daily takes.",
             "",
             "# Gameplay Changes",
             "- **Small Car** is narrower, 3 --> 2.5 blocks wide.",
-            "-# Smaller and technical changes are on the website: <https://www.tfminecraft.net/updates/2026-W50>",
+            "-# Smaller changes are on the website: <https://www.tfminecraft.net/updates/2026-W50>",
           ].join("\n"),
         ],
         webExtras: ["Faster map tile loading."],
@@ -104,12 +107,27 @@ describe("Week page", () => {
     };
     const html = renderToStaticMarkup(<WeekPageView notes={composed} />);
     expect(html).toContain("Update 5.12");
-    expect(html).toContain("Week of 7 December 2026");
+    expect(html).toContain("11 December 2026");
     expect(html).toContain("3 \u2192 2.5");
-    expect(html).toContain("Smaller &amp; technical changes (1)");
+    expect(html).toContain("Smaller changes (1)");
     expect(html).toContain("Faster map tile loading.");
     expect(html).not.toContain("SimpleFactions: raw commit");
-    expect(html).not.toContain("Smaller and technical changes are on the website");
+    expect(html).not.toContain("TFMCWeb: internal commit");
+    expect(html).not.toContain("Smaller changes are on the website");
+
+    const legacyDate: WeekNotes = {
+      ...composed,
+      post: {
+        ...composed.post!,
+        messages: ["# Update 5.12\n-# Week of 7 December 2026\nBody line."],
+        webExtras: [],
+      },
+    };
+    const emptyHtml = renderToStaticMarkup(<WeekPageView notes={legacyDate} />);
+    expect(emptyHtml).toContain("11 December 2026");
+    expect(emptyHtml).not.toContain("Week of 7 December 2026");
+    expect(emptyHtml).not.toContain("TFMCWeb: internal commit");
+    expect(emptyHtml).not.toContain("Smaller changes (");
   });
 
   it("renders bullet text instead of HTML", () => {

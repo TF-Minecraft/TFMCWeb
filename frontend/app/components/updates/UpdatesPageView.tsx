@@ -51,7 +51,7 @@ export function WeekPageView({ notes, unavailable = false }: { notes: WeekNotes 
   const parsedPost = notes?.post ? parsePost(notes.post.messages) : null;
   const heading = parsedPost?.title ?? notes?.label ?? "";
   const subheading = parsedPost?.subtitle ?? null;
-  const dateLine = parsedPost?.title ? (parsedPost.weekLine ?? notes?.label ?? null) : null;
+  const dateLine = parsedPost?.title ? (notes?.label ?? parsedPost.weekLine ?? null) : null;
 
   return (
     <main className="mx-auto min-h-[calc(100dvh-var(--tfmc-header-h))] max-w-3xl px-6 py-16">
@@ -72,11 +72,7 @@ export function WeekPageView({ notes, unavailable = false }: { notes: WeekNotes 
             </p>
           ) : null}
           {dateLine ? <p className="mt-2 text-sm text-[var(--tfmc-stone)]">{dateLine}</p> : null}
-          {notes.post ? (
-            <PostArticle post={notes.post} fallbackBullets={notes.bullets} />
-          ) : (
-            <WeekSections bullets={notes.bullets} />
-          )}
+          {notes.post ? <PostArticle post={notes.post} /> : <WeekSections bullets={notes.bullets} />}
         </>
       ) : null}
     </main>

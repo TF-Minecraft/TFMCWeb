@@ -89,9 +89,7 @@ describe("review requests", () => {
     );
     expect(await listReviewWeeks("staff-token")).toEqual({
       current: "2026-W41",
-      weeks: [
-        { week: "2026-W40", label: "Week of 28 September 2026", pending: 2, approved: 3, denied: 1, postponed: false },
-      ],
+      weeks: [{ week: "2026-W40", label: "2 October 2026", pending: 2, approved: 3, denied: 1, postponed: false }],
     });
   });
 

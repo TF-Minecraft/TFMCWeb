@@ -7,7 +7,7 @@ Technical bullets stay off the message. A deny reason is never read.
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import date
 
 DISCORD_LIMIT = 2000
 _FOLDER_LABELS = {
@@ -37,20 +37,16 @@ _MONTHS = (
 
 
 def week_label(week: str) -> str:
-    """Monday of an ISO week, in UTC. An unrecognised key is returned as-is."""
+    """Friday release date of an ISO week. An unrecognised key is returned as-is."""
     match = _WEEK_RE.match(week.strip())
     if match is None:
         return week
     year, week_num = int(match.group(1)), int(match.group(2))
-    if not 1 <= week_num <= 53:
+    try:
+        friday = date.fromisocalendar(year, week_num, 5)
+    except ValueError:
         return week
-    jan4 = datetime(year, 1, 4, tzinfo=timezone.utc)
-    iso_weekday = jan4.isoweekday()
-    monday = datetime.fromtimestamp(
-        jan4.timestamp() - (iso_weekday - 1) * 86400 + (week_num - 1) * 7 * 86400,
-        tz=timezone.utc,
-    )
-    return f"Week of {monday.day} {_MONTHS[monday.month - 1]} {monday.year}"
+    return f"{friday.day} {_MONTHS[friday.month - 1]} {friday.year}"
 
 
 def _body(bullet: dict) -> str:
@@ -424,11 +420,11 @@ def post_review_notice(
 
 
 def web_extras_review(post: dict) -> list[str]:
-    """Review-only copy of the website's smaller & technical changes, chunked for Discord."""
+    """Review-only copy of the website's smaller changes, chunked for Discord."""
     raw = [str(item).strip() for item in post.get("web_extras") or [] if str(item).strip()]
     if not raw:
         return []
-    header = "-# Website only (smaller & technical changes):"
+    header = "-# Website only (smaller changes):"
     chunks: list[str] = []
     current = header
     for item in raw:

@@ -67,6 +67,16 @@ describe("parsePost", () => {
       { type: "h2", text: "Exploring" },
       { type: "note", text: "Side note." },
     ]);
+
+    const shortFooter = parsePost([
+      "# Update 5.13\n-# 18 December 2026\n-# Smaller changes are on the website: <https://www.tfminecraft.net/updates/2026-W51>",
+    ]);
+    expect(shortFooter.blocks).toEqual([]);
+
+    const readFooter = parsePost([
+      "# Update 5.13\n-# 18 December 2026\n-# Read on the website: <https://www.tfminecraft.net/updates/2026-W51>",
+    ]);
+    expect(readFooter.blocks).toEqual([]);
   });
 
   it("nests bullets three levels deep and steps back out", () => {

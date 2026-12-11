@@ -46,15 +46,17 @@ _FACTS = {
 
 
 class PromptTest(unittest.TestCase):
-    def test_week_line_names_the_monday(self) -> None:
-        self.assertEqual(compose.week_line("2026-W41"), "Week of 5 October 2026")
+    def test_week_line_names_the_friday(self) -> None:
+        self.assertEqual(compose.week_line("2026-W41"), "9 October 2026")
+        self.assertEqual(compose.week_line("2026-W01"), "2 January 2026")
+        self.assertEqual(compose.week_line("2025-W53"), "2025-W53")
 
     def test_prompt_carries_the_style_and_the_facts(self) -> None:
         prompt = compose.compose_prompt(
             _FACTS, week="2026-W41", label="5.3", act=None, page_url="https://example.net/updates"
         )
         self.assertIn("Start with `# Update 5.3`.", prompt)
-        self.assertIn("-# Week of 5 October 2026", prompt)
+        self.assertIn("-# 9 October 2026", prompt)
         self.assertIn("<https://example.net/updates/2026-W41>", prompt)
         self.assertIn("# Balance Changes", prompt)
         self.assertNotIn("⚔", prompt)
@@ -222,7 +224,7 @@ class FallbackTest(unittest.TestCase):
             _FACTS, week="2026-W41", label="5.3", act=None, page_url="https://example.net/updates"
         )
         text = "\n".join(messages)
-        self.assertTrue(text.startswith("# Update 5.3\n-# Week of 5 October 2026"))
+        self.assertTrue(text.startswith("# Update 5.3\n-# 9 October 2026"))
         self.assertIn("- Make armour take time to put on", text)
         self.assertIn("- Stop knocked-out players dying", text)
         self.assertNotIn("coverage", text)

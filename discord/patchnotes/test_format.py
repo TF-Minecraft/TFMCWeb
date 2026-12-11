@@ -22,14 +22,15 @@ class PostponementMessageTest(unittest.TestCase):
     def test_says_the_week_was_held(self) -> None:
         text = postponement_message("2026-W39")
         self.assertIn("postponed until next week", text)
-        self.assertIn("Week of", text)
+        self.assertIn("25 September 2026", text)
         self.assertLessEqual(len(text), DISCORD_LIMIT)
 
 
 class WeekLabelTest(unittest.TestCase):
-    def test_names_the_monday(self) -> None:
-        self.assertEqual(week_label("2026-W01"), "Week of 29 December 2025")
-        self.assertEqual(week_label("2026-W02"), "Week of 5 January 2026")
+    def test_names_the_friday(self) -> None:
+        self.assertEqual(week_label("2026-W01"), "2 January 2026")
+        self.assertEqual(week_label("2026-W02"), "9 January 2026")
+        self.assertEqual(week_label("2025-W53"), "2025-W53")
 
     def test_unknown_key_is_unchanged(self) -> None:
         self.assertEqual(week_label("this-week"), "this-week")
@@ -248,7 +249,7 @@ class WeeklyPostTest(unittest.TestCase):
 
     def test_review_notice_explains_a_fallback(self) -> None:
         notice = notes_format.post_review_notice("2026-W41", {**self.POST, "source": "fallback"}, mention="<@&7>")
-        self.assertTrue(notice.startswith("<@&7>\n**Update 5.3** for Week of 5 October 2026 is ready to review."))
+        self.assertTrue(notice.startswith("<@&7>\n**Update 5.3** for 9 October 2026 is ready to review."))
         self.assertIn("plain list from the server changes", notice)
         self.assertLessEqual(len(notice), DISCORD_LIMIT)
 

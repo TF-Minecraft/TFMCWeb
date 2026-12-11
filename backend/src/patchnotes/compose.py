@@ -62,15 +62,24 @@ plugin names, class ids or programming terms.
 The goal: a player who read the last post learns what is different now, from what they knew to how it is today.
 
 Voice: a staff member who plays here, telling the community what changed this week.
-- Short plain sentences and contractions. Vary them, so groups and bullets don't all follow one pattern.
+- Use British English (armour, jewellery, colour, personalised), short plain sentences and contractions.
+  Vary them, so groups and bullets don't all follow one pattern.
+- Write in active, player-facing voice ("You can fry eggs in a frying pan", "Three new complications are in")
+  rather than passive manual voice ("Eggs can be fried", "Haemorrhage was added", "The costs were adjusted").
+  Examples of the voice we want:
+  - Bad: "Eggs can be fried in a frying pan. The hen's genetics decide how good they come out."
+    Good: "You can fry eggs in a frying pan, and the hen's genetics decide how good they turn out."
+  - Bad: "This week brings changes to PvP and crafting. We've also adjusted theft values."
+    Good: "Public containers now cap what outsiders can take, and forged lutes swing faster again."
 - Say the problem and what changes for the player: "A staff holds four runes and a wand only two, so nearly
   every Mage carried a staff." Tell them what to do when they have to do something: "Pick your path with `/class`".
 - A reason must come from the notes, a developer description or an earlier post. With no reason, go straight to the
   bullets. Never fill in a sentence that only repeats the bullets below it.
 - No hype, no marketing words, no "we are excited", nothing that reads like a changelog or a generated list.
-- Never use filler words or AI phrasing like "streamlined", "notable", "various", "across the board",
-  "ensuring", "a number of", "until now", "with the changes above", or "brought in line with".
-  State how things work today directly instead of repeating "no longer" or "now" in every sentence.
+- Never use filler words or AI phrasing like "this week brings", "we've also", "streamlined", "notable",
+  "various", "across the board", "ensuring", "a number of", "until now", "with the changes above", or
+  "brought in line with". State how things work today directly instead of repeating "no longer" or "now"
+  in every sentence.
 
 Structure, in this order:
 1. Title. {title_rule} Then `-# {week_line}` on its own line.
@@ -85,15 +94,18 @@ Structure, in this order:
 4. `# Gameplay Changes`: anything that changes how an existing system works, such as a node producing
    faster, something dropping more, a new mechanic, crafting, professions, farming, animals, factions, trade.
 5. `# Fixes`: only the fixes players will notice most, as short bullets. Never a corrected spelling or name.
-6. End with exactly this line: `-# Smaller and technical changes are on the website: <{page_url}>`
+6. End with `-# Smaller changes are on the website: <{page_url}>` when `"web_extras"` has items,
+   or `-# Read on the website: <{page_url}>` when `"web_extras"` is empty.
 
 Rules:
-- Use `## ` and `### ` subheadings only when a topic has two or more related changes; skip redundant
-  subheadings for a single change. When a topic has only one change, write a short plain paragraph
-  (1-3 sentences) instead of a single bullet. `-# ` is small text for side notes.
-- Use **bold** sparingly — mainly when scanning a list of 3+ different items, skills or classes. Never
-  start every bullet with `**Bold Subject**` or `**Bold Subject:**`, and don't bold something a heading
-  already names.
+- Use `## ` and `### ` subheadings when a topic has two or more related changes; skip redundant subheadings
+  for a single change. When a topic has only one change, write a short plain paragraph (1-3 sentences) instead
+  of a single bullet. Never leave an unheaded paragraph after a `## ` subheading, where it looks attached to
+  the topic above it: put standalone paragraphs before any `## ` subheading, or group minor leftovers under
+  `## Other changes`. `-# ` is small text for side notes.
+- Use **bold** sparingly: mainly when scanning a list of 3+ different items, skills or classes, or a long
+  section with many unrelated bullets. Never start every bullet with `**Bold Subject**` or `**Bold Subject:**`,
+  and don't bold something a heading already names.
 - Group changes by what a player does with them, the biggest first. A subheading can start with a sentence when
   there is a reason or something to know.
 - When many values moved by the same share, say the share once and give the old and new numbers of the ones players
@@ -203,12 +215,15 @@ POST_SCHEMA = {
 
 
 def week_line(week: str) -> str:
-    """`Week of 5 October 2026` for the Monday of an ISO week."""
+    """`9 October 2026` for the Friday release date of an ISO week."""
     match = re.fullmatch(r"(\d{4})-W(\d{2})", week)
     if match is None:
         return week
-    monday = date.fromisocalendar(int(match.group(1)), int(match.group(2)), 1)
-    return f"Week of {monday.day} {_MONTHS[monday.month - 1]} {monday.year}"
+    try:
+        friday = date.fromisocalendar(int(match.group(1)), int(match.group(2)), 5)
+    except ValueError:
+        return week
+    return f"{friday.day} {_MONTHS[friday.month - 1]} {friday.year}"
 
 
 def title_lines(label: str, act: str | None) -> list[str]:
@@ -345,7 +360,8 @@ def compose_prompt(
     parts = [guide, _GLOSSARY, _ACT_SYSTEM]
     if examples:
         parts.append(
-            "Earlier posts, newest first. Use them for tone and layout, and for what players were already told. "
+            "Earlier posts, newest first. Use them ONLY to see what players were already told and to pick starting "
+            "numbers; follow the voice, bolding and layout rules above even when earlier posts look different. "
             "The facts can overlap with them: never announce a change again. When an earlier post already announced "
             "part of a number change, start from the newest post's final value: if it said `18 --> 15` and the facts say "
             "`18 --> 11`, write `15 --> 11`. If it already gave the final value, leave the change out:"
@@ -353,11 +369,11 @@ def compose_prompt(
         parts += [json.dumps(example, ensure_ascii=False) for example in examples]
     if notes:
         parts.append(
-            "Staff notes for this week, oldest first. Staff wrote them for players while shipping the changes, and they "
+            "Staff notes for this week, oldest first. Staff wrote them quickly while shipping the changes, and they "
             "say why. They cover only part of the week. Every note belongs in the post unless an earlier post already "
             "told players or a later change undid it. A note wins over the developer descriptions, but when the config "
-            "changes end on another number, that final number is right and the note only gives the reason. Fit the "
-            "wording to the rest:"
+            "changes end on another number, that final number is right and the note only gives the reason. Rewrite "
+            "notes into clean, natural player-facing prose instead of copying their phrasing word for word:"
         )
         parts.append("\n".join(f"- {note}" for note in notes))
     parts += ["Facts:", render_facts(facts)]
@@ -418,9 +434,11 @@ def improve_prompt(prompt: str) -> str:
         "- Make every line clear to someone who has not followed the week. A number says what it is, such as a "
         "cooldown. Cut settings players never think about and lines that only a few would care about.\n"
         "- Rewrite a sentence that only repeats the bullets below it, gives a reason nothing supports, or sounds like "
-        "a generated list. Collapse 1-bullet subheadings into short plain paragraphs, strip repetitive `**Bold**` "
-        "bullet openers, cut stiff phrases like \"until now\" or \"with the changes above\", and match the voice "
-        "of a staff member talking directly to players.\n"
+        "a generated list or passive manual (\"was added\", \"were adjusted\", \"can be fried\"). Collapse 1-bullet "
+        "subheadings into short plain paragraphs (never leaving a loose paragraph after a `## ` subheading), strip "
+        "repetitive `**Bold**` bullet openers, cut stiff phrases like \"this week brings\", \"until now\" or "
+        "\"with the changes above\", use British English throughout, and match the voice of a staff member talking "
+        "directly to players.\n"
         f"- Count the words. When it is over about {TARGET_WORDS}, shorten: cut what few players would miss, such as "
         "small extras of a new feature, before anything that changes how people play. "
         f"At most {TARGET_MESSAGES} messages.\n"
@@ -648,6 +666,6 @@ def fallback_messages(
         lines += ["", "## Adjustments"] + entries[:40]
     if facts.get("hidden"):
         lines += ["", "-# There are also new things to discover."]
-    lines += ["", f"-# Smaller and technical changes are on the website: <{page_url.rstrip('/')}/{week}>"]
+    lines += ["", f"-# Read on the website: <{page_url.rstrip('/')}/{week}>"]
     text = clean_message("\n".join(lines))
     return fit_messages([text])[:MAX_MESSAGES]
