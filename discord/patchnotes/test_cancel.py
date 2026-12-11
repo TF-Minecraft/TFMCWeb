@@ -128,7 +128,7 @@ def _cog(status: dict, *, posts: dict | None = None, undeletable=(), status_erro
             status["postponed"] = False
         elif path.endswith("/postpone"):
             status["postponed"] = True
-        elif path.endswith(("/auto-approve", "/post/approve")):
+        elif path.endswith("/auto-approve"):
             answer = 409 if status.get("postponed") else 200
             cog.approve_answers.append(answer)
             if answer == 409:
@@ -406,7 +406,7 @@ class CancelPostTest(unittest.IsolatedAsyncioTestCase):
         real = cog.api_request
 
         async def failing(method, path, payload=None):
-            if path.endswith(("/auto-approve", "/post/approve")):
+            if path.endswith("/auto-approve"):
                 return 502, "down", None
             return await real(method, path, payload)
 

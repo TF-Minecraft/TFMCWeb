@@ -434,16 +434,19 @@ def web_extras_review(post: dict) -> list[str]:
         if len(current) + 1 + len(line) <= DISCORD_LIMIT:
             current += "\n" + line
             continue
-        if current:
+        if current and current != header:
             chunks.append(current)
             current = ""
-        while len(line) > DISCORD_LIMIT:
-            cut = line.rfind(" ", 0, DISCORD_LIMIT)
+        prefix = f"{header}\n" if current == header else ""
+        current = ""
+        text = prefix + line
+        while len(text) > DISCORD_LIMIT:
+            cut = text.rfind(" ", 0, DISCORD_LIMIT)
             if cut <= 0:
                 cut = DISCORD_LIMIT
-            chunks.append(line[:cut].rstrip())
-            line = line[cut:].lstrip()
-        current = line
+            chunks.append(text[:cut].rstrip())
+            text = text[cut:].lstrip()
+        current = text
     if current:
         chunks.append(current)
     return chunks

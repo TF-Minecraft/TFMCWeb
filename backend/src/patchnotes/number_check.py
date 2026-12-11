@@ -9,17 +9,12 @@ import re
 
 _NUMBER = r"-?\d[\d,]*(?:\.\d+)?"
 _PAIR = re.compile(rf"(?<![\w.,])({_NUMBER})([^\d\n>|;]{{0,24}}?)-->[^\d\n|;-]{{0,12}}?({_NUMBER})")
-# Facts and commit subjects also write transitions as `3 to 2.5` or `20 -> 17`.
+# Facts and commit subjects also write transitions directly as `3 to 2.5` or `20 -> 17`.
+_UNIT = r"(?:\s*(?:%|s|sec|seconds?|m|min|minutes?|h|hours?|blocks?|days?))?"
 _FACT_PAIR = re.compile(
-    rf"(?<![\w.,])({_NUMBER})([^\d\n>|;]{{0,24}}?)(?:-->|->|\bto\b)[^\d\n|;-]{{0,12}}?({_NUMBER})",
+    rf"(?<![\w.,])({_NUMBER})(?:{_UNIT}\s*(?:->|\bto\b)\s+|[^\d\n>|;]{{0,24}}?-->[^\d\n|;-]{{0,12}}?)({_NUMBER})",
     re.IGNORECASE,
 )
-# Standalone percentages or explicit durations/distances in post lines.
-_STANDALONE = re.compile(
-    rf"(?<![\w.,-])({_NUMBER})\s*(%|seconds?\b|minutes?\b|hours?\b|days?\b|blocks?\b|s\b)",
-    re.IGNORECASE,
-)
-_ANY_NUMBER = re.compile(rf"(?<![\w.,-])({_NUMBER})(?![\w.])")
 # The same change in another unit: shares and percentages, ticks, minutes and hours.
 _SCALES = (1.0, 100.0, 0.01, 20.0, 0.05, 60.0, 1 / 60, 24.0, 1 / 24)
 
@@ -39,12 +34,7 @@ def _fact_section(prompt: str) -> str:
 
 def _changes(prompt: str) -> set[tuple[float, float]]:
     """The number changes in the staff notes and the facts. The rules and earlier posts before them do not count."""
-    return {(_value(old), _value(new)) for old, _, new in _FACT_PAIR.findall(_fact_section(prompt))}
-
-
-def _fact_numbers(prompt: str) -> set[float]:
-    """Every numeric value appearing in the staff notes and facts."""
-    return {_value(raw) for raw in _ANY_NUMBER.findall(_fact_section(prompt))}
+    return {(_value(old), _value(new)) for old, new in _FACT_PAIR.findall(_fact_section(prompt))}
 
 
 def _earlier(prompt: str) -> set[tuple[float, float]]:
@@ -70,30 +60,15 @@ def _known(
     return any(new == pair[0] and (old, pair[1]) in changes for old, new in earlier)
 
 
-def _known_number(value: float, numbers: set[float]) -> bool:
-    return any(_close(value * scale, known) for scale in _SCALES for known in numbers)
-
-
 def unconfirmed(messages: list, prompt: str) -> list[tuple[str, str]]:
-    """Each line of the post with number changes (or standalone unit numbers) the facts and notes do not show."""
-    changes, earlier, numbers = _changes(prompt), _earlier(prompt), _fact_numbers(prompt)
+    """Each line of the post with number changes the facts and notes do not show."""
+    changes, earlier = _changes(prompt), _earlier(prompt)
     found: list[tuple[str, str]] = []
     for message in messages:
         for line in str(message).splitlines():
-            stripped = line.strip()
-            if stripped.startswith(("#", "-#")):
-                continue
             missing = [
                 f"{old:g} --> {new:g}" for old, new in sorted(pairs(line)) if not _known((old, new), changes, earlier)
             ]
-            # Check standalone unit numbers outside `Old --> New` spans.
-            without_pairs = _PAIR.sub(" ", line)
-            for raw, unit in _STANDALONE.findall(without_pairs):
-                val = _value(raw)
-                if not _known_number(val, numbers):
-                    label = f"{val:g}{unit}" if unit == "%" else f"{val:g} {unit}"
-                    if label not in missing:
-                        missing.append(label)
             if missing:
-                found.append((stripped, ", ".join(missing)))
+                found.append((line.strip(), ", ".join(missing)))
     return found

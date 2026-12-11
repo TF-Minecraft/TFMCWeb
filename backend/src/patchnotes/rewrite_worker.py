@@ -221,6 +221,9 @@ def _usable(output: str, schema: dict) -> bool:
     properties = schema.get("properties") or {}
     for key in schema.get("required", ()):
         item = value.get(key)
+        # `web_extras` is required in the schema for strict Codex output, but a writer that omits it still succeeds.
+        if key == "web_extras" and item is None:
+            continue
         if item is None or ((properties.get(key) or {}).get("type") == "array" and not isinstance(item, list)):
             return False
         # A post needs text. An empty list of line edits is a normal answer.

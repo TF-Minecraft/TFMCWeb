@@ -1936,11 +1936,10 @@ class PatchNotes(commands.Cog):
         if await self._keep_undo_cancel(interaction, week):
             return
         try:
+            await self.auto_approve_week(week)
             post = await self.fetch_post(week)
             if self.post_ready(post):
                 await self._approve_post_strict(week)
-            else:
-                await self.auto_approve_week(week)
         except Exception as exc:
             await interaction.followup.send(str(exc)[:300], ephemeral=True)
             return
@@ -2354,12 +2353,12 @@ class PatchNotes(commands.Cog):
             )
             return
         try:
+            await self.auto_approve_week(week)
             post = await self.fetch_post(week)
             if self.post_ready(post):
                 await self._approve_post_strict(week)
                 await self.publish_post(week, post)
             else:
-                await self.auto_approve_week(week)
                 await self.publish_week(week)
         except Exception:
             logger.exception("Undid the cancel for %s but the post was not sent", week)
@@ -2387,10 +2386,6 @@ class PatchNotes(commands.Cog):
                 raise RuntimeError(f"Could not take back the hold on {week}: {_api_detail(data, text)}")
             await self._forget_week_flag("week_postpone_undo", week)
             await self._forget_line_undo(week)
-        post = await self.fetch_post(week)
-        if self.post_ready(post):
-            await self._approve_post_strict(week)
-            return
         status, text, data = await self.api_request(
             "POST", f"/patchnotes/staff/weeks/{week}/auto-approve"
         )
@@ -2447,6 +2442,11 @@ class PatchNotes(commands.Cog):
                     logger.exception("Could not postpone %s", week)
                 continue
             try:
+                await self.auto_approve_week(week)
+            except Exception:
+                logger.exception("Could not auto-approve %s", week)
+                continue
+            try:
                 post = await self.fetch_post(week)
             except Exception:
                 logger.exception("Could not load the weekly post for %s", week)
@@ -2459,11 +2459,6 @@ class PatchNotes(commands.Cog):
                     logger.exception("Could not post the weekly update for %s", week)
                     continue
                 await self._mark_published(week)
-                continue
-            try:
-                await self.auto_approve_week(week)
-            except Exception:
-                logger.exception("Could not auto-approve %s", week)
                 continue
             try:
                 bullets = await self.fetch_week(week)

@@ -18,17 +18,21 @@ export type ParsedPost = {
 export type InlineSegment =
   | { type: "text"; text: string }
   | { type: "bold"; text: string }
-  | { type: "code"; text: string };
+  | { type: "italic"; text: string }
+  | { type: "code"; text: string }
+  | { type: "link"; text: string; href: string };
 
 const FOOTER_RE = /^-#\s*Smaller and technical changes are on the website\b/i;
-const INLINE_RE = /(\*\*[^*\n]+\*\*|`[^`\n]+`)/g;
+const INLINE_RE =
+  /(\*\*[^*\n]+\*\*|`[^`\n]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)\n]+\)|<https?:\/\/[^\s>\n]+>|\*[^*\n]+\*)/g;
+const BULLET_RE = /^(?:[-*\u2022])\s+/;
 
 /** Clean typographic arrow for `Old --> New` value changes. */
 export function formatArrows(text: string): string {
   return text.replace(/\s*-->\s*/g, " \u2192 ");
 }
 
-/** Split one line into plain text, **bold**, and `code` segments (no raw HTML). */
+/** Split one line into plain text, **bold**, *italic*, `code`, and safe http(s) link segments. */
 export function parseInline(raw: string): InlineSegment[] {
   const text = formatArrows(raw);
   const segments: InlineSegment[] = [];
@@ -43,6 +47,18 @@ export function parseInline(raw: string): InlineSegment[] {
       segments.push({ type: "bold", text: token.slice(2, -2) });
     } else if (token.startsWith("`") && token.endsWith("`")) {
       segments.push({ type: "code", text: token.slice(1, -1) });
+    } else if (token.startsWith("[") && token.endsWith(")")) {
+      const split = token.indexOf("](");
+      segments.push({
+        type: "link",
+        text: token.slice(1, split),
+        href: token.slice(split + 2, -1),
+      });
+    } else if (token.startsWith("<") && token.endsWith(">")) {
+      const href = token.slice(1, -1);
+      segments.push({ type: "link", text: href, href });
+    } else if (token.startsWith("*") && token.endsWith("*")) {
+      segments.push({ type: "italic", text: token.slice(1, -1) });
     }
     cursor = index + token.length;
   }
@@ -121,9 +137,9 @@ export function parsePost(messages: readonly string[]): ParsedPost {
       flushParagraph();
       flushList();
       blocks.push({ type: "note", text: line.slice(3).trim() });
-    } else if (line.startsWith("- ")) {
+    } else if (BULLET_RE.test(line)) {
       flushParagraph();
-      listItems.push(line.slice(2).trim());
+      listItems.push(line.replace(BULLET_RE, "").trim());
     } else {
       flushList();
       paragraphLines.push(line);

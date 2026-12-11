@@ -9,13 +9,19 @@ describe("formatArrows", () => {
 });
 
 describe("parseInline", () => {
-  it("splits bold and inline code safely", () => {
-    expect(parseInline("Use `/class` for **Mage** (20 --> 17 s).")).toEqual([
+  it("splits bold, italic, inline code, and safe links", () => {
+    expect(
+      parseInline("Use `/class` for **Mage** *now* (20 --> 17 s) — see [guide](https://tfminecraft.net/wiki)."),
+    ).toEqual([
       { type: "text", text: "Use " },
       { type: "code", text: "/class" },
       { type: "text", text: " for " },
       { type: "bold", text: "Mage" },
-      { type: "text", text: " (20 \u2192 17 s)." },
+      { type: "text", text: " " },
+      { type: "italic", text: "now" },
+      { type: "text", text: " (20 \u2192 17 s) — see " },
+      { type: "link", text: "guide", href: "https://tfminecraft.net/wiki" },
+      { type: "text", text: "." },
     ]);
   });
 });

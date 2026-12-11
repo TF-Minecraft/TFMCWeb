@@ -442,6 +442,7 @@ def migrate() -> None:
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS report JSONB")
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS previous JSONB")
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS web_extras JSONB")
+        cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS published JSONB")
         cur.execute(
             """
             CREATE TABLE IF NOT EXISTS patchnote_week_meta (
@@ -578,7 +579,7 @@ def list_published_weeks() -> list[str]:
             FROM (
                 SELECT week FROM patchnote_bullets WHERE status = 'approved'
                 UNION
-                SELECT week FROM patchnote_posts WHERE status = 'approved'
+                SELECT week FROM patchnote_posts WHERE published IS NOT NULL OR status = 'approved'
             ) AS published
             WHERE NOT EXISTS (
                 SELECT 1 FROM patchnote_week_status
@@ -1528,15 +1529,23 @@ def get_post(week: str) -> dict[str, Any] | None:
 
 
 def get_published_post(week: str) -> dict[str, Any] | None:
-    """Return a week's composed post only when it is approved and not postponed."""
+    """Return a week's last approved composed post, or None when unapproved/postponed.
+
+    Reads the frozen `published` snapshot when present so rewriting or undoing a live
+    week never drops it from the website or leaks an unapproved draft.
+    """
     week_key = parse_week(week)
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
-            f"""
-            SELECT {_POST_COLUMNS}
+            """
+            SELECT week,
+                   COALESCE(published->'messages', messages) AS messages,
+                   COALESCE(published->'web_extras', web_extras) AS web_extras,
+                   COALESCE(published->>'source', source) AS source,
+                   status, updated_at, report, previous IS NOT NULL AS has_previous
             FROM patchnote_posts
             WHERE week = %s
-              AND status = 'approved'
+              AND (published IS NOT NULL OR status = 'approved')
               AND NOT EXISTS (
                   SELECT 1 FROM patchnote_week_status
                   WHERE patchnote_week_status.week = patchnote_posts.week
@@ -1550,16 +1559,17 @@ def get_published_post(week: str) -> dict[str, Any] | None:
 
 
 def list_published_posts(weeks: list[str]) -> dict[str, dict[str, Any]]:
-    """Approved composed posts keyed by week, for the public index."""
+    """Approved composed post messages keyed by week, for the public index."""
     if not weeks:
         return {}
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
-            f"""
-            SELECT {_POST_COLUMNS}
+            """
+            SELECT week,
+                   COALESCE(published->'messages', messages) AS messages
             FROM patchnote_posts
             WHERE week = ANY(%s)
-              AND status = 'approved'
+              AND (published IS NOT NULL OR status = 'approved')
               AND NOT EXISTS (
                   SELECT 1 FROM patchnote_week_status
                   WHERE patchnote_week_status.week = patchnote_posts.week
@@ -1590,7 +1600,17 @@ def recent_posts(week: str, limit: int = 4) -> list[list[str]]:
 def approve_post(week: str) -> bool:
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
-            "UPDATE patchnote_posts SET status = 'approved', updated_at = now() WHERE week = %s",
+            """
+            UPDATE patchnote_posts
+            SET status = 'approved',
+                published = jsonb_build_object(
+                    'messages', messages,
+                    'web_extras', web_extras,
+                    'source', source
+                ),
+                updated_at = now()
+            WHERE week = %s
+            """,
             (parse_week(week),),
         )
         return cur.rowcount > 0

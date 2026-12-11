@@ -1236,7 +1236,7 @@ def _save_fallback(week: str) -> dict[str, Any] | None:
         stored["facts"], week=week, label=patch_label(week), act=get_act(week), page_url=_page_url(),
         notes=_note_lines(week),
     )
-    return save_post(week, messages, "fallback")
+    return save_post(week, messages, "fallback", web_extras=[])
 
 
 def _finish_post_job(job: dict[str, Any], body: JobResultBody) -> dict[str, Any]:

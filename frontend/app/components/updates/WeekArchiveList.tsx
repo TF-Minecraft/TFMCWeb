@@ -15,6 +15,9 @@ function InlineText({ text }: { text: string }) {
             </strong>
           );
         }
+        if (segment.type === "italic") {
+          return <em key={index}>{segment.text}</em>;
+        }
         if (segment.type === "code") {
           return (
             <code
@@ -25,14 +28,37 @@ function InlineText({ text }: { text: string }) {
             </code>
           );
         }
+        if (segment.type === "link") {
+          return (
+            <a
+              key={index}
+              href={segment.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline decoration-[color-mix(in_srgb,var(--tfmc-cream)_45%,transparent)] underline-offset-2 hover:text-[var(--tfmc-cream)]"
+            >
+              {segment.text}
+            </a>
+          );
+        }
         return <span key={index}>{segment.text}</span>;
       })}
     </>
   );
 }
 
-export function PostArticle({ post }: { post: PublishedPost }) {
+export function PostArticle({
+  post,
+  fallbackBullets = [],
+}: {
+  post: PublishedPost;
+  fallbackBullets?: readonly PublicBullet[];
+}) {
   const parsed = parsePost(post.messages);
+  const extras =
+    post.webExtras.length > 0
+      ? post.webExtras
+      : fallbackBullets.filter((bullet) => bullet.section === "technical").map((bullet) => bullet.body);
   return (
     <article className="mt-6 space-y-4 text-[var(--tfmc-stone)]">
       {parsed.blocks.map((block, index) => {
@@ -85,14 +111,14 @@ export function PostArticle({ post }: { post: PublishedPost }) {
         );
       })}
 
-      {post.webExtras.length > 0 ? (
+      {extras.length > 0 ? (
         <details className={`${detailsClass} mt-8`}>
           <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[var(--tfmc-cream)]">
-            Smaller &amp; technical changes ({post.webExtras.length})
+            Smaller &amp; technical changes ({extras.length})
           </summary>
           <div className="border-t border-[color-mix(in_srgb,var(--tfmc-cream)_10%,transparent)] px-4 py-3">
             <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--tfmc-stone)]">
-              {post.webExtras.map((extra, index) => (
+              {extras.map((extra, index) => (
                 <li key={index}>
                   <InlineText text={extra} />
                 </li>

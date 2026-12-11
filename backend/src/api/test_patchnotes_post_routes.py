@@ -170,7 +170,8 @@ class PostRoutesTest(unittest.TestCase):
         with mock.patch(f"{_ROUTES}.get_post", return_value=None), mock.patch(
             f"{_ROUTES}.latest_job", return_value=_job(status="failed", error="usage limit")
         ), mock.patch(f"{_ROUTES}.get_facts", return_value={"facts": _FACTS}), mock.patch(
-            f"{_ROUTES}.save_post", side_effect=lambda week, messages, source: _post(messages=messages, source=source)
+            f"{_ROUTES}.save_post",
+            side_effect=lambda week, messages, source, **_: _post(messages=messages, source=source),
         ):
             response = self.client.get("/patchnotes/staff/weeks/2026-W41/post", headers=_HEADERS)
         body = response.json()

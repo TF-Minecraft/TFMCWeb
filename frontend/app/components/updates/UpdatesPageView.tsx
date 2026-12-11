@@ -72,7 +72,11 @@ export function WeekPageView({ notes, unavailable = false }: { notes: WeekNotes 
             </p>
           ) : null}
           {dateLine ? <p className="mt-2 text-sm text-[var(--tfmc-stone)]">{dateLine}</p> : null}
-          {notes.post ? <PostArticle post={notes.post} /> : <WeekSections bullets={notes.bullets} />}
+          {notes.post ? (
+            <PostArticle post={notes.post} fallbackBullets={notes.bullets} />
+          ) : (
+            <WeekSections bullets={notes.bullets} />
+          )}
         </>
       ) : null}
     </main>
