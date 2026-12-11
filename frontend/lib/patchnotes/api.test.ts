@@ -154,8 +154,8 @@ describe("loadPublishedWeekIndex", () => {
     expect(notes).toEqual({
       ok: true,
       weeks: [
-        { week: "2026-W39", label: "Week of 21 September 2026" },
-        { week: "2026-W38", label: "Week of 14 September 2026" },
+        { week: "2026-W39", label: "25 September 2026" },
+        { week: "2026-W38", label: "18 September 2026" },
       ],
     });
   });
@@ -183,7 +183,7 @@ describe("loadPublishedWeekIndex", () => {
       weeks: [
         {
           week: "2026-W50",
-          label: "Week of 7 December 2026",
+          label: "11 December 2026",
           title: "Update 5.12",
           lead: "Public containers now have daily limits.",
         },

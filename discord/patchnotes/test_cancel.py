@@ -233,7 +233,7 @@ class CancelPostTest(unittest.IsolatedAsyncioTestCase):
             await cog.begin_week_cancel(interaction, WEEK)
             await cog.confirm_week_cancel(interaction, WEEK)
         self.assertFalse(await cog.is_cancelled(WEEK))
-        self.assertIn("Week of 9 November 2026", interaction.said[-1])
+        self.assertIn("13 November 2026", interaction.said[-1])
 
     async def test_back_restores_the_postponed_buttons(self) -> None:
         cog = _cog({"postponed": True, "deferred_to": None})

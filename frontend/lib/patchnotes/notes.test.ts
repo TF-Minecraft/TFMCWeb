@@ -3,9 +3,10 @@ import { describe, expect, it } from "vitest";
 import { arrangeNote, groupBullets, weekLabel } from "./notes";
 
 describe("weekLabel", () => {
-  it("names the Monday of the ISO week", () => {
-    expect(weekLabel("2026-W01")).toBe("Week of 29 December 2025");
-    expect(weekLabel("2026-W02")).toBe("Week of 5 January 2026");
+  it("names the Friday release date of the ISO week", () => {
+    expect(weekLabel("2026-W01")).toBe("2 January 2026");
+    expect(weekLabel("2026-W02")).toBe("9 January 2026");
+    expect(weekLabel("2026-W49")).toBe("4 December 2026");
   });
 
   it("leaves an unrecognised key unchanged", () => {
