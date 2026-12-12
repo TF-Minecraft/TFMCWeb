@@ -119,7 +119,10 @@ def test_ranged_3d_budget_counts_every_file_for_every_rank():
     # Far above the per-rank pair cap, still inside the fixed 60 KiB.
     assert_3d_pair_budgets("bow_3d", files, 0)
     files["texture_mcmeta"] = b"x" * 2000
-    with pytest.raises(SizeLimitError, match=r"bow_3d: texture \+ models is 62000 bytes \(limit 61440 bytes\)"):
+    with pytest.raises(
+        SizeLimitError,
+        match=r"bow_3d: combined models \+ texture is 62000 bytes; limit is 60 KB \(61440 bytes\)",
+    ):
         assert_3d_pair_budgets("bow_3d", files, 10**9)
 
 

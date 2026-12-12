@@ -8,6 +8,7 @@ import {
   mcmetaAllowed,
   mcmetaField,
   pairBudgetHint,
+  resolvedPairBudgetHint,
 } from "./sizes";
 
 function fakeFile(bytes: number, name = "f"): File {
@@ -20,14 +21,29 @@ describe("pairBudgetHint", () => {
     expect(pairBudgetHint(0)).toBe("");
   });
 
-  it("shows whole kilobytes, rounded down", () => {
-    expect(pairBudgetHint(262_144)).toBe("Model + texture (and its .mcmeta): max 256 KB");
-    expect(pairBudgetHint(20_000)).toBe("Model + texture (and its .mcmeta): max 19 KB");
+  it("shows whole kilobytes, rounded down, alongside exact bytes", () => {
+    expect(pairBudgetHint(30_720)).toBe("Combined model + texture (and its .mcmeta): max 30 KB (30720 bytes)");
+    expect(pairBudgetHint(262_144)).toBe("Combined model + texture (and its .mcmeta): max 256 KB (262144 bytes)");
+    expect(pairBudgetHint(20_000)).toBe("Combined model + texture (and its .mcmeta): max 19 KB (20000 bytes)");
   });
 
   it("keeps one decimal under 10 KB and bytes under 1 KB", () => {
-    expect(pairBudgetHint(5_000)).toBe("Model + texture (and its .mcmeta): max 4.8 KB");
-    expect(pairBudgetHint(800)).toBe("Model + texture (and its .mcmeta): max 800 bytes");
+    expect(pairBudgetHint(5_000)).toBe("Combined model + texture (and its .mcmeta): max 4.8 KB (5000 bytes)");
+    expect(pairBudgetHint(800)).toBe("Combined model + texture (and its .mcmeta): max 800 bytes");
+  });
+});
+
+describe("resolvedPairBudgetHint", () => {
+  it("shows the normal limit when synced and marks the default provisional when pending or unavailable", () => {
+    expect(resolvedPairBudgetHint(30_720, false)).toBe(
+      "Combined model + texture (and its .mcmeta): max 30 KB (30720 bytes)",
+    );
+    expect(resolvedPairBudgetHint(0, false)).toBe(
+      "Combined model + texture (and its .mcmeta): max 30 KB (30720 bytes) (provisional until catalog syncs)",
+    );
+    expect(resolvedPairBudgetHint(0, true)).toBe(
+      "Combined model + texture (and its .mcmeta): max 30 KB (30720 bytes) (provisional — 3D size limit unavailable; wait for catalog sync)",
+    );
   });
 });
 
@@ -104,5 +120,8 @@ describe("3D pair budgets", () => {
         ["light_iron"],
       ),
     ).toThrow("light_iron_helmet");
+    expect(() =>
+      assert3dPairBudgets("item_3d", { texture: fakeFile(20_000), model: fakeFile(20_000) }, 30_720),
+    ).toThrow("item_3d: combined model + texture is 40000 bytes; limit is 30 KB (30720 bytes)");
   });
 });
