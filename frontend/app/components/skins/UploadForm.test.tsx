@@ -63,7 +63,15 @@ describe("UploadForm item-first flow", () => {
       expect(screen.getByLabelText(label)).toBeTruthy();
     }
     expect(screen.queryByLabelText("Standby model animation (.mcmeta)")).toBeNull();
-    expect(screen.getByText(/All files together: 0 bytes of 60 KB/)).toBeTruthy();
+    expect(screen.getByText(/All files together: 0 bytes of 60 KB \(61440 bytes\)/)).toBeTruthy();
+    expect(screen.getByText(/0° or multiples of 22\.5° \(including negatives/)).toBeTruthy();
+  });
+
+  it("shows the combined 30 KB size limit and Blockbench rotation rule upfront for 3D item uploads", () => {
+    renderForm(["item_3d"]);
+    fireEvent.click(screen.getByRole("radio", { name: /Wands/ }));
+    expect(screen.getByText(/Combined model \+ texture \(and its \.mcmeta\): max 30 KB \(30720 bytes\)/)).toBeTruthy();
+    expect(screen.getByText(/0° or multiples of 22\.5° \(including negatives/)).toBeTruthy();
   });
 
   it("locks items a rank cannot skin at all", () => {

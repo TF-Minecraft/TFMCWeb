@@ -277,7 +277,8 @@ export function buildJavaModelGroup(
 
 export const JAVA_MODEL_EXPORT_HINT = "Export in Blockbench as Java Block/Item (not Java Item).";
 export const JAVA_MODEL_ROTATION_ERROR =
-  "Cubes may only rotate on one axis, in steps of 22.5°. " + JAVA_MODEL_EXPORT_HINT;
+  "Blockbench element rotations may only use one axis and must be 0° or a multiple of 22.5° (including negatives, e.g. -45°, -22.5°, 0°, 22.5°, 45°, 90°). " +
+  JAVA_MODEL_EXPORT_HINT;
 export const JAVA_MODEL_FACE_ROTATION_ERROR = "Face texture rotation must be 0, 90, 180 or 270.";
 export const JAVA_MODEL_FACE_UV_ERROR = "Face uv must be four numbers.";
 export const JAVA_MODEL_NO_ELEMENTS_ERROR = "Model has no elements. " + JAVA_MODEL_EXPORT_HINT;

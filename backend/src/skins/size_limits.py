@@ -5,6 +5,8 @@ A texture's optional ``.mcmeta`` counts toward its pair.
 
 from __future__ import annotations
 
+import math
+
 from .base_sets import ranged_3d_total_bytes
 
 
@@ -14,6 +16,14 @@ class SizeLimitError(ValueError):
 
 def _pair_len(texture: bytes | None, model: bytes | None) -> int:
     return len(texture or b"") + len(model or b"")
+
+
+def _format_limit(cap: int) -> str:
+    if cap < 1024:
+        return f"{cap} bytes"
+    kb = math.floor((cap / 1024) * 10) / 10
+    kb_str = str(int(kb)) if kb >= 10 else f"{kb:g}"
+    return f"{kb_str} KB ({cap} bytes)"
 
 
 def assert_pair(
@@ -27,9 +37,13 @@ def assert_pair(
     total = _pair_len(texture, model) + len(mcmeta or b"")
     cap = max(0, int(max_bytes))
     if total > cap:
+        parts = (
+            "combined model + texture (+ .mcmeta)"
+            if mcmeta
+            else "combined model + texture"
+        )
         raise SizeLimitError(
-            f"{label}: texture + model is {total} bytes "
-            f"(limit {cap} bytes)"
+            f"{label}: {parts} is {total} bytes; limit is {_format_limit(cap)}"
         )
 
 
@@ -50,7 +64,8 @@ def assert_3d_pair_budgets(
         total = sum(len(data or b"") for data in files_bytes.values())
         if total > limit:
             raise SizeLimitError(
-                f"{k}: texture + models is {total} bytes (limit {limit} bytes)"
+                f"{k}: combined models + texture is {total} bytes; "
+                f"limit is {_format_limit(limit)}"
             )
         return
 
