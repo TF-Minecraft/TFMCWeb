@@ -22,6 +22,9 @@ import {
 } from "../../../lib/skins/baseSets";
 import { kindAllowed, kindsForTarget, rankForKind, sameTarget, type SkinTarget } from "../../../lib/skins/kindAccess";
 import {
+  ARMOR_BODY_FIELDS,
+  BLOCKBENCH_ROTATION_HINT,
+  DEFAULT_MAX_3D_PAIR_BYTES,
   assert3dPairBudgets,
   assertRanged3dBudget,
   assertTextureFile,
@@ -39,7 +42,6 @@ import {
   mcmetaField,
   pairBudgetHint,
   ranged3dTotalBytes,
-  ARMOR_BODY_FIELDS,
   type SkinKind,
 } from "../../../lib/skins/sizes";
 import { NAME_STYLES, normalizePreviewHex, type NameStyle } from "../../../lib/skins/namePreview";
@@ -251,7 +253,7 @@ export default function UploadForm({
         ? catalogDefaults.max_3d_pair_bytes
         : process.env.NEXT_PUBLIC_CHARACTER_UI_DEV === "1"
           ? DEV_CATALOG_ENTITLEMENTS.defaults.max_3d_pair_bytes
-          : 0;
+          : DEFAULT_MAX_3D_PAIR_BYTES;
   const pairHint = pairBudgetHint(resolvedPairBytes);
 
   /** A vehicle skin belongs to the player who made it, so staff codes cannot make one. */
@@ -849,8 +851,12 @@ export default function UploadForm({
                 className={`m-0 text-sm ${rangedTotal > RANGED_3D_TOTAL_BYTES ? "text-[#e8a0a0]" : "text-[var(--tfmc-mist)]"}`}
                 aria-live="polite"
               >
-                All files together: {formatBytes(rangedTotal)} of {formatBytes(RANGED_3D_TOTAL_BYTES)}
+                All files together: {formatBytes(rangedTotal)} of {formatBytes(RANGED_3D_TOTAL_BYTES)} (
+                {RANGED_3D_TOTAL_BYTES} bytes)
               </p>
+            ) : null}
+            {isModel3dKind(kind) || isGunKind(kind) || ranged3d || (isArmor && tiers.some((t) => t.helmet3d)) ? (
+              <p className="m-0 text-xs text-[var(--tfmc-mist)]">{BLOCKBENCH_ROTATION_HINT}</p>
             ) : null}
 
             {isVehicle ? (

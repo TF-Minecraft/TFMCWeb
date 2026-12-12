@@ -151,7 +151,9 @@ class DisplayError(ValueError):
 
 EXPORT_HINT = "Export in Blockbench as Java Block/Item (not Java Item)."
 ROTATION_ERROR = (
-    "Cubes may only rotate on one axis, in steps of 22.5°. " + EXPORT_HINT
+    "Blockbench element rotations may only use one axis and must be 0° or a "
+    "multiple of 22.5° (including negatives, e.g. -45°, -22.5°, 0°, 22.5°, 45°, 90°). "
+    + EXPORT_HINT
 )
 FACE_ROTATION_ERROR = "Face texture rotation must be 0, 90, 180 or 270."
 FACE_UV_ERROR = "Face uv must be four numbers."

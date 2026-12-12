@@ -179,6 +179,13 @@ export async function assertFileSize(file: File, expected: Size, label: string):
   }
 }
 
+/** Default/emergency combined 3D model + texture cap (matches backend web_entitlements.py). */
+export const DEFAULT_MAX_3D_PAIR_BYTES = 30_720;
+
+/** Upfront Blockbench rotation rule shown on 3D upload forms (matches javaModel.ts / backend display.py). */
+export const BLOCKBENCH_ROTATION_HINT =
+  "Blockbench element rotations: one axis only, 0° or multiples of 22.5° (including negatives, e.g. -45°, -22.5°, 0°, 22.5°, 45°, 90°).";
+
 /** A texture's optional `.mcmeta` counts toward its pair (as backend size_limits.py). */
 function assertPairBytes(
   texture: File | undefined,
@@ -190,7 +197,9 @@ function assertPairBytes(
   const total = (texture?.size ?? 0) + (model?.size ?? 0) + (mcmeta?.size ?? 0);
   const cap = Math.max(0, Math.floor(maxBytes));
   if (total > cap) {
-    throw new Error(`${label}: texture + model is ${total} bytes (limit ${cap} bytes)`);
+    const parts = mcmeta ? "combined model + texture (+ .mcmeta)" : "combined model + texture";
+    const limitText = cap >= 1024 ? `${formatBytes(cap)} (${cap} bytes)` : `${cap} bytes`;
+    throw new Error(`${label}: ${parts} is ${total} bytes; limit is ${limitText}`);
   }
 }
 
@@ -244,10 +253,9 @@ export function assert3dPairBudgets(
 /** Hint text when a pair budget is known from catalog/session. */
 export function pairBudgetHint(maxBytes: number | undefined): string {
   if (!maxBytes || maxBytes <= 0) return "";
-  // Round down so the hint never overstates the limit.
-  const kb = Math.floor((maxBytes / 1024) * 10) / 10;
-  if (kb < 1) return `Model + texture (and its .mcmeta): max ${maxBytes} bytes`;
-  return `Model + texture (and its .mcmeta): max ${kb >= 10 ? Math.floor(kb) : kb} KB`;
+  const cap = Math.floor(maxBytes);
+  if (cap < 1024) return `Combined model + texture (and its .mcmeta): max ${cap} bytes`;
+  return `Combined model + texture (and its .mcmeta): max ${formatBytes(cap)} (${cap} bytes)`;
 }
 
 /** Upload fields that take a model JSON rather than a PNG. */

@@ -21,6 +21,8 @@ import { DEV_CATALOG_ENTITLEMENTS } from "../../../lib/skins/entitlementsDev";
 import { isCharacterUiDev } from "../../../lib/characters/uiDev";
 import { loreItemDraftSyncKey, resolveInitialSkinMode, type LoreSkinMode } from "../../../lib/characters/loreSkinMode";
 import {
+  BLOCKBENCH_ROTATION_HINT,
+  DEFAULT_MAX_3D_PAIR_BYTES,
   assert3dPairBudgets,
   assertFileSize,
   expectedSizeForField,
@@ -210,7 +212,7 @@ export default function LoreItemEditor({
         ? metaPairBytes
         : isCharacterUiDev()
           ? DEV_CATALOG_ENTITLEMENTS.defaults.max_3d_pair_bytes
-          : 0;
+          : DEFAULT_MAX_3D_PAIR_BYTES;
   const pairHint = pairBudgetHint(resolvedPairBytes);
 
   const baseline = useMemo(
@@ -802,6 +804,7 @@ export default function LoreItemEditor({
                 {allows3d && use3d ? (
                   <>
                     {pairHint ? <p className="text-xs text-[var(--tfmc-stone)]">{pairHint}</p> : null}
+                    <p className="text-xs text-[var(--tfmc-stone)]">{BLOCKBENCH_ROTATION_HINT}</p>
                     <input
                       ref={modelRef}
                       type="file"

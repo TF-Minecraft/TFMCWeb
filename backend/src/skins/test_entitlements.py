@@ -34,8 +34,10 @@ class SizeLimitsTest(unittest.TestCase):
                 {"texture": b"x" * 20000, "model": b"y" * 20000},
                 30720,
             )
-        self.assertIn("40000", str(ctx.exception))
-        self.assertIn("30720", str(ctx.exception))
+        msg = str(ctx.exception)
+        self.assertIn("combined model + texture", msg)
+        self.assertIn("40000", msg)
+        self.assertIn("30 KB (30720 bytes)", msg)
 
     def test_gun_checks_each_model(self) -> None:
         tex = b"t" * 10000
