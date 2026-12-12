@@ -212,8 +212,8 @@ export default function LoreItemEditor({
         ? metaPairBytes
         : isCharacterUiDev()
           ? DEV_CATALOG_ENTITLEMENTS.defaults.max_3d_pair_bytes
-          : DEFAULT_MAX_3D_PAIR_BYTES;
-  const pairHint = pairBudgetHint(resolvedPairBytes);
+          : 0;
+  const pairHint = pairBudgetHint(resolvedPairBytes || DEFAULT_MAX_3D_PAIR_BYTES);
 
   const baseline = useMemo(
     () => ({

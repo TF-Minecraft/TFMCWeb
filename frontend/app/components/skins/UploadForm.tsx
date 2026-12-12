@@ -253,8 +253,8 @@ export default function UploadForm({
         ? catalogDefaults.max_3d_pair_bytes
         : process.env.NEXT_PUBLIC_CHARACTER_UI_DEV === "1"
           ? DEV_CATALOG_ENTITLEMENTS.defaults.max_3d_pair_bytes
-          : DEFAULT_MAX_3D_PAIR_BYTES;
-  const pairHint = pairBudgetHint(resolvedPairBytes);
+          : 0;
+  const pairHint = pairBudgetHint(resolvedPairBytes || DEFAULT_MAX_3D_PAIR_BYTES);
 
   /** A vehicle skin belongs to the player who made it, so staff codes cannot make one. */
   const usable = (k: SkinKind): boolean => kindAllowed(k, resolvedKinds) && !(staff && isVehicleKind(k));
