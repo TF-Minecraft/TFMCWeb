@@ -24,7 +24,6 @@ import { kindAllowed, kindsForTarget, rankForKind, sameTarget, type SkinTarget }
 import {
   ARMOR_BODY_FIELDS,
   BLOCKBENCH_ROTATION_HINT,
-  DEFAULT_MAX_3D_PAIR_BYTES,
   assert3dPairBudgets,
   assertRanged3dBudget,
   assertTextureFile,
@@ -40,8 +39,8 @@ import {
   isVehicleKind,
   mcmetaAllowed,
   mcmetaField,
-  pairBudgetHint,
   ranged3dTotalBytes,
+  resolvedPairBudgetHint,
   type SkinKind,
 } from "../../../lib/skins/sizes";
 import { NAME_STYLES, normalizePreviewHex, type NameStyle } from "../../../lib/skins/namePreview";
@@ -254,7 +253,10 @@ export default function UploadForm({
         : process.env.NEXT_PUBLIC_CHARACTER_UI_DEV === "1"
           ? DEV_CATALOG_ENTITLEMENTS.defaults.max_3d_pair_bytes
           : 0;
-  const pairHint = pairBudgetHint(resolvedPairBytes || DEFAULT_MAX_3D_PAIR_BYTES);
+  const pairHint = resolvedPairBudgetHint(
+    resolvedPairBytes,
+    Boolean(catalogError) || (catalog !== null && resolvedPairBytes <= 0),
+  );
 
   /** A vehicle skin belongs to the player who made it, so staff codes cannot make one. */
   const usable = (k: SkinKind): boolean => kindAllowed(k, resolvedKinds) && !(staff && isVehicleKind(k));

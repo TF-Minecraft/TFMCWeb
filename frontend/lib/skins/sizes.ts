@@ -258,6 +258,15 @@ export function pairBudgetHint(maxBytes: number | undefined): string {
   return `Combined model + texture (and its .mcmeta): max ${formatBytes(cap)} (${cap} bytes)`;
 }
 
+/** Upfront pair-limit hint; marks the default limit as provisional when live sync is pending or failed. */
+export function resolvedPairBudgetHint(maxBytes: number, unavailable: boolean): string {
+  if (maxBytes > 0) return pairBudgetHint(maxBytes);
+  const base = pairBudgetHint(DEFAULT_MAX_3D_PAIR_BYTES);
+  return unavailable
+    ? `${base} (provisional — 3D size limit unavailable; wait for catalog sync)`
+    : `${base} (provisional until catalog syncs)`;
+}
+
 /** Upload fields that take a model JSON rather than a PNG. */
 export function isModelField(field: string): boolean {
   return field === "model" || field.endsWith("_model");

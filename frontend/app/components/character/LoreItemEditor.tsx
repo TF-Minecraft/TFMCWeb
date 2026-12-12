@@ -22,13 +22,12 @@ import { isCharacterUiDev } from "../../../lib/characters/uiDev";
 import { loreItemDraftSyncKey, resolveInitialSkinMode, type LoreSkinMode } from "../../../lib/characters/loreSkinMode";
 import {
   BLOCKBENCH_ROTATION_HINT,
-  DEFAULT_MAX_3D_PAIR_BYTES,
   assert3dPairBudgets,
   assertFileSize,
   expectedSizeForField,
   isModel3dKind,
   isRanged3dKind,
-  pairBudgetHint,
+  resolvedPairBudgetHint,
   type SkinKind,
 } from "../../../lib/skins/sizes";
 
@@ -204,6 +203,7 @@ export default function LoreItemEditor({
     signed: string | null;
   }>({ unsigned: null, signed: null });
   const [metaPairBytes, setMetaPairBytes] = useState<number>(0);
+  const [metaPairError, setMetaPairError] = useState(false);
 
   const resolvedPairBytes =
     max3dPairBytes !== undefined && max3dPairBytes > 0
@@ -213,7 +213,7 @@ export default function LoreItemEditor({
         : isCharacterUiDev()
           ? DEV_CATALOG_ENTITLEMENTS.defaults.max_3d_pair_bytes
           : 0;
-  const pairHint = pairBudgetHint(resolvedPairBytes || DEFAULT_MAX_3D_PAIR_BYTES);
+  const pairHint = resolvedPairBudgetHint(resolvedPairBytes, metaPairError);
 
   const baseline = useMemo(
     () => ({
@@ -317,9 +317,15 @@ export default function LoreItemEditor({
         const meta = await getPlayerMeta(token);
         if (cancelled) return;
         const pair = Math.max(0, Math.floor(meta.max_3d_pair_bytes ?? 0));
-        if (pair > 0) setMetaPairBytes(pair);
+        if (pair > 0) {
+          setMetaPairBytes(pair);
+          setMetaPairError(false);
+        } else {
+          setMetaPairError(true);
+        }
       } catch {
-        // Keep prop or dev fallback if refresh fails.
+        // Keep prop or dev fallback if refresh fails; mark provisional hint unavailable.
+        if (!cancelled) setMetaPairError(true);
       }
     }
     void loadMeta();

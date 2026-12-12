@@ -8,6 +8,7 @@ import {
   mcmetaAllowed,
   mcmetaField,
   pairBudgetHint,
+  resolvedPairBudgetHint,
 } from "./sizes";
 
 function fakeFile(bytes: number, name = "f"): File {
@@ -29,6 +30,20 @@ describe("pairBudgetHint", () => {
   it("keeps one decimal under 10 KB and bytes under 1 KB", () => {
     expect(pairBudgetHint(5_000)).toBe("Combined model + texture (and its .mcmeta): max 4.8 KB (5000 bytes)");
     expect(pairBudgetHint(800)).toBe("Combined model + texture (and its .mcmeta): max 800 bytes");
+  });
+});
+
+describe("resolvedPairBudgetHint", () => {
+  it("shows the normal limit when synced and marks the default provisional when pending or unavailable", () => {
+    expect(resolvedPairBudgetHint(30_720, false)).toBe(
+      "Combined model + texture (and its .mcmeta): max 30 KB (30720 bytes)",
+    );
+    expect(resolvedPairBudgetHint(0, false)).toBe(
+      "Combined model + texture (and its .mcmeta): max 30 KB (30720 bytes) (provisional until catalog syncs)",
+    );
+    expect(resolvedPairBudgetHint(0, true)).toBe(
+      "Combined model + texture (and its .mcmeta): max 30 KB (30720 bytes) (provisional — 3D size limit unavailable; wait for catalog sync)",
+    );
   });
 });
 
