@@ -1,3 +1,4 @@
+from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 import os
 
@@ -45,6 +46,14 @@ def test_capture_and_boundary(tmp_path):
         startup.boundary(root, when)
     with pytest.raises(ValueError):
         startup.boundary(root, NOW + timedelta(days=2))
+
+
+def test_boundary_drops_files_an_older_capture_still_tracked(tmp_path):
+    files = {"CompanionPets/config.yml": "a: 1", "CompanionPets/pets.yml": "a: 1"}
+    saved = {"snapshot": asdict(weekly.Snapshot(files=files)), "issues": []}
+    startup._save(tmp_path / f"startup-{NOW - timedelta(hours=1):{startup._STAMP}}.json.gz", saved)
+    _, snap, _ = startup.boundary(tmp_path, NOW)
+    assert set(snap.files) == {"CompanionPets/config.yml"}
 
 
 def test_unreadable_is_not_removed_and_replacement_counts():

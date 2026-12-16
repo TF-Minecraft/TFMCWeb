@@ -55,6 +55,10 @@ class TrackedFilesTest(unittest.TestCase):
         self.assertFalse(weekly.tracked_config("Cooking/data/animals.yml"))
         self.assertFalse(weekly.tracked_config("Archaeo/ownership/journals/17948.yml"))
         self.assertFalse(weekly.tracked_config("CompanionPets/estates/345f77c2-0.yml"))
+        self.assertFalse(weekly.tracked_config("CompanionPets/pets.yml"))
+        self.assertFalse(weekly.tracked_config("CompanionPets/ownership-migrations/plan-0001.yml"))
+        self.assertTrue(weekly.tracked_config("CompanionPets/config.yml"))
+        self.assertTrue(weekly.tracked_config("MMOItems/item/pets.yml"))
         self.assertFalse(weekly.tracked_config("config.yml"))
         self.assertFalse(weekly.tracked_config("MMOItems/item/helper_miscellanea.yml"))
         self.assertTrue(weekly.tracked_config("MMOItems/item/staff.yml"))
@@ -223,6 +227,7 @@ skills:
                 "rpcharacters": ("rpcharacters", "2.12.6"),
                 "mcpets": ("MCPets", "4.1.11"),
                 "activity": ("activity", "1.2.10"),
+                "companionpets": ("companionpets", "0.11.0"),
             },
         )
         updates = weekly.compare(base, current)["plugins"]
@@ -230,6 +235,7 @@ skills:
             updates,
             [
                 {"plugin": "activity", "repo": "ActivityTF", "old": None, "new": "1.2.10"},
+                {"plugin": "companionpets", "repo": "CompanionPets", "old": None, "new": "0.11.0"},
                 {"plugin": "rpcharacters", "repo": "RPCharacters", "old": "2.11.0", "new": "2.12.6"},
             ],
         )

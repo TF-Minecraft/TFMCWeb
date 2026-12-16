@@ -51,6 +51,18 @@ class RuleMatchTest(unittest.TestCase):
             self.assertTrue(excluded_relative(relative), relative)
         self.assertFalse(excluded_relative("ArmourShop/Categories/a_medieval.yml"))
 
+    def test_companion_pets_tracks_its_config_and_no_player_pets(self) -> None:
+        files = {
+            "config.yml": b"pets: {}",
+            "pets.yml": b"x",
+            "estates/11111111-1111-1111-1111-111111111111-0.yml": b"x",
+            "ownership-migrations/plan-0001.yml": b"x",
+        }
+        rules = classify_tree(files).rules
+        self.assertEqual(rules, ["*.yml"])
+        self.assertEqual(set(tracked_files(files, rules)), {"config.yml"})
+        self.assertFalse(excluded_relative("item/pets.yml"))
+
     def test_safe_rule_rejects_player_data(self) -> None:
         with self.assertRaises(ValueError):
             safe_rule("userdata/**/*.yml")
