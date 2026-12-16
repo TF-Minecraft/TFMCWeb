@@ -84,6 +84,9 @@ def _key(name: str) -> str:
 
 _REPO_BY_KEY = {_key(folder): repo for folder, repo in REPO_FOLDERS.items()}
 _REPO_BY_KEY.update({_key(repo): repo for repo in REPO_FOLDERS.values()})
+# Not in REPO_FOLDERS: that also enrols the folder in the watcher, and a host
+# copy without the pet save exclusions would track player pets.
+_REPO_BY_KEY["companionpets"] = "CompanionPets"
 
 
 @dataclass

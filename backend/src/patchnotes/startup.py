@@ -11,7 +11,7 @@ from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from .weekly import Snapshot, _key, jar_entry, snapshot_from_dir
+from .weekly import Snapshot, _key, jar_entry, snapshot_from_dir, tracked_config
 
 _PREFIX = r"^\[(\d\d:\d\d:\d\d)\] \[Server thread/INFO\]: "
 _EVENT = re.compile(_PREFIX + r"(?:\[[^\]]+\] )?(Enabling|Disabling) ([\w.-]+) v(\S+)", re.M)
@@ -125,6 +125,8 @@ def boundary(root: Path, cutoff: datetime) -> tuple[datetime, Snapshot, list[str
             break
         data = json.loads(gzip.decompress(path.read_bytes()))
         snap = Snapshot(**data["snapshot"])
+        # Older captures may hold files that are no longer tracked.
+        snap.files = {path: text for path, text in snap.files.items() if tracked_config(path)}
         # A failed enable isn't a removal. Keep its last loaded version until it
         # can be compared with the first successful load after the failure.
         missing = set(data.get("disabled", []))

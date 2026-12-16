@@ -44,6 +44,8 @@ HARD_DIRS = frozenset(
         "plugindata",
         "region",
         "data",
+        "estates",
+        "ownership-migrations",
         ".codex-backups",
         "tmp",
         "temp",
@@ -62,6 +64,8 @@ HARD_SUFFIXES = (
 )
 # ArmourShop writes the skins players submit to these.
 PLAYER_SKIN_FILES = frozenset({"ps_armor.yml", "ps_items.yml", "custom-masks.yml", "player-skins.yml"})
+# CompanionPets saves every player's pets here. MMOItems/item/pets.yml is item config.
+PET_SAVES = frozenset({"pets.yml", "CompanionPets/pets.yml"})
 SKIP_FILE_NAMES = PLAYER_SKIN_FILES | frozenset(
     {
         "permissions.yml",
@@ -245,7 +249,7 @@ def excluded_relative(relative: str) -> bool:
     if any(_LORE_PART.search(part) for part in path.parts):
         return True
     name = path.name
-    if name in SKIP_FILE_NAMES or name.lower().endswith(HARD_SUFFIXES):
+    if path.as_posix() in PET_SAVES or name in SKIP_FILE_NAMES or name.lower().endswith(HARD_SUFFIXES):
         return True
     if _UUID.fullmatch(path.stem) or _SECRET_NAME.search(name):
         return True
