@@ -434,6 +434,8 @@ def _website_lines(post: dict, key: str, title: str) -> list[str]:
     raw = [str(item).strip() for item in post.get(key) or [] if str(item).strip()]
     if not raw:
         return []
+    if key == "missing" and len(raw) > 15:
+        raw = raw[:15] + [f"{len(raw) - 15} more in the private post report."]
     header = "-# For staff only (unaccounted changes):" if key == "missing" else f"-# Website only ({title}):"
     chunks: list[str] = []
     current = header

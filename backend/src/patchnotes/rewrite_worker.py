@@ -366,6 +366,8 @@ def _recover(cli, model, prompt, output, schema, deadline, seconds):
         retry = (prompt.split("Earlier posts,")[0].split("Staff notes for this week,")[0].split("Facts:")[0]
                  + "\nReturn only additions for these missing groups. Do not change the checked draft. "
                  "Use only website lists or omissions. Do not return messages.\n"
+                 + ("Staff instructions: " + prompt.split("Staff feedback on the current post.")[-1]
+                    if "Staff feedback on the current post." in prompt else "")
                  + json.dumps(missing, ensure_ascii=False) + "\nChecked draft:\n" + output)
         retry_schema = {**schema, "properties": {k: v for k, v in schema["properties"].items() if k != "messages"},
                         "required": [k for k in schema["required"] if k != "messages"]}
@@ -427,7 +429,7 @@ def run_job(
             output = _without_hidden(output)
             if not _usable(output, schema):
                 raise WriterError("only hidden lines were written")
-            if improve and "coverage" in schema.get("required", []):
+            if "coverage" in schema.get("required", []):
                 output = _recover(cli, model, prompt, output, schema, deadline, seconds)
             return {
                 "output": output, "writer": f"{cli}:{model}", "checks": checks,

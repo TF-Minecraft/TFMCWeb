@@ -10,6 +10,7 @@ from the facts stands in so the week is never empty.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from datetime import date
@@ -162,7 +163,7 @@ Rules:
   and what it does in British English. No vague improvements, internal names, config keys, hidden numbers,
   exploits or unsupported speed claims. Require a commit or staff note for speed claims. Never pad a list,
   split one change to make more lines or repeat a point across sections. Both lists can be empty.
-- Account for every [G:number] once in private "coverage". Use id G:number and copy an exact final line
+- Account for every [G:hex] once in private "coverage". Copy the exact id G:hex and copy an exact final line
   into line, with section messages, web_extras or under_the_hood. Several IDs may share one line.
   For an omission use section omitted and line hidden, staff-only, exploit, reverted, duplicate or trivial.
   Never put IDs or omissions into public text. Keep coverage accurate through every revision.
@@ -426,6 +427,7 @@ def feedback_review_prompt(
     return "\n\n".join([
         "Answer from this message only. A weekly update post was rewritten after staff feedback. Check the draft "
         'below and return the corrected post as one JSON object and nothing else: {"messages": ["first", "second"], "web_extras": [], "under_the_hood": [], "coverage": []}\n'
+        "- Preserve private coverage IDs and omission reasons. Update references to match final lines.\n"
         "- Every point of the staff feedback is applied, everywhere it fits. What staff state counts as true.\n"
         "- Every line of the current post that the feedback is not about is still there, word for word.\n"
         "- Every item in either website list the feedback is not about is still there, word for word; drop or revise only what "
@@ -496,7 +498,7 @@ def review_prompt(prompt: str) -> str:
 
 def unsafe_line(line: str) -> bool:
     return bool(
-        re.search(r"\bG:\d+\b", line)
+        re.search(r"\bG:[0-9a-f]+\b", line)
         or hidden_knowledge_warning(line)
         or _SECRET.search(line)
         or _DIFF.search(line)
@@ -696,38 +698,53 @@ def fallback_messages(
     return fit_messages([text])[:MAX_MESSAGES]
 
 
-_GROUP = re.compile(r"(?m)^\[(G:\d+)\] (.+)$")
+_GROUP = re.compile(r"(?m)^\[(G:[0-9a-f]+)\] (.+)$")
 _REASONS = {"hidden", "staff-only", "exploit", "reverted", "duplicate", "trivial"}
 
 
 def grouped_inputs(facts: dict, notes: list[str] | None) -> tuple[str, str]:
     """Number a note, commit, version-only change or grouped config delta once."""
-    total = 0
-
-    def mark(line: str) -> str:
-        nonlocal total
-        total += 1
-        return f"[G:{total}] {line}"
+    def mark(line: str, context: str = "Staff note", detail: str = "") -> str:
+        # A note added while the writer runs must not inherit another group's credit.
+        key = hashlib.blake2s(f"{context}|{line}|{detail}".encode(), digest_size=6).hexdigest()
+        return f"[G:{key}] {line}"
 
     numbered = "\n".join(mark("- " + " ".join(note.split())) for note in notes or [])
+    context = ""
     lines = render_facts(facts).splitlines()
     for i, line in enumerate(lines):
         if line.startswith("Hidden (count only"):
             break
+        if line.startswith("## "):
+            context = line
         if line.startswith(("- ", "  - ")) and not line.startswith("- (more changes"):
             if i + 1 < len(lines) and lines[i + 1].startswith("  - ") and line.startswith("- "):
+                context = line
                 continue
-            lines[i] = mark(line)
+            detail = lines[i + 1] if i + 1 < len(lines) and lines[i + 1].startswith("    Developer") else ""
+            lines[i] = mark(line, context if line.startswith("  ") or context.startswith("## ") else "", detail)
     return numbered, "\n".join(lines)
 
 
 def missing_groups(prompt: str, payload: dict) -> dict[str, str]:
     """Only credit a reference if that entire line survives the public filters."""
-    groups = dict(_GROUP.findall(prompt))
+    groups = {}
+    context = ""
+    lines = prompt.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith(("## ", "Staff notes for this week", "Facts:")) or (
+            line.startswith("- ") and " --> " in line
+        ):
+            context = line if line.startswith(("## ", "- ")) else ""
+        hit = _GROUP.fullmatch(line)
+        if hit:
+            detail = lines[i + 1] if i + 1 < len(lines) and lines[i + 1].startswith("    Developer") else ""
+            prefix = context if hit[2].startswith("  ") or context.startswith("## ") else ""
+            groups[hit[1]] = " ".join(x for x in (prefix, hit[2], detail) if x)
     if not groups:
         return {}
     public = {
-        "messages": {line.strip() for msg in messages_from_response(payload) for line in msg.splitlines()},
+        "messages": {line.strip() for msg in messages_from_response(payload, pack=True) for line in msg.splitlines()},
         "web_extras": set(web_extras_from_response(payload)),
         "under_the_hood": set(web_extras_from_response(payload, "under_the_hood")),
         "omitted": _REASONS,
@@ -737,6 +754,12 @@ def missing_groups(prompt: str, payload: dict) -> dict[str, str]:
         if not isinstance(item, dict):
             continue
         line = str(item.get("line", "")).strip()
-        if line and line in public.get(str(item.get("section")), set()):
+        section = str(item.get("section"))
+        if section in ("web_extras", "under_the_hood"):
+            cleaned = web_extras_from_response({"web_extras": [line]})
+            line = cleaned[0] if cleaned else ""
+        elif section == "messages":
+            line = clean_message(line)
+        if line and line in public.get(section, set()):
             groups.pop(str(item.get("id")), None)
     return groups

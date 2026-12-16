@@ -1295,7 +1295,7 @@ def _finish_post_job(job: dict[str, Any], body: JobResultBody) -> dict[str, Any]
             issues = list((report or {}).get("issues", []))
             if missing:
                 report = {**(report or {}), "missing": [
-                    f"{key} {clean_message(text)[:120]}" for key, text in missing.items()
+                    f"{key} {clean_message(text)[:120] or 'Source withheld by safety filter'}" for key, text in missing.items()
                 ]}
                 issues.append(f"{len(missing)} changes need review below.")
             for key, kept in (("web_extras", web_extras), ("under_the_hood", technical)):
