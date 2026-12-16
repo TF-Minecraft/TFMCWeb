@@ -12,6 +12,7 @@ needs the standard library and PyYAML.
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import zipfile
@@ -93,6 +94,7 @@ class Snapshot:
     jars: dict[str, tuple[str, str]] = field(default_factory=dict)
     unreadable: list[str] = field(default_factory=list)
     hashes: dict[str, str] = field(default_factory=dict)
+    changed_dirs: list[str] = field(default_factory=list)
 
 
 def _matches(relative: str, patterns: tuple[str, ...]) -> bool:
@@ -169,6 +171,8 @@ def snapshot_from_dir(plugins: Path, *, completed: float | None = None) -> Snaps
         raise error  # A missing subtree must never become a list of removals.
 
     for dirpath, dirnames, filenames in os.walk(root, onerror=failed):
+        if completed is not None and Path(dirpath).stat().st_mtime > completed:
+            snapshot.changed_dirs.append(Path(dirpath).relative_to(root).as_posix())
         dirnames[:] = [name for name in dirnames if not skip_directory(name)]
         for filename in filenames:
             path = Path(dirpath) / filename
@@ -413,8 +417,13 @@ class EntryChange:
     kind: str
     details: list[str] = field(default_factory=list)
 
+    source: str | None = field(default=None, compare=False)
+
     def as_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "kind": self.kind, "details": list(self.details)}
+        item = {"name": self.name, "kind": self.kind, "details": list(self.details)}
+        if self.source is not None:
+            item["source"] = self.source
+        return item
 
 
 def file_entries(old: Any, new: Any, names: dict[str, str]) -> list[EntryChange]:
@@ -439,15 +448,16 @@ def file_entries(old: Any, new: Any, names: dict[str, str]) -> list[EntryChange]
         if _canon(before) == _canon(after):
             continue
         if isinstance(before, dict) or isinstance(after, dict):
+            source = hashlib.blake2s(repr(key).encode(), digest_size=12).hexdigest()
             name = _title(after, str(key)) or _title(before, str(key)) or _segment(key, names)
             if before is None:
-                entries.append(EntryChange(name, "added", _summary(after, names)))
+                entries.append(EntryChange(name, "added", _summary(after, names), source))
             elif after is None:
-                entries.append(EntryChange(name, "removed"))
+                entries.append(EntryChange(name, "removed", source=source))
             else:
                 details = _leaf_changes(before, after, names)
                 if details:
-                    entries.append(EntryChange(name, "changed", details))
+                    entries.append(EntryChange(name, "changed", details, source))
         else:
             settings.append(f"{_segment(key, names)}: {_fmt(before)} --> {_fmt(after)}")
     if settings:

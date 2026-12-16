@@ -659,7 +659,7 @@ def fallback_messages(
         for entry in (item or {}).get("entries") or []:
             if not isinstance(entry, dict) or entry.get("name") == "settings":
                 continue
-            key = (item.get("path"), entry.get("name"))
+            key = (item.get("path"), entry.get("source") or entry.get("name"))
             latest[key] = entry
     entries = []
     for entry in latest.values():

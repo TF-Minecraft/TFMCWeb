@@ -306,6 +306,16 @@ def run(args: argparse.Namespace, now: datetime | None = None) -> str:
         left, old, issues = boundary(args.snapshots, start)
         right, new, more = boundary(args.snapshots, cutoff)
         issues.extend(more)
+        # A deletion after Done leaves no file timestamp. Check the directory
+        # that lost the file (or a parent directory removed as a whole).
+        uncertain = set(new.changed_dirs)
+        missing = old.files.keys() - new.files.keys()
+        if uncertain:
+            for path in missing:
+                if any(parent.as_posix() in uncertain for parent in Path(path).parents):
+                    new.unreadable.append(path)
+            if missing.intersection(new.unreadable):
+                issues.append("Config removals could not be verified at startup")
         raw = compare(old, new)
         raw["plugins"].extend(sources(args.snapshots, args.deploy_log, start, cutoff, issues))
         raw["issues"] = sorted(set(issues))

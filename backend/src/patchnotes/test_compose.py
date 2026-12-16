@@ -219,6 +219,15 @@ class MessagesTest(unittest.TestCase):
 
 
 class FallbackTest(unittest.TestCase):
+    def test_same_title_distinct_sources(self):
+        facts = {"files": [{"path": "one", "entries": [
+            {"name": "Example", "source": "a", "kind": "removed"},
+            {"name": "Example", "source": "b", "kind": "changed", "details": ["speed: 2 --> 3"]},
+        ]}]}
+        text = " ".join(compose.fallback_messages(facts, week="2026-W41", label="5", act=None, page_url=""))
+        self.assertIn("was removed", text)
+        self.assertIn("speed: 2 --> 3", text)
+
     def test_latest_value_before_cutoff(self):
         def change(name, detail):
             return {"name": name, "kind": "changed", "details": [detail]}
