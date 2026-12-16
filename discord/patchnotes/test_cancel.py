@@ -272,6 +272,17 @@ class CancelPostTest(unittest.IsolatedAsyncioTestCase):
         await back
         self.assertIsInstance(interaction.message.view, pn.WeekUndoCancelView)
 
+    async def test_stale_preview_cannot_approve_a_replacement(self):
+        cog = _cog({"postponed": False, "deferred_to": None})
+        cog.post_post_review = mock.AsyncMock()
+        cog.config.post_review_revisions = _Value({WEEK: [1, "old"]})
+        cog.fetch_post = mock.AsyncMock(return_value={"messages": ["Draft"], "updated_at": "new"})
+        interaction = _Interaction()
+        await cog.approve_week_review(interaction, WEEK)
+        self.assertIn("out of date", interaction.said[0])
+        cog.post_post_review.assert_awaited_once()
+        self.assertEqual(cog.calls, [])
+
     async def test_approve_waits_for_an_undo_cancel_and_posts_once(self) -> None:
         cog = _cog({"postponed": False, "deferred_to": None})
         cog.config.cancelled_weeks.value = [WEEK]

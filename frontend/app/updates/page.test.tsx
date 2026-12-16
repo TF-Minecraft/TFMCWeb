@@ -102,6 +102,7 @@ describe("Week page", () => {
           ].join("\n"),
         ],
         webExtras: ["Faster map tile loading."],
+        underTheHood: ["The map reuses tiles when you zoom back out."],
         source: "writer",
       },
     };
@@ -110,6 +111,8 @@ describe("Week page", () => {
     expect(html).toContain("11 December 2026");
     expect(html).toContain("3 \u2192 2.5");
     expect(html).toContain("Smaller changes (1)");
+    expect(html).toContain("Under the hood (1)");
+    expect(html).toContain("The map reuses tiles when you zoom back out.");
     expect(html).toContain("Faster map tile loading.");
     expect(html).not.toContain("SimpleFactions: raw commit");
     expect(html).not.toContain("TFMCWeb: internal commit");

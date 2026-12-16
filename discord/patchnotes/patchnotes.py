@@ -808,6 +808,7 @@ class PatchNotes(commands.Cog):
             week_cancel_confirm=[],
             cancelled_weeks=[],
             post_review_messages={},
+            post_review_revisions={},
             week_post_messages={},
         )
         self._poll_task: Optional[asyncio.Task] = None
@@ -1072,6 +1073,9 @@ class PatchNotes(commands.Cog):
         bundles = dict(await self.config.review_bundles())
         bundles[week] = control.id
         await self.config.review_bundles.set(bundles)
+        revisions = dict(await self.config.post_review_revisions())
+        revisions[week] = [control.id, post.get("updated_at")]
+        await self.config.post_review_revisions.set(revisions)
         reviews = dict(await self.config.post_review_messages())
         reviews[week] = sent
         await self.config.post_review_messages.set(reviews)
@@ -1940,10 +1944,17 @@ class PatchNotes(commands.Cog):
             return
         approved_post: dict | None = None
         try:
-            await self.auto_approve_week(week)
             post = await self.fetch_post(week)
             if self.post_ready(post):
-                await self._approve_post_strict(week, expected_updated_at=post.get("updated_at"))
+                displayed = (await self.config.post_review_revisions()).get(week)
+                if not post.get("updated_at") or displayed != [interaction.message.id, post["updated_at"]]:
+                    if post.get("updated_at") and (not displayed or displayed[1] != post["updated_at"]):
+                        await self.post_post_review(week, post, ping=False)
+                    await interaction.followup.send("This preview is out of date. Review the latest draft first.", ephemeral=True)
+                    return
+            await self.auto_approve_week(week)
+            if self.post_ready(post):
+                await self._approve_post_strict(week, expected_updated_at=displayed[1])
                 approved_post = post
         except Exception as exc:
             await interaction.followup.send(str(exc)[:300], ephemeral=True)

@@ -20,6 +20,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from .compose import missing_groups
 from .number_check import unconfirmed
 from .safety import hidden_words
 
@@ -262,10 +263,12 @@ def _without_hidden(output: str) -> str:
             "\n".join(line for line in str(message).splitlines() if not words.search(line))
             for message in answer["messages"]
         ]
-    if isinstance(answer.get("web_extras"), list):
-        answer["web_extras"] = [
-            item for item in answer["web_extras"] if isinstance(item, str) and not words.search(item)
-        ]
+    for key in ("web_extras", "under_the_hood"):
+        if isinstance(answer.get(key), list):
+            answer[key] = [item for item in answer[key] if isinstance(item, str) and not words.search(item)]
+    if isinstance(answer.get("coverage"), list):
+        answer["coverage"] = [ref for ref in answer["coverage"] if isinstance(ref, dict)
+                              and not words.search(str(ref))]
     for key in ("lines", "add"):
         if isinstance(answer.get(key), list):
             answer[key] = [
@@ -297,7 +300,9 @@ def _attempt(
 def _unconfirmed(output: str, prompt: str) -> list[tuple[str, str]]:
     """Lines with number changes the prompt does not show. Only a post has messages."""
     try:
-        return unconfirmed(json.loads(output).get("messages") or [], prompt)[:50]
+        answer = json.loads(output)
+        lines = [text for key in ("messages", "web_extras", "under_the_hood") for text in answer.get(key) or []]
+        return unconfirmed(lines, prompt)[:50]
     except Exception:
         logger.exception("Could not compare the numbers")
         return []
@@ -351,6 +356,30 @@ def _checked(
     return None
 
 
+def _recover(cli, model, prompt, output, schema, deadline, seconds):
+    answer = json.loads(output)
+    missing = missing_groups(prompt, answer)
+    timeout = min(seconds, deadline - time.monotonic())
+    if not missing or timeout < _MIN_SECONDS:
+        return output
+    try:
+        retry = (prompt.split("Staff notes for this week,")[0].split("Facts:")[0]
+                 + "\nReturn only additions for these missing groups. Do not change the checked draft. "
+                 "Use only website lists or omissions. Do not return messages.\n"
+                 + ("Staff instructions: " + prompt.split("Staff feedback on the current post.")[-1]
+                    if "Staff feedback on the current post." in prompt else "")
+                 + json.dumps(missing, ensure_ascii=False) + "\nChecked draft:\n" + output)
+        retry_schema = {**schema, "properties": {k: v for k, v in schema["properties"].items() if k != "messages"},
+                        "required": [k for k in schema["required"] if k != "messages"]}
+        extra = json.loads(_without_hidden(_attempt(cli, model, retry, retry_schema, timeout, cache=True)))
+        for key in ("web_extras", "under_the_hood", "coverage"):
+            answer.setdefault(key, []).extend(extra.get(key, []))
+        return json.dumps(answer, ensure_ascii=False)
+    except Exception:
+        logger.warning("Missing group retry failed")
+        return output
+
+
 def run_job(
     prompt: str,
     schema: dict,
@@ -390,18 +419,26 @@ def run_job(
             logger.info("Writer %s:%s finished the job", cli, model)
             checks = 0
             if improve:
-                better = _improved(cli, model, improve, output, schema, deadline, seconds)
+                better = _improved(cli, model, improve, _without_hidden(output), schema, deadline, seconds)
                 output, checks = better or output, checks + bool(better)
             if review:
                 # After staff feedback the facts do not settle a number.
                 numbers = _unconfirmed(output, prompt) if improve else []
-                better = _checked(cli, model, review, output, schema, deadline, week, seconds, numbers)
+                better = _checked(cli, model, review, _without_hidden(output), schema, deadline, week, seconds, numbers)
                 output, checks = better or output, checks + bool(better)
             output = _without_hidden(output)
             if not _usable(output, schema):
                 raise WriterError("only hidden lines were written")
+            if "coverage" in schema.get("required", []):
+                checked = json.loads(output)
+                output = _recover(cli, model, prompt, output, schema, deadline, seconds)
+                final = json.loads(output)
+                recovered = any(checked.get(k, []) != final.get(k, []) for k in ("web_extras", "under_the_hood"))
+            else:
+                recovered = False
             return {
-                "output": output, "writer": f"{cli}:{model}", "checks": checks,
+                **({"recovered": True} if recovered else {}),
+                "output": output, "writer": f"{cli}:{model}", "checks": 0 if recovered else checks,
                 "unconfirmed": _unconfirmed(output, prompt) if improve else [],
             }
         except WriterError as exc:
@@ -428,6 +465,8 @@ def work_once(api_base: str, staff_key: str) -> bool:
     except Exception:
         logger.exception("Could not process rewrite job")
         result = _failure("")
+    if claimed.get("input_digest"):
+        result["input_digest"] = claimed["input_digest"]
     _request(api_base, staff_key, f"/patchnotes/staff/jobs/{job['id']}/result", result)
     return True
 

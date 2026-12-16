@@ -103,6 +103,7 @@ describe("loadPublishedWeek", () => {
               post: {
                 messages: ["# Update 5.12\n-# Week of 7 December 2026\nShort summary."],
                 web_extras: ["Faster map loading."],
+                under_the_hood: ["Tiles are cached.", null, ""],
                 source: "writer",
               },
             }),
@@ -114,6 +115,7 @@ describe("loadPublishedWeek", () => {
     expect(notes.ok).toBe(true);
     if (!notes.ok) return;
     expect(notes.week.post?.messages).toHaveLength(1);
+    expect(notes.week.post?.underTheHood).toEqual(["Tiles are cached."]);
     expect(notes.week.post?.webExtras).toEqual(["Faster map loading."]);
   });
 

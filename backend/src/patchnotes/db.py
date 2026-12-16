@@ -445,6 +445,7 @@ def migrate() -> None:
         # Who wrote the post and what to look at, and the version it replaced.
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS report JSONB")
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS previous JSONB")
+        cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS under_the_hood JSONB")
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS web_extras JSONB")
         cur.execute("ALTER TABLE patchnote_posts ADD COLUMN IF NOT EXISTS published JSONB")
         cur.execute(
@@ -452,7 +453,7 @@ def migrate() -> None:
             UPDATE patchnote_posts
             SET published = jsonb_build_object(
                 'messages', messages,
-                'web_extras', web_extras,
+                'web_extras', web_extras, 'under_the_hood', under_the_hood,
                 'source', source
             )
             WHERE status = 'approved' AND published IS NULL
@@ -1527,9 +1528,9 @@ def get_facts(week: str) -> dict[str, Any] | None:
         return joined_facts(rows) if rows and rows[-1]["week"] == week else None
 
 
-_POST_COLUMNS = "week, messages, web_extras, source, status, updated_at, report, previous IS NOT NULL AS has_previous"
+_POST_COLUMNS = "week, messages, web_extras, under_the_hood, source, status, updated_at, report, previous IS NOT NULL AS has_previous"
 _POST_VERSION = (
-    "jsonb_build_object('messages', patchnote_posts.messages, 'web_extras', patchnote_posts.web_extras, "
+    "jsonb_build_object('messages', patchnote_posts.messages, 'web_extras', patchnote_posts.web_extras, 'under_the_hood', patchnote_posts.under_the_hood, "
     "'source', patchnote_posts.source, 'report', patchnote_posts.report)"
 )
 
@@ -1540,6 +1541,7 @@ def save_post(
     source: str,
     report: dict[str, Any] | None = None,
     web_extras: list[str] | None = None,
+    under_the_hood: list[str] | None = None,
 ) -> dict[str, Any]:
     """Store the week's Discord post as a draft and keep the version it replaces.
 
@@ -1550,13 +1552,15 @@ def save_post(
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
             f"""
-            INSERT INTO patchnote_posts (week, messages, web_extras, source, status, report)
-            VALUES (%s, %s, %s, %s, 'draft', %s)
+            INSERT INTO patchnote_posts (week, messages, under_the_hood, web_extras, source, status, report)
+            VALUES (%s, %s, %s, %s, %s, 'draft', %s)
             ON CONFLICT (week) DO UPDATE SET messages = EXCLUDED.messages,
+                under_the_hood = COALESCE(EXCLUDED.under_the_hood, patchnote_posts.under_the_hood),
                 web_extras = COALESCE(EXCLUDED.web_extras, patchnote_posts.web_extras),
                 source = EXCLUDED.source,
                 report = EXCLUDED.report, status = 'draft', updated_at = now(),
                 previous = CASE WHEN patchnote_posts.messages = EXCLUDED.messages
+                    AND patchnote_posts.under_the_hood IS NOT DISTINCT FROM COALESCE(EXCLUDED.under_the_hood, patchnote_posts.under_the_hood)
                     AND patchnote_posts.web_extras IS NOT DISTINCT FROM COALESCE(EXCLUDED.web_extras, patchnote_posts.web_extras)
                     THEN patchnote_posts.previous ELSE {_POST_VERSION} END
             RETURNING {_POST_COLUMNS}
@@ -1564,6 +1568,7 @@ def save_post(
             (
                 parse_week(week),
                 Jsonb(messages),
+                Jsonb(under_the_hood) if under_the_hood is not None else None,
                 Jsonb(web_extras) if web_extras is not None else None,
                 source,
                 Jsonb(report) if report else None,
@@ -1578,6 +1583,7 @@ def restore_post(week: str) -> dict[str, Any] | None:
         cur.execute(
             f"""
             UPDATE patchnote_posts SET messages = previous->'messages',
+                under_the_hood = NULLIF(previous->'under_the_hood', 'null'::jsonb),
                 web_extras = NULLIF(previous->'web_extras', 'null'::jsonb),
                 source = previous->>'source',
                 report = NULLIF(previous->'report', 'null'::jsonb), previous = {_POST_VERSION},
@@ -1610,6 +1616,7 @@ def get_published_post(week: str) -> dict[str, Any] | None:
             """
             SELECT week,
                    COALESCE(published->'messages', messages) AS messages,
+                   CASE WHEN published IS NULL THEN under_the_hood ELSE published->'under_the_hood' END AS under_the_hood,
                    COALESCE(published->'web_extras', web_extras) AS web_extras,
                    COALESCE(published->>'source', source) AS source,
                    status, updated_at, report, previous IS NOT NULL AS has_previous
@@ -1676,7 +1683,7 @@ def approve_post(week: str, *, expected_updated_at: str | None = None) -> bool:
                 SET status = 'approved',
                     published = jsonb_build_object(
                         'messages', messages,
-                        'web_extras', web_extras,
+                        'web_extras', web_extras, 'under_the_hood', under_the_hood,
                         'source', source
                     ),
                     updated_at = now()
@@ -1691,7 +1698,7 @@ def approve_post(week: str, *, expected_updated_at: str | None = None) -> bool:
                 SET status = 'approved',
                     published = jsonb_build_object(
                         'messages', messages,
-                        'web_extras', web_extras,
+                        'web_extras', web_extras, 'under_the_hood', under_the_hood,
                         'source', source
                     ),
                     updated_at = now()

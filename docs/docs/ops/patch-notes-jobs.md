@@ -124,6 +124,17 @@ The recorder remains independent throughout.
 A missing boundary fails the unit and requires staff investigation. Never substitute a later startup.
 An offline dry run must stay private. Sending facts queues the writer immediately.
 
+## Rolling back weekly posts
+
+Once a post has technical notes, keep the backend that understands both website lists.
+An older backend can overwrite the approval and undo snapshots without those notes.
+Before reverting that backend, pause the worker and weekly timer, block staff writes
+(including bot approvals), and back up the post table. Keep updates read-only until
+the compatible backend is restored. Verify the last published and previous versions
+before enabling writes. After updating the cog, an Approve click on an old preview will refuse the
+approval and post the current draft if its revision has no controls yet.
+Read the replacement before approving it.
+
 ## Installing
 
 From a TFMCWeb checkout, as root:

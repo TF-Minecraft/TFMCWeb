@@ -6,6 +6,7 @@ bullets and never include a deny reason.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -31,6 +32,8 @@ from src.patchnotes.compose import (
     messages_from_response,
     render_facts,
     web_extras_from_response,
+    grouped_inputs,
+    missing_groups,
 )
 from src.patchnotes.db import (
     POST_JOB_KINDS,
@@ -362,6 +365,9 @@ def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
     return {
         "messages": messages,
         "web_extras": extras,
+        **({"under_the_hood": [line for line in post["under_the_hood"]
+                               if isinstance(line, str) and line.strip() and not names_hidden(line)]}
+           if post.get("under_the_hood") else {}),
         "source": post.get("source"),
     }
 
@@ -1048,6 +1054,7 @@ def staff_claim_job():
         if job["kind"] == "compose":
             prompt, improve, review = _post_prompts(job)
             return {
+                "input_digest": hashlib.sha256(prompt.encode()).hexdigest(),
                 "job": _job_payload(job), "prompt": prompt, "schema": POST_SCHEMA, "improve": improve,
                 "review": review, "requester": job.get("requester"), "may_wait": _retry_at(job) is not None,
             }
@@ -1066,6 +1073,8 @@ def staff_claim_job():
 
 
 class JobResultBody(BaseModel):
+    input_digest: str | None = Field(default=None, max_length=64)
+    recovered: bool = False
     output: str | None = None
     error: str | None = None
     # The first writer is out of usage and asks to be tried again later.
@@ -1204,10 +1213,12 @@ def _post_prompts(job: dict[str, Any]) -> tuple[str, str | None, str]:
     feedback = (job.get("feedback") or "").strip() or None
     previous = None
     previous_extras = None
+    previous_technical = None
     if feedback:
         post = get_post(week)
         previous = list(post["messages"]) if post else None
         previous_extras = list(post.get("web_extras") or []) if post else None
+        previous_technical = list(post.get("under_the_hood") or []) if post else None
     prompt = compose_prompt(
         stored["facts"] if stored else {},
         week=week,
@@ -1216,12 +1227,13 @@ def _post_prompts(job: dict[str, Any]) -> tuple[str, str | None, str]:
         page_url=_page_url(),
         previous=previous,
         previous_extras=previous_extras,
+        previous_technical=previous_technical,
         feedback=feedback,
         examples=recent_posts(week),
         notes=_note_lines(week),
     )
     if previous and feedback:
-        return prompt, None, feedback_review_prompt(previous, feedback, previous_extras)
+        return prompt, None, feedback_review_prompt(previous, feedback, previous_extras, previous_technical)
     return prompt, improve_prompt(prompt), review_prompt(prompt)
 
 
@@ -1264,7 +1276,7 @@ def _save_fallback(week: str) -> dict[str, Any] | None:
     )
     issues = stored["facts"].get("issues")
     report = {"issues": issues} if issues else None
-    return save_post(week, messages, "fallback", web_extras=[], **({"report": report} if report else {}))
+    return save_post(week, messages, "fallback", web_extras=[], under_the_hood=[], **({"report": report} if report else {}))
 
 
 def _finish_post_job(job: dict[str, Any], body: JobResultBody) -> dict[str, Any]:
@@ -1279,17 +1291,41 @@ def _finish_post_job(job: dict[str, Any], body: JobResultBody) -> dict[str, Any]
         payload = _json_object(body.output or "")
         messages = messages_from_response(payload, pack=not job.get("feedback"))
         web_extras = web_extras_from_response(payload) if "web_extras" in payload else None
+        technical = web_extras_from_response(payload, "under_the_hood") if "under_the_hood" in payload else None
         stored = get_facts(job["week"])
         truncated = bool(stored and facts_truncated(render_facts(stored["facts"])))
-        report = _post_report(body, messages, truncated=truncated)
+        report = _post_report(body, messages + (web_extras or []) + (technical or []), truncated=truncated)
+        if body.input_digest:
+            current_prompt, _, _ = _post_prompts(job)
+            if hashlib.sha256(current_prompt.encode()).hexdigest() != body.input_digest:
+                return finish_job(job_id, error="Inputs changed during writing. Compose again before approving.")
+        elif "coverage" in payload:
+            return finish_job(job_id, error="Worker could not verify inputs. Update the worker and compose again.")
+        if body.recovered:
+            report = {**(report or {}), "issues": ["Website additions came after the last check. Review them closely."]}
         if stored and stored["facts"].get("issues"):
-            report = {**(report or {}), "issues": stored["facts"]["issues"]}
+            report = {**(report or {}), "issues": (report or {}).get("issues", []) + stored["facts"]["issues"]}
+        if stored and "coverage" in payload:
+            groups = "\n".join(grouped_inputs(stored["facts"], _note_lines(job["week"])))
+            missing = missing_groups(groups, payload)
+            issues = list((report or {}).get("issues", []))
+            if missing:
+                report = {**(report or {}), "missing": [
+                    f"{key} {clean_message(text)[:120] or 'Source withheld by safety filter'}" for key, text in missing.items()
+                ]}
+                issues.append(f"{len(missing)} changes need review below.")
+            for key, kept in (("web_extras", web_extras), ("under_the_hood", technical)):
+                if len(payload.get(key) or []) > len(kept or []):
+                    issues.append(f"{key}: some lines filtered or clipped")
+            if issues:
+                report = {**(report or {}), "issues": issues}
         save_post(
             job["week"],
             messages,
             "writer",
             report,
             web_extras=web_extras,
+            under_the_hood=technical,
         )
         return finish_job(job_id, changed=len(messages))
     except (FeedbackError, ValueError) as e:
@@ -1305,6 +1341,7 @@ def _post_payload(week: str, post: dict[str, Any] | None, job: dict[str, Any] | 
         "label": patch_label(week),
         "act": get_act(week),
         "messages": list(post["messages"]) if post else [],
+        "under_the_hood": list(post.get("under_the_hood") or []) if post else [],
         "web_extras": list(post["web_extras"]) if post and post.get("web_extras") else [],
         "source": post["source"] if post else None,
         "status": post["status"] if post else "composing",

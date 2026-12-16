@@ -423,10 +423,20 @@ def post_review_notice(
 
 def web_extras_review(post: dict) -> list[str]:
     """Review-only copy of the website's smaller changes, chunked for Discord."""
-    raw = [str(item).strip() for item in post.get("web_extras") or [] if str(item).strip()]
+    return (
+        _website_lines(post, "web_extras", "smaller changes")
+        + _website_lines(post, "under_the_hood", "Under the hood")
+        + _website_lines(post.get("report") or {}, "missing", "Unaccounted changes")
+    )
+
+
+def _website_lines(post: dict, key: str, title: str) -> list[str]:
+    raw = [str(item).strip() for item in post.get(key) or [] if str(item).strip()]
     if not raw:
         return []
-    header = "-# Website only (smaller changes):"
+    if key == "missing" and len(raw) > 15:
+        raw = raw[:15] + [f"{len(raw) - 15} more in the private post report."]
+    header = "-# For staff only (unaccounted changes):" if key == "missing" else f"-# Website only ({title}):"
     chunks: list[str] = []
     current = header
     for item in raw:
