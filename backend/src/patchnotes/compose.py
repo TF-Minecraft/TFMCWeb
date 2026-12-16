@@ -754,6 +754,8 @@ def missing_groups(prompt: str, payload: dict) -> dict[str, str]:
         if not isinstance(item, dict):
             continue
         line = str(item.get("line", "")).strip()
+        if len(line.splitlines()) != 1:
+            continue
         section = str(item.get("section"))
         if section in ("web_extras", "under_the_hood"):
             cleaned = web_extras_from_response({"web_extras": [line]})

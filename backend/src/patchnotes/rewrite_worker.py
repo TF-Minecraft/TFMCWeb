@@ -363,7 +363,7 @@ def _recover(cli, model, prompt, output, schema, deadline, seconds):
     if not missing or timeout < _MIN_SECONDS:
         return output
     try:
-        retry = (prompt.split("Earlier posts,")[0].split("Staff notes for this week,")[0].split("Facts:")[0]
+        retry = (prompt.split("Staff notes for this week,")[0].split("Facts:")[0]
                  + "\nReturn only additions for these missing groups. Do not change the checked draft. "
                  "Use only website lists or omissions. Do not return messages.\n"
                  + ("Staff instructions: " + prompt.split("Staff feedback on the current post.")[-1]

@@ -21,6 +21,8 @@ def test_only_final_filtered_lines_count(monkeypatch):
         ],
     }
     assert compose.missing_groups(notes + "\n" + facts, payload) == {ids[2][0]: "- Unsafe"}
+    payload["coverage"][0]["line"] = "- Notice\nmoonpath"
+    assert ids[0][0] in compose.missing_groups(notes + "\n" + facts, payload)
     assert "G:1" not in compose.clean_message("A title\nG:1 leaked")
 
 
@@ -36,9 +38,10 @@ def test_only_missing_groups_are_retried(monkeypatch):
 
     monkeypatch.setattr(rewrite_worker, "_attempt", attempt)
     draft = {"messages": ["News"], "coverage": [dict(id="G:1", section="messages", line="News")]}
-    prompt = "Facts:\n[G:1] - First source\n[G:2] - Cache tiles"
+    prompt = "Earlier posts, already announced\nFacts:\n[G:1] - First source\n[G:2] - Cache tiles"
     result = rewrite_worker._recover("cli", "model", prompt, json.dumps(draft), compose.POST_SCHEMA,
                                      time.monotonic() + 500, 300)
+    assert "already announced" in calls[0]
     assert len(calls) == 1 and "First source" not in calls[0] and "Cache tiles" in calls[0]
     assert not compose.missing_groups(prompt, json.loads(result))
 
