@@ -1,6 +1,6 @@
 # Patch note host jobs
 
-Three systemd units on the TF server feed the patch notes on `www.tfminecraft.net`. They call www's API on
+Four systemd units on the TF server feed the patch notes on `www.tfminecraft.net`. They call www's API on
 `127.0.0.1:8000` with the staff key from `/etc/tfmc/patchnotes.env` (root, mode 600, `STAFF_KEY` and
 `API_BASE_URL`), and run a root-owned copy of
 [`backend/src/patchnotes`](../../../backend/src/patchnotes), never the
@@ -9,13 +9,14 @@ site checkout.
 | Unit | Runs | As | Sees |
 | --- | --- | --- | --- |
 | `tfmc-patchnotes-watch.timer` | `patchnotes.watch_plugins --once` every ten minutes | throwaway user (`DynamicUser`) | Main's `plugins` folder, read-only; state in `/var/lib/tfmc-patchnotes/` |
-| `tfmc-patchnotes-weekly.timer` | `patchnotes.weekly_run` every ten minutes, offset by five | throwaway user | Main's `Backups` folder, read-only |
+| tfmc-patchnotes-capture.timer | watch_plugins --capture every two minutes | tfmc-patchnotes-recorder | Main plugins and latest.log read-only, private startup records, no network |
+| `tfmc-patchnotes-weekly.timer` | `patchnotes.weekly_run` every ten minutes, offset by five | throwaway user | private startup records and website deploy log, read-only |
 | `tfmc-patchnotes-rewrite.service` | `patchnotes.rewrite_worker`, always on | root | the Claude and Codex CLIs, the Codex login and Main's `Backups` (read-only) in `/root`; no `/home`, no Docker. Claude itself runs as `tfmc-patchnotes`, which cannot enter `/root` |
 
 The watcher holds `CAP_DAC_READ_SEARCH` because some plugin files are `amp`'s and mode 600, so it can read any file
 it can see. Its `/home` holds only the plugin folders and its `/var/lib` only its own state; the rest of the system is
 read-only, with `/etc/shadow`, `/etc/ssh`, `/etc/ssl/private`, `/etc/tfmc`, the Docker socket and the logs hidden. The
-weekly job has no extra rights: the backup zips are world-readable. Both time out after 30 minutes. The rewrite worker
+recorder uses the same read capability. The weekly job only needs group read access to the records. Both time out after 30 minutes. The rewrite worker
 stays root because the Codex login it uses belongs to root.
 
 ## Writers
@@ -28,7 +29,7 @@ names the writer of each job and why earlier ones failed.
 The weekly post is written in three passes by the same writer: a draft, a better version (what is missing, the reasons,
 how it reads) and a check of every line. `number_check.py` gives the check each `Old --> New` that no change in the facts
 or notes shows; those still there at the end are listed for staff in the review. In the check Claude may also
-read Main's gameplay configs from the backup the facts end with. The weekly job keeps
+read Main's gameplay configs from the closing startup. The weekly job keeps
 them in `/var/lib/private/tfmc-patchnotes-configs/<week>`, so neither the worker nor Codex sees the backups.
 `config_pack.py` lists which plugin folders, and leaves out discoveries, lore, player data and logins. If a later pass
 fails or time is short, the version before it is used. The Friday run has 45 minutes, a run from Discord 14. The facts include the descriptions of the commits behind each plugin update,
@@ -83,6 +84,20 @@ out; any other file or folder in the package is refused), restarts the rewrite w
 same process for 20 seconds. Otherwise it puts the previous copy back, or stops the worker if there was none. The
 timers pick up the new copy on their next run. It keeps the five newest copies and logs to
 `/var/log/tfmc-patchnotes-update.log`; `site-deploy` also records a failed update in its own log.
+
+## Startup history
+
+Create the system group tfmc-patchnotes-records and a non-login system user
+tfmc-patchnotes-recorder with that primary group before installing the capture service and timer.
+Only the weekly job should share the group. Verify that the deploy log is readable by the weekly user.
+Keep the Main log clock in UTC. The recorder accepts a completed startup for 15 minutes.
+It keeps ten weeks of private compressed records. A pack counts when Main sends its parts to a player.
+Use player notes for the visible effects of a pack, event or build. Reloads appear at the next restart.
+
+Start capture at least one Friday before switching the weekly job. Verify the journal and the
+owner, group and mode of the first record. Both boundaries must be present in a dry run.
+A missing boundary fails the unit and requires staff investigation. Never substitute a later startup.
+An offline dry run must stay private. Sending facts queues the writer immediately.
 
 ## Installing
 

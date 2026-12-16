@@ -82,7 +82,7 @@ def capture(plugins: Path, log: Path, root: Path, now: datetime | None = None) -
     if not snap.jars:
         raise ValueError("No loaded versions in completed startup")
     issues = []
-    errors = len(re.findall(r"(?m)^\[.*?\] \[Server thread/ERROR\]: .*?(?:Error occurred while enabling|Could not load)", text[:done.start()]))
+    errors = len(re.findall(r"(?m)^\[.*?\] \[[^\]]+/ERROR\]: .*?(?:Error occurred while enabling|Could not load|Error loading plugin)", text[:done.start()]))
     if errors:
         disabled.update(disk - snap.jars.keys())
     if disabled or errors:

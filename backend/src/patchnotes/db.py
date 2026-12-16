@@ -1481,10 +1481,13 @@ def joined_facts(rows: list[dict]) -> dict:
     facts = dict(sources[-1], since=sources[0].get("since"))
     for key in ("plugins", "files", "issues"):
         facts[key] = []
+        latest = {}
         for source in sources:
             for item in source.get(key, []):
-                if item not in facts[key]:
+                identity = item.get("path") or item.get("plugin") if isinstance(item, dict) else item
+                if latest.get(identity) != item:
                     facts[key].append(item)
+                    latest[identity] = item
     facts["hidden"] = {}
     for source in sources:
         for name, count in source.get("hidden", {}).items():
