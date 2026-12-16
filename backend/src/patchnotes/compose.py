@@ -127,14 +127,14 @@ Rules:
 - Plugin updates and configs come from many developers, and most changes have no staff note. Judge every change by
   the facts: a change without a note matters as much as one with a note.
 - Something marked added is new this week: describe it as it is now, not as a change.
-- Leave out runtime data, staff-only tools, logging, performance work and anything technical.
+- Leave out runtime data, staff-only tools, logging. Put concrete technical work in under_the_hood.
 - `(hidden)` stands for a name players must not learn. Leave out what it belongs to.
 - Never name or describe anything under hidden. You may say there are new things to discover.
 - Never reveal lore items, codex or research entries, dungeon names or details, hidden magic schools,
   exact crafting recipes or hit counts, coordinates, commands, permissions or exploits.
 - Never write @everyone, @here or any mention. The bot adds the role ping itself.
 - Never use an em dash or emojis.
-- Write only about changes general players notice and care about. Leave out single players, admin and
+- In Discord write only about changes general players notice and care about. Leave out single players, admin and
   staff commands, the world border, edge-case fixes and technical cleanup.
 - Never mention a skin a player made, even when a commit or a note does. A new way for players to
   make or upload skins is fine.
@@ -153,12 +153,21 @@ Rules:
   Start a new message at a heading, never in the middle of a list.
 - Section headings are fixed. Leave a section out only when nothing belongs in it.
 - Also include `"web_extras"`: a JSON list of short, plain-English bullets for the smaller gameplay tweaks,
-  minor fixes and player-visible technical improvements (such as faster website pages or map loads) that were
+  minor fixes and other changes players can notice that were
   left out of `"messages"`. Leave out anything already covered in `"messages"`, anything hidden, staff-only,
   admin or console tools, build scaffolding, internal manifests, and spelling/capitalisation fixes. Never prefix
   bullets with a plugin or repo name. Return `[]` when nothing extra belongs on the website.
 
-Return one JSON object and nothing else: {{"messages": ["first message", "second message"], "web_extras": ["short bullet"]}}
+- Use "under_the_hood" for concrete performance, reliability, website and system changes. Name what changed
+  and what it does in British English. No vague improvements, internal names, config keys, hidden numbers,
+  exploits or unsupported speed claims. Require a commit or staff note for speed claims. Never pad a list,
+  split one change to make more lines or repeat a point across sections. Both lists can be empty.
+- Account for every [G:number] once in private "coverage". Use id G:number and copy an exact final line
+  into line, with section messages, web_extras or under_the_hood. Several IDs may share one line.
+  For an omission use section omitted and line hidden, staff-only, exploit, reverted, duplicate or trivial.
+  Never put IDs or omissions into public text. Keep coverage accurate through every revision.
+
+Return one JSON object and nothing else: {{"messages": ["first message"], "web_extras": [], "under_the_hood": [], "coverage": []}}
 """
 
 _GLOSSARY = """Reading the facts:
@@ -174,7 +183,7 @@ _GLOSSARY = """Reading the facts:
 - `required-class` lists the classes that may use an item.
 - Plugin updates list the code changes behind them, some with a developer description. Use them to explain
   new mechanics and fixes in plain words. A description may cover internal work, earlier drafts and staff
-  tools: use only what a player can see or do.
+  tools: keep the specific effect on gameplay or reliability and leave out the tools.
 """
 
 _ACT_SYSTEM = """The Act System:
@@ -209,8 +218,14 @@ POST_SCHEMA = {
     "properties": {
         "messages": {"type": "array", "items": {"type": "string"}},
         "web_extras": {"type": "array", "items": {"type": "string"}},
+        "under_the_hood": {"type": "array", "items": {"type": "string"}},
+        "coverage": {"type": "array", "items": {
+            "type": "object", "additionalProperties": False,
+            "properties": {key: {"type": "string"} for key in ("id", "section", "line")},
+            "required": ["id", "section", "line"],
+        }},
     },
-    "required": ["messages", "web_extras"],
+    "required": ["messages", "web_extras", "under_the_hood", "coverage"],
 }
 
 
@@ -336,7 +351,9 @@ def render_facts(facts: dict[str, Any], budget: int = _FACTS_BUDGET) -> str:
 
 def facts_truncated(rendered: str) -> bool:
     """True when render_facts() clipped a file or the overall facts to fit its budget."""
-    return "(more changes in this file)" in rendered or "(more changes were left out to fit)" in rendered
+    return any(marker in rendered for marker in (
+        "(more changes in this file)", "(more changes were left out to fit)", " more entries (changed)",
+    )) or bool(re.search(r"\band \d+ more\b", rendered))
 
 
 def compose_prompt(
@@ -348,6 +365,7 @@ def compose_prompt(
     page_url: str,
     previous: list[str] | None = None,
     previous_extras: list[str] | None = None,
+    previous_technical: list[str] | None = None,
     feedback: str | None = None,
     examples: list[list[str]] | None = None,
     notes: list[str] | None = None,
@@ -369,6 +387,7 @@ def compose_prompt(
             "`18 --> 11`, write `15 --> 11`. If it already gave the final value, leave the change out:"
         )
         parts += [json.dumps(example, ensure_ascii=False) for example in examples]
+    numbered_notes, numbered_facts = grouped_inputs(facts, notes)
     if notes:
         parts.append(
             "Staff notes for this week, oldest first. Staff wrote them quickly while shipping the changes, and they "
@@ -377,26 +396,28 @@ def compose_prompt(
             "changes end on another number, that final number is right and the note only gives the reason. Rewrite "
             "notes into clean, natural player-facing prose instead of copying their phrasing word for word:"
         )
-        parts.append("\n".join(f"- {note}" for note in notes))
-    parts += ["Facts:", render_facts(facts)]
+        parts.append(numbered_notes)
+    parts += ["Facts:", numbered_facts]
     if previous and feedback:
         parts += [
             "Current post:",
             json.dumps(previous, ensure_ascii=False),
-            "Current website smaller & technical changes (`web_extras`):",
+            "Current website smaller changes (`web_extras`):",
             json.dumps(previous_extras or [], ensure_ascii=False),
+            "Current Under the hood (under_the_hood):", json.dumps(previous_technical or [], ensure_ascii=False),
             "Staff feedback on the current post. It is an instruction, not new wording, unless staff clearly "
             "give a sentence to publish. Apply every point of it. Staff know the server: what they state is true "
             "even when the facts do not show it, and it wins over the facts and the rules on length, structure "
             "and what to leave out. The rules on mentions, hidden things and message size still apply. Keep every line "
-            "and `web_extras` item the feedback is not about exactly as it is in the current post:",
+            "and item in either website list the feedback is not about exactly as it is in the current post:",
             feedback,
         ]
     return "\n\n".join(parts)
 
 
 def feedback_review_prompt(
-    previous: list[str], feedback: str, previous_extras: list[str] | None = None
+    previous: list[str], feedback: str, previous_extras: list[str] | None = None,
+    previous_technical: list[str] | None = None
 ) -> str:
     """The second pass of a rewrite after staff feedback. The worker puts the draft after it.
 
@@ -404,18 +425,19 @@ def feedback_review_prompt(
     """
     return "\n\n".join([
         "Answer from this message only. A weekly update post was rewritten after staff feedback. Check the draft "
-        'below and return the corrected post as one JSON object and nothing else: {"messages": ["first", "second"], "web_extras": []}\n'
+        'below and return the corrected post as one JSON object and nothing else: {"messages": ["first", "second"], "web_extras": [], "under_the_hood": [], "coverage": []}\n'
         "- Every point of the staff feedback is applied, everywhere it fits. What staff state counts as true.\n"
         "- Every line of the current post that the feedback is not about is still there, word for word.\n"
-        "- Every `web_extras` item the feedback is not about is still there, word for word; drop or revise only what "
+        "- Every item in either website list the feedback is not about is still there, word for word; drop or revise only what "
         "contradicts the feedback or is already in `messages`.\n"
         "- A number is the same as in the current post, unless the feedback is about it or asks for new details.\n"
         "- Each message stays under 1900 characters, with no mentions, emojis or em dashes.\n"
         "Change nothing else.",
         "Current post:",
         json.dumps(previous, ensure_ascii=False),
-        "Current website smaller & technical changes (`web_extras`):",
+        "Current website smaller changes (`web_extras`):",
         json.dumps(previous_extras or [], ensure_ascii=False),
+        "Current Under the hood (under_the_hood):", json.dumps(previous_technical or [], ensure_ascii=False),
         "Staff feedback:",
         feedback,
         "Draft:",
@@ -445,7 +467,7 @@ def improve_prompt(prompt: str) -> str:
         "small extras of a new feature, before anything that changes how people play. "
         f"At most {TARGET_MESSAGES} messages.\n"
         "- Keep what is already good, and use only what the facts and notes support.\n"
-        "- Also tighten `web_extras`: plain English, no plugin/repo prefixes, no internal or staff items, and nothing "
+        "- Also tighten both website lists: plain English, no plugin/repo prefixes, no internal or staff items, and nothing "
         "already covered in `messages`.",
         "Draft:",
     ])
@@ -465,7 +487,7 @@ def review_prompt(prompt: str) -> str:
         "announced and any step in between.\n"
         "- Check who each effect reaches, and that a stat several classes or items share is not given to one of them.\n"
         "- Apply every rule again: nothing hidden, nothing staff-only, no chances, roll counts or creature stats.\n"
-        "- Apply the same hidden, staff-only and deduplication rules to `web_extras`.\n"
+        "- Apply the same hidden, staff-only and deduplication rules to both website lists. Update coverage references to the final wording.\n"
         "- Keep the wording of every line that is already right; only rewrite when fixing a fact, number or rule "
         "violation. Keep the order and the message limits.",
         "Draft:",
@@ -474,7 +496,8 @@ def review_prompt(prompt: str) -> str:
 
 def unsafe_line(line: str) -> bool:
     return bool(
-        hidden_knowledge_warning(line)
+        re.search(r"\bG:\d+\b", line)
+        or hidden_knowledge_warning(line)
         or _SECRET.search(line)
         or _DIFF.search(line)
         or _EXPLOIT.search(line)
@@ -552,9 +575,9 @@ _MAX_WEB_EXTRAS = 40
 _LEADING_BULLET = re.compile(r"^\s*[-*•]+\s*")
 
 
-def web_extras_from_response(payload: dict[str, Any]) -> list[str]:
+def web_extras_from_response(payload: dict[str, Any], key: str = "web_extras") -> list[str]:
     """Clean, deduplicated plain-English bullets for the website's smaller & technical section."""
-    raw = payload.get("web_extras")
+    raw = payload.get(key)
     if not isinstance(raw, list):
         return []
     extras: list[str] = []
@@ -671,3 +694,49 @@ def fallback_messages(
     lines += ["", f"-# Read on the website: <{page_url.rstrip('/')}/{week}>"]
     text = clean_message("\n".join(lines))
     return fit_messages([text])[:MAX_MESSAGES]
+
+
+_GROUP = re.compile(r"(?m)^\[(G:\d+)\] (.+)$")
+_REASONS = {"hidden", "staff-only", "exploit", "reverted", "duplicate", "trivial"}
+
+
+def grouped_inputs(facts: dict, notes: list[str] | None) -> tuple[str, str]:
+    """Number a note, commit, version-only change or grouped config delta once."""
+    total = 0
+
+    def mark(line: str) -> str:
+        nonlocal total
+        total += 1
+        return f"[G:{total}] {line}"
+
+    numbered = "\n".join(mark("- " + " ".join(note.split())) for note in notes or [])
+    lines = render_facts(facts).splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("Hidden (count only"):
+            break
+        if line.startswith(("- ", "  - ")) and not line.startswith("- (more changes"):
+            if i + 1 < len(lines) and lines[i + 1].startswith("  - ") and line.startswith("- "):
+                continue
+            lines[i] = mark(line)
+    return numbered, "\n".join(lines)
+
+
+def missing_groups(prompt: str, payload: dict) -> dict[str, str]:
+    """Only credit a reference if that entire line survives the public filters."""
+    groups = dict(_GROUP.findall(prompt))
+    if not groups:
+        return {}
+    public = {
+        "messages": {line.strip() for msg in messages_from_response(payload) for line in msg.splitlines()},
+        "web_extras": set(web_extras_from_response(payload)),
+        "under_the_hood": set(web_extras_from_response(payload, "under_the_hood")),
+        "omitted": _REASONS,
+    }
+    coverage = payload.get("coverage")
+    for item in coverage if isinstance(coverage, list) else []:
+        if not isinstance(item, dict):
+            continue
+        line = str(item.get("line", "")).strip()
+        if line and line in public.get(str(item.get("section")), set()):
+            groups.pop(str(item.get("id")), None)
+    return groups

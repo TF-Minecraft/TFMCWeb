@@ -11,6 +11,7 @@ export type PublicBullet = {
 export type PublishedPost = {
   messages: string[];
   webExtras: string[];
+  underTheHood?: string[];
   source?: string;
 };
 

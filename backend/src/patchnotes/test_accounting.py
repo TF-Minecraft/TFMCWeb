@@ -1,0 +1,42 @@
+import json
+import time
+
+from patchnotes import compose, rewrite_worker
+
+
+def test_only_final_filtered_lines_count(monkeypatch):
+    monkeypatch.setenv("PATCHNOTES_HIDDEN_WORDS", "moonpath")
+    notes, facts = compose.grouped_inputs({"plugins": [{"plugin": "Map", "commits": ["Cache tiles"]}]},
+                                          ["Notice", "Internal", "Unsafe"])
+    payload = {
+        "messages": ["- Notice"],
+        "web_extras": ["moonpath"],
+        "under_the_hood": ["Tiles are cached."],
+        "coverage": [
+            dict(id="G:1", section="messages", line="- Notice"),
+            dict(id="G:2", section="omitted", line="staff-only"),
+            dict(id="G:3", section="web_extras", line="moonpath"),
+            dict(id="G:4", section="under_the_hood", line="Tiles are cached."),
+        ],
+    }
+    assert compose.missing_groups(notes + "\n" + facts, payload) == {"G:3": "- Unsafe"}
+    assert "G:1" not in compose.clean_message("A title\nG:1 leaked")
+
+
+def test_only_missing_groups_are_retried(monkeypatch):
+    monkeypatch.setenv("PATCHNOTES_HIDDEN_WORDS", "moonpath")
+    calls = []
+
+    def attempt(cli, model, prompt, schema, timeout, cache):
+        calls.append(prompt)
+        assert "messages" not in schema["required"]
+        return json.dumps({"coverage": [dict(id="G:2", section="under_the_hood", line="Tiles are cached.")],
+                           "web_extras": [], "under_the_hood": ["Tiles are cached."]})
+
+    monkeypatch.setattr(rewrite_worker, "_attempt", attempt)
+    draft = {"messages": ["News"], "coverage": [dict(id="G:1", section="messages", line="News")]}
+    prompt = "Facts:\n[G:1] - First source\n[G:2] - Cache tiles"
+    result = rewrite_worker._recover("cli", "model", prompt, json.dumps(draft), compose.POST_SCHEMA,
+                                     time.monotonic() + 500, 300)
+    assert len(calls) == 1 and "First source" not in calls[0] and "Cache tiles" in calls[0]
+    assert not compose.missing_groups(prompt, json.loads(result))

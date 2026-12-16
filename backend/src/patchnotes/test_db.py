@@ -573,3 +573,12 @@ def test_facts_post_and_act_are_stored_per_week(notes):
     assert db.get_act(WEEK) is None
     with pytest.raises(ValueError):
         db.set_act(WEEK, "x" * 61)
+
+
+def test_technical_lines_freeze_and_restore_with_post(notes):
+    db.save_post(WEEK, ["Hello"], "writer", under_the_hood=["First"])
+    assert db.approve_post(WEEK)
+    db.save_post(WEEK, ["Hello"], "writer", under_the_hood=["Next"])
+    assert db.get_published_post(WEEK)["under_the_hood"] == ["First"]
+    assert db.restore_post(WEEK)["under_the_hood"] == ["First"]
+    assert db.restore_post(WEEK)["under_the_hood"] == ["Next"]

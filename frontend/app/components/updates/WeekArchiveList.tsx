@@ -63,7 +63,10 @@ function PostList({ items, nested = false }: { items: readonly ListItem[]; neste
 export function PostArticle({ post }: { post: PublishedPost }) {
   const parsed = parsePost(post.messages);
   const hasH1 = parsed.blocks.some((block) => block.type === "h1");
-  const extras = post.webExtras;
+  const sections = [
+    { title: "Smaller changes", extras: post.webExtras },
+    { title: "Under the hood", extras: post.underTheHood ?? [] },
+  ];
   return (
     <article className="mt-6 space-y-4 text-[var(--tfmc-stone)]">
       {parsed.blocks.map((block, index) => {
@@ -108,22 +111,24 @@ export function PostArticle({ post }: { post: PublishedPost }) {
         );
       })}
 
-      {extras.length > 0 ? (
-        <details className={`${detailsClass} mt-8`}>
-          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[var(--tfmc-cream)]">
-            Smaller changes ({extras.length})
-          </summary>
-          <div className="border-t border-[color-mix(in_srgb,var(--tfmc-cream)_10%,transparent)] px-4 py-3">
-            <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--tfmc-stone)]">
-              {extras.map((extra, index) => (
-                <li key={index}>
-                  <InlineText text={extra} />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </details>
-      ) : null}
+      {sections.map(({ title, extras }) =>
+        extras.length > 0 ? (
+          <details key={title} className={`${detailsClass} mt-8`}>
+            <summary className="cursor-pointer px-4 py-3 text-sm font-semibold text-[var(--tfmc-cream)]">
+              {title} ({extras.length})
+            </summary>
+            <div className="border-t border-[color-mix(in_srgb,var(--tfmc-cream)_10%,transparent)] px-4 py-3">
+              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--tfmc-stone)]">
+                {extras.map((extra, index) => (
+                  <li key={index}>
+                    <InlineText text={extra} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        ) : null,
+      )}
     </article>
   );
 }

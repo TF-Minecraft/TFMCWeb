@@ -46,7 +46,10 @@ function readPost(value: unknown): PublishedPost | undefined {
     ? row.web_extras.filter((item): item is string => typeof item === "string" && item.trim() !== "")
     : [];
   const source = typeof row.source === "string" && row.source.trim() !== "" ? row.source : undefined;
-  return { messages, webExtras, ...(source ? { source } : {}) };
+  const underTheHood = Array.isArray(row.under_the_hood)
+    ? row.under_the_hood.filter((item): item is string => typeof item === "string" && item.trim() !== "")
+    : [];
+  return { messages, webExtras, ...(underTheHood.length ? { underTheHood } : {}), ...(source ? { source } : {}) };
 }
 
 function readWeek(value: unknown): WeekNotes | null {
