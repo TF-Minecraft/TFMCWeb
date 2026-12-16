@@ -77,14 +77,15 @@ def cleaned(text: str, words: re.Pattern[str]) -> str | None:
     ) + "\n"
 
 
-def write_pack(backup: Path, target: Path) -> int:
+def write_pack(backup: Path | dict[str, str], target: Path) -> int:
     """Write the configs of one backup under `target` and return how many there are."""
     words = hidden_words()
     if words is None:
         return 0
     root = target.resolve()
     count = 0
-    for relative, text in snapshot_from_zip(backup).files.items():
+    files = backup if isinstance(backup, dict) else snapshot_from_zip(backup).files
+    for relative, text in files.items():
         if not allowed(relative, words) or _ACCOUNT.search(text):
             continue
         path = (root / relative).resolve()
@@ -99,7 +100,7 @@ def write_pack(backup: Path, target: Path) -> int:
     return count
 
 
-def keep_pack(backup: Path, week: str, directory: Path) -> int:
+def keep_pack(backup: Path | dict[str, str], week: str, directory: Path) -> int:
     """Write the week's pack to `directory/<week>`, whole or not at all. Other weeks go."""
     for old in directory.iterdir():
         shutil.rmtree(old)

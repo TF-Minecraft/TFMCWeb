@@ -573,3 +573,14 @@ def test_facts_post_and_act_are_stored_per_week(notes):
     assert db.get_act(WEEK) is None
     with pytest.raises(ValueError):
         db.set_act(WEEK, "x" * 61)
+
+
+def test_postponement_cannot_detach_an_active_comparison(notes):
+    db.save_facts(WEEK, {"plugins": None, "hidden": None})
+    db.postpone_week(WEEK)
+    db.defer_postponed_week(WEEK)
+    db.save_facts(NEXT, {"files": None})
+    assert db.get_facts(NEXT)["facts"]["carried"]
+    with pytest.raises(db.WeekAlreadyCarried):
+        db.undo_postpone(WEEK)
+    assert db.get_week_status(WEEK)["deferred_to"] == NEXT

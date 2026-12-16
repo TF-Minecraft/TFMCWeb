@@ -303,8 +303,10 @@ def _render_file(item: dict[str, Any]) -> str:
 def render_facts(facts: dict[str, Any], budget: int = _FACTS_BUDGET) -> str:
     """The facts as plain text for the writer, trimmed to fit the prompt."""
     lines: list[str] = []
+    if facts.get("carried"):
+        lines.append("These weeks are in order. Combine repeated changes, use the last value and omit reversals.")
     if facts.get("partial"):
-        lines.append("Note: the oldest backup is newer than the start of the week, so early changes may be missing.")
+        lines.append("Note: coverage is partial. Some changes may be missing.")
     plugins = [item for item in facts.get("plugins") or [] if isinstance(item, dict)]
     if plugins:
         lines.append("Plugin updates on the main server:")
@@ -650,18 +652,24 @@ def fallback_messages(
     if subjects:
         lines += ["", "## Changes"]
         lines += [f"- {subject}" for subject in subjects[:25]]
-    entries = []
+    # Resolve each entry before limiting the fallback. Preserve the first
+    # position so an updated entry does not fall off the end of a busy week.
+    latest = {}
     for item in facts.get("files") or []:
         for entry in (item or {}).get("entries") or []:
             if not isinstance(entry, dict) or entry.get("name") == "settings":
                 continue
-            details = [_readable(str(detail)) for detail in entry.get("details") or []][:4]
-            if entry.get("kind") == "added":
-                entries.append(f"- **{entry.get('name')}** is new")
-            elif entry.get("kind") == "removed":
-                entries.append(f"- **{entry.get('name')}** was removed")
-            elif details:
-                entries.append(f"- **{entry.get('name')}:** " + "; ".join(details))
+            key = (item.get("path"), entry.get("source") or entry.get("name"))
+            latest[key] = entry
+    entries = []
+    for entry in latest.values():
+        details = [_readable(str(detail)) for detail in entry.get("details") or []][:4]
+        if entry.get("kind") == "added":
+            entries.append(f"- **{entry.get('name')}** is new")
+        elif entry.get("kind") == "removed":
+            entries.append(f"- **{entry.get('name')}** was removed")
+        elif details:
+            entries.append(f"- **{entry.get('name')}:** " + "; ".join(details))
     if entries:
         lines += ["", "## Adjustments"] + entries[:40]
     if facts.get("hidden"):

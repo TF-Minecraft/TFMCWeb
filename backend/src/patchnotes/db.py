@@ -119,6 +119,10 @@ class BulletNotFound(LookupError):
     """No bullet exists with this id."""
 
 
+class WeekAlreadyCarried(ValueError):
+    pass
+
+
 class WeekNotPostponed(ValueError):
     """Defer was asked for a week that is not postponed."""
 
@@ -1074,11 +1078,26 @@ def undo_postpone(week: str) -> dict[str, Any]:
     week_key = parse_week(week)
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
-            "SELECT deferred_to FROM patchnote_week_status WHERE week = %s",
+            "SELECT deferred_to FROM patchnote_week_status WHERE week = %s FOR UPDATE",
             (week_key,),
         )
         row = cur.fetchone()
         if row is not None and row.get("deferred_to"):
+            # Once the next comparison exists it can be read by either the writer
+            # or the synchronous fallback. Never detach its inputs underneath it.
+            cur.execute("LOCK TABLE patchnote_week_facts, patchnote_jobs, patchnote_posts IN SHARE MODE")
+            cur.execute(
+                """
+                SELECT 1 FROM patchnote_week_facts WHERE week = %s
+                UNION ALL SELECT 1 FROM patchnote_jobs WHERE week = %s AND kind = 'compose'
+                    AND status IN ('queued', 'running')
+                UNION ALL SELECT 1 FROM patchnote_posts WHERE week = %s
+                UNION ALL SELECT 1 FROM patchnote_week_status WHERE week = %s AND deferred_to IS NOT NULL
+                """,
+                (row["deferred_to"],) * 4,
+            )
+            if cur.fetchone():
+                raise WeekAlreadyCarried(row["deferred_to"])
             cur.execute(
                 """
                 UPDATE patchnote_bullets
@@ -1458,14 +1477,54 @@ def save_facts(week: str, facts: dict[str, Any]) -> None:
         )
 
 
+# Resolve at read time. Undoing a postponement detaches its sources again,
+# and an earlier week alone cannot make the collector skip the new Friday.
+_CARRIED = """
+    WITH RECURSIVE weeks(week) AS (
+        SELECT %s::text
+        UNION
+        SELECT s.week FROM patchnote_week_status s JOIN weeks w ON s.deferred_to = w.week
+        WHERE s.postponed AND NOT EXISTS (
+            SELECT 1 FROM patchnote_posts p WHERE p.week = s.week
+              AND (p.published IS NOT NULL OR p.status = 'approved')
+        )
+    )
+"""
+
+
+def joined_facts(rows: list[dict]) -> dict:
+    result = dict(rows[-1])
+    if len(rows) == 1:
+        return result
+    sources = [row["facts"] for row in rows]
+    facts = dict(sources[-1], since=sources[0].get("since"))
+    for key in ("plugins", "files", "issues"):
+        facts[key] = []
+        latest = {}
+        for source in sources:
+            for item in source.get(key) or []:
+                identity = item.get("path") or item.get("plugin") if isinstance(item, dict) else item
+                if latest.get(identity) != item:
+                    facts[key].append(item)
+                    latest[identity] = item
+    facts["hidden"] = {}
+    for source in sources:
+        for name, count in (source.get("hidden") or {}).items():
+            facts["hidden"][name] = facts["hidden"].get(name, 0) + count
+    facts["partial"] = any(source.get("partial") for source in sources)
+    facts["carried"] = True
+    result["facts"] = facts
+    return result
+
+
 def get_facts(week: str) -> dict[str, Any] | None:
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
-            "SELECT week, facts, created_at FROM patchnote_week_facts WHERE week = %s",
+            _CARRIED + "SELECT week, facts, created_at FROM patchnote_week_facts JOIN weeks USING (week) ORDER BY week",
             (parse_week(week),),
         )
-        row = cur.fetchone()
-        return dict(row) if row else None
+        rows = cur.fetchall()
+        return joined_facts(rows) if rows and rows[-1]["week"] == week else None
 
 
 _POST_COLUMNS = "week, messages, web_extras, source, status, updated_at, report, previous IS NOT NULL AS has_previous"
@@ -1666,7 +1725,7 @@ def add_player_note(body: str, *, author: str = "", week: str | None = None) -> 
 def list_player_notes(week: str) -> list[dict[str, Any]]:
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
-            "SELECT id, week, body, author, created_at FROM patchnote_player_notes WHERE week = %s ORDER BY id",
+            _CARRIED + "SELECT id, week, body, author, created_at FROM patchnote_player_notes JOIN weeks USING (week) ORDER BY id",
             (parse_week(week),),
         )
         return [dict(row) for row in cur.fetchall()]

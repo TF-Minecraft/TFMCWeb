@@ -297,9 +297,18 @@ def main() -> None:
     parser.add_argument("--state", default=os.environ.get("PATCHNOTES_PLUGINS_STATE", ""))
     parser.add_argument("--api-base", default=os.environ.get("API_BASE_URL", "http://127.0.0.1:8000"))
     parser.add_argument("--staff-key", default=os.environ.get("STAFF_KEY", ""))
+    parser.add_argument("--capture", type=Path, help="Record a completed startup in this private directory only")
+    parser.add_argument("--log", type=Path)
     parser.add_argument("--once", action="store_true")
     parser.add_argument("--interval", type=int, default=0)
     args = parser.parse_args()
+    if args.capture:
+        if not args.log or not args.plugins_dir:
+            parser.error("--capture needs --log and --plugins-dir")
+        from .startup import capture
+
+        print(capture(Path(args.plugins_dir), args.log, args.capture))
+        return
     if not args.plugins_dir or not args.state or not args.staff_key:
         parser.error("--plugins-dir, --state, and --staff-key are required")
     plugins = Path(args.plugins_dir)

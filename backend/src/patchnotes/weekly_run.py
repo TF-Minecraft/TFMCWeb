@@ -1,14 +1,4 @@
-"""Build a closed week's comparison on the host and send it to the API.
-
-tfmc-patchnotes-weekly.timer runs this every ten minutes. Nothing happens until a note
-week has closed (Friday 12:00 in PATCHNOTES_TZ) and the API has no facts for
-it yet. The week is the last AMP backup before that cutoff against the last
-backup before the previous Friday's cutoff. Plugin updates bring the subjects
-of the commits between the two released versions.
-
-    python -m patchnotes.weekly_run \\
-        --backups-dir /home/amp/.ampdata/instances/TFMCMain01/Backups
-"""
+"""Compare consecutive Friday startup boundaries and send the closed week once."""
 
 from __future__ import annotations
 
@@ -158,6 +148,7 @@ def commit_subjects(
     new: str,
     fetch: Callable[[str], Any] | None = None,
     details: dict[str, str] | None = None,
+    issues: list[str] | None = None,
 ) -> list[str]:
     """Player-safe subjects of the commits between two released versions.
 
@@ -166,13 +157,20 @@ def commit_subjects(
     fetch = fetch or _github
     org = urllib.parse.quote(github_org())
     name = urllib.parse.quote(repo)
-    for base, head in ((f"v{old}", f"v{new}"), (old, new)):
+    ranges = [(old, new)] if repo == "TFMCWeb" else [(f"v{old}", f"v{new}"), (old, new)]
+    for base, head in ranges:
         try:
             data = fetch(f"/repos/{org}/{name}/compare/{urllib.parse.quote(base)}...{urllib.parse.quote(head)}")
         except (urllib.error.URLError, ValueError, OSError):
             continue
         if not isinstance(data, dict) or not isinstance(data.get("commits"), list):
             continue
+        if data.get("status") in ("behind", "diverged"):
+            if issues is not None:
+                issues.append(f"{repo}: non-forward comparison")
+            return []
+        if issues is not None and data.get("total_commits", 0) > len(data["commits"]):
+            issues.append(f"{repo}: incomplete GitHub comparison")
         subjects: list[str] = []
         for commit in data["commits"]:
             message = str(((commit or {}).get("commit") or {}).get("message") or "")
@@ -190,12 +188,18 @@ def commit_subjects(
                 detail = commit_detail(message)
                 if details is not None and detail:
                     details[cleaned] = detail
+        if issues is not None and len(subjects) > _MAX_COMMITS:
+            issues.append(f"{repo}: commit list clipped")
         return subjects[-_MAX_COMMITS:]
+    if issues is not None:
+        issues.append(f"{repo}: GitHub comparison failed")
     return []
 
 
 def _fit(facts: dict[str, Any], limit: int = _MAX_FACTS_BYTES) -> dict[str, Any]:
     """Shorten the entries of an unusually large week, then their text, so the API takes the facts."""
+    if len(json.dumps(facts)) > limit:
+        facts.setdefault("issues", []).append("Config details shortened to fit")
     for keep in (40, 15, 5, 1):
         if len(json.dumps(facts)) <= limit:
             break
@@ -219,25 +223,37 @@ def build_facts(
     fetch: Callable[[str], Any] | None = None,
 ) -> dict[str, Any]:
     facts = compare(snapshot_from_zip(base[1]), snapshot_from_zip(current[1]))
+    return enrich(facts, week, base[0], current[0], partial, fetch)
+
+
+def enrich(facts, week, start, end, partial, fetch=None):
+    words = hidden_words()
+    if words is None:
+        raise ValueError("Hidden-word list unavailable")
+    issues = facts.setdefault("issues", [])
     for update in facts["plugins"]:
+        if update.get("old") == update.get("new"):
+            issues.append(f"{update['plugin']}: same-version jar replaced")
+            continue
         if update.get("repo") and update.get("old") and update.get("new"):
             details: dict[str, str] = {}
-            update["commits"] = commit_subjects(update["repo"], update["old"], update["new"], fetch, details)
+            update["commits"] = commit_subjects(update["repo"], update["old"], update["new"], fetch, details, issues)
+            update["commits"] = [s for s in update["commits"] if not _unsafe_detail(s, words)]
             kept = {subject: details[subject] for subject in update["commits"] if subject in details}
             if kept:
                 update["details"] = kept
-    words = hidden_words()
-    if words is not None:
-        facts = hide(facts, words)
+    facts = hide(facts, words)
     facts.update(
         {
             "week": week,
-            "since": base[0].isoformat(),
-            "until": current[0].isoformat(),
+            "since": start.isoformat(),
+            "until": end.isoformat(),
             "partial": partial,
         }
     )
-    return _fit(facts)
+    fitted = _fit(facts)
+    fitted["partial"] = partial or bool(fitted.get("issues"))
+    return fitted
 
 
 def _api(api_base: str, staff_key: str, method: str, path: str, payload: dict | None = None) -> tuple[int, Any]:
@@ -281,20 +297,47 @@ def run(args: argparse.Namespace, now: datetime | None = None) -> str:
             return f"{week}: facts already sent"
         if status != 404:
             return f"{week}: API returned HTTP {status}"
-    found = backups(Path(args.backups_dir))
-    current = latest_before(found, cutoff)
-    base = latest_before(found, cutoff - timedelta(days=7))
-    partial = False
-    if base is None and found:
-        base, partial = found[0], True
-    if current is None or base is None or current[1] == base[1]:
-        return f"{week}: not enough backups"
-    facts = build_facts(week, base, current, partial=partial)
+    if hidden_words() is None:
+        raise ValueError("Hidden-word list unavailable")
+    if getattr(args, "snapshots", None):
+        from .startup import boundary, sources
+
+        start = (cutoff.astimezone(tz) - timedelta(days=7)).astimezone(timezone.utc)
+        left, old, issues = boundary(args.snapshots, start)
+        right, new, more = boundary(args.snapshots, cutoff)
+        issues.extend(more)
+        # A deletion after Done leaves no file timestamp. Check the directory
+        # that lost the file (or a parent directory removed as a whole).
+        uncertain = set(new.changed_dirs)
+        missing = old.files.keys() - new.files.keys()
+        if uncertain:
+            for path in missing:
+                if any(parent.as_posix() in uncertain for parent in Path(path).parents):
+                    new.unreadable.append(path)
+            if missing.intersection(new.unreadable):
+                issues.append("Config removals could not be verified at startup")
+        raw = compare(old, new)
+        raw["plugins"].extend(sources(args.snapshots, args.deploy_log, start, cutoff, issues))
+        raw["issues"] = sorted(set(issues))
+        facts = enrich(raw, week, left, right, bool(issues))
+        configs = new.files
+    else:
+        # Explicit historical replay only. Never fall back from a missing startup.
+        found = backups(Path(args.backups_dir))
+        current = latest_before(found, cutoff)
+        base = latest_before(found, cutoff - timedelta(days=7))
+        partial = False
+        if base is None and found:
+            base, partial = found[0], True
+        if current is None or base is None or current[1] == base[1]:
+            return f"{week}: not enough backups"
+        facts = build_facts(week, base, current, partial=partial)
+        configs = current[1]
     if args.dry_run:
         json.dump(facts, sys.stdout, indent=1, ensure_ascii=False)
         sys.stdout.write("\n")
         return f"{week}: dry run"
-    _keep_configs(current[1], week)
+    _keep_configs(configs, week)
     status, body = _api(
         args.api_base, args.staff_key, "POST", f"/patchnotes/staff/weeks/{week}/facts", {"facts": facts}
     )
@@ -305,15 +348,17 @@ def run(args: argparse.Namespace, now: datetime | None = None) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Send a closed week's TFMCMain changes to the patch note API")
-    parser.add_argument("--backups-dir", default=os.environ.get("PATCHNOTES_BACKUPS_DIR", ""))
+    parser.add_argument("--snapshots", type=Path, default=os.environ.get("PATCHNOTES_SNAPSHOTS"))
+    parser.add_argument("--deploy-log", type=Path, default=Path("/home/tfmc/site-deploy.log"))
+    parser.add_argument("--backups-dir", help="explicit offline replay only")
     parser.add_argument("--api-base", default=os.environ.get("API_BASE_URL", "http://127.0.0.1:8000"))
     parser.add_argument("--staff-key", default=os.environ.get("STAFF_KEY", ""))
     parser.add_argument("--week", default="", help="ISO week such as 2026-W41; defaults to the week that just closed")
     parser.add_argument("--force", action="store_true", help="send even when the API already has facts")
     parser.add_argument("--dry-run", action="store_true", help="print the facts instead of sending them")
     args = parser.parse_args(argv)
-    if not args.backups_dir:
-        parser.error("--backups-dir is required")
+    if not args.snapshots and not (args.backups_dir and args.dry_run):
+        parser.error("--snapshots is required for collection")
     if not args.dry_run and not args.staff_key:
         parser.error("--staff-key is required unless --dry-run")
     result = run(args)

@@ -70,6 +70,17 @@ def _post(**overrides):
     return row
 
 
+def setup_module():
+    global _words
+    from unittest.mock import patch
+    _words = patch.dict("os.environ", {"PATCHNOTES_HIDDEN_WORDS": "exampleprivateword"})
+    _words.start()
+
+
+def teardown_module():
+    _words.stop()
+
+
 class PostRoutesTest(unittest.TestCase):
     def setUp(self) -> None:
         self.client = TestClient(app)

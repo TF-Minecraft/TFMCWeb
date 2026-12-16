@@ -1,0 +1,28 @@
+[Unit]
+Description=Record completed Main startups for weekly updates
+
+[Service]
+Type=oneshot
+User=tfmc-patchnotes-recorder
+Group=tfmc-patchnotes-records
+StateDirectory=tfmc-patchnotes-startups
+StateDirectoryMode=0750
+UMask=0027
+Environment=PYTHONPATH=/usr/local/lib/tfmc-patchnotes/recorder
+ExecStart=/usr/bin/python3 -B -m patchnotes.watch_plugins --capture /var/lib/tfmc-patchnotes-startups --plugins-dir /home/amp/.ampdata/instances/TFMCMain01/Minecraft/plugins --log /home/amp/.ampdata/instances/TFMCMain01/Minecraft/logs/latest.log
+WorkingDirectory=/
+ProtectHome=tmpfs
+BindReadOnlyPaths=/home/amp/.ampdata/instances/TFMCMain01/Minecraft/plugins /home/amp/.ampdata/instances/TFMCMain01/Minecraft/logs/latest.log
+ProtectSystem=strict
+PrivateNetwork=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+AmbientCapabilities=CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH
+ProtectProc=invisible
+ProtectKernelTunables=true
+ProtectControlGroups=true
+TemporaryFileSystem=/var/lib:ro /etc/ssl/private:ro
+BindPaths=/var/lib/tfmc-patchnotes-startups
+InaccessiblePaths=-/etc/shadow -/etc/gshadow -/etc/sudoers -/etc/sudoers.d -/etc/ssh -/etc/tfmc -/etc/letsencrypt -/etc/cloudflared -/run/docker.sock -/run/containerd -/run/tfmc-server-control -/var/backups -/var/log -/var/spool -/opt -/srv -/mnt -/media

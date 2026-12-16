@@ -12,6 +12,7 @@ needs the standard library and PyYAML.
 
 from __future__ import annotations
 
+import hashlib
 import os
 import re
 import zipfile
@@ -91,6 +92,9 @@ class Snapshot:
 
     files: dict[str, str] = field(default_factory=dict)
     jars: dict[str, tuple[str, str]] = field(default_factory=dict)
+    unreadable: list[str] = field(default_factory=list)
+    hashes: dict[str, str] = field(default_factory=dict)
+    changed_dirs: list[str] = field(default_factory=list)
 
 
 def _matches(relative: str, patterns: tuple[str, ...]) -> bool:
@@ -156,14 +160,19 @@ def snapshot_from_zip(path: Path) -> Snapshot:
     return snapshot
 
 
-def snapshot_from_dir(plugins: Path) -> Snapshot:
+def snapshot_from_dir(plugins: Path, *, completed: float | None = None) -> Snapshot:
     """The same snapshot from a live plugins folder."""
     snapshot = Snapshot()
     root = plugins.resolve()
     for entry in root.iterdir():
         if entry.is_file():
             _add_jar(snapshot, entry.name)
-    for dirpath, dirnames, filenames in os.walk(root):
+    def failed(error: OSError) -> None:
+        raise error  # A missing subtree must never become a list of removals.
+
+    for dirpath, dirnames, filenames in os.walk(root, onerror=failed):
+        if completed is not None and Path(dirpath).stat().st_mtime > completed:
+            snapshot.changed_dirs.append(Path(dirpath).relative_to(root).as_posix())
         dirnames[:] = [name for name in dirnames if not skip_directory(name)]
         for filename in filenames:
             path = Path(dirpath) / filename
@@ -171,10 +180,20 @@ def snapshot_from_dir(plugins: Path) -> Snapshot:
             if not tracked_config(relative):
                 continue
             try:
-                if path.stat().st_size > MAX_FILE_BYTES:
+                before = path.lstat()
+                if path.is_symlink() or before.st_size > MAX_FILE_BYTES or (
+                    completed is not None and max(before.st_mtime, before.st_ctime) > completed
+                ):
+                    snapshot.unreadable.append(relative)
                     continue
-                snapshot.files[relative] = path.read_text(encoding="utf-8", errors="replace")
-            except OSError:
+                text = path.read_text(encoding="utf-8")
+                after = path.lstat()
+                if not os.path.samestat(before, after) or before.st_ctime_ns != after.st_ctime_ns:
+                    snapshot.unreadable.append(relative)
+                    continue
+                snapshot.files[relative] = text
+            except (OSError, UnicodeError):
+                snapshot.unreadable.append(relative)
                 continue
     return snapshot
 
@@ -398,8 +417,13 @@ class EntryChange:
     kind: str
     details: list[str] = field(default_factory=list)
 
+    source: str | None = field(default=None, compare=False)
+
     def as_dict(self) -> dict[str, Any]:
-        return {"name": self.name, "kind": self.kind, "details": list(self.details)}
+        item = {"name": self.name, "kind": self.kind, "details": list(self.details)}
+        if self.source is not None:
+            item["source"] = self.source
+        return item
 
 
 def file_entries(old: Any, new: Any, names: dict[str, str]) -> list[EntryChange]:
@@ -424,15 +448,16 @@ def file_entries(old: Any, new: Any, names: dict[str, str]) -> list[EntryChange]
         if _canon(before) == _canon(after):
             continue
         if isinstance(before, dict) or isinstance(after, dict):
+            source = hashlib.blake2s(repr(key).encode(), digest_size=12).hexdigest()
             name = _title(after, str(key)) or _title(before, str(key)) or _segment(key, names)
             if before is None:
-                entries.append(EntryChange(name, "added", _summary(after, names)))
+                entries.append(EntryChange(name, "added", _summary(after, names), source))
             elif after is None:
-                entries.append(EntryChange(name, "removed"))
+                entries.append(EntryChange(name, "removed", source=source))
             else:
                 details = _leaf_changes(before, after, names)
                 if details:
-                    entries.append(EntryChange(name, "changed", details))
+                    entries.append(EntryChange(name, "changed", details, source))
         else:
             settings.append(f"{_segment(key, names)}: {_fmt(before)} --> {_fmt(after)}")
     if settings:
@@ -461,6 +486,8 @@ def compare(base: Snapshot, current: Snapshot) -> dict[str, Any]:
     files: list[dict[str, Any]] = []
     hidden: dict[str, int] = {}
     for relative in sorted(set(base.files) | set(current.files)):
+        if relative in base.unreadable or relative in current.unreadable:
+            continue
         before_text = base.files.get(relative)
         after_text = current.files.get(relative)
         if before_text == after_text:
@@ -510,7 +537,11 @@ def hide(facts: dict[str, Any], words: re.Pattern[str]) -> dict[str, Any]:
         kept = dict(update)
         if "commits" in kept:
             kept["commits"] = [subject for subject in kept["commits"] if not words.search(subject)]
-        plugins.append(kept)
+            if "details" in kept:
+                kept["details"] = {k: v for k, v in kept["details"].items()
+                                   if k in kept["commits"] and not words.search(v)}
+        if not words.search(str(kept.get("plugin", ""))):
+            plugins.append(kept)
     return {**facts, "files": files, "hidden": hidden, "plugins": plugins}
 
 
@@ -522,7 +553,9 @@ def plugin_updates(base: Snapshot, current: Snapshot) -> list[dict[str, Any]]:
         after = current.jars.get(key)
         old_version = before[1] if before else None
         new_version = after[1] if after else None
-        if before and after and old_version == new_version:
+        if before and after and old_version == new_version and not (
+            key in base.hashes and key in current.hashes and base.hashes[key] != current.hashes[key]
+        ):
             continue
         name = (after or before)[0]
         updates.append(
