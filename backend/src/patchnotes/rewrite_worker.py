@@ -253,6 +253,8 @@ def _without_hidden(output: str) -> str:
     """The answer without any post line or line edit that names one of the server's hidden words."""
     words = hidden_words()
     if words is None:
+        raise WriterError("hidden-word list unavailable")
+    if not words.search(output) and "\\u" not in output:
         return output
     answer = json.loads(output)
     if isinstance(answer.get("messages"), list):
@@ -363,6 +365,10 @@ def run_job(
     A post is written, improved and checked by the same writer. With `may_wait`, Claude being
     out of usage asks for another try later instead of handing the post to the next CLI.
     """
+    words = hidden_words()
+    if words is None:
+        return _failure("hidden-word list unavailable")
+    prompt, review, improve = (words.sub("(hidden)", value) if value else value for value in (prompt, review, improve))
     limited = claude_limited = False
     # Line jobs have no `improve`, and neither has an older API, which ends every job after 20 minutes.
     weekly = requester == "weekly" and bool(improve)

@@ -365,7 +365,7 @@ def writer_name(writer: str) -> str:
 def writer_lines(post: dict, *, rewritten: bool = False) -> list[str]:
     """Who wrote the post, how it was checked and what staff should look at."""
     report = post.get("report")
-    if not isinstance(report, dict) or (not report.get("writer") and not report.get("truncated")):
+    if not isinstance(report, dict) or (not report.get("writer") and not report.get("truncated") and not report.get("issues")):
         return []
     lines: list[str] = []
     if report.get("writer"):
@@ -375,6 +375,8 @@ def writer_lines(post: dict, *, rewritten: bool = False) -> list[str]:
         if not checks or (not rewritten and not writer.startswith("claude:")):
             line += " Please read it more closely than usual."
         lines.append(line)
+    if report.get("issues"):
+        lines.extend(str(issue) for issue in report["issues"])
     if report.get("truncated"):
         lines.append("Some server changes were trimmed to fit the prompt, so check whether anything big is missing.")
     doubtful = [item for item in report.get("unconfirmed") or [] if isinstance(item, list) and len(item) == 2]

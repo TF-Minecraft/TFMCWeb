@@ -304,7 +304,7 @@ def render_facts(facts: dict[str, Any], budget: int = _FACTS_BUDGET) -> str:
     """The facts as plain text for the writer, trimmed to fit the prompt."""
     lines: list[str] = []
     if facts.get("partial"):
-        lines.append("Note: the oldest backup is newer than the start of the week, so early changes may be missing.")
+        lines.append("Note: coverage is partial. Some changes may be missing.")
     plugins = [item for item in facts.get("plugins") or [] if isinstance(item, dict)]
     if plugins:
         lines.append("Plugin updates on the main server:")

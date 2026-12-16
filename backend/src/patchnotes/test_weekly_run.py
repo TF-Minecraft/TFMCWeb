@@ -159,6 +159,7 @@ class CommitSubjectsTest(unittest.TestCase):
 
 class RunTest(unittest.TestCase):
     def setUp(self) -> None:
+        self.enterContext(mock.patch.dict("os.environ", {"PATCHNOTES_HIDDEN_WORDS": "moonpath"}))
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         root = Path(self.directory.name)
@@ -233,7 +234,7 @@ class RunTest(unittest.TestCase):
 
 class MainTest(unittest.TestCase):
     def test_a_rejected_request_fails_the_run(self) -> None:
-        argv = ["--backups-dir", "/backups", "--staff-key", "key"]
+        argv = ["--snapshots", "/records", "--staff-key", "key"]
         with mock.patch.object(weekly_run, "run", return_value="2026-W41: API returned HTTP 502"):
             self.assertEqual(weekly_run.main(argv), 1)
         with mock.patch.object(weekly_run, "run", return_value="2026-W41: facts already sent"):

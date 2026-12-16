@@ -117,7 +117,7 @@ from src.patchnotes.feedback import (
     sort_prompt,
 )
 from src.patchnotes.folders import catalog_entries, clean_folder_name, safe_rule
-from src.patchnotes.safety import hidden_knowledge_warning, names_hidden
+from src.patchnotes.safety import hidden_knowledge_warning, hidden_words, names_hidden
 from src.patchnotes.summarize import player_text, signature_ok, strip_pr_numbers, summarize_push
 from src.skins.auth import HEADER_STAFF_KEY, require_staff_key
 
@@ -202,6 +202,8 @@ def _serialize(row: dict[str, Any], *, public: bool) -> dict[str, Any]:
 
 def _public_bullets(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """The lines players may see. Older lines can name something that was hidden later."""
+    if hidden_words() is None:
+        return []
     return [_serialize(row, public=True) for row in rows if not names_hidden(str(row.get("body") or ""))]
 
 
@@ -330,6 +332,8 @@ def published_notes(limit: int = 8, before: str | None = None):
 
 
 def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
+    if hidden_words() is None:
+        return None
     """Published composed post stripped of any hidden-word lines or paragraphs."""
     if not post or not post.get("messages"):
         return None
@@ -1186,7 +1190,7 @@ def _page_url() -> str:
 
 
 def _note_lines(week: str) -> list[str]:
-    return [note["body"] for note in list_player_notes(week)]
+    return list(dict.fromkeys(note["body"] for note in list_player_notes(week) if not names_hidden(note["body"])))
 
 
 def _post_prompts(job: dict[str, Any]) -> tuple[str, str | None, str]:
@@ -1271,11 +1275,14 @@ def _finish_post_job(job: dict[str, Any], body: JobResultBody) -> dict[str, Any]
         web_extras = web_extras_from_response(payload) if "web_extras" in payload else None
         stored = get_facts(job["week"])
         truncated = bool(stored and facts_truncated(render_facts(stored["facts"])))
+        report = _post_report(body, messages, truncated=truncated)
+        if stored and stored["facts"].get("issues"):
+            report = {**(report or {}), "issues": stored["facts"]["issues"]}
         save_post(
             job["week"],
             messages,
             "writer",
-            _post_report(body, messages, truncated=truncated),
+            report,
             web_extras=web_extras,
         )
         return finish_job(job_id, changed=len(messages))
@@ -1321,6 +1328,8 @@ class ActBody(BaseModel):
 def staff_week_facts(week: str, body: FactsBody):
     """Store a closed week's comparison and start writing its post."""
     week_key = _week_or_400(week)
+    if hidden_words() is None:
+        raise HTTPException(503, "Hidden-word list unavailable")
     if len(json.dumps(body.facts)) > _MAX_FACTS_BYTES:
         raise HTTPException(status_code=413, detail="Facts are too large")
     try:
@@ -1353,6 +1362,8 @@ def staff_get_week_facts(week: str):
 @patchnotes_router.get("/staff/weeks/{week}/post", dependencies=[Depends(_staff_guard)])
 def staff_week_post(week: str):
     """The week's Discord post. It is empty while the first version is being written."""
+    if hidden_words() is None:
+        raise HTTPException(503, "Hidden-word list unavailable")
     week_key = _week_or_400(week)
     try:
         migrate()
@@ -1494,6 +1505,8 @@ def staff_week_post_approve(week: str, body: ApprovePostBody | None = None):
     expected = body.expected_updated_at.strip() if body and body.expected_updated_at else None
     try:
         migrate()
+        if hidden_words() is None:
+            raise HTTPException(503, "Hidden-word list unavailable")
         approved = approve_post(week_key, expected_updated_at=expected) if expected else approve_post(week_key)
     except (PatchnotesDBError, PatchnotesConfigError, database.Error) as e:
         logger.exception("staff_week_post_approve failed")

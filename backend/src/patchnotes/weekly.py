@@ -91,6 +91,8 @@ class Snapshot:
 
     files: dict[str, str] = field(default_factory=dict)
     jars: dict[str, tuple[str, str]] = field(default_factory=dict)
+    unreadable: list[str] = field(default_factory=list)
+    hashes: dict[str, str] = field(default_factory=dict)
 
 
 def _matches(relative: str, patterns: tuple[str, ...]) -> bool:
@@ -163,7 +165,10 @@ def snapshot_from_dir(plugins: Path) -> Snapshot:
     for entry in root.iterdir():
         if entry.is_file():
             _add_jar(snapshot, entry.name)
-    for dirpath, dirnames, filenames in os.walk(root):
+    def failed(error: OSError) -> None:
+        raise error  # A missing subtree must never become a list of removals.
+
+    for dirpath, dirnames, filenames in os.walk(root, onerror=failed):
         dirnames[:] = [name for name in dirnames if not skip_directory(name)]
         for filename in filenames:
             path = Path(dirpath) / filename
@@ -171,10 +176,12 @@ def snapshot_from_dir(plugins: Path) -> Snapshot:
             if not tracked_config(relative):
                 continue
             try:
-                if path.stat().st_size > MAX_FILE_BYTES:
+                if path.is_symlink() or path.stat().st_size > MAX_FILE_BYTES:
+                    snapshot.unreadable.append(relative)
                     continue
-                snapshot.files[relative] = path.read_text(encoding="utf-8", errors="replace")
-            except OSError:
+                snapshot.files[relative] = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeError):
+                snapshot.unreadable.append(relative)
                 continue
     return snapshot
 
@@ -461,6 +468,8 @@ def compare(base: Snapshot, current: Snapshot) -> dict[str, Any]:
     files: list[dict[str, Any]] = []
     hidden: dict[str, int] = {}
     for relative in sorted(set(base.files) | set(current.files)):
+        if relative in base.unreadable or relative in current.unreadable:
+            continue
         before_text = base.files.get(relative)
         after_text = current.files.get(relative)
         if before_text == after_text:
@@ -510,7 +519,11 @@ def hide(facts: dict[str, Any], words: re.Pattern[str]) -> dict[str, Any]:
         kept = dict(update)
         if "commits" in kept:
             kept["commits"] = [subject for subject in kept["commits"] if not words.search(subject)]
-        plugins.append(kept)
+            if "details" in kept:
+                kept["details"] = {k: v for k, v in kept["details"].items()
+                                   if k in kept["commits"] and not words.search(v)}
+        if not words.search(str(kept.get("plugin", ""))):
+            plugins.append(kept)
     return {**facts, "files": files, "hidden": hidden, "plugins": plugins}
 
 
@@ -522,7 +535,9 @@ def plugin_updates(base: Snapshot, current: Snapshot) -> list[dict[str, Any]]:
         after = current.jars.get(key)
         old_version = before[1] if before else None
         new_version = after[1] if after else None
-        if before and after and old_version == new_version:
+        if before and after and old_version == new_version and not (
+            key in base.hashes and key in current.hashes and base.hashes[key] != current.hashes[key]
+        ):
             continue
         name = (after or before)[0]
         updates.append(

@@ -17,7 +17,7 @@ if str(_BACKEND_SRC) not in sys.path:
 from patchnotes import rewrite_worker as worker  # noqa: E402
 
 
-_CODEX_ONLY = {"PATCHNOTES_WRITERS": "codex:gpt-6.1-sol"}
+_CODEX_ONLY = {"PATCHNOTES_HIDDEN_WORDS": "moonpath", "PATCHNOTES_WRITERS": "codex:gpt-6.1-sol"}
 _CLAUDE = {"CLAUDE_CODE_OAUTH_TOKEN": "token", "STAFF_KEY": "staff", "PATCHNOTES_WRITERS": "claude:a,claude:b,codex:c"}
 _SCHEMA = {"type": "object", "required": ["lines"]}
 
@@ -42,7 +42,7 @@ class WritersTest(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0, outcome, "")
             return outcome
 
-        with mock.patch.dict("os.environ", env, clear=True), \
+        with mock.patch.dict("os.environ", {"PATCHNOTES_HIDDEN_WORDS": "moonpath", **env}, clear=True), \
                 mock.patch("patchnotes.rewrite_worker.subprocess.run", side_effect=run):
             result = worker.run_job("Sort", _SCHEMA, review, week, **options)
         return result, calls
