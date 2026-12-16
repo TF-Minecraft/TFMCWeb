@@ -86,7 +86,6 @@ REPO_FOLDERS: dict[str, str] = {
     "ArmourShop": "ArmourShop",
     "BarterShops": "BarterShops",
     "BirdMessenger": "BirdMessenger",
-    "CompanionPets": "CompanionPets",
     "Cooking": "Cooking",
     "CoreProtect": "CoreProtect",
     "DenarEconomy": "DenarEconomy",

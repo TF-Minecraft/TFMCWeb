@@ -11,6 +11,7 @@ if str(_BACKEND_SRC) not in sys.path:
     sys.path.insert(0, str(_BACKEND_SRC))
 
 from patchnotes.folders import (  # noqa: E402
+    catalog_entries,
     classify_tree,
     diff_tracked,
     excluded_relative,
@@ -62,6 +63,7 @@ class RuleMatchTest(unittest.TestCase):
         self.assertEqual(rules, ["*.yml"])
         self.assertEqual(set(tracked_files(files, rules)), {"config.yml"})
         self.assertFalse(excluded_relative("item/pets.yml"))
+        self.assertNotIn("CompanionPets", {entry["name"] for entry in catalog_entries()})
 
     def test_safe_rule_rejects_player_data(self) -> None:
         with self.assertRaises(ValueError):
