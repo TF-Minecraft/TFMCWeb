@@ -6,6 +6,7 @@ bullets and never include a deny reason.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -1050,6 +1051,7 @@ def staff_claim_job():
         if job["kind"] == "compose":
             prompt, improve, review = _post_prompts(job)
             return {
+                "input_digest": hashlib.sha256(prompt.encode()).hexdigest(),
                 "job": _job_payload(job), "prompt": prompt, "schema": POST_SCHEMA, "improve": improve,
                 "review": review, "requester": job.get("requester"), "may_wait": _retry_at(job) is not None,
             }
@@ -1068,6 +1070,8 @@ def staff_claim_job():
 
 
 class JobResultBody(BaseModel):
+    input_digest: str | None = Field(default=None, max_length=64)
+    recovered: bool = False
     output: str | None = None
     error: str | None = None
     # The first writer is out of usage and asks to be tried again later.
@@ -1287,8 +1291,16 @@ def _finish_post_job(job: dict[str, Any], body: JobResultBody) -> dict[str, Any]
         stored = get_facts(job["week"])
         truncated = bool(stored and facts_truncated(render_facts(stored["facts"])))
         report = _post_report(body, messages + (web_extras or []) + (technical or []), truncated=truncated)
+        if body.input_digest:
+            current_prompt, _, _ = _post_prompts(job)
+            if hashlib.sha256(current_prompt.encode()).hexdigest() != body.input_digest:
+                return finish_job(job_id, error="Inputs changed during writing. Compose again before approving.")
+        elif "coverage" in payload:
+            return finish_job(job_id, error="Worker could not verify inputs. Update the worker and compose again.")
+        if body.recovered:
+            report = {**(report or {}), "issues": ["Website additions came after the last check. Review them closely."]}
         if stored and stored["facts"].get("issues"):
-            report = {**(report or {}), "issues": stored["facts"]["issues"]}
+            report = {**(report or {}), "issues": (report or {}).get("issues", []) + stored["facts"]["issues"]}
         if stored and "coverage" in payload:
             groups = "\n".join(grouped_inputs(stored["facts"], _note_lines(job["week"])))
             missing = missing_groups(groups, payload)

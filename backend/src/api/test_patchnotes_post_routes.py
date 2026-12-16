@@ -270,6 +270,19 @@ class PostRoutesTest(unittest.TestCase):
         self.assertIn("Juggernaut (changed): max_health.base: 30 --> 28", body["prompt"])
         self.assertEqual(body["schema"]["required"], ["messages", "web_extras", "under_the_hood", "coverage"])
 
+    def test_changed_inputs_reject_the_stale_draft(self):
+        with mock.patch(f"{_ROUTES}.get_job", return_value=_job(status="running")), mock.patch(
+            f"{_ROUTES}.save_post"
+        ) as save, mock.patch(f"{_ROUTES}.finish_job", return_value=_job(status="done")) as finish:
+            response = self.client.post(
+                "/patchnotes/staff/jobs/22222222-2222-2222-2222-222222222222/result",
+                json={"output": json.dumps({"messages": ["Old draft"]}), "input_digest": "0" * 64},
+                headers=_HEADERS,
+            )
+        self.assertEqual(response.status_code, 200)
+        save.assert_not_called()
+        self.assertIn("Inputs changed", finish.call_args.kwargs["error"])
+
     def test_writer_result_is_stored_as_a_draft(self) -> None:
         output = json.dumps({"messages": ["# Update 5.3\nHi @here", "# 🔧 Fixes\n- Fixed knockouts"]})
         with mock.patch(f"{_ROUTES}.get_job", return_value=_job(status="running")), mock.patch(

@@ -430,9 +430,15 @@ def run_job(
             if not _usable(output, schema):
                 raise WriterError("only hidden lines were written")
             if "coverage" in schema.get("required", []):
+                checked = json.loads(output)
                 output = _recover(cli, model, prompt, output, schema, deadline, seconds)
+                final = json.loads(output)
+                recovered = any(checked.get(k, []) != final.get(k, []) for k in ("web_extras", "under_the_hood"))
+            else:
+                recovered = False
             return {
-                "output": output, "writer": f"{cli}:{model}", "checks": checks,
+                **({"recovered": True} if recovered else {}),
+                "output": output, "writer": f"{cli}:{model}", "checks": 0 if recovered else checks,
                 "unconfirmed": _unconfirmed(output, prompt) if improve else [],
             }
         except WriterError as exc:
@@ -459,6 +465,8 @@ def work_once(api_base: str, staff_key: str) -> bool:
     except Exception:
         logger.exception("Could not process rewrite job")
         result = _failure("")
+    if claimed.get("input_digest"):
+        result["input_digest"] = claimed["input_digest"]
     _request(api_base, staff_key, f"/patchnotes/staff/jobs/{job['id']}/result", result)
     return True
 
