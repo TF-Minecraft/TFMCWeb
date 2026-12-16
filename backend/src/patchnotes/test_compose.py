@@ -219,6 +219,18 @@ class MessagesTest(unittest.TestCase):
 
 
 class FallbackTest(unittest.TestCase):
+    def test_latest_value_before_cutoff(self):
+        def change(name, detail):
+            return {"name": name, "kind": "changed", "details": [detail]}
+
+        entries = [change("Example", "health: 30 --> 28")]
+        entries.extend(change(str(i), "speed: 2 --> 3") for i in range(45))
+        facts = {"files": [{"path": "one", "entries": entries},
+                           {"path": "one", "entries": [change("Example", "health: 28 --> 30")]}]}
+        text = " ".join(compose.fallback_messages(facts, week="2026-W41", label="5", act=None, page_url=""))
+        self.assertIn("28 --> 30", text)
+        self.assertNotIn("30 --> 28", text)
+
     def test_plain_post_from_the_facts(self) -> None:
         messages = compose.fallback_messages(
             _FACTS, week="2026-W41", label="5.3", act=None, page_url="https://example.net/updates"

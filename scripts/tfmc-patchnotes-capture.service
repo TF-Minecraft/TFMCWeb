@@ -8,7 +8,7 @@ Group=tfmc-patchnotes-records
 StateDirectory=tfmc-patchnotes-startups
 StateDirectoryMode=0750
 UMask=0027
-Environment=PYTHONPATH=/usr/local/lib/tfmc-patchnotes/current
+Environment=PYTHONPATH=/usr/local/lib/tfmc-patchnotes/recorder
 ExecStart=/usr/bin/python3 -B -m patchnotes.watch_plugins --capture /var/lib/tfmc-patchnotes-startups --plugins-dir /home/amp/.ampdata/instances/TFMCMain01/Minecraft/plugins --log /home/amp/.ampdata/instances/TFMCMain01/Minecraft/logs/latest.log
 WorkingDirectory=/
 ProtectHome=tmpfs

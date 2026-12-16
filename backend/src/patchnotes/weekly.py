@@ -158,7 +158,7 @@ def snapshot_from_zip(path: Path) -> Snapshot:
     return snapshot
 
 
-def snapshot_from_dir(plugins: Path) -> Snapshot:
+def snapshot_from_dir(plugins: Path, *, completed: float | None = None) -> Snapshot:
     """The same snapshot from a live plugins folder."""
     snapshot = Snapshot()
     root = plugins.resolve()
@@ -176,10 +176,18 @@ def snapshot_from_dir(plugins: Path) -> Snapshot:
             if not tracked_config(relative):
                 continue
             try:
-                if path.is_symlink() or path.stat().st_size > MAX_FILE_BYTES:
+                before = path.lstat()
+                if path.is_symlink() or before.st_size > MAX_FILE_BYTES or (
+                    completed is not None and max(before.st_mtime, before.st_ctime) > completed
+                ):
                     snapshot.unreadable.append(relative)
                     continue
-                snapshot.files[relative] = path.read_text(encoding="utf-8")
+                text = path.read_text(encoding="utf-8")
+                after = path.lstat()
+                if not os.path.samestat(before, after) or before.st_ctime_ns != after.st_ctime_ns:
+                    snapshot.unreadable.append(relative)
+                    continue
+                snapshot.files[relative] = text
             except (OSError, UnicodeError):
                 snapshot.unreadable.append(relative)
                 continue

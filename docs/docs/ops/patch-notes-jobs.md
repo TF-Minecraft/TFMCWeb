@@ -94,8 +94,33 @@ Keep the Main log clock in UTC. The recorder accepts a completed startup for 15 
 It keeps ten weeks of private compressed records. A pack counts when Main sends its parts to a player.
 Use player notes for the visible effects of a pack, event or build. Reloads appear at the next restart.
 
-Start capture at least one Friday before switching the weekly job. Verify the journal and the
-owner, group and mode of the first record. Both boundaries must be present in a dry run.
+### Upgrading from backup collection
+
+Stage the recorder independently from the worker package. From a verified checkout of
+the approved release, install a root-owned copy for capture only. Leave the existing
+weekly unit, timer and current package pointer unchanged during baseline collection.
+
+~~~bash
+install -d -m 755 /usr/local/lib/tfmc-patchnotes/recorder/patchnotes
+install -m 644 backend/src/patchnotes/*.py /usr/local/lib/tfmc-patchnotes/recorder/patchnotes/
+install -m 644 scripts/tfmc-patchnotes-capture.{service,timer} /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now tfmc-patchnotes-capture.timer
+~~~
+
+Verify the journal and the owner, group and mode of the first record. Keep the old
+collector active through two Friday boundaries. Before switching, run a private dry run
+using the recorder package and the weekly service sandbox. Supply the new weekly unit
+as a transient test under a different name with the recorder PYTHONPATH and --dry-run,
+with stdout redirected to a private file. Verify both boundaries and any staff warnings.
+
+Between Friday runs, stop the weekly timer and wait for its service to finish.
+Back up the installed weekly unit and record the old current target. Install the new
+weekly unit, reload systemd, then run the updater for the approved release. Verify
+the package target and worker before enabling the weekly timer again. If the updater
+fails, restore the previous unit and reload systemd. Verify that the matching old
+package is active before restarting the timer. Leave the timer off if they disagree.
+The recorder remains independent throughout.
 A missing boundary fails the unit and requires staff investigation. Never substitute a later startup.
 An offline dry run must stay private. Sending facts queues the writer immediately.
 
