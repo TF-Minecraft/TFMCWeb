@@ -46,6 +46,7 @@ from src.patchnotes.db import (
     PatchnotesDBError,
     TOPICS,
     WEEKLY_REQUESTER,
+    WeekAlreadyCarried,
     WeekNotPostponed,
     WeekPostponed,
     add_folder_rule,
@@ -906,6 +907,8 @@ def staff_undo_postpone(week: str):
     try:
         migrate()
         row = undo_postpone(week_key)
+    except WeekAlreadyCarried as exc:
+        raise HTTPException(409, f"Cannot undo. The notes have already been carried into {exc}.") from exc
     except (PatchnotesDBError, PatchnotesConfigError, database.Error) as e:
         logger.exception("staff_undo_postpone failed")
         raise HTTPException(status_code=502, detail=_client_detail(e)) from e
@@ -1199,7 +1202,8 @@ def _page_url() -> str:
 
 
 def _note_lines(week: str) -> list[str]:
-    return list(dict.fromkeys(note["body"] for note in list_player_notes(week) if not names_hidden(note["body"])))
+    notes = [note["body"] for note in list_player_notes(week) if not names_hidden(note["body"])]
+    return list(reversed(dict.fromkeys(reversed(notes))))
 
 
 def _post_prompts(job: dict[str, Any]) -> tuple[str, str | None, str]:

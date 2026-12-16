@@ -13,6 +13,11 @@ PREFIX = "[06:10:00] [Server thread/INFO]: "
 def test_capture_and_boundary(tmp_path):
     root, plugins, log = tmp_path / "records", tmp_path / "plugins", tmp_path / "latest.log"
     plugins.mkdir()
+    folder = plugins / "Example"
+    folder.mkdir()
+    staged = folder / "config.yml"
+    staged.write_text("setting: 5")
+    os.utime(staged, (NOW.timestamp(),) * 2)
     jar = plugins / "Example-1.0.jar"
     jar.write_bytes(b"first")
     os.utime(jar, (NOW.timestamp() - 600,) * 2)
@@ -24,11 +29,17 @@ def test_capture_and_boundary(tmp_path):
         out.write(PREFIX + "[TFMCCore] Sent resource-pack parts to Tester (" + "a" * 64 + ")\n")
     os.utime(log, (NOW.timestamp(),) * 2)
     assert startup.capture(plugins, log, root, NOW) == "recorded"
+    with log.open("a") as out:
+        out.write(PREFIX + "[TFMCCore] Sent resource-pack parts to Tester (" + "b" * 64 + ")\n")
+    os.utime(log, (NOW.timestamp(),) * 2)
     jar.write_bytes(b"second")
     assert startup.capture(plugins, log, root, NOW) == "already recorded"
     assert len(list(root.glob("pack-*"))) == 1
     when, snap, issues = startup.boundary(root, NOW)
     assert issues and list(snap.jars) == ["example"]
+    assert snap.unreadable == ["Example/config.yml"] and not snap.files
+    record = next(root.glob("pack-*"))
+    assert startup.json.loads(startup.gzip.decompress(record.read_bytes()))["hash"] == "b" * 64
     assert snap.hashes["example"] == startup.hashlib.sha256(b"first").hexdigest()
     with pytest.raises(ValueError):
         startup.boundary(root, when)
@@ -56,7 +67,7 @@ def test_only_deployed_www(tmp_path):
 def test_closed_without_words(monkeypatch):
     monkeypatch.delenv("PATCHNOTES_HIDDEN_WORDS", raising=False)
     monkeypatch.setattr(rewrite_worker, "writers", lambda *_: pytest.fail("started a writer"))
-    assert "error" in rewrite_worker.run_job("text", {})
+    assert "Hidden-word list" in rewrite_worker.run_job("text", {})["error"]
     with pytest.raises(ValueError):
         weekly_run.enrich({}, "2026-W43", NOW, NOW, False)
 

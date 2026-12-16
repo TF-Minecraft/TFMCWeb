@@ -677,18 +677,24 @@ def fallback_messages(
     if subjects:
         lines += ["", "## Changes"]
         lines += [f"- {subject}" for subject in subjects[:25]]
-    entries = []
+    # Resolve each entry before limiting the fallback. Preserve the first
+    # position so an updated entry does not fall off the end of a busy week.
+    latest = {}
     for item in facts.get("files") or []:
         for entry in (item or {}).get("entries") or []:
             if not isinstance(entry, dict) or entry.get("name") == "settings":
                 continue
-            details = [_readable(str(detail)) for detail in entry.get("details") or []][:4]
-            if entry.get("kind") == "added":
-                entries.append(f"- **{entry.get('name')}** is new")
-            elif entry.get("kind") == "removed":
-                entries.append(f"- **{entry.get('name')}** was removed")
-            elif details:
-                entries.append(f"- **{entry.get('name')}:** " + "; ".join(details))
+            key = (item.get("path"), entry.get("source") or entry.get("name"))
+            latest[key] = entry
+    entries = []
+    for entry in latest.values():
+        details = [_readable(str(detail)) for detail in entry.get("details") or []][:4]
+        if entry.get("kind") == "added":
+            entries.append(f"- **{entry.get('name')}** is new")
+        elif entry.get("kind") == "removed":
+            entries.append(f"- **{entry.get('name')}** was removed")
+        elif details:
+            entries.append(f"- **{entry.get('name')}:** " + "; ".join(details))
     if entries:
         lines += ["", "## Adjustments"] + entries[:40]
     if facts.get("hidden"):

@@ -396,7 +396,7 @@ def run_job(
     """
     words = hidden_words()
     if words is None:
-        return _failure("hidden-word list unavailable")
+        return {"error": "Hidden-word list unavailable. Check the writer service configuration."}
     prompt, review, improve = (words.sub("(hidden)", value) if value else value for value in (prompt, review, improve))
     limited = claude_limited = False
     # Line jobs have no `improve`, and neither has an older API, which ends every job after 20 minutes.

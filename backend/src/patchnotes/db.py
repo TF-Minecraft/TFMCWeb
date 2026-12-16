@@ -119,6 +119,10 @@ class BulletNotFound(LookupError):
     """No bullet exists with this id."""
 
 
+class WeekAlreadyCarried(ValueError):
+    pass
+
+
 class WeekNotPostponed(ValueError):
     """Defer was asked for a week that is not postponed."""
 
@@ -1075,11 +1079,26 @@ def undo_postpone(week: str) -> dict[str, Any]:
     week_key = parse_week(week)
     with _connect() as conn, _cursor(conn) as cur:
         cur.execute(
-            "SELECT deferred_to FROM patchnote_week_status WHERE week = %s",
+            "SELECT deferred_to FROM patchnote_week_status WHERE week = %s FOR UPDATE",
             (week_key,),
         )
         row = cur.fetchone()
         if row is not None and row.get("deferred_to"):
+            # Once the next comparison exists it can be read by either the writer
+            # or the synchronous fallback. Never detach its inputs underneath it.
+            cur.execute("LOCK TABLE patchnote_week_facts, patchnote_jobs, patchnote_posts IN SHARE MODE")
+            cur.execute(
+                """
+                SELECT 1 FROM patchnote_week_facts WHERE week = %s
+                UNION ALL SELECT 1 FROM patchnote_jobs WHERE week = %s AND kind = 'compose'
+                    AND status IN ('queued', 'running')
+                UNION ALL SELECT 1 FROM patchnote_posts WHERE week = %s
+                UNION ALL SELECT 1 FROM patchnote_week_status WHERE week = %s AND deferred_to IS NOT NULL
+                """,
+                (row["deferred_to"],) * 4,
+            )
+            if cur.fetchone():
+                raise WeekAlreadyCarried(row["deferred_to"])
             cur.execute(
                 """
                 UPDATE patchnote_bullets
@@ -1484,14 +1503,14 @@ def joined_facts(rows: list[dict]) -> dict:
         facts[key] = []
         latest = {}
         for source in sources:
-            for item in source.get(key, []):
+            for item in source.get(key) or []:
                 identity = item.get("path") or item.get("plugin") if isinstance(item, dict) else item
                 if latest.get(identity) != item:
                     facts[key].append(item)
                     latest[identity] = item
     facts["hidden"] = {}
     for source in sources:
-        for name, count in source.get("hidden", {}).items():
+        for name, count in (source.get("hidden") or {}).items():
             facts["hidden"][name] = facts["hidden"].get(name, 0) + count
     facts["partial"] = any(source.get("partial") for source in sources)
     facts["carried"] = True

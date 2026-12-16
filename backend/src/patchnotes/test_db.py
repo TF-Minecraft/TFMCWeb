@@ -582,3 +582,14 @@ def test_technical_lines_freeze_and_restore_with_post(notes):
     assert db.get_published_post(WEEK)["under_the_hood"] == ["First"]
     assert db.restore_post(WEEK)["under_the_hood"] == ["First"]
     assert db.restore_post(WEEK)["under_the_hood"] == ["Next"]
+
+
+def test_postponement_cannot_detach_an_active_comparison(notes):
+    db.save_facts(WEEK, {"plugins": None, "hidden": None})
+    db.postpone_week(WEEK)
+    db.defer_postponed_week(WEEK)
+    db.save_facts(NEXT, {"files": None})
+    assert db.get_facts(NEXT)["facts"]["carried"]
+    with pytest.raises(db.WeekAlreadyCarried):
+        db.undo_postpone(WEEK)
+    assert db.get_week_status(WEEK)["deferred_to"] == NEXT

@@ -51,13 +51,20 @@ def capture(plugins: Path, log: Path, root: Path, now: datetime | None = None) -
         result = datetime.fromisoformat(f"{day}T{clock}+00:00")
         return result - timedelta(days=1) if result.timestamp() > stat.st_mtime + 2 else result
 
-    last = None
+    deliveries = {}
     for hit in _PACK.finditer(text):
-        if last != hit[2]:
-            last = hit[2]
-            path = root / f"pack-{instant(hit[1]):{_STAMP}}.json.gz"
-            if not path.exists():
-                _save(path, {"hash": last})
+        # Multiple sends can share the same log second, even across two scans.
+        # The last line wins. Only persist transitions, never player names.
+        deliveries[hit[1]] = hit[2]
+    last = None
+    for clock, digest in deliveries.items():
+        path = root / f"pack-{instant(clock):{_STAMP}}.json.gz"
+        if path.exists():
+            if json.loads(gzip.decompress(path.read_bytes()))["hash"] != digest:
+                _save(path, {"hash": digest})
+        elif digest != last:
+            _save(path, {"hash": digest})
+        last = digest
     done = _DONE.search(text)
     if not done:
         return "startup incomplete"
@@ -67,7 +74,7 @@ def capture(plugins: Path, log: Path, root: Path, now: datetime | None = None) -
         return "already recorded"
     if not timedelta(0) <= now - when <= timedelta(minutes=15):
         return "startup missed"
-    snap = snapshot_from_dir(plugins)
+    snap = snapshot_from_dir(plugins, completed=when.timestamp())
     disk = set(snap.jars)
     snap.jars.clear()
     disabled = set()
@@ -101,7 +108,7 @@ def capture(plugins: Path, log: Path, root: Path, now: datetime | None = None) -
         except OSError:
             issues.append("Unreadable jar")
     if snap.unreadable:
-        issues.append(f"{len(snap.unreadable)} unreadable configs")
+        issues.append(f"{len(snap.unreadable)} unreadable or staged configs")
     if not os.path.samestat(stat, log.stat()):
         raise RuntimeError("Log rotated during capture")
     _save(path, {"snapshot": asdict(snap), "issues": sorted(set(issues)), "disabled": sorted(disabled)})
