@@ -251,7 +251,9 @@ def enrich(facts, week, start, end, partial, fetch=None):
             "partial": partial,
         }
     )
-    return _fit(facts)
+    fitted = _fit(facts)
+    fitted["partial"] = partial or bool(fitted.get("issues"))
+    return fitted
 
 
 def _api(api_base: str, staff_key: str, method: str, path: str, payload: dict | None = None) -> tuple[int, Any]:

@@ -68,6 +68,7 @@ def capture(plugins: Path, log: Path, root: Path, now: datetime | None = None) -
     if not timedelta(0) <= now - when <= timedelta(minutes=15):
         return "startup missed"
     snap = snapshot_from_dir(plugins)
+    disk = set(snap.jars)
     snap.jars.clear()
     disabled = set()
     for hit in _EVENT.finditer(text[:done.start()]):
@@ -82,6 +83,8 @@ def capture(plugins: Path, log: Path, root: Path, now: datetime | None = None) -
         raise ValueError("No loaded versions in completed startup")
     issues = []
     errors = len(re.findall(r"(?m)^\[.*?\] \[Server thread/ERROR\]: .*?(?:Error occurred while enabling|Could not load)", text[:done.start()]))
+    if errors:
+        disabled.update(disk - snap.jars.keys())
     if disabled or errors:
         issues.append(f"{len(disabled)} disabled plugins, {errors} load errors")
     for jar in plugins.glob("*.jar"):
@@ -114,7 +117,23 @@ def boundary(root: Path, cutoff: datetime) -> tuple[datetime, Snapshot, list[str
         if cutoff - when > timedelta(hours=24):
             break
         data = json.loads(gzip.decompress(path.read_bytes()))
-        return when, Snapshot(**data["snapshot"]), data["issues"]
+        snap = Snapshot(**data["snapshot"])
+        # A failed enable isn't a removal. Keep its last loaded version until it
+        # can be compared with the first successful load after the failure.
+        missing = set(data.get("disabled", []))
+        for earlier in reversed(candidates):
+            if not missing:
+                break
+            if earlier >= path:
+                continue
+            prior = json.loads(gzip.decompress(earlier.read_bytes()))
+            previous = prior["snapshot"]
+            for key in missing.intersection(previous["jars"]):
+                snap.jars[key] = previous["jars"][key]
+                if key in previous.get("hashes", {}):
+                    snap.hashes[key] = previous["hashes"][key]
+            missing.intersection_update(prior.get("disabled", []))
+        return when, snap, data["issues"]
     raise ValueError(f"No startup record for boundary {cutoff.isoformat()}")
 
 

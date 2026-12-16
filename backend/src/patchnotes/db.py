@@ -1485,7 +1485,12 @@ def joined_facts(rows: list[dict]) -> dict:
             for item in source.get(key, []):
                 if item not in facts[key]:
                     facts[key].append(item)
+    facts["hidden"] = {}
+    for source in sources:
+        for name, count in source.get("hidden", {}).items():
+            facts["hidden"][name] = facts["hidden"].get(name, 0) + count
     facts["partial"] = any(source.get("partial") for source in sources)
+    facts["carried"] = True
     result["facts"] = facts
     return result
 

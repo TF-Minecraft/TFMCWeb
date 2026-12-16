@@ -303,6 +303,8 @@ def _render_file(item: dict[str, Any]) -> str:
 def render_facts(facts: dict[str, Any], budget: int = _FACTS_BUDGET) -> str:
     """The facts as plain text for the writer, trimmed to fit the prompt."""
     lines: list[str] = []
+    if facts.get("carried"):
+        lines.append("These weeks are in order. Combine repeated changes, use the last value and omit reversals.")
     if facts.get("partial"):
         lines.append("Note: coverage is partial. Some changes may be missing.")
     plugins = [item for item in facts.get("plugins") or [] if isinstance(item, dict)]
