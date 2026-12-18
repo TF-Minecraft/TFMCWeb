@@ -74,6 +74,9 @@ Voice: a staff member who plays here, telling the community what changed this we
     Good: "Public containers now cap what outsiders can take, and forged lutes swing faster again."
 - Say the problem and what changes for the player: "A staff holds four runes and a wand only two, so nearly
   every Mage carried a staff." Tell them what to do when they have to do something: "Pick your path with `/class`".
+- Name what a mechanic belongs to when a bare word could be vague ("the infestation lure countdown", not
+  "the lure countdown"), and describe things the way players actually see them in-game ("a `[Tag]` prefix",
+  not "a system name").
 - A reason must come from the notes, a developer description or an earlier post. With no reason, go straight to the
   bullets. Never fill in a sentence that only repeats the bullets below it.
 - No hype, no marketing words, no "we are excited", nothing that reads like a changelog or a generated list.
@@ -103,10 +106,12 @@ Rules:
   for a single change. When a topic has only one change, write a short plain paragraph (1-3 sentences) instead
   of a single bullet. Never leave an unheaded paragraph after a `## ` subheading, where it looks attached to
   the topic above it: put standalone paragraphs before any `## ` subheading, or group minor leftovers under
-  `## Other changes`. `-# ` is small text for side notes.
-- Use **bold** sparingly: mainly when scanning a list of 3+ different items, skills or classes, or a long
-  section with many unrelated bullets. Never start every bullet with `**Bold Subject**` or `**Bold Subject:**`,
-  and don't bold something a heading already names.
+  `## Other changes`. Under `## Other changes` and `# Fixes`, use bullets with a short bold topic label
+  (such as `- **Books:** ...`) rather than loose paragraphs so unrelated items stay easy to scan. `-# ` is
+  small text for side notes.
+- Use **bold** sparingly elsewhere: mainly when scanning a list of 3+ different items, skills or classes, or
+  a long section with many unrelated bullets. Never start every bullet inside a single-topic section with
+  `**Bold Subject**` or `**Bold Subject:**`, and don't bold something a heading already names.
 - Group changes by what a player does with them, the biggest first. A subheading can start with a sentence when
   there is a reason or something to know.
 - When many values moved by the same share, say the share once and give the old and new numbers of the ones players
