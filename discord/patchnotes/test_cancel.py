@@ -356,6 +356,27 @@ class CancelPostTest(unittest.IsolatedAsyncioTestCase):
         cog.post_post_review.assert_not_awaited()
         self.assertEqual(cog.calls, [])
 
+    async def test_failed_publish_on_legacy_live_week_can_be_retried_by_approve(self):
+        cog = _cog({"postponed": False, "deferred_to": None}, posts={WEEK: [99]})
+        cog.post_post_review = mock.AsyncMock()
+        cog.publish_post = pn.PatchNotes.publish_post.__get__(cog)
+        cog.config.post_review_revisions = _Value({WEEK: [1, "rev-2"]})
+        post = {"messages": ["# Update 5.13"], "status": "draft", "updated_at": "rev-2"}
+        cog.fetch_post = mock.AsyncMock(side_effect=lambda _w: dict(post))
+        cog._channel = mock.AsyncMock(return_value=None)
+        first = _Interaction()
+        await cog.approve_week_review(first, WEEK)
+        self.assertIn("could not be updated", first.said[0])
+        self.assertEqual(cog.config.published_post_revisions.value.get(WEEK), "")
+
+        post["status"] = "approved"
+        cog._channel = mock.AsyncMock(return_value=cog.channel)
+        second = _Interaction()
+        await cog.approve_week_review(second, WEEK)
+        self.assertIn("Approved and posted", second.said[0])
+        self.assertEqual(cog.config.published_post_revisions.value.get(WEEK), "rev-2")
+        cog.post_post_review.assert_not_awaited()
+
     async def test_approve_waits_for_an_undo_cancel_and_posts_once(self) -> None:
         cog = _cog({"postponed": False, "deferred_to": None})
         cog.config.cancelled_weeks.value = [WEEK]

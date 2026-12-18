@@ -1146,6 +1146,11 @@ class PatchNotes(commands.Cog):
         """Send or edit the post in #updates. Only a first send pings."""
         if await self.is_cancelled(week):
             raise RuntimeError(f"The post for {week_label(week)} is cancelled. Use Undo cancel to take it back.")
+        if post.get("updated_at"):
+            delivered = dict(await self.config.published_post_revisions())
+            if week not in delivered:
+                delivered[week] = ""
+                await self.config.published_post_revisions.set(delivered)
         channel = await self._channel(self.updates_channel_id)
         if channel is None:
             raise RuntimeError("Updates channel is not available.")
