@@ -548,8 +548,11 @@ def test_facts_post_and_act_are_stored_per_week(notes):
     assert db.get_facts(WEEK)["facts"] == {"players": 14}
 
     assert not db.approve_post(WEEK)
-    db.save_post(WEEK, ["Hello"], "writer")
-    assert db.approve_post(WEEK)
+    saved = db.save_post(WEEK, ["Hello"], "writer")
+    assert db.approve_post(WEEK, expected_updated_at=saved["updated_at"].isoformat())
+    approved = db.get_post(WEEK)
+    assert approved["status"] == "approved"
+    assert approved["updated_at"] == saved["updated_at"]
     redrafted = db.save_post(WEEK, ["Hello", "again"], "fallback")
     assert (redrafted["messages"], redrafted["source"], redrafted["status"]) == (
         ["Hello", "again"], "fallback", "draft")

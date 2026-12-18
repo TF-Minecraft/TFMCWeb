@@ -1685,8 +1685,7 @@ def approve_post(week: str, *, expected_updated_at: str | None = None) -> bool:
                         'messages', messages,
                         'web_extras', web_extras, 'under_the_hood', under_the_hood,
                         'source', source
-                    ),
-                    updated_at = now()
+                    )
                 WHERE week = %s AND updated_at = %s::timestamptz
                 """,
                 (parse_week(week), expected_updated_at),
@@ -1700,8 +1699,7 @@ def approve_post(week: str, *, expected_updated_at: str | None = None) -> bool:
                         'messages', messages,
                         'web_extras', web_extras, 'under_the_hood', under_the_hood,
                         'source', source
-                    ),
-                    updated_at = now()
+                    )
                 WHERE week = %s
                 """,
                 (parse_week(week),),

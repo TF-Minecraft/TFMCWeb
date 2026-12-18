@@ -103,6 +103,7 @@ def _cog(status: dict, *, posts: dict | None = None, undeletable=(), status_erro
         week_messages={week: ids[0] for week, ids in posts.items()},
         postponement_messages={},
         published_weeks=[],
+        published_post_revisions={},
         review_posted_weeks=[WEEK],
         announced_weeks=[],
     )
@@ -276,12 +277,105 @@ class CancelPostTest(unittest.IsolatedAsyncioTestCase):
         cog = _cog({"postponed": False, "deferred_to": None})
         cog.post_post_review = mock.AsyncMock()
         cog.config.post_review_revisions = _Value({WEEK: [1, "old"]})
-        cog.fetch_post = mock.AsyncMock(return_value={"messages": ["Draft"], "updated_at": "new"})
+        cog.fetch_post = mock.AsyncMock(return_value={"messages": ["Draft"], "status": "draft", "updated_at": "new"})
         interaction = _Interaction()
         await cog.approve_week_review(interaction, WEEK)
         self.assertIn("out of date", interaction.said[0])
         cog.post_post_review.assert_awaited_once()
         self.assertEqual(cog.calls, [])
+
+    async def test_approving_an_already_approved_version_does_not_resend(self):
+        for updated_at in ("same", "bumped-pre-fix"):
+            with self.subTest(updated_at=updated_at):
+                cog = _cog({"postponed": False, "deferred_to": None}, posts={WEEK: [99]})
+                cog.post_post_review = mock.AsyncMock()
+                cog.config.post_review_revisions = _Value({WEEK: [1, "same"]})
+                cog.fetch_post = mock.AsyncMock(
+                    return_value={"messages": ["# Update 5.13"], "status": "approved", "updated_at": updated_at}
+                )
+                interaction = _Interaction()
+                await cog.approve_week_review(interaction, WEEK)
+                self.assertIn("Already approved and posted", interaction.said[0])
+                cog.post_post_review.assert_not_awaited()
+                self.assertEqual(cog.calls, [])
+
+    async def test_stale_preview_when_newer_version_is_already_approved_does_not_resend(self):
+        cog = _cog({"postponed": False, "deferred_to": None}, posts={WEEK: [99]})
+        cog.post_post_review = mock.AsyncMock()
+        cog.config.post_review_revisions = _Value({WEEK: [2, "new"]})
+        cog.fetch_post = mock.AsyncMock(
+            return_value={"messages": ["# Update 5.13"], "status": "approved", "updated_at": "new"}
+        )
+        interaction = _Interaction()  # message.id == 1 != 2
+        await cog.approve_week_review(interaction, WEEK)
+        self.assertIn("out of date", interaction.said[0])
+        cog.post_post_review.assert_not_awaited()
+        self.assertEqual(cog.calls, [])
+
+    async def test_approving_already_approved_before_18_does_not_reapprove_or_post(self):
+        cog = _cog({"postponed": False, "deferred_to": None})
+        cog.post_post_review = mock.AsyncMock()
+        cog.config.post_review_revisions = _Value({WEEK: [1, "same"]})
+        cog.fetch_post = mock.AsyncMock(
+            return_value={"messages": ["# Update 5.13"], "status": "approved", "updated_at": "same"}
+        )
+        interaction = _Interaction()
+        with _at(BEFORE):
+            await cog.approve_week_review(interaction, WEEK)
+        self.assertIn("Already approved", interaction.said[0])
+        self.assertIn("18:00", interaction.said[0])
+        cog.post_post_review.assert_not_awaited()
+        self.assertEqual(cog.calls, [])
+
+    async def test_repeat_approve_retries_delivery_when_newer_approved_revision_failed_to_publish(self):
+        cog = _cog({"postponed": False, "deferred_to": None}, posts={WEEK: [99]})
+        cog.post_post_review = mock.AsyncMock()
+        cog.config.post_review_revisions = _Value({WEEK: [1, "rev-2"]})
+        cog.config.published_post_revisions = _Value({WEEK: "rev-1"})
+        cog.fetch_post = mock.AsyncMock(
+            return_value={"messages": ["# Update 5.13"], "status": "approved", "updated_at": "rev-2"}
+        )
+        interaction = _Interaction()
+        await cog.approve_week_review(interaction, WEEK)
+        self.assertIn("Approved and posted", interaction.said[0])
+        cog.post_post_review.assert_not_awaited()
+        self.assertIn(("POST", f"/patchnotes/staff/weeks/{WEEK}/auto-approve"), cog.calls)
+        self.assertIn(("PUBLISH", WEEK), cog.calls)
+
+    async def test_due_unposted_approved_replacement_cannot_be_released_from_old_revision(self):
+        cog = _cog({"postponed": False, "deferred_to": None})
+        cog.post_post_review = mock.AsyncMock()
+        cog.config.post_review_revisions = _Value({WEEK: [1, "rev-1"]})
+        cog.fetch_post = mock.AsyncMock(
+            return_value={"messages": ["# Update 5.13"], "status": "approved", "updated_at": "rev-2"}
+        )
+        interaction = _Interaction()
+        with _at(AFTER):
+            await cog.approve_week_review(interaction, WEEK)
+        self.assertIn("out of date", interaction.said[0])
+        cog.post_post_review.assert_not_awaited()
+        self.assertEqual(cog.calls, [])
+
+    async def test_failed_publish_on_legacy_live_week_can_be_retried_by_approve(self):
+        cog = _cog({"postponed": False, "deferred_to": None}, posts={WEEK: [99]})
+        cog.post_post_review = mock.AsyncMock()
+        cog.publish_post = pn.PatchNotes.publish_post.__get__(cog)
+        cog.config.post_review_revisions = _Value({WEEK: [1, "rev-2"]})
+        post = {"messages": ["# Update 5.13"], "status": "draft", "updated_at": "rev-2"}
+        cog.fetch_post = mock.AsyncMock(side_effect=lambda _w: dict(post))
+        cog._channel = mock.AsyncMock(return_value=None)
+        first = _Interaction()
+        await cog.approve_week_review(first, WEEK)
+        self.assertIn("could not be updated", first.said[0])
+        self.assertEqual(cog.config.published_post_revisions.value.get(WEEK), "")
+
+        post["status"] = "approved"
+        cog._channel = mock.AsyncMock(return_value=cog.channel)
+        second = _Interaction()
+        await cog.approve_week_review(second, WEEK)
+        self.assertIn("Approved and posted", second.said[0])
+        self.assertEqual(cog.config.published_post_revisions.value.get(WEEK), "rev-2")
+        cog.post_post_review.assert_not_awaited()
 
     async def test_approve_waits_for_an_undo_cancel_and_posts_once(self) -> None:
         cog = _cog({"postponed": False, "deferred_to": None})
