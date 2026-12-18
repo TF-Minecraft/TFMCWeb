@@ -636,15 +636,14 @@ class WeekUndoCancelView(discord.ui.View):
 class WeekReviewView(discord.ui.View):
     """Approve, Deny, Postpone, and Cancel for one week's notes."""
 
-    def __init__(self, cog: "PatchNotes", week: str, *, approved: bool = False):
+    def __init__(self, cog: "PatchNotes", week: str):
         super().__init__(timeout=None)
         self.cog = cog
         self.week = week
         approve_btn = discord.ui.Button(
-            label="Approved" if approved else "Approve",
+            label="Approve",
             style=discord.ButtonStyle.success,
             custom_id=f"patchnotes:week-approve:{week}",
-            disabled=approved,
         )
         deny_btn = discord.ui.Button(
             label="Deny",
@@ -810,6 +809,7 @@ class PatchNotes(commands.Cog):
             cancelled_weeks=[],
             post_review_messages={},
             post_review_revisions={},
+            published_post_revisions={},
             week_post_messages={},
         )
         self._poll_task: Optional[asyncio.Task] = None
@@ -1183,6 +1183,10 @@ class PatchNotes(commands.Cog):
         legacy = dict(await self.config.week_messages())
         legacy[week] = new_ids[0]
         await self.config.week_messages.set(legacy)
+        if post.get("updated_at"):
+            delivered = dict(await self.config.published_post_revisions())
+            delivered[week] = post["updated_at"]
+            await self.config.published_post_revisions.set(delivered)
         if week not in announced:
             announced.append(week)
             await self.config.announced_weeks.set(announced)
@@ -1943,8 +1947,15 @@ class PatchNotes(commands.Cog):
     async def _approve_week_review(self, interaction: discord.Interaction, week: str) -> None:
         if await self._keep_undo_cancel(interaction, week):
             return
+        try:
+            due = publish_due(week, datetime.now(timezone.utc), self.zone)
+        except ValueError:
+            due = False
+        published = {str(item) for item in await self.config.published_weeks()}
+        messages = dict(await self.config.week_messages())
+        post_messages_stored = dict(await self.config.week_post_messages())
+        posted = week in published or week in messages or week in post_messages_stored
         approved_post: dict | None = None
-        already_approved = False
         try:
             post = await self.fetch_post(week)
             if self.post_ready(post):
@@ -1956,7 +1967,29 @@ class PatchNotes(commands.Cog):
                             ephemeral=True,
                         )
                         return
-                    already_approved = True
+                    delivered = (await self.config.published_post_revisions()).get(week)
+                    already_delivered = posted and (
+                        delivered is None or delivered == post.get("updated_at")
+                    )
+                    if already_delivered:
+                        await interaction.followup.send(
+                            "Already approved and posted to #updates. Deny if something should still change.",
+                            ephemeral=True,
+                        )
+                        return
+                    if not due and not posted:
+                        await interaction.followup.send(
+                            "Already approved. These notes will go out at 18:00. Deny if something should still change.",
+                            ephemeral=True,
+                        )
+                        return
+                    if not post.get("updated_at") or interaction.message is None or displayed != [interaction.message.id, post["updated_at"]]:
+                        await interaction.followup.send(
+                            "This preview is out of date. A newer version is already approved.",
+                            ephemeral=True,
+                        )
+                        return
+                    await self.auto_approve_week(week)
                     approved_post = post
                 else:
                     if not post.get("updated_at") or interaction.message is None or displayed != [interaction.message.id, post["updated_at"]]:
@@ -1964,37 +1997,15 @@ class PatchNotes(commands.Cog):
                             await self.post_post_review(week, post, ping=False)
                         await interaction.followup.send("This preview is out of date. Review the latest draft first.", ephemeral=True)
                         return
-            if not already_approved:
-                await self.auto_approve_week(week)
-                if self.post_ready(post):
+                    await self.auto_approve_week(week)
                     await self._approve_post_strict(week, expected_updated_at=displayed[1])
                     approved_post = post
+            else:
+                await self.auto_approve_week(week)
         except Exception as exc:
             await interaction.followup.send(str(exc)[:300], ephemeral=True)
             return
-        await self._set_review_view(interaction, WeekReviewView(self, week, approved=True))
-        try:
-            due = publish_due(week, datetime.now(timezone.utc), self.zone)
-        except ValueError:
-            due = False
-        published = {str(item) for item in await self.config.published_weeks()}
-        messages = dict(await self.config.week_messages())
-        post_messages_stored = dict(await self.config.week_post_messages())
-        posted = week in published or week in messages or week in post_messages_stored
-        if already_approved:
-            if posted:
-                await interaction.followup.send(
-                    "Already approved and posted to #updates. Deny if something should still change.",
-                    ephemeral=True,
-                )
-                return
-            if not due:
-                await interaction.followup.send(
-                    "Already approved. These notes will go out at 18:00. Deny if something should still change.",
-                    ephemeral=True,
-                )
-                return
-        elif not due and not posted:
+        if not due and not posted:
             await interaction.followup.send(
                 "Approved. These notes will go out at 18:00. Deny if something should still change.",
                 ephemeral=True,
@@ -2364,6 +2375,10 @@ class PatchNotes(commands.Cog):
             legacy[week] = kept[0]
         await self.config.week_post_messages.set(posts)
         await self.config.week_messages.set(legacy)
+        if not kept:
+            delivered = dict(await self.config.published_post_revisions())
+            if delivered.pop(week, None) is not None:
+                await self.config.published_post_revisions.set(delivered)
         notices = dict(await self.config.postponement_messages())
         if notices.pop(week, None) is not None:
             await self.config.postponement_messages.set(notices)
