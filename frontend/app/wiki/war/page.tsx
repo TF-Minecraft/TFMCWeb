@@ -18,7 +18,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function WarPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-23"
       title="War & Mercenaries"
       intro={
         <>
@@ -71,9 +71,10 @@ export default function WarPage() {
               <Link href="/wiki/factions#titles" className={link}>
                 title
               </Link>{" "}
-              you hold, or an unowned title you already have a province in. It can&apos;t be above your rank, and you
-              need enough prestige for the new provinces. The holders keep their settlements, their capital and the road
-              between them.
+              you hold. You can also pick a title that is unowned or held in the defender&apos;s realm, if you have a
+              province in it or next to it, by land or sea. It can&apos;t be above your rank, and you need enough
+              prestige for the new provinces. The holders keep their settlements, their capital and the road between
+              them.
             </>,
           ],
           ["Usurp", "You take the defender's highest title and its subjects, and the defender becomes your subject."],
@@ -140,6 +141,10 @@ export default function WarPage() {
         </li>
         <li>Nothing new of those can be started.</li>
         <li>
+          Civilian vehicles are the exception. You can still build the Wooden Cart, Small Car, Scout, Karve, Windrider
+          and train parts.
+        </li>
+        <li>
           No vehicle can be added to the faction pool or{" "}
           <Link href="/wiki/vehicles#faction-vehicles" className={link}>
             berthed
@@ -164,6 +169,18 @@ export default function WarPage() {
         </Link>{" "}
         on this website. It shows 7 dates, with start times at 21:00, 22:00, 23:00, 00:00 and 01:00.
       </p>
+      <p className={`mt-3 ${body}`}>
+        In the game, each column is a date and each row a start time. Click a square to mark it, or the date at the top
+        to mark the whole day. Your own times have a ✔ and glow. Hover over a square to see who can come. The colours
+        show how it stands:
+      </p>
+      <ul className={`mt-3 list-disc space-y-1 pl-5 ${body}`}>
+        <li>White: nobody yet.</li>
+        <li>Yellow: some players, but not enough yet.</li>
+        <li>Light green: enough players on both sides.</li>
+        <li>Green with a ★: the best time that day.</li>
+        <li>Orange with ⚔: a battle starts then.</li>
+      </ul>
       <DataTable
         columns={[{ header: "When", nowrap: true }, { header: "What happens" }]}
         rows={[
@@ -332,8 +349,8 @@ export default function WarPage() {
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
-          While that battle is being fought, the installation has no protection. Enemies can dig, build and blow up
-          blocks there, and damage the vehicles berthed at it.
+          Normally explosions don&apos;t break blocks at an installation, and vehicles there can&apos;t be damaged.
+          While that battle is being fought, both can happen.
         </li>
         <li>
           The same goes for both installations in a{" "}
@@ -372,8 +389,9 @@ export default function WarPage() {
       </ul>
       <p className={`mt-3 ${body}`}>
         In a campaign battle, you can only use faction pool vehicles from your side, or vehicles berthed at an
-        installation on your side that was committed to that battle. Signed-up players cannot use vehicles before the
-        battle starts. You cannot join a warband while mounted.
+        installation on your side that was committed to that battle. Before the battle starts, signed-up players can
+        only ride civilian vehicles, such as the Wooden Cart and Small Car. When it starts, you are put out of any
+        vehicle that isn&apos;t allowed in the battle. You cannot join a warband while mounted.
       </p>
 
       <WikiSectionHeading id="spoils">Battle spoils</WikiSectionHeading>

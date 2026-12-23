@@ -756,7 +756,8 @@ export const vehicleCommands: WikiCommandSet = {
     },
     {
       command: "/vf findvehicles",
-      description: 'Lists your vehicles and where they are. A vehicle in storage shows "location unknown (stored)".',
+      description:
+        'Lists your vehicles and where they are. A vehicle in storage shows "location unknown (stored)". Each personal vehicle has a Delete button.',
     },
   ],
 };

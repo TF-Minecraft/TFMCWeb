@@ -23,7 +23,7 @@ const blindfoldRecipe = stationRecipe("gen-tool-station-blindfold");
 export default function RoleplayToolsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-23"
       title="Roleplay Tools"
       intro="Small tools for setting a scene: sit down, lie down or crawl, pose armour stands, put on a mask or a blindfold, hang pictures, edit books and give your items their own names and descriptions. Every player can use them."
     >
@@ -121,10 +121,10 @@ export default function RoleplayToolsPage() {
         including the lines that describe its stats and what it does. They do not come back.
       </Callout>
       <p className={`mt-3 ${body}`}>
-        A line can be up to 100 characters, colour codes included, and an item can have up to 10 description lines,
-        counting the ones it already has. Use <code className={code}>&amp;</code> colour codes or{" "}
-        <code className={code}>&amp;#RRGGBB</code> hex colours. If you type a name without colour codes, the Namestone
-        offers a palette you can click, or you can type a colour name or a hex value.
+        A line can be up to 100 characters, colour codes included, and you can add up to 10 lines to one item. The lines
+        it came with don&apos;t count. Weapons and armour work too. Use <code className={code}>&amp;</code> colour codes
+        or <code className={code}>&amp;#RRGGBB</code> hex colours. If you type a name without colour codes, the
+        Namestone offers a palette you can click, or you can type a colour name or a hex value.
       </p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {stoneRecipes.map((recipe) => (

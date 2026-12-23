@@ -1,6 +1,6 @@
 import type { WikiCommandSet, WikiSection } from "./types";
 
-// SimpleFactions 4.38.0 with Main's configs. Staff commands (force*, admin, reload and so on),
+// SimpleFactions 4.58.0 with Main's configs. Staff commands (force*, admin, reload and so on),
 // coalitions (off on Main) and the Spymaster's private sabotage are left out.
 
 // ---------- Factions ----------
@@ -9,10 +9,10 @@ export type FactionTitle = { title: string; formedFrom: string; prestige: string
 
 /** Main's `tiers.yml`: what each title is formed from and the prestige it adds. */
 export const factionTitles: FactionTitle[] = [
-  { title: "County", formedFrom: "5 provinces outside any title", prestige: "80" },
-  { title: "Duchy", formedFrom: "4 Counties", prestige: "200" },
-  { title: "Kingdom", formedFrom: "4 Duchies", prestige: "600" },
-  { title: "Empire", formedFrom: "3 Kingdoms", prestige: "1,000" },
+  { title: "County", formedFrom: "5 connected provinces outside any title", prestige: "80" },
+  { title: "Duchy", formedFrom: "4 connected Counties", prestige: "200" },
+  { title: "Kingdom", formedFrom: "4 connected Duchies", prestige: "600" },
+  { title: "Empire", formedFrom: "3 connected Kingdoms", prestige: "1,000" },
 ];
 
 export type FactionRank = { rank: string; prestige: string; share: string };
@@ -48,6 +48,12 @@ export const factionsCommands: WikiCommandSet = {
       description: "Gives up the province you stand in.",
       notes: "Leader. Not the capital.",
     },
+    {
+      command: "/faction cede",
+      description: "Offers the province you stand in to your overlord, whose leader has 60 seconds to accept.",
+      notes:
+        "Vassal's leader. The overlord's leader must be online. Not your capital, and not during a civil war. The overlord needs room and prestige for it, and it must connect to their realm. It can't cut off other vassal land or cost you a title.",
+    },
     { command: "/faction invite <player>", description: "Invites a player to join.", notes: "Leader." },
     {
       command: "/faction join [name]",
@@ -78,7 +84,8 @@ export const factionsCommands: WikiCommandSet = {
     {
       command: "/faction delete <faction>",
       description: "Disbands your faction.",
-      notes: "Leader. The bank must be empty, with no loans and no bankruptcy.",
+      notes:
+        "Leader. Not with loans open or while bankrupt. If there is money in the bank, you get a warning first. Confirming loses that money.",
     },
     {
       command: "/faction setbank",
@@ -94,6 +101,16 @@ export const factionsCommands: WikiCommandSet = {
       command: "/faction withdraw <amount>",
       description: "Takes money from the faction bank into your pouch.",
       notes: "Leader, at the faction bank.",
+    },
+    {
+      command: "/faction donate <guild id> <amount>",
+      description: "Moves money from the faction bank to one of the faction's guilds.",
+      notes: "Leader. The guild needs a bank.",
+    },
+    {
+      command: "/faction assign <guild id> <member>",
+      description: "Moves a member into one of the faction's guilds, even while they are offline.",
+      notes: "Leader. Not yourself or a guild's leader.",
     },
     { command: "/faction rename <name>", description: "Renames the faction.", notes: "Leader." },
     {
@@ -201,7 +218,8 @@ export const guildsCommands: WikiCommandSet = {
     {
       command: "/guild delete <guild>",
       description: "Disbands your guild. Its members return to the faction's main guild.",
-      notes: "Guild leader. The bank must be empty, with no loans and no bankruptcy.",
+      notes:
+        "Guild leader. Not with loans open, while bankrupt or while the guild has upkeep-only vehicles. If there is money in the bank, you get a warning first. Confirming loses that money.",
     },
     {
       command: "/guild setcapital [name]",

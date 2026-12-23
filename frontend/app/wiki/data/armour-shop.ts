@@ -14,12 +14,12 @@ export type CustomSkinRank = { rank: "Noble" | "Gilded" | "Ascended" | "Legacy";
  */
 export const customSkinRanks: CustomSkinRank[] = [
   { rank: "Noble", kinds: "Weapons, tools, bows, crossbows and books" },
-  { rank: "Gilded", kinds: "Everything above, plus armour sets" },
+  { rank: "Gilded", kinds: "Everything above, plus armour sets and vehicle skins" },
   { rank: "Ascended", kinds: "Everything above, plus 3D items, 3D helmets, shields, guns and masks" },
   { rank: "Legacy", kinds: "Everything Ascended can" },
 ];
 
-/** ArmourShop 1.2.0. Every other `/armourshop` subcommand is staff only. */
+/** ArmourShop 1.4.1. Every other `/armourshop` subcommand is staff only. */
 export const armourShopCommands: WikiCommandSet = {
   system: "Armour Shop",
   href: "/wiki/armour-shop",

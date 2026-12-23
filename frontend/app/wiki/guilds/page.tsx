@@ -10,7 +10,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function GuildsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-23"
       title="Guilds & Trade"
       intro={
         <>
@@ -332,8 +332,9 @@ export default function GuildsPage() {
           the other&apos;s land.
         </li>
         <li>
-          <strong>Unequal treaty</strong>: the stronger side gets full use of the weaker side&apos;s installations, and
-          the weaker side only half (see{" "}
+          <strong>Unequal treaty</strong>: the stronger side&apos;s guilds get more trade power and some production in
+          the weaker side&apos;s land, and the weaker side&apos;s guilds a smaller boost in return. The stronger side
+          also gets full use of the weaker side&apos;s installations, and the weaker side only half (see{" "}
           <a href="#trade" className={link}>
             Trade between realms
           </a>
@@ -398,8 +399,8 @@ export default function GuildsPage() {
       <p className={`mt-3 ${body}`}>A subject&apos;s vassal tax comes from its main guild&apos;s income.</p>
       <h3 className={subheading}>The new day</h3>
       <p className={`mt-3 ${body}`}>
-        The faction day is a 24-hour cycle. The menus show when the next one starts, as <strong>New day in</strong>. At
-        the new day:
+        A new faction day starts at 12:00 Paris time. The menus count down to it as <strong>New day in</strong>. If the
+        server is down at that time, the new day starts when it is back. At the new day:
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Income arrives.</li>
@@ -494,8 +495,8 @@ export default function GuildsPage() {
         . You get a warning beforehand if the bank is short.
       </p>
       <p className={`mt-3 ${body}`}>
-        You can own 3 personal vehicles per account, counted across all your characters, and only 1 of most types. Train
-        parts don&apos;t count. The full limits are on{" "}
+        You can own 3 personal vehicles per account, counted across all your characters. Train parts don&apos;t count,
+        and small civilian vehicles have 3 places of their own on each character. The full limits are on{" "}
         <Link href="/wiki/vehicles#limits" className={link}>
           Vehicles
         </Link>

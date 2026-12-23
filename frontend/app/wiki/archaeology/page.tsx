@@ -10,7 +10,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function ArchaeologyPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-23"
       title="Archaeology"
       width="lg"
       intro="Find a ruin nobody has claimed, set up a camp beside it, dig by listening for sound cues, then clean and register what you find so you can display it."
@@ -57,7 +57,7 @@ export default function ArchaeologyPage() {
       <p className={`mt-4 ${body}`}>
         Hold the Soil Probe in your main hand and right-click soft ground inside the ruin&apos;s area, where the full
         ring shows. Soft ground is anything you would dig with a shovel, such as dirt, grass, sand, gravel, clay or mud.
-        On stone you get &quot;That is not soil.&quot;
+        On stone you get &quot;Not soil&quot;.
       </p>
       <p className={`mt-3 ${body}`}>
         Each sample takes 2 seconds and wears the probe. Moving away cancels it with &quot;Sampling interrupted.&quot;

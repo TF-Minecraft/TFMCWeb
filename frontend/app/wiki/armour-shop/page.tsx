@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { DataTable, CommandTable, RankName, SeeAlso, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import {
+  DataTable,
+  CommandTable,
+  RankName,
+  SeeAlso,
+  WikiItemLink,
+  WikiPage,
+  WikiSectionHeading,
+} from "@/app/components/wiki";
 import ItemGallery from "@/app/components/wiki/ItemGallery";
 import { armourShopCommands, customSkinRanks, skinScrolls } from "../data/armour-shop";
 
@@ -10,7 +18,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function ArmourShopPage() {
   return (
     <WikiPage
-      lastModified="2026-12-01"
+      lastModified="2026-12-23"
       title="Armour Shop"
       intro={
         <>The Armour Shop changes how your armour, weapons and tools look. A skin never changes an item&apos;s stats.</>
@@ -49,8 +57,8 @@ export default function ArmourShopPage() {
         only takes skins made for its metal. Forged weapons take any skin of their type.
       </p>
       <p className={`mt-3 ${body}`}>
-        To undo an armour skin, use the free <strong>Reset to Default</strong> category. It has a plain look for leather
-        and for every metal in light, medium, heavy, infantry and mage armour.
+        To take a skin off, click <strong>Reset to Default</strong> in the first menu. It shows the skinned items you
+        carry and wear. Click one to give it back its own look and name, for free. You don&apos;t get the scroll back.
       </p>
 
       <WikiSectionHeading id="scrolls" intro="Each skin costs one scroll of a set tier. Some skins are free.">
@@ -85,7 +93,12 @@ export default function ArmourShopPage() {
         <li>Upload your textures and name the skin. You can choose to rename the item to the skin&apos;s name.</li>
         <li>
           Once staff approve it, it appears after the next daily update in the shop&apos;s Player Armor or Player Items
-          category. Only you can see it, and applying it costs no scroll.
+          category. Only you can see it, and applying it costs no scroll. A vehicle skin goes on with{" "}
+          <WikiItemLink name="Vehicle Paint" /> instead (see{" "}
+          <Link href="/wiki/vehicles#skins" className={link}>
+            Vehicles
+          </Link>
+          ).
         </li>
       </ol>
       <DataTable

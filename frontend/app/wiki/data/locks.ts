@@ -1,10 +1,10 @@
 import type { WikiCommandSet, WikiSection } from "./types";
 
-// Thievery 1.10.0 on Main handles door locks, container ownership and key copies.
+// Thievery 1.19.1 on Main handles door locks, container ownership and key copies.
 
 export type KeyCopy = { pickUp: string; clickOnto: string; result: string };
 
-/** Picking one item up and clicking it onto another in your own inventory copies a key. */
+/** Picking one item up and clicking it onto the other in your own inventory copies a key, either way round. */
 export const keyCopies: KeyCopy[] = [
   { pickUp: "Clay Ball", clickOnto: "Iron Key or Golden Key", result: "Key Mold. The clay is used up." },
   {
@@ -26,8 +26,9 @@ export const locksCommands: WikiCommandSet = {
     {
       command: "/thievery clearclues",
       description:
-        "Run it, then right-click one of your doors or containers within 30 seconds to wipe the clues left at it.",
+        "Run it, then right-click one of your doors or containers within 30 seconds to wipe the clues left at it. Sneak to cancel.",
     },
+    { command: "/storage", description: "Explains the settings a container can have." },
   ],
 };
 

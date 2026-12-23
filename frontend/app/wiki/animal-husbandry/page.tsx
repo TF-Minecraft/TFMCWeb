@@ -21,7 +21,7 @@ export default function AnimalHusbandryPage() {
   return (
     <WikiPage
       title="Animal Husbandry"
-      lastModified="2026-11-21"
+      lastModified="2026-12-23"
       intro="Claim farm animals, keep them fed and clean, and breed them for better meat, milk, eggs and materials."
     >
       <WikiSectionHeading id="tools">What you need</WikiSectionHeading>
@@ -70,23 +70,56 @@ export default function AnimalHusbandryPage() {
       </ol>
       <p className={`mt-4 ${body}`}>
         You can claim cows, pigs, sheep, goats, chickens, horses, donkeys, mules, camels and llamas. Animals belong to
-        the character who claimed them, but the limit of 15 counts every animal on your account, shared ones included.
-        Bees are not part of husbandry.
+        the character who claimed them, but the limit of 15 counts the animals of every character on your account.
+        Animals others share with you don&apos;t count. Bees are not part of husbandry.
       </p>
       <Callout title="Unclaimed animals vanish" variant="warning" className="mt-4">
         Livestock nobody owns is removed the next time a player comes near it, and it drops nothing if killed. Newborn
         cows, pigs, sheep, goats, chickens and llamas count as unowned even when both parents are yours, so claim them
         before you leave the pen. Wolves, cats and ocelots, tamed or not, are removed the same way and cannot be
-        claimed. Owning an animal does not protect it from players, mobs or fire.
+        claimed. Owning an animal does not protect it from players, mobs or fire. Anyone can also put a lead on it,
+        unless it is already led or tied to a fence.
       </Callout>
 
       <WikiSectionHeading id="sharing">Sharing and renaming</WikiSectionHeading>
       <p className={`mt-4 ${body}`}>
         Right-click your animal with a Co-Ownership Token to link the token to it. Then right-click another player with
         the token, or give it to them. They can right-click anything while holding it: the air, a block, the animal or a
-        player. The token is used up when the share works. Every owner can feed, clean, ride and breed the animal, and
-        it counts towards each owner&apos;s limit. To rename an animal, use another named Ownership Token on it. The
+        player. The token is used up when the share works. A co-owner can feed, clean, ride and breed the animal, and it
+        doesn&apos;t take up one of their places. To rename your animal, use another named Ownership Token on it. The
         inspect menu also has a button to give up your ownership.
+      </p>
+
+      <WikiSectionHeading id="guild-animals">Guild animals</WikiSectionHeading>
+      <p className={`mt-4 ${body}`}>
+        Everyone in your{" "}
+        <Link href="/wiki/guilds" className={link}>
+          guild
+        </Link>{" "}
+        can feed, clean, inspect, milk, shear, ride and breed your animals, and you can do the same with theirs. You
+        only need a Co-Ownership Token to share with someone outside your guild.
+      </p>
+      <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
+        <li>
+          The guild can own animals too. It has room for 15, or 10 for each player account in it if that is more.
+          Members&apos; own animals take up that room as well.
+        </li>
+        <li>
+          If your own 15 places are full, right-click the animal with an Ownership Token, then again within 15 seconds.
+          That claims it for the guild, if the guild has room.
+        </li>
+        <li>A guild animal stays with the guild if you leave.</li>
+        <li>
+          Renaming, neutering, equipment and giving away are up to you for your own animals, and up to the guild&apos;s
+          leader for guild animals.
+        </li>
+      </ul>
+      <p className={`mt-3 ${body}`}>
+        The commands for guild animals are under{" "}
+        <a href="#finding" className={link}>
+          Finding your animals
+        </a>
+        .
       </p>
 
       <WikiSectionHeading id="care" intro="An animal is happy when it is neither Hungry nor Dirty.">
@@ -120,8 +153,8 @@ export default function AnimalHusbandryPage() {
       <p className={`mt-4 ${body}`}>
         Breeding most animals needs the Forager perk Breeder IV, bought in <code className={code}>/profession</code>.
         Breeding gives Forager EXP. Breed animals with their normal Minecraft breeding food. Both parents must be grown,
-        fed, clean and not neutered. If either parent is owned, you must own both. Wild animals start with 0 to 20
-        genetics and 0 care.
+        fed, clean and not neutered. If a parent is owned, it must be yours, shared with you or your guild&apos;s. Wild
+        animals start with 0 to 20 genetics and 0 care.
       </p>
       <p className={`mt-3 ${body}`}>
         Babies inherit genetics from their parents, with a boost that improves when the parents are well cared for.
@@ -133,7 +166,7 @@ export default function AnimalHusbandryPage() {
         before they can breed, give milk or eggs, or drop meat.
       </p>
       <Callout title="Neutering is permanent" className="mt-4">
-        Right-click an animal you own with the Neutering Tool to stop it from ever breeding again.
+        Right-click your animal with the Neutering Tool to stop it from ever breeding again.
       </Callout>
 
       <WikiSectionHeading id="products">Products</WikiSectionHeading>
@@ -188,13 +221,17 @@ export default function AnimalHusbandryPage() {
 
       <WikiSectionHeading id="mounts">Mounts</WikiSectionHeading>
       <p className={`mt-4 ${body}`}>
-        Owners can ride their horses, donkeys, mules, camels and llamas. Higher genetics and care give horses, donkeys
-        and mules more health, speed and jump. Camels and llamas are the same however well they are bred. Inspect an
-        animal to see its stats.
+        You can ride your own horses, donkeys, mules, camels and llamas, those shared with you and those of your guild.
+        Higher genetics and care give horses, donkeys and mules more health, speed and jump. Camels and llamas are the
+        same however well they are bred. Inspect an animal to see its stats.
       </p>
 
       <WikiSectionHeading id="finding">Finding your animals</WikiSectionHeading>
       <CommandTable className="mt-4" commands={animalHusbandryCommands.commands} />
+      <p className={`mt-4 ${body}`}>
+        For the commands that change who owns an animal, look at it while you type. Then confirm within 15 seconds with
+        the command chat shows you.
+      </p>
       <p className="mt-4 text-sm text-[var(--tfmc-mist)]">
         Right-click an <StationLink name="Animal Station" /> to craft a <WikiItemLink name="Mount Whistle" />. Blow it
         with a right-click and every horse, donkey, mule, llama and trader llama within 64 blocks glows for 5 seconds,

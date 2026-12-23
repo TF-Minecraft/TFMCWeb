@@ -17,7 +17,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function ThieveryPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-23"
       title="Thievery"
       intro={
         <>
@@ -54,8 +54,9 @@ export default function ThieveryPage() {
       <p className={body}>
         Before stealing, a Thief or Bandit picks which kinds of items they know how to spot with{" "}
         <code className={code}>/thievery loadout</code>. Each kind costs points, and you have 10 at most. Adding a kind
-        spends points, and spent points refill at 1 an hour. Removing a kind does not refund its points. Your loadout is
-        shared by all the characters on your account.
+        spends points, and spent points refill at 1 an hour. Removing a kind does not refund its points. Click Confirm
+        to save your choice, and click it again if it spends points. Closing the menu throws the changes away. Your
+        loadout is shared by all the characters on your account.
       </p>
       <p className={`mt-3 ${body}`}>
         Picking a container, pickpocketing or robbing someone opens a menu of what is inside or what they carry. Click
@@ -136,7 +137,8 @@ export default function ThieveryPage() {
       <p className={body}>
         A robbery is a hold-up both players agree to play out. As a Bandit, run{" "}
         <code className={code}>/robbery start</code> and right-click someone within 4 blocks. They have 30 seconds to
-        accept with <code className={code}>/robbery accept</code> or the button in chat.
+        click Accept in chat. If they lose sight of it, <code className={code}>/robbery accept</code> shows the button
+        again.
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
@@ -150,6 +152,10 @@ export default function ThieveryPage() {
         <li>Closing the menu ends the robbery. If your victim logs out during it, everything they carry drops.</li>
         <li>The same person can only be robbed once every 3 days by you or anyone in your guild.</li>
       </ul>
+
+      <p className={`mt-3 ${body}`}>
+        You have 30 seconds to pick someone to rob or pickpocket. Sneak if you change your mind.
+      </p>
 
       <WikiSectionHeading id="clues">Clues</WikiSectionHeading>
       <p className={body}>

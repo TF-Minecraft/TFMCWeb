@@ -11,7 +11,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function BirdMailPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-23"
       title="Letters & Bird Mail"
       intro="Write a letter and seal it, then hand it over yourself or send it by bird to any character on the server."
     >
@@ -81,10 +81,10 @@ export default function BirdMailPage() {
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        When the bird arrives, the recipient gets the letter at once if they are playing that character, alive and have
-        a free inventory space. Otherwise it waits, for as long as it takes, and arrives as soon as all three are true.
-        If they are offline or playing another character, you are told it is waiting. If the recipient&apos;s character
-        dies first, waiting letters go to its heir (see{" "}
+        When the bird arrives, the recipient gets the letter at once if they are playing that character, alive, not in
+        prison and have a free inventory space. Otherwise it waits, for as long as it takes, and arrives as soon as they
+        can take it. If they are offline or playing another character, you are told it is waiting. If the
+        recipient&apos;s character dies first, waiting letters go to its heir (see{" "}
         <Link href="/wiki/characters#wills" className={link}>
           wills
         </Link>

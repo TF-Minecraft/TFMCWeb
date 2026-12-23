@@ -58,7 +58,7 @@ const cropGalleryItems = crops.map(([name, perk, stages, regrows]) => {
 export default function FarmingPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-23"
       title="Farming"
       width="lg"
       intro={
@@ -138,9 +138,9 @@ export default function FarmingPage() {
       <WikiSectionHeading id="custom-crops">Custom crops</WikiSectionHeading>
       <p className={body}>
         Each custom crop needs a perk from the Forager profession: <strong>{FRUIT}</strong>,{" "}
-        <strong>{VEGETABLE}</strong> or <strong>{SPICE}</strong>, which all require <strong>Farmer</strong> first. Spend
-        Forager points on them in <code className={code}>/profession</code>. Without the right perk you cannot plant,
-        harvest or break that crop.
+        <strong>{VEGETABLE}</strong> or <strong>{SPICE}</strong>. Each costs 2 Forager points in{" "}
+        <code className={code}>/profession</code> and needs no other perk first. Without the right perk you cannot
+        plant, harvest or break that crop.
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Plant the seed on farmland.</li>
