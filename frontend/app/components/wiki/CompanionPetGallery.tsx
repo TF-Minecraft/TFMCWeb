@@ -4,6 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 import { companionPetTypes } from "@/app/wiki/data/companion-pets";
 import WikiModelViewer from "./WikiModelViewer";
 import ItemChipLabel from "./ItemChipLabel";
+import RankName from "./RankName";
 
 /**
  * `station` is the Animal Station link, rendered by the server page: StationLink
@@ -40,7 +41,7 @@ export default function CompanionPetGallery({ station }: { station: ReactNode })
           </>
         ) : (
           <>
-            Requires the <strong>{pet.unlock}</strong> rank or higher.
+            Requires <RankName rank={pet.unlock} /> rank or higher.
           </>
         )}
       </p>

@@ -3,6 +3,7 @@ import {
   DataTable,
   CommandTable,
   RankName,
+  RankText,
   SeeAlso,
   WikiItemLink,
   WikiPage,
@@ -76,7 +77,11 @@ export default function ArmourShopPage() {
 
       <WikiSectionHeading
         id="custom-skins"
-        intro="Supporters (Noble rank and above) can design their own skins on the website."
+        intro={
+          <>
+            Supporters (<RankName rank="Noble" /> rank and above) can design their own skins on the website.
+          </>
+        }
       >
         Your own skins
       </WikiSectionHeading>
@@ -103,7 +108,10 @@ export default function ArmourShopPage() {
       </ol>
       <DataTable
         columns={[{ header: "Rank", nowrap: true }, { header: "What you can upload" }]}
-        rows={customSkinRanks.map((r) => [<RankName key={r.rank} rank={r.rank} />, r.kinds])}
+        rows={customSkinRanks.map((r) => [
+          <RankName key={r.rank} rank={r.rank} />,
+          <RankText key="kinds" text={r.kinds} />,
+        ])}
       />
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>

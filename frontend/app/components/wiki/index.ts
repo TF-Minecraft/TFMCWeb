@@ -23,7 +23,7 @@ export type { DataTableAlign, DataTableCell, DataTableColumn, DataTableProps } f
 export { default as ItemChip } from "./ItemChip";
 export type { ItemChipProps } from "./ItemChip";
 
-export { default as RankName } from "./RankName";
+export { default as RankName, RankText } from "./RankName";
 export type { DonorRank, RankNameProps } from "./RankName";
 
 export { default as SeeAlso } from "./SeeAlso";

@@ -50,6 +50,8 @@ export default function BeekeepingPage() {
 
 Use the public barrel at `@/app/components/wiki` for `Callout`, `CommandTable`, `DataTable`, `ItemChip`, `SeeAlso`, `StatGrid`, `WikiPage`, and `WikiSectionHeading`. Import the client-only 3D viewers and instrument keyboard directly from their files.
 
+Always show supporter ranks (Noble, Gilded, Ascended and Legacy) in their own colours. Write `<RankName rank="Noble" />` in page text and `<RankText text={...} />` for a plain string. `CommandTable`, `WikiItemText` and recipe cards already do it.
+
 ## Commands
 
 Store command rows in the section data and pass the same rows to `CommandTable`. The command index derives its rows from the registry. `CommandTable` displays only rows whose `access` is omitted or is `player`; permission-gated rows remain internal data and never render.

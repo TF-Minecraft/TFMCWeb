@@ -47,3 +47,13 @@ export default function RankName({ rank }: RankNameProps): ReactNode {
     </span>
   );
 }
+
+/** Every supporter rank in a sentence. Gilded Blackstone is a block, not the rank. */
+const RANK_PATTERN = /\b(Noble|Gilded|Ascended|Legacy)\b(?! Blackstone)/;
+
+/** Plain text with each supporter rank in it shown in that rank's colours. */
+export function RankText({ text }: { text: string }): ReactNode {
+  return text
+    .split(RANK_PATTERN)
+    .map((part, index) => (index % 2 === 1 ? <RankName key={index} rank={part as DonorRank} /> : part));
+}

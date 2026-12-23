@@ -84,7 +84,7 @@ it("lets readers choose any companion while mounting only its preview", () => {
       `/wiki/models/companion-pets/${id}.json`,
     );
     expect(screen.getByText(egg)).toBeTruthy();
-    expect(screen.getByText(unlock)).toBeTruthy();
+    expect(unlock === "Pet Master" ? screen.getByText(unlock) : screen.getByLabelText(unlock)).toBeTruthy();
     if (unlock !== "Pet Master") expect(screen.queryByText("Pet Master")).toBeNull();
     const eggIcon = screen.getByText(egg).parentElement?.querySelector("img");
     const family = ["catblack", "catfunny", "catorange", "mainecoon", "catgray", "cattabby", "sphynx"].includes(id)

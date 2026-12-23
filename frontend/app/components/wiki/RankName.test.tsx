@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import RankName from "./RankName";
+import RankName, { RankText } from "./RankName";
 
 describe("RankName", () => {
   it.each(["Noble", "Gilded", "Ascended"] as const)("links %s to the supporter page", (rank) => {
@@ -16,5 +16,12 @@ describe("RankName", () => {
     const html = renderToStaticMarkup(<RankName rank={rank} />);
     expect(html).not.toContain("<a ");
     expect(html).toContain(`aria-label="${rank}"`);
+  });
+
+  it("colours every rank in a sentence and leaves the block name alone", () => {
+    const html = renderToStaticMarkup(<RankText text="Gilded+ or Legacy, with 2 Gilded Blackstone" />);
+    expect(html.match(/aria-label="[^"]+"/g)).toEqual(['aria-label="Gilded"', 'aria-label="Legacy"']);
+    expect(html).toContain("+ or ");
+    expect(html).toContain(", with 2 Gilded Blackstone");
   });
 });

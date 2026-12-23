@@ -3,6 +3,7 @@ import StationModelViewer from "./StationModelViewer";
 import RecipeVehiclePreview from "./RecipeVehiclePreview";
 import RecipeItemIcon from "./RecipeItemIcon";
 import StationOutputPreview from "./StationOutputPreview";
+import { RankText } from "./RankName";
 import { getStationAcquisitionVisual, stations, vehicles, type Slot as SlotData, type Recipe } from "../../wiki/data";
 import { getRecipeItemHref } from "../../wiki/data/items";
 
@@ -110,7 +111,7 @@ export default function CraftingGrid({ recipe }: { recipe: Recipe }) {
       </div>
       {recipe.requirement || recipe.time !== undefined ? (
         <p className="mt-1 text-xs text-[var(--tfmc-accent)]">
-          {recipe.requirement ? `Requires: ${recipe.requirement}` : null}
+          {recipe.requirement ? <RankText text={`Requires: ${recipe.requirement}`} /> : null}
           {recipe.requirement && recipe.time !== undefined ? " · " : null}
           {recipe.time !== undefined ? `Crafting time: ${recipe.time} seconds` : null}
         </p>
