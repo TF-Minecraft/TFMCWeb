@@ -74,10 +74,10 @@ export default function AnimalHusbandryPage() {
         Animals others share with you don&apos;t count. Bees are not part of husbandry.
       </p>
       <Callout title="Unclaimed animals vanish" variant="warning" className="mt-4">
-        Livestock nobody owns is removed the next time a player comes near it, and it drops nothing if killed. Newborn
-        cows, pigs, sheep, goats, chickens and llamas count as unowned even when both parents are yours, so claim them
-        before you leave the pen. Wolves, cats and ocelots, tamed or not, are removed the same way and cannot be
-        claimed. Owning an animal does not protect it from players, mobs or fire. Anyone can also put a lead on it,
+        Livestock nobody owns is gone the next time someone comes back to the area, and it drops nothing if killed.
+        Newborn cows, pigs, sheep, goats, chickens and llamas count as unowned even when both parents are yours, so
+        claim them before you leave the pen. Wolves, cats and ocelots, tamed or not, are removed the same way and cannot
+        be claimed. Owning an animal does not protect it from players, mobs or fire. Anyone can also put a lead on it,
         unless it is already led or tied to a fence.
       </Callout>
 
