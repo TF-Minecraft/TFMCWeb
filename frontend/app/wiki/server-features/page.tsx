@@ -72,9 +72,9 @@ export default function ServerFeaturesPage() {
       <WikiSectionHeading id="patreon">Supporting the server</WikiSectionHeading>
       <p className={body}>
         You get a supporter rank through Patreon. Run <code className={code}>/patreon</code> to link your Patreon
-        account and see your status, and <code className={code}>/patreon unlink</code> to remove the link. The Noble,
-        Gilded and Ascended ranks follow your Patreon tier. <code className={code}>/tfmc patreon</code> shows the
-        Patreon page.
+        account and see your status, and <code className={code}>/patreon unlink</code> to remove the link. The{" "}
+        <RankName rank="Noble" />, <RankName rank="Gilded" /> and <RankName rank="Ascended" /> ranks follow your Patreon
+        tier. <code className={code}>/tfmc patreon</code> shows the Patreon page.
       </p>
       <p className={`mt-3 ${body}`}>
         Supporter ranks get priority in the queue to join the main server. <RankName rank="Noble" /> rank and above can

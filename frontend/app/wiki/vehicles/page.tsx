@@ -42,7 +42,7 @@ const ammunitionName = (name: string) => {
 export default function VehiclesPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-23"
       title="Vehicles & Construction"
       width="lg"
       intro="Build a cart, crew a ship or fly an airship. Choose a vehicle below for its materials, build time, fuel and 3D preview."
@@ -104,8 +104,8 @@ export default function VehiclesPage() {
         A build stops counting down while your faction or mercenary company is in a{" "}
         <Link href="/wiki/war#buildup" className={linkClass}>
           war buildup
-        </Link>{" "}
-        or has a postponed battle. The station shows why.
+        </Link>
+        , and the station shows why. The Wooden Cart, Small Car, Scout, Karve, Windrider and train parts keep building.
       </p>
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
         {constructionStations.map((recipe) => (
@@ -128,7 +128,8 @@ export default function VehiclesPage() {
         <strong>Enter:</strong> right-click a vehicle and choose a seat. Only the captain steers. The Flat Car has no
         seats, so riders stand on its deck. While aboard, sneak to open the seat menu again. In a plane or airship,
         sneak and left-click instead. Sneak alone makes a flying airship go down, and in a plane you hold sneak to steer
-        and set the throttle.
+        and set the throttle. To leave a plane or airship in flight, click Dismount twice within 2 seconds. If the
+        captain of an airship disconnects in flight, it stops and hovers.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         <strong>Drive:</strong> run <code className="text-[var(--tfmc-accent)]">/vf keybinds</code> in your seat to see
@@ -170,6 +171,14 @@ export default function VehiclesPage() {
         <strong>Tow:</strong> Field Artillery is the only vehicle that can be towed. Sneak and right-click it, then
         sneak and right-click a Horse Cart or Wooden Cart to hitch it. Keep the artillery within 4 blocks of the
         cart&apos;s hitch. Sneak and right-click the cart again to unhitch.
+      </p>
+      <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
+        Towing, coupling and painting follow each vehicle&apos;s{" "}
+        <Link href="#ownership" className={linkClass}>
+          whitelist
+        </Link>
+        . With it off, anyone can do them. With it on, only the owner and those on it can, and a ticket isn&apos;t
+        enough.
       </p>
       <Callout title="Going slowly doesn't save fuel">
         A running engine burns fuel at the same rate at any throttle, forwards or backwards. At zero throttle it burns
@@ -235,15 +244,27 @@ export default function VehiclesPage() {
         </Link>{" "}
         keeps running instead.
       </p>
+      <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
+        <strong>Deleting a vehicle:</strong> the same list has a Delete button next to each of your personal vehicles.
+        It works from anywhere, and you have 30 seconds to confirm. The vehicle is gone for good, with its fuel and
+        ammunition. First empty its storage, get everyone out, uncouple or unhitch it and take out any route tape. If
+        you built a Wooden Cart, Small Car, Windrider, Scout or Karve since 21 December 2026, its owner gets the
+        building materials back, and you see them before you confirm. If they don&apos;t fit in your inventory, make
+        room and run the command again. Other vehicles give nothing back.
+      </p>
       <WikiSectionHeading id="limits">Personal limits and upkeep</WikiSectionHeading>
       <ul className="list-disc space-y-2 pl-5 text-sm text-[var(--tfmc-mist)]">
         <li>
-          You can own 3 personal vehicles per account, counted across all its characters. The Simple Locomotive, Coal
-          Car, Passenger Car and Flat Car don&apos;t count towards the 3.
+          Each character has 3 places for civilian vehicles: the Wooden Cart, Small Car, Windrider, Scout and Karve. Mix
+          them as you like, and own several of the same one if you want.
         </li>
         <li>
-          You can own 1 of each type, or 3 each of the Horse Cart, Wooden Cart, Small Car, Coal Car, Passenger Car and
-          Flat Car.
+          Of everything else, you can own 3 personal vehicles per account, counted across all its characters. They must
+          all be different, except that you can own up to 3 Horse Carts.
+        </li>
+        <li>
+          Train parts have their own limit and don&apos;t count towards those 3. You can own 1 Simple Locomotive and 3
+          each of the Coal Car, Passenger Car and Flat Car.
         </li>
         <li>
           <Link href="#faction-vehicles" className={linkClass}>
@@ -448,6 +469,13 @@ export default function VehiclesPage() {
         Choose a vehicle above, then select one of its available skins beside the preview. In game, use{" "}
         <WikiItemLink name="Vehicle Paint" /> to choose from the skins available to you.
       </p>
+      <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
+        With <RankName rank="Gilded" /> rank or higher you can upload a vehicle skin of your own on the website (see{" "}
+        <Link href="/wiki/armour-shop#custom-skins" className={linkClass}>
+          Your own skins
+        </Link>
+        ). Only you can pick it from the paint.
+      </p>
       <WikiSectionHeading id="weapons">Mounted weapons and ammunition</WikiSectionHeading>
       <p className="text-sm text-[var(--tfmc-mist)]">
         Sit in the weapon&apos;s seat. Hold its ammunition and right-click to reload, then press Space to fire.
@@ -491,6 +519,11 @@ export default function VehiclesPage() {
       />
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         Craft these tools at the <StationLink name="Engineer Station" />.
+      </p>
+      <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
+        Broken rails glow red, and trains stop there until someone repairs them. Sneak and right-click the broken piece
+        with the Train Track Layer. Each piece takes 1 Train Track. You can&apos;t place blocks, water or lava right
+        next to a railway.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         To couple two cars, sneak and right-click one train car, then the next. Couple a Coal Car behind the Simple

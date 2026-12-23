@@ -13,6 +13,15 @@ export interface VehicleSkin {
   skinUvUrl?: string;
   textures?: Record<string, string>;
 }
+/** SimpleFactions `transport-types` on Main: any 3 of these per character, whatever `personalLimit` says. */
+export const civilianVehicleIds: ReadonlySet<string> = new Set([
+  "wooden_cart",
+  "small_car",
+  "windrider",
+  "scout",
+  "karve",
+]);
+
 export interface VehicleInfo {
   id: string;
   slug: string;
@@ -756,7 +765,8 @@ export const vehicleCommands: WikiCommandSet = {
     },
     {
       command: "/vf findvehicles",
-      description: 'Lists your vehicles and where they are. A vehicle in storage shows "location unknown (stored)".',
+      description:
+        'Lists your vehicles and where they are. A vehicle in storage shows "location unknown (stored)". Each personal vehicle has a Delete button.',
     },
   ],
 };

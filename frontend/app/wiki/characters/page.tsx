@@ -20,7 +20,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function CharactersPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-23"
       title="Characters"
       intro={
         <>
@@ -568,6 +568,10 @@ export default function CharactersPage() {
           ).
         </li>
         <li>A grave from a strike that killed your character opens only for the killer and can&apos;t be unlocked.</li>
+        <li>
+          If your character dies for good and no player killed them, members of your guild and faction can open the
+          grave too.
+        </li>
       </ul>
       <p className={`mt-3 ${body}`}>
         After 40 minutes the grave disappears and drops whatever is left on the ground. When another player kills you,
@@ -599,14 +603,11 @@ export default function CharactersPage() {
           to the heir too.
         </li>
         <li>
-          Guild locks are the exception: the locked containers your character owns with access set to Guild or Faction
-          (see{" "}
+          Containers set to Guild, Faction or Realm (see{" "}
           <Link href="/wiki/locks#containers" className={link}>
             Locks
           </Link>
-          ). They go to your guild&apos;s leader, or to the realm&apos;s leader if the guild has no leader. If the guild
-          is gone, they go to the realm&apos;s leader, or to the heir if there is none. If you had no guild, they go to
-          the heir.
+          ) are the exception. They stay with the guild or faction they belong to.
         </li>
         <li>
           Private and Public locks, doors, personal vehicles, shops and Research stations are property and follow the
@@ -659,7 +660,8 @@ export default function CharactersPage() {
       </p>
       <p className={`mt-3 ${body}`}>
         Players with <RankName rank="Noble" />, <RankName rank="Gilded" />, <RankName rank="Ascended" /> or{" "}
-        <RankName rank="Legacy" /> rank can also use colour codes in chat and in their description.
+        <RankName rank="Legacy" /> rank can use colour codes in their description. Colour codes in chat are for{" "}
+        <RankName rank="Ascended" /> and <RankName rank="Legacy" />.
       </p>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>

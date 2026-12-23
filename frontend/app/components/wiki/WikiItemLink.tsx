@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { getWikiItemLinkTargets, resolveWikiItemHref } from "@/app/wiki/data/items";
 import { stations } from "@/app/wiki/data/stations";
+import { RankText } from "./RankName";
 
 export interface WikiItemLinkProps {
   name: string;
@@ -53,12 +54,12 @@ export default function WikiItemLink({ name, sourceId, children = name, classNam
   );
 }
 
-/** Add item links inside an explicitly supplied plain-text prose field. */
+/** Add item links and rank colours inside an explicitly supplied plain-text prose field. */
 export function WikiItemText({ text, excludeHref }: WikiItemTextProps) {
   const parts = text.split(prosePattern);
   return parts.map((part, index) => {
     const href = proseTargets.get(part.toLocaleLowerCase());
-    if (!href || href === excludeHref) return part;
+    if (!href || href === excludeHref) return <RankText key={`${index}-${part}`} text={part} />;
     return (
       <Link
         key={`${index}-${part}`}

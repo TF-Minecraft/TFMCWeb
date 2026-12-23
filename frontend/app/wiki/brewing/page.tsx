@@ -20,7 +20,12 @@ export default function BrewingPage() {
       lastModified="2026-12-01"
       title="Brewing"
       width="lg"
-      intro="Brew drinks in a cauldron, then distil and age them when the recipe calls for it. Supporters (Noble rank and above) can also design their own drink on the website."
+      intro={
+        <>
+          Brew drinks in a cauldron, then distil and age them when the recipe calls for it. Supporters (
+          <RankName rank="Noble" /> rank and above) can also design their own drink on the website.
+        </>
+      }
     >
       <WikiSectionHeading id="loop">Brewing a drink</WikiSectionHeading>
       <p className={body}>
@@ -97,7 +102,14 @@ export default function BrewingPage() {
         how it was made, so it looks like a finished product when you sell it.
       </p>
 
-      <WikiSectionHeading id="custom-drinks" intro="Noble rank and above can add their own drink recipe to the server.">
+      <WikiSectionHeading
+        id="custom-drinks"
+        intro={
+          <>
+            <RankName rank="Noble" /> rank and above can add their own drink recipe to the server.
+          </>
+        }
+      >
         Designing your own drink
       </WikiSectionHeading>
       <ol className={`mt-4 list-decimal space-y-2 pl-5 ${body}`}>

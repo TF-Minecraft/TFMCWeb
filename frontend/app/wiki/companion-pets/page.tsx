@@ -1,5 +1,7 @@
 import Link from "next/link";
 import {
+  RankName,
+  RankText,
   Callout,
   DataTable,
   ItemChip,
@@ -68,11 +70,16 @@ export default function CompanionPetsPage() {
         columns={[{ header: "Companion" }, { header: "Unlock" }]}
         rows={companionPetTypes.map((pet) => [
           pet.name,
-          pet.unlock === "Pet Master" ? "Pet Master perk" : `${pet.unlock} rank or higher`,
+          pet.unlock === "Pet Master" ? (
+            "Pet Master perk"
+          ) : (
+            <RankText key="unlock" text={`${pet.unlock} rank or higher`} />
+          ),
         ])}
       />
       <p className={`mt-3 ${body}`}>
-        A higher rank also gets every lower rank&apos;s eggs. The ranks go Noble, Gilded, Ascended, then Legacy.
+        A higher rank also gets every lower rank&apos;s eggs. The ranks go <RankName rank="Noble" />,{" "}
+        <RankName rank="Gilded" />, <RankName rank="Ascended" />, then <RankName rank="Legacy" />.
       </p>
       <p className={`mt-3 ${body}`}>
         Ordinary wolves and cats can be companions too. Craft a Wolf Spawn Egg or Cat Spawn Egg at the Animal Station,

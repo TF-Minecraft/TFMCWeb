@@ -9,7 +9,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function FactionsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-23"
       title="Factions"
       intro={
         <>
@@ -180,8 +180,10 @@ export default function FactionsPage() {
       </WikiSectionHeading>
       <p className={body}>
         Stand in a province and run <code className={code}>/faction claim</code>. The province must border your land or
-        lie across a river or lake from it. You can also claim any coast you can reach over water from the land
-        connected to your capital, as long as no land is in the way. Sea provinces can&apos;t be claimed.
+        lie across a river or lake from it. Your vassals&apos; land works too, as long as it connects back to your
+        capital. You can also claim any coast you can reach over water from the land connected to your capital, as long
+        as no land is in the way. Land you hold overseas doesn&apos;t open new sea routes, but you can still claim what
+        lies next to it. Sea provinces can&apos;t be claimed.
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
@@ -202,11 +204,15 @@ export default function FactionsPage() {
         </li>
         <li>If your prestige drops too low for the land you hold, other factions can claim your provinces.</li>
         <li>
-          You can hold at most 5 provinces outside a title. Form a{" "}
+          Once 5 connected provinces of yours are outside a title, you can&apos;t claim more until you form a{" "}
           <a href="#titles" className={link}>
             County
           </a>{" "}
-          to grow further.
+          from them. Smaller patches elsewhere don&apos;t stop you.
+        </li>
+        <li>
+          A vassal can hand a province to its overlord with <code className={code}>/faction cede</code>. Any
+          installation there goes with it.
         </li>
       </ul>
 
@@ -217,6 +223,11 @@ export default function FactionsPage() {
         columns={[{ header: "Title" }, { header: "Formed from" }, { header: "Prestige", align: "right" }]}
         rows={factionTitles.map((t) => [t.title, t.formedFrom, t.prestige])}
       />
+      <p className={`mt-3 ${body}`}>
+        The land of a new title has to be connected, by land or across a river or lake. The sea doesn&apos;t connect it.
+        Stand in that land when you form the title. Titles your vassals hold can count towards a Duchy or higher if they
+        aren&apos;t part of a bigger one yet.
+      </p>
       <p className={`mt-3 ${body}`}>
         Only your highest title adds prestige. The number of members doesn&apos;t limit how many Counties you can hold.
       </p>

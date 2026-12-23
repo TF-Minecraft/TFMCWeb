@@ -77,7 +77,7 @@ const biomes = [
 export default function GatheringPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-23"
       title="Gathering"
       width="lg"
       intro="In gathering mode, spots turn up on the ground around you. Harvest them for crop seeds and blank gemstones, and now and then for treasure."
@@ -108,8 +108,8 @@ export default function GatheringPage() {
         gatherers are near.
       </p>
       <p className={`mt-3 ${body}`}>
-        A spot is a small swirl of particles over a block. The particles look like the block itself. Only players in
-        gathering mode can see spots.
+        A spot is a small swirl of particles over a block. The particles look like the block itself, and a soft chime
+        plays when one appears close to you. Only players in gathering mode can see spots.
       </p>
       <p className={`mt-3 ${body}`}>
         Spots only appear in the main world, on the surface and in the hills. Caves deep down have none. A spot needs

@@ -11,11 +11,19 @@ import {
   resolveTextureUrls,
   type WikiBlockModel,
 } from "../../components/wiki/modelGeometry";
-import { vehicles, vehicleRecipes, getSeatCounts, getVehicleBySlug } from "../data/vehicles";
+import { civilianVehicleIds, vehicles, vehicleRecipes, getSeatCounts, getVehicleBySlug } from "../data/vehicles";
 import VehicleDetail, { generateStaticParams } from "./[slug]/page";
 import VehiclesPage from "./page";
 
 describe("vehicle catalogue and actual assets", () => {
+  it("shows the shared character limit on civilian vehicles only", async () => {
+    expect([...civilianVehicleIds].every((id) => vehicles.some((v) => v.id === id))).toBe(true);
+    for (const vehicle of vehicles) {
+      const html = renderToStaticMarkup(await VehicleDetail({ params: Promise.resolve({ slug: vehicle.slug }) }));
+      expect(html.includes("This is a civilian vehicle."), vehicle.slug).toBe(civilianVehicleIds.has(vehicle.id));
+    }
+  });
+
   it("covers every base blueprint and lists only skins with a model", () => {
     expect(vehicles).toHaveLength(25);
     expect(new Set(vehicles.map((v) => v.slug)).size).toBe(25);
