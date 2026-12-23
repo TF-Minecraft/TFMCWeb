@@ -143,7 +143,11 @@ export default function CraftingGrid({ recipe }: { recipe: Recipe }) {
         />
       </div>
 
-      {recipe.note ? <p className="mt-3 text-xs text-[var(--tfmc-mist)]">{recipe.note}</p> : null}
+      {recipe.note ? (
+        <p className="mt-3 text-xs text-[var(--tfmc-mist)]">
+          <RankText text={recipe.note} />
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Callout, DataTable, StationLink, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
-import { getSeatCounts, getVehicleBySlug, vehicles } from "../../data/vehicles";
+import { civilianVehicleIds, getSeatCounts, getVehicleBySlug, vehicles } from "../../data/vehicles";
 import VehiclePreview from "../VehiclePreview";
 
 export function generateStaticParams() {
@@ -41,7 +41,20 @@ export default async function VehicleDetail({ params }: { params: Promise<{ slug
         rows={[
           ["Construction station", <StationLink key="station" name={vehicle.station} />],
           ["Category", vehicle.kind],
-          ["Personal limit", vehicle.personalLimit],
+          [
+            "Personal limit",
+            civilianVehicleIds.has(vehicle.id) ? (
+              <>
+                This is a civilian vehicle. Each character has 3 places, shared by all civilian vehicles. See{" "}
+                <Link href="/wiki/vehicles#limits" className="underline">
+                  personal limits
+                </Link>
+                .
+              </>
+            ) : (
+              vehicle.personalLimit
+            ),
+          ],
           ["Daily upkeep", vehicle.upkeep ? `${vehicle.upkeep} d` : "None"],
           ["Profession", vehicle.requirement],
           ["Build time", vehicle.buildTime],

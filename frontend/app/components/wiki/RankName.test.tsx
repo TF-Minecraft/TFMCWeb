@@ -21,6 +21,8 @@ describe("RankName", () => {
   it("colours every rank in a sentence and leaves the block name alone", () => {
     const html = renderToStaticMarkup(<RankText text="Gilded+ or Legacy, with 2 Gilded Blackstone" />);
     expect(html.match(/aria-label="[^"]+"/g)).toEqual(['aria-label="Gilded"', 'aria-label="Legacy"']);
+    expect(html).toContain('<span style="color:#FDAA17">G</span>');
+    expect(html).toContain('<span style="color:#3AE38C">L</span>');
     expect(html).toContain("+ or ");
     expect(html).toContain(", with 2 Gilded Blackstone");
   });
