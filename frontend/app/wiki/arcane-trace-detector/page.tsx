@@ -89,8 +89,8 @@ export default function ArcaneTraceDetectorPage() {
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
           You can open one cache every 23 hours 30 minutes. The limit is per player, so switching characters
-          doesn&apos;t give you another. If you pick up or hold a powered detector before then, chat tells you how long
-          is left. It still leads you to your cache, and both stay as they are until you can open it.
+          doesn&apos;t give you another. If you hold a powered detector before then, chat tells you how long is left. It
+          still leads you to your cache, and both stay as they are until you can open it.
         </li>
         <li>
           If the cache lies under protected land you can&apos;t dig, chat says <em>This ground is warded</em> and the

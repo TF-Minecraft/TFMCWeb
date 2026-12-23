@@ -31,7 +31,8 @@ export const animalHusbandryCommands: WikiCommandSet = {
     {
       command: "/animals release",
       description: "Gives up your animal, which leaves it unclaimed.",
-      notes: "Take its co-owners off first. An unclaimed animal vanishes the next time a player comes near it.",
+      notes:
+        "Take its co-owners off first. A horse, donkey, mule or camel stays where it is. Any other animal vanishes the next time a player comes near it.",
     },
   ],
 };

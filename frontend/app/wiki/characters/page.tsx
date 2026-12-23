@@ -607,7 +607,7 @@ export default function CharactersPage() {
           <Link href="/wiki/locks#containers" className={link}>
             Locks
           </Link>
-          ) are the exception. They stay with your guild or faction. If you had no guild, they go to the heir.
+          ) are the exception. They stay with the guild or faction they belong to.
         </li>
         <li>
           Private and Public locks, doors, personal vehicles, shops and Research stations are property and follow the
