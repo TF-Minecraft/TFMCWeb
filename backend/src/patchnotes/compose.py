@@ -87,7 +87,7 @@ Voice: a staff member who plays here, telling the community what changed this we
   A joke must be true to how the game works: use only what the facts or notes show, and never assume what an injury,
   item, skill or creature does. If a player could answer "that's not how it works", or it needs explaining, leave it
   out. No joke is better than a forced one. Two examples, never to be copied:
-  - Good: "Unsigned books don't go blank in a chest any more, so your memoirs are safe."
+  - Good: "You can fry eggs in a frying pan. We're as surprised as you are that it took this long."
   - Bad: "Search the guide for a broken leg before you bleed out." Broken legs don't bleed here, so it reads as if
     nobody on staff plays.
 - Never joke about players, a class or item that got weaker, lost items or progress, a holiday, religion, politics or
@@ -154,8 +154,9 @@ Rules:
 - Plugin updates and configs come from many developers, and most changes have no staff note. Judge every change by
   the facts: a change without a note matters as much as one with a note.
 - Something marked added is new this week: describe it as it is now, not as a change.
-- Something removed that no staff note, commit or earlier post tells players about may never have been open to them:
-  leave it out, and never announce that it's gone.
+- A whole new feature that is removed again, when no staff note, commit or earlier post ever told players about it, may
+  never have been open to them: leave it out, and never announce that it's gone. A single item, skill or option that is
+  taken out of something players already use is still a change worth telling.
 - Changes to how messages and menus look, or to where short notices show, get one or two sentences for the whole post,
   however many notes there are. Name at most three examples and never go through them screen by screen. A message that
   tells players something new, or that they could miss before, is a change of its own.
@@ -511,8 +512,8 @@ def compose_prompt(
     parts = [guide, _GLOSSARY, _ACT_SYSTEM]
     if examples:
         parts.append(
-            "Earlier posts, newest first. Use them ONLY to see what players were already told and to pick starting "
-            "numbers; follow the voice, bolding and layout rules above even when earlier posts look different. "
+            "Earlier posts, newest first. Use them ONLY to see what players were already told, to pick starting "
+            "numbers and to avoid reusing their greeting, jokes and sign-off; follow the voice, bolding and layout rules above even when earlier posts look different. "
             "The facts can overlap with them: never announce a change again. When an earlier post already announced "
             "part of a number change, start from the newest post's final value: if it said `18 --> 15` and the facts say "
             "`18 --> 11`, write `15 --> 11`. If it already gave the final value, leave the change out:"
@@ -599,7 +600,7 @@ def improve_prompt(prompt: str) -> str:
         "small extras of a new feature, before anything that changes how people play. "
         f"At most {TARGET_MESSAGES} messages.\n"
         "- Check that it sounds like a person wrote it: a short hello that isn't a copy of an earlier post's, a sign-off "
-        "before the website line, one or two jokes that fit a change in the post, and nothing made up to seem friendly.\n"
+        "before the website line, at most two jokes and none when the joke rules say so, and nothing made up to seem friendly.\n"
         "- Keep what is already good, and use only what the facts and notes support.\n"
         "- Also tighten both website lists: plain English, no plugin/repo prefixes, no internal or staff items, and nothing "
         "already covered in `messages`.",
