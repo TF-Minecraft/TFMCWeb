@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 _BACKEND_SRC = Path(__file__).resolve().parents[1]
@@ -50,6 +51,75 @@ class PromptTest(unittest.TestCase):
         self.assertEqual(compose.week_line("2026-W41"), "9 October 2026")
         self.assertEqual(compose.week_line("2026-W01"), "2 January 2026")
         self.assertEqual(compose.week_line("2025-W53"), "2025-W53")
+
+    def _holiday(self, week: str) -> str | None:
+        found = compose.season_holiday(week)
+        return found and found[0]
+
+    def test_the_holidays_of_2027(self) -> None:
+        found, friday = {}, date(2026, 12, 25)
+        while friday.year < 2028:
+            year, number, _ = friday.isocalendar()
+            holiday = self._holiday(f"{year}-W{number:02d}")
+            if holiday:
+                found[friday.isoformat()] = holiday
+            friday += timedelta(days=7)
+        self.assertEqual(found, {
+            "2026-12-25": "Christmas",
+            "2027-01-01": "New Year's Day",
+            "2027-02-05": "Pancake Day",
+            "2027-02-12": "Valentine's Day",
+            "2027-03-26": "Easter",
+            "2027-04-23": "King's Day",
+            "2027-05-14": "17 May, Norway's national day, and Minecraft's birthday",
+            "2027-07-02": "Independence Day",
+            "2027-10-08": "Canadian Thanksgiving",
+            "2027-10-29": "Halloween",
+            "2027-11-19": "Thanksgiving",
+            "2027-12-03": "St Nicholas Day",
+            "2027-12-24": "Christmas",
+            "2027-12-31": "New Year's Day",
+        })
+
+    def test_two_holidays_in_one_week(self) -> None:
+        # Easter is on Sunday 25 April 2038 and King's Day on the Tuesday after it, so King's Day moves on.
+        self.assertEqual(self._holiday("2038-W16"), "Easter")
+        self.assertEqual(self._holiday("2038-W17"), "King's Day")
+        prompt = compose.compose_prompt(_FACTS, week="2038-W17", label="5.3", act=None, page_url="x")
+        self.assertIn("King's Day was on Tuesday.", prompt)
+
+    def test_no_holiday_is_in_two_posts(self) -> None:
+        friday, seen = date(2026, 1, 2), []
+        while friday.year < 2060:
+            year, number, _ = friday.isocalendar()
+            holiday = compose.season_holiday(f"{year}-W{number:02d}")
+            if holiday:
+                self.assertTrue(-3 <= (holiday[2] - friday).days <= 6)
+                seen.append(holiday)
+            friday += timedelta(days=7)
+        self.assertEqual(len(seen), len(set(seen)))
+        for name in ("Christmas", "New Year's Day", "Halloween", "Easter", "Thanksgiving"):
+            self.assertGreaterEqual(sum(holiday[0] == name for holiday in seen), 33)
+
+    def test_weeks_that_do_not_exist_have_no_holiday(self) -> None:
+        self.assertIsNone(self._holiday("2025-W53"))
+        self.assertIsNone(self._holiday("draft"))
+
+    def test_easter_dates(self) -> None:
+        for day in (date(2024, 3, 31), date(2025, 4, 20), date(2026, 4, 5), date(2027, 3, 28), date(2038, 4, 25)):
+            self.assertEqual(compose._easter(day.year), day)
+
+    def test_prompt_asks_for_the_holiday_wish(self) -> None:
+        def prompt(week: str) -> str:
+            return compose.compose_prompt(_FACTS, week=week, label="5.3", act=None, page_url="x")
+
+        christmas = prompt("2026-W52")
+        self.assertIn("Christmas is the day this is posted.", christmas)
+        self.assertNotIn("New Year", christmas)
+        self.assertLess(christmas.index("Christmas is"), christmas.index("Facts:"))
+        self.assertIn("Christmas is the day after this is posted.", prompt("2027-W51"))
+        self.assertIn("Thanksgiving is on Thursday, 6 days after this is posted.", prompt("2027-W46"))
+        self.assertIn("Mention no holiday in this post", prompt("2026-W42"))
 
     def test_prompt_carries_the_style_and_the_facts(self) -> None:
         prompt = compose.compose_prompt(

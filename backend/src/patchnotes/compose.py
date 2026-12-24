@@ -13,7 +13,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from typing import Any
 
 from .feedback import FeedbackError
@@ -79,6 +79,22 @@ Voice: a staff member who plays here, telling the community what changed this we
   not "a system name").
 - A reason must come from the notes, a developer description or an earlier post. With no reason, go straight to the
   bullets. Never fill in a sentence that only repeats the bullets below it.
+- Sound like a person who knows the readers. Greet players in the opening, and where a change fixes something that
+  was annoying or our own mistake, say so plainly ("That one was on us"), but only when the facts or notes show it.
+  Thank players for a report or an idea only when a note says it came from them, without naming anyone.
+- Keep the post light-hearted, the way good game patch notes do: aim for one or two dry, friendly jokes in the whole
+  post, in the opening or right after a change is explained. Joke about the change itself or the annoyance it fixes.
+  A joke must be true to how the game works: use only what the facts or notes show, and never assume what an injury,
+  item, skill or creature does. If a player could answer "that's not how it works", or it needs explaining, leave it
+  out. No joke is better than a forced one. Two examples, never to be copied:
+  - Good: "Unsigned books don't go blank in a chest any more, so your memoirs are safe."
+  - Bad: "Search the guide for a broken leg before you bleed out." Broken legs don't bleed here, so it reads as if
+    nobody on staff plays.
+- Never joke about players, a class or item that got weaker, lost items or progress, a holiday, religion, politics or
+  anything else outside the game, and never in a line with numbers or instructions. When the post has bad news, such as
+  lost progress, don't joke at all.
+- Never invent the human parts: no made-up stories, player reactions, staff plans, in-game events, gifts or promises.
+  Look at how the earlier posts open and close and don't reuse their greeting, joke or sign-off.
 - No hype, no marketing words, no "we are excited", nothing that reads like a changelog or a generated list.
 - Never use filler words or AI phrasing like "this week brings", "we've also", "streamlined", "notable",
   "various", "across the board", "ensuring", "a number of", "until now", "with the changes above", or
@@ -88,8 +104,10 @@ Voice: a staff member who plays here, telling the community what changed this we
 Structure, in this order:
 1. Title. {title_rule} Then `-# {week_line}` on its own line.
    Add a `## ` subtitle naming the biggest change only when one change clearly stands out. Most weeks need none.
-   Then one short sentence naming the 1 or 2 headline changes of the week (skip the intro on a routine
-   week instead of cramming every section below into a summary sentence).
+   Then one opening paragraph of 1 to 3 short sentences: a brief, natural hello, then the 1 or 2 headline changes of
+   the week in the same paragraph. On a routine week the hello and one plain sentence are enough. Never cram every
+   section below into it.
+   {season_rule}
 2. `# <act> Changes`, for example `# Act 2 Changes`: only when an act starts this week, meaning an act
    change week or a week whose facts show a class cap rising to the next act's cap. It holds the act
    changes described in "The Act System" below. Leave it out on every other week.
@@ -98,7 +116,10 @@ Structure, in this order:
 4. `# Gameplay Changes`: anything that changes how an existing system works, such as a node producing
    faster, something dropping more, a new mechanic, crafting, professions, farming, animals, factions, trade.
 5. `# Fixes`: only the fixes players will notice most, as short bullets. Never a corrected spelling or name.
-6. End with `-# Smaller changes are on the website: <{page_url}>` when `"web_extras"` has items,
+6. A sign-off: one short, warm sentence as its own paragraph after the last section, such as telling players what to
+   go and try first or wishing them a good weekend. It is the one loose paragraph allowed after a list. It never
+   repeats the opening and never promises anything.
+7. End with `-# Smaller changes are on the website: <{page_url}>` when `"web_extras"` has items,
    or `-# Read on the website: <{page_url}>` when `"web_extras"` is empty.
 
 Rules:
@@ -133,6 +154,11 @@ Rules:
 - Plugin updates and configs come from many developers, and most changes have no staff note. Judge every change by
   the facts: a change without a note matters as much as one with a note.
 - Something marked added is new this week: describe it as it is now, not as a change.
+- Something removed that no staff note, commit or earlier post tells players about may never have been open to them:
+  leave it out, and never announce that it's gone.
+- Changes to how messages and menus look, or to where short notices show, get one or two sentences for the whole post,
+  however many notes there are. Name at most three examples and never go through them screen by screen. A message that
+  tells players something new, or that they could miss before, is a change of its own.
 - Leave out runtime data, staff-only tools, logging. Put concrete technical work in under_the_hood.
 - `(hidden)` stands for a name players must not learn. Leave out what it belongs to.
 - Never name or describe anything under hidden. You may say there are new things to discover.
@@ -245,6 +271,104 @@ def week_line(week: str) -> str:
     except ValueError:
         return week
     return f"{friday.day} {_MONTHS[friday.month - 1]} {friday.year}"
+
+
+def _easter(year: int) -> date:
+    """Western Easter Sunday (the anonymous Gregorian method)."""
+    a, b, c = year % 19, year // 100, year % 100
+    d = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    e = (32 + 2 * (b % 4) + 2 * (c // 4) - d - c % 4) % 7
+    f = d + e - 7 * ((a + 11 * d + 22 * e) // 451) + 114
+    return date(year, f // 31, f % 31 + 1)
+
+
+def _weekday_of_month(year: int, month: int, weekday: int, nth: int) -> date:
+    """The nth weekday (Monday is 0) of a month."""
+    first = date(year, month, 1)
+    return first + timedelta(days=(weekday - first.weekday()) % 7 + 7 * (nth - 1))
+
+
+def _holidays(year: int) -> list[tuple[str, str, date]]:
+    """The holidays a post may mention, as name, who the wish is for and day. The ones most players celebrate come first.
+
+    The country ones are for countries with at least 10 players on Main in 90 days (checked December 2026). They are
+    about food, family or a party: no remembrance, political or contested days.
+    """
+    easter = _easter(year)
+    kings_day = date(year, 4, 27)
+    if kings_day.weekday() == 6:
+        kings_day -= timedelta(days=1)
+    return [
+        ("Christmas", "everyone celebrating", date(year, 12, 25)),
+        ("New Year's Day", "everyone", date(year, 1, 1)),
+        ("Halloween", "everyone", date(year, 10, 31)),
+        ("Easter", "everyone celebrating", easter),
+        ("Valentine's Day", "everyone, friends as much as couples", date(year, 2, 14)),
+        ("Thanksgiving", "American players", _weekday_of_month(year, 11, 3, 4)),
+        ("Independence Day", "American players", date(year, 7, 4)),
+        ("17 May, Norway's national day, and Minecraft's birthday", "Norwegian players and Minecraft",
+         date(year, 5, 17)),
+        ("Pancake Day", "British players", easter - timedelta(days=47)),
+        ("Canadian Thanksgiving", "Canadian players", _weekday_of_month(year, 10, 0, 2)),
+        ("St Nicholas Day", "German and Polish players", date(year, 12, 6)),
+        ("King's Day", "Dutch players", kings_day),
+    ]
+
+
+def _holidays_from(friday: date) -> list[tuple[str, str, date]]:
+    """The holidays from a post's Friday up to the day before the next post."""
+    last = friday + timedelta(days=6)
+    found = [holiday for year in range(friday.year, last.year + 1) for holiday in _holidays(year)]
+    return [holiday for holiday in found if friday <= holiday[2] <= last]
+
+
+def _post_friday(week: str) -> date | None:
+    match = re.fullmatch(r"(\d{4})-W(\d{2})", week)
+    if match is None:
+        return None
+    try:
+        return date.fromisocalendar(int(match.group(1)), int(match.group(2)), 5)
+    except ValueError:
+        return None
+
+
+def season_holiday(week: str) -> tuple[str, str, date] | None:
+    """The one holiday a week's post mentions, or None.
+
+    It is the most celebrated one before the next post. When two share a week, the other one moves to the next
+    post if that has none of its own and it was at most three days before. No holiday is in two posts.
+    """
+    friday = _post_friday(week)
+    if friday is None:
+        return None
+    ahead = _holidays_from(friday)
+    if ahead:
+        return ahead[0]
+    left = _holidays_from(friday - timedelta(days=7))[1:]
+    return next((holiday for holiday in left if friday - holiday[2] <= timedelta(days=3)), None)
+
+
+def _season_rule(week: str) -> str:
+    holiday = season_holiday(week)
+    if holiday is None:
+        return "Mention no holiday in this post, unless a staff note does."
+    name, who, day = holiday
+    days = (day - _post_friday(week)).days
+    if days < 0:
+        when, how = f"was on {day:%A}", "Say you hope they had a good one."
+    elif days == 0:
+        when, how = "is the day this is posted", "Wish them a good one."
+    elif days == 1:
+        when, how = "is the day after this is posted", "Wish them a good one."
+    else:
+        when, how = f"is on {day:%A}, {days} days after this is posted", f"Name the day ({day:%A}) in the wish."
+    return (
+        f"Players read this post on Friday {week_line(week)}. {name} {when}. Put one short, friendly wish for it in the "
+        f"hello or the sign-off, once in the whole post, meant for {who}. {how} Mention no other holiday. Not everyone "
+        "celebrates, so assume nothing about the reader and bring in no religion or politics. Keep it out of the title "
+        "and the change sections, and never suggest a seasonal event, gift or item in the game unless the facts or "
+        "notes show one."
+    )
 
 
 def title_lines(label: str, act: str | None) -> list[str]:
@@ -379,6 +503,7 @@ def compose_prompt(
     guide = _GUIDE.format(
         title_rule=_title_rule(label, act),
         week_line=week_line(week),
+        season_rule=_season_rule(week),
         page_url=f"{page_url.rstrip('/')}/{week}",
         target=TARGET_MESSAGES,
         words=TARGET_WORDS,
@@ -473,6 +598,8 @@ def improve_prompt(prompt: str) -> str:
         f"- Count the words. When it is over about {TARGET_WORDS}, shorten: cut what few players would miss, such as "
         "small extras of a new feature, before anything that changes how people play. "
         f"At most {TARGET_MESSAGES} messages.\n"
+        "- Check that it sounds like a person wrote it: a short hello that isn't a copy of an earlier post's, a sign-off "
+        "before the website line, one or two jokes that fit a change in the post, and nothing made up to seem friendly.\n"
         "- Keep what is already good, and use only what the facts and notes support.\n"
         "- Also tighten both website lists: plain English, no plugin/repo prefixes, no internal or staff items, and nothing "
         "already covered in `messages`.",
@@ -488,10 +615,14 @@ def review_prompt(prompt: str) -> str:
         "return the corrected post in the same JSON form:\n"
         "- Compare every number, name and behaviour with the staff notes and the facts. Correct or delete what "
         "neither supports. Every staff note is in the post, unless an earlier post already told players or a later "
-        "change undid it.\n"
+        "change undid it. One sentence can cover many notes about the look of messages.\n"
         "- Compare every `Old --> New` with the earlier posts. The old number is what players were last told or had at "
         "the start of the week, and the new number is the one at the end of the week. Remove anything already "
         "announced and any step in between.\n"
+        "- The hello, the sign-off and the holiday wish the task asks for need no support from the facts. Keep them, but "
+        "delete any story, player reaction, in-game event, gift or promise in them that the facts and notes don't show.\n"
+        "- For every joke, find the fact or note that makes it true. Put a plain sentence in its place when there is none, "
+        "when it gets a game mechanic wrong, or when it breaks a rule about jokes. Keep the ones that pass.\n"
         "- Check who each effect reaches, and that a stat several classes or items share is not given to one of them.\n"
         "- Apply every rule again: nothing hidden, nothing staff-only, no chances, roll counts or creature stats.\n"
         "- Apply the same hidden, staff-only and deduplication rules to both website lists. Update coverage references to the final wording.\n"

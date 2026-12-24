@@ -35,6 +35,11 @@ them in `/var/lib/private/tfmc-patchnotes-configs/<week>`, so neither the worker
 fails or time is short, the version before it is used. The Friday run has 45 minutes, a run from Discord 14. The facts include the descriptions of the commits behind each plugin update,
 without review rounds, hidden features or staff work.
 
+The post opens with a short hello and ends with a sign-off, with one or two jokes that a fact or note must back up. It
+wishes players well for at most one holiday. `compose.py` holds the list (`_holidays`) and picks the post: the last one
+before the day, or the next one when two share a week. Country holidays are for countries with at least 10 players on
+Main in 90 days, and leave out remembrance, political and contested days. April Fools is left to staff.
+
 - **Claude:** `npm install -g --prefix /usr/local @anthropic-ai/claude-code@<version>` as root, and `/etc/tfmc/patchnotes-claude.env`
   (root, mode 600) with `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`, which lasts a year, or
   `PATCHNOTES_ANTHROPIC_API_KEY` from the Console. Remove the file and restart the worker to stop using it. It runs
