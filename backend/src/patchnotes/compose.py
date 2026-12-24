@@ -357,15 +357,14 @@ def _season_rule(week: str) -> str:
     days = (day - _post_friday(week)).days
     if days < 0:
         when, how = f"was on {day:%A}", "Say you hope they had a good one."
-    elif days == 0:
-        when, how = "is the day this is posted", "Wish them a good one."
-    elif days == 1:
-        when, how = "is the day after this is posted", "Wish them a good one."
+    elif days <= 1:
+        when, how = f"is on {day:%A}", "Wish them a good one."
     else:
-        when, how = f"is on {day:%A}, {days} days after this is posted", f"Name the day ({day:%A}) in the wish."
+        when, how = f"is on {day:%A}, {days} days later", f"Name the day ({day:%A}) in the wish."
     return (
-        f"Players read this post on Friday {week_line(week)}. {name} {when}. Put one short, friendly wish for it in the "
-        f"hello or the sign-off, once in the whole post, meant for {who}. {how} Mention no other holiday. Not everyone "
+        f"This post is planned for Friday {week_line(week)}. {name} {when}. Put one short, friendly wish for it in the "
+        f"hello or the sign-off, once in the whole post, meant for {who}. {how} Don't write \"today\" or \"tomorrow\" about it, because a post can go out late. "
+        "Mention no other holiday. Not everyone "
         "celebrates, so assume nothing about the reader and bring in no religion or politics. Keep it out of the title "
         "and the change sections, and never suggest a seasonal event, gift or item in the game unless the facts or "
         "notes show one."

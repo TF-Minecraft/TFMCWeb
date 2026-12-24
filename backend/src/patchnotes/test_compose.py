@@ -114,11 +114,11 @@ class PromptTest(unittest.TestCase):
             return compose.compose_prompt(_FACTS, week=week, label="5.3", act=None, page_url="x")
 
         christmas = prompt("2026-W52")
-        self.assertIn("Christmas is the day this is posted.", christmas)
+        self.assertIn("Christmas is on Friday.", christmas)
         self.assertNotIn("New Year", christmas)
         self.assertLess(christmas.index("Christmas is"), christmas.index("Facts:"))
-        self.assertIn("Christmas is the day after this is posted.", prompt("2027-W51"))
-        self.assertIn("Thanksgiving is on Thursday, 6 days after this is posted.", prompt("2027-W46"))
+        self.assertIn("Christmas is on Saturday.", prompt("2027-W51"))
+        self.assertIn("Thanksgiving is on Thursday, 6 days later.", prompt("2027-W46"))
         self.assertIn("Mention no holiday in this post", prompt("2026-W42"))
 
     def test_prompt_carries_the_style_and_the_facts(self) -> None:
