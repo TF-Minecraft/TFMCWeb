@@ -159,7 +159,9 @@ class CommitSubjectsTest(unittest.TestCase):
 
 class RunTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.enterContext(mock.patch.dict("os.environ", {"PATCHNOTES_HIDDEN_WORDS": "moonpath"}))
+        env = mock.patch.dict("os.environ", {"PATCHNOTES_HIDDEN_WORDS": "moonpath"})
+        self.addCleanup(env.stop)
+        env.start()
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         root = Path(self.directory.name)

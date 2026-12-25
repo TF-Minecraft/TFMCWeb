@@ -1,4 +1,7 @@
-"""Private startup records. Main's log clock is UTC. Never persist chat or player names."""
+"""Private startup records. Main's log clock is UTC. Never persist chat or player names.
+
+The game host runs this on Python 3.10.
+"""
 from __future__ import annotations
 
 import gzip
@@ -104,7 +107,10 @@ def capture(plugins: Path, log: Path, root: Path, now: datetime | None = None) -
                 issues.append("Staged jar excluded from hash comparison")
                 continue
             with jar.open("rb") as stream:
-                snap.hashes[key] = hashlib.file_digest(stream, "sha256").hexdigest()
+                digest = hashlib.sha256()
+                for block in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(block)
+                snap.hashes[key] = digest.hexdigest()
         except OSError:
             issues.append("Unreadable jar")
     if snap.unreadable:
@@ -156,7 +162,7 @@ def sources(root: Path, deploy_log: Path, start: datetime, end: datetime, issues
     first = last = None
     for line in lines:
         hit = re.match(r"(\S+) www ([a-f0-9]{7,40}) -> ([a-f0-9]{7,40}) deployed\b", line)
-        if hit and start <= datetime.fromisoformat(hit[1]) < end:
+        if hit and start <= datetime.fromisoformat(hit[1].replace("Z", "+00:00")) < end:
             if last and last != hit[2]:
                 issues.append("Discontinuous website deployment history")
             first, last = first or hit[2], hit[3]
