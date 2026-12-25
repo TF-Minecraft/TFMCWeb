@@ -58,6 +58,32 @@ jobs:
           name: discord-tests-${{ github.run_id }}-${{ github.run_attempt }}
           path: test-results/discord.xml
 
+  patchnotes-host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.10'
+      - name: Check host entrypoints on Python 3.10
+        run: |
+          python -m pip install -q pyyaml
+          PYTHONPATH=backend/src python -c "import patchnotes.watch_plugins, patchnotes.weekly_run, patchnotes.rewrite_worker"
+      - name: Test host patchnotes jobs on Python 3.10
+        working-directory: backend
+        run: |
+          python -m pip install -q -r requirements-dev.txt "psycopg[binary]==3.3.6" psycopg-pool==3.3.3
+          PYTHONPATH=src:. python -m pytest -q --noconftest src/patchnotes --ignore=src/patchnotes/test_db.py --junitxml=../test-results/patchnotes-host.xml
+      - name: Upload host patchnotes test report
+        if: ${{ !cancelled() && hashFiles('test-results/patchnotes-host.xml') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: patchnotes-host-tests-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/patchnotes-host.xml
+
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
