@@ -3,3 +3,7 @@
 # under `python -m unittest` — pytest is required, not optional.
 #   pip install -r requirements.txt -r requirements-dev.txt
 pytest==9.1.1
+# Runs the suite on several processes, each with its own database (src/database/testing.py):
+#   pytest -n 4 --dist loadfile --ignore=tests/test_preview_database.py
+# That one file changes connect rights on every database, so run it on its own.
+pytest-xdist==3.9.0
