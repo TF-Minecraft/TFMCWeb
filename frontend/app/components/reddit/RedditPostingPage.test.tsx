@@ -53,15 +53,24 @@ const RUN: RedditRun = {
       images: false,
       note: "Comment !approve on your post.",
     }),
-    sub("smp"),
+    sub("smp", { body: "Text for\u00a0**smp**" }),
   ],
 };
 
+const write = vi.fn<(items: Record<string, Blob>[]) => Promise<void>>().mockResolvedValue(undefined);
 const writeText = vi.fn(() => Promise.resolve());
 const readText = vi.fn(() => Promise.resolve(""));
 
 beforeEach(() => {
-  Object.assign(navigator, { clipboard: { writeText, readText } });
+  vi.stubGlobal(
+    "ClipboardItem",
+    class {
+      constructor(data: Record<string, Blob>) {
+        Object.assign(this, data);
+      }
+    },
+  );
+  Object.assign(navigator, { clipboard: { write, writeText, readText } });
   window.open = vi.fn() as unknown as typeof window.open;
   window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
   window.history.replaceState(null, "", "/reddit-post?t=tok123");
@@ -72,6 +81,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  vi.unstubAllGlobals();
 });
 
 it("shows the subreddit nobody is posting yet, unless the viewer picked or claimed one", () => {
@@ -87,11 +97,40 @@ it("copies the subreddit's text and opens Reddit in the same tap", async () => {
   expect(getRun).toHaveBeenCalledWith("tok123");
   expect(screen.getByText("Drefvelin is posting this one")).toBeTruthy();
 
-  fireEvent.click(screen.getByRole("button", { name: "Copy text & open r/smp" }));
-  expect(writeText).toHaveBeenCalledWith("Text for smp");
+  fireEvent.click(screen.getByRole("button", { name: "Copy rich text & open r/smp" }));
+  const [item] = write.mock.calls[0][0];
+  expect(item["text/html"].type).toBe("text/html");
+  expect(await item["text/html"].text()).toBe("<p>Text for <strong>smp</strong></p>\n");
+  expect(item["text/plain"].type).toBe("text/plain");
+  expect(await item["text/plain"].text()).toBe("Text for **smp**");
   expect(window.open).toHaveBeenCalledWith("https://www.reddit.com/r/smp/submit?title=TFMC", "_blank", "noopener");
   expect(claimSubreddit).toHaveBeenCalledWith("tok123", "smp", "abcdef123456");
-  expect(await screen.findByText(/Text copied/)).toBeTruthy();
+  expect(await screen.findByText(/Rich text copied/)).toBeTruthy();
+});
+
+it("offers Markdown separately without opening or claiming a subreddit", async () => {
+  render(<RedditPostingPage />);
+  fireEvent.click(await screen.findByRole("button", { name: "Copy Markdown" }));
+  expect(writeText).toHaveBeenCalledWith("Text for **smp**");
+  expect(await screen.findByText(/Switch to Markdown/)).toBeTruthy();
+  expect(window.open).not.toHaveBeenCalled();
+  expect(claimSubreddit).not.toHaveBeenCalled();
+});
+
+it("falls back to Markdown when rich copy is rejected", async () => {
+  write.mockRejectedValueOnce(new Error("HTML unavailable"));
+  render(<RedditPostingPage />);
+  fireEvent.click(await screen.findByRole("button", { name: "Copy rich text & open r/smp" }));
+  expect(await screen.findByText(/Markdown copied/)).toBeTruthy();
+  expect(writeText).toHaveBeenCalledWith("Text for **smp**");
+});
+
+it("keeps the body selectable when both clipboard formats fail", async () => {
+  writeText.mockRejectedValueOnce(new Error("Access denied"));
+  vi.stubGlobal("ClipboardItem", undefined);
+  render(<RedditPostingPage />);
+  fireEvent.click(await screen.findByRole("button", { name: "Copy rich text" }));
+  expect(await screen.findByDisplayValue("Text for **smp**")).toBeTruthy();
 });
 
 it("saves the pasted link and moves on", async () => {
@@ -123,7 +162,7 @@ it("says who skipped a skipped week", async () => {
   vi.mocked(getRun).mockResolvedValue({ ...RUN, status: "skipped", skipped_by: "Drefvelin" });
   render(<RedditPostingPage />);
   expect(await screen.findByText("Drefvelin chose skip for the week.")).toBeTruthy();
-  expect(screen.queryByRole("button", { name: /Copy text & open/ })).toBeNull();
+  expect(screen.queryByRole("button", { name: /Copy rich text & open/ })).toBeNull();
 });
 
 it("explains an expired link", async () => {

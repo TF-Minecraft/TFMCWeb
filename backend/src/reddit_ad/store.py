@@ -25,8 +25,6 @@ MAX_BODY = 40000
 MAX_SUBREDDITS = 20
 MAX_IMAGES = 10
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
-# Reddit's servers refuse very long addresses; past this only the title is filled in.
-MAX_SUBMIT_URL = 7000
 ACCESS_DAYS = 7
 # Someone who opened a subreddit this recently is shown as posting it.
 CLAIM_MINUTES = 10
@@ -95,15 +93,9 @@ def clean_subreddit_name(raw: str) -> str:
     return name
 
 
-def submit_url(name: str, title: str, body: str = "") -> str:
-    """Reddit's new-post page for one subreddit with the title (and the text, if it fits) filled in.
-
-    The posting page copies the text to the clipboard, so the text here is only a bonus.
-    """
+def submit_url(name: str, title: str) -> str:
+    """Leave the body empty so Reddit never escapes or duplicates pasted Markdown."""
     base = f"https://www.reddit.com/r/{quote(name, safe='')}/submit"
-    with_text = f"{base}?{urlencode({'title': title, 'text': body, 'selftext': 'true'})}"
-    if body and len(with_text) <= MAX_SUBMIT_URL:
-        return with_text
     return f"{base}?{urlencode({'title': title})}" if title else base
 
 
@@ -316,7 +308,7 @@ def _run_detail(conn, run_id: str, *, viewer: str = "") -> dict:
             "flair": sub.get("flair", ""),
             "images": sub.get("images", True),
             "note": sub.get("note", ""),
-            "submit_url": submit_url(post["subreddit"], title, body),
+            "submit_url": submit_url(post["subreddit"], title),
             # The latest link for the voting text: this week's, or the one before.
             "post_url": post["post_url"] or sub.get("post_url", ""),
             "posted_by": post["posted_by"],

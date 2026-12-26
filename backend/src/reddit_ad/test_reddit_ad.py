@@ -89,12 +89,12 @@ def test_parse_post_url():
         assert store.parse_post_url(bad) is None, bad
 
 
-def test_submit_url_fills_title_and_text():
-    url = store.submit_url("smp", "TFMC & friends", "Line one\nLine two")
+def test_submit_url_fills_only_title():
+    url = store.submit_url("smp", "TFMC & friends")
     parts = urlsplit(url)
     assert parts.netloc == "www.reddit.com" and parts.path == "/r/smp/submit"
-    assert parse_qs(parts.query) == {"title": ["TFMC & friends"], "text": ["Line one\nLine two"], "selftext": ["true"]}
-    assert parse_qs(urlsplit(store.submit_url("smp", "TFMC", "x" * 10000)).query) == {"title": ["TFMC"]}
+    assert parse_qs(parts.query) == {"title": ["TFMC & friends"]}
+    assert store.submit_url("smp", "") == "https://www.reddit.com/r/smp/submit"
 
 
 def test_subreddit_names():
