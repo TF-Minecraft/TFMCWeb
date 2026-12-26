@@ -53,11 +53,11 @@ const RUN: RedditRun = {
       images: false,
       note: "Comment !approve on your post.",
     }),
-    sub("smp"),
+    sub("smp", { body: "Text for\u00a0**smp**" }),
   ],
 };
 
-const write = vi.fn(() => Promise.resolve());
+const write = vi.fn<(items: Record<string, Blob>[]) => Promise<void>>().mockResolvedValue(undefined);
 const writeText = vi.fn(() => Promise.resolve());
 const readText = vi.fn(() => Promise.resolve(""));
 
@@ -98,9 +98,11 @@ it("copies the subreddit's text and opens Reddit in the same tap", async () => {
   expect(screen.getByText("Drefvelin is posting this one")).toBeTruthy();
 
   fireEvent.click(screen.getByRole("button", { name: "Copy rich text & open r/smp" }));
-  expect(write).toHaveBeenCalledWith([
-    expect.objectContaining({ "text/html": expect.any(Blob), "text/plain": expect.any(Blob) }),
-  ]);
+  const [item] = write.mock.calls[0][0];
+  expect(item["text/html"].type).toBe("text/html");
+  expect(await item["text/html"].text()).toBe("<p>Text for <strong>smp</strong></p>\n");
+  expect(item["text/plain"].type).toBe("text/plain");
+  expect(await item["text/plain"].text()).toBe("Text for **smp**");
   expect(window.open).toHaveBeenCalledWith("https://www.reddit.com/r/smp/submit?title=TFMC", "_blank", "noopener");
   expect(claimSubreddit).toHaveBeenCalledWith("tok123", "smp", "abcdef123456");
   expect(await screen.findByText(/Rich text copied/)).toBeTruthy();
@@ -109,7 +111,7 @@ it("copies the subreddit's text and opens Reddit in the same tap", async () => {
 it("offers Markdown separately without opening or claiming a subreddit", async () => {
   render(<RedditPostingPage />);
   fireEvent.click(await screen.findByRole("button", { name: "Copy Markdown" }));
-  expect(writeText).toHaveBeenCalledWith("Text for smp");
+  expect(writeText).toHaveBeenCalledWith("Text for **smp**");
   expect(await screen.findByText(/Switch to Markdown/)).toBeTruthy();
   expect(window.open).not.toHaveBeenCalled();
   expect(claimSubreddit).not.toHaveBeenCalled();
@@ -120,7 +122,7 @@ it("falls back to Markdown when rich copy is rejected", async () => {
   render(<RedditPostingPage />);
   fireEvent.click(await screen.findByRole("button", { name: "Copy rich text & open r/smp" }));
   expect(await screen.findByText(/Markdown copied/)).toBeTruthy();
-  expect(writeText).toHaveBeenCalledWith("Text for smp");
+  expect(writeText).toHaveBeenCalledWith("Text for **smp**");
 });
 
 it("keeps the body selectable when both clipboard formats fail", async () => {
@@ -128,7 +130,7 @@ it("keeps the body selectable when both clipboard formats fail", async () => {
   vi.stubGlobal("ClipboardItem", undefined);
   render(<RedditPostingPage />);
   fireEvent.click(await screen.findByRole("button", { name: "Copy rich text" }));
-  expect(await screen.findByDisplayValue("Text for smp")).toBeTruthy();
+  expect(await screen.findByDisplayValue("Text for **smp**")).toBeTruthy();
 });
 
 it("saves the pasted link and moves on", async () => {
