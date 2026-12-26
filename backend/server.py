@@ -186,8 +186,11 @@ from src.api.patreon_routes import patreon_router
 from src.api.auth_routes import auth_router
 from src.api.diagnostic_routes import diagnostic_router
 from src.api.reddit_ad_routes import reddit_ad_router
+from src.api.wrapped_routes import wrapped_router
 from src.api import admin_routes
 
+# Before the map routers, whose /{map}/... routes would take /wrapped/map.
+app.include_router(wrapped_router)
 app.include_router(map_router)
 app.include_router(editor_router)
 app.include_router(data_router)

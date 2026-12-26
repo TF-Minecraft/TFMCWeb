@@ -25,6 +25,7 @@ This section is the product and technical reference for **TFMCWeb**. Technical d
    - [integrations/reddit-ad.md](integrations/reddit-ad.md) - weekly Reddit ad: staff panel, posting page and the bot's weekly run
    - [lore/README.md](lore/README.md) - staff lore panel: characters, storylines, events, availability, lore map
 3. [flows/journeys.md](flows/journeys.md) - end-to-end player and staff journeys
+   - [flows/wrapped.md](flows/wrapped.md) - TFMC Wrapped: exporting, building and releasing a season recap
 4. [ops/local-dev.md](ops/local-dev.md) - run the site locally
 5. [ops/sheet-render.md](ops/sheet-render.md) - 3D review-sheet renderer (prod deploy + smoke)
 6. [ops/dev-config.md](ops/dev-config.md) - dev-only flags and shortcuts

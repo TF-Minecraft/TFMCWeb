@@ -18,6 +18,8 @@ def assert_production_safe() -> None:
         errors.append("SKINS_DEV must not be set when PS_PRODUCTION=1")
     if os.environ.get("CHARACTER_UI_DEV", "").strip() == "1":
         errors.append("CHARACTER_UI_DEV must not be set when PS_PRODUCTION=1")
+    if os.environ.get("WRAPPED_PREVIEW", "").strip() == "1":
+        errors.append("WRAPPED_PREVIEW must not be set when PS_PRODUCTION=1")
     if not os.environ.get("PLUGIN_KEY", "").strip():
         errors.append("PLUGIN_KEY is required when PS_PRODUCTION=1")
     if not os.environ.get("STAFF_KEY", "").strip():

@@ -1,0 +1,286 @@
+/* The site's green behind everything; gold for what matters. Four sizes of type: two of TFMC Block, and these two. */
+.stage,
+.front {
+  --body: 1rem;
+  --words: 1.25rem;
+  overflow: hidden;
+  background: var(--tfmc-forest);
+  color: var(--tfmc-cream);
+  font-size: var(--body);
+}
+.stage {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+}
+.view {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.words {
+  position: absolute;
+  left: 5.5vw;
+  top: 12dvh;
+  width: 33vw;
+  padding-top: 1.25rem;
+  font-size: var(--words);
+  line-height: 1.45;
+  text-wrap: pretty;
+  pointer-events: none;
+}
+.words p + p {
+  margin-top: 0.3em;
+}
+.words strong {
+  color: #f2b21c;
+}
+.words button,
+.words a {
+  pointer-events: auto;
+}
+.tag {
+  position: absolute;
+  padding: 0.2rem 0.5rem;
+  background: var(--tfmc-forest-deep);
+  border-radius: 4px;
+  white-space: nowrap;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+/* A label waits for the thing it names to land. */
+@media (prefers-reduced-motion: no-preference) {
+  .tag {
+    animation: land 0.2s 0.75s both;
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+  }
+}
+.strong {
+  background: #f2b21c;
+  color: var(--tfmc-forest-deep);
+  font-weight: 700;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 4px;
+  background: #f2b21c;
+  color: var(--tfmc-forest-deep);
+  font-size: var(--body);
+  font-weight: 700;
+}
+.button:hover:not(:disabled) {
+  background: #ffc742;
+}
+.button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.quiet {
+  background: var(--tfmc-moss);
+  color: var(--tfmc-cream);
+}
+.quiet:hover:not(:disabled) {
+  background: #3a5c48;
+}
+.stage button:focus-visible,
+.front a:focus-visible,
+.front button:focus-visible {
+  outline: 2px solid var(--tfmc-cream);
+  outline-offset: 2px;
+}
+.close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+.bar {
+  position: absolute;
+  inset: auto 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.stops {
+  display: flex;
+  flex: 0 1 34rem;
+  gap: 6px;
+}
+.stops li {
+  flex: 1;
+}
+/* A thin mark in a target tall enough to press. */
+.stops button {
+  display: block;
+  width: 100%;
+  height: 28px;
+  padding: 11px 0;
+  background: color-mix(in srgb, var(--tfmc-mist) 45%, transparent) content-box;
+}
+.stops button:hover {
+  background-color: var(--tfmc-cream);
+}
+.stops button[aria-current] {
+  background-color: #f2b21c;
+}
+
+.poster {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  padding: 24px;
+  background: var(--tfmc-forest);
+}
+.poster canvas {
+  position: relative;
+  box-shadow: 0 12px 48px rgb(0 0 0 / 0.5);
+  height: min(88dvh, 1000px);
+  width: auto;
+  max-width: 100%;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+/* The Discord button is the site's own, and a little shorter. */
+.actions > * {
+  align-self: stretch;
+  min-height: 44px;
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 16px;
+  background: color-mix(in srgb, var(--tfmc-forest-deep) 90%, transparent);
+  border-radius: 4px;
+}
+.picker {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.picker input {
+  width: 100%;
+  height: 100%;
+  padding: 0 0.75rem;
+  background: var(--tfmc-forest);
+  border-radius: 4px;
+}
+.picker input::placeholder {
+  color: var(--tfmc-mist);
+}
+/* The box is near the foot of the page, so the names open upwards. */
+.picker ul {
+  top: auto;
+  bottom: calc(100% + 6px);
+  margin: 0;
+  padding: 4px;
+  background: var(--tfmc-moss);
+  border: 0;
+  border-radius: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tfmc-mist) transparent;
+}
+.picker li button {
+  padding: 8px;
+  border-radius: 4px;
+  color: var(--tfmc-cream);
+  font-size: var(--body);
+}
+
+.front {
+  position: relative;
+  min-height: calc(100dvh - var(--tfmc-header-h));
+}
+.way {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100dvh - var(--tfmc-header-h));
+  /* Clear of the map in a small window. */
+  width: min(34rem, 40vw);
+  margin-left: 5.5vw;
+  padding: 40px 0;
+  pointer-events: none;
+}
+.way > * {
+  pointer-events: auto;
+}
+/* The map stays on the first screen, however much stands beside or under it. */
+.front > .view {
+  height: calc(100dvh - var(--tfmc-header-h));
+}
+.lead {
+  margin-top: 1.25rem;
+  font-size: var(--words);
+  line-height: 1.45;
+}
+
+@media (max-aspect-ratio: 85 / 100) {
+  .words {
+    left: 6vw;
+    width: 88vw;
+    padding-top: 0.75rem;
+    font-size: var(--body);
+  }
+  .bar {
+    inset: auto 12px 12px;
+    gap: 10px;
+  }
+  .close {
+    top: 12px;
+    right: 12px;
+  }
+  .stops {
+    position: absolute;
+    inset: auto 0 calc(100% + 2px);
+    gap: 3px;
+  }
+  .poster {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .poster canvas {
+    height: auto;
+    max-height: 66dvh;
+  }
+  .way {
+    justify-content: flex-end;
+    width: auto;
+    margin: 0 20px;
+    /* Below the map: its middle is a third of the way down, and it is as tall as three quarters of its width. */
+    padding: calc((100dvh - var(--tfmc-header-h)) * 0.34 + 37vw + 20px) 0 24px;
+    text-align: center;
+  }
+  .way > svg {
+    margin-inline: auto;
+  }
+  .way .actions {
+    justify-content: center;
+  }
+  .panel {
+    text-align: left;
+  }
+}
