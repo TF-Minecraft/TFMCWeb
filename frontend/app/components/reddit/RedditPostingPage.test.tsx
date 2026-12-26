@@ -115,7 +115,16 @@ it("offers Markdown separately without opening or claiming a subreddit", async (
   expect(claimSubreddit).not.toHaveBeenCalled();
 });
 
-it("keeps the body selectable when rich clipboard access is unavailable", async () => {
+it("falls back to Markdown when rich copy is rejected", async () => {
+  write.mockRejectedValueOnce(new Error("HTML unavailable"));
+  render(<RedditPostingPage />);
+  fireEvent.click(await screen.findByRole("button", { name: "Copy rich text & open r/smp" }));
+  expect(await screen.findByText(/Markdown copied/)).toBeTruthy();
+  expect(writeText).toHaveBeenCalledWith("Text for smp");
+});
+
+it("keeps the body selectable when both clipboard formats fail", async () => {
+  writeText.mockRejectedValueOnce(new Error("Access denied"));
   vi.stubGlobal("ClipboardItem", undefined);
   render(<RedditPostingPage />);
   fireEvent.click(await screen.findByRole("button", { name: "Copy rich text" }));

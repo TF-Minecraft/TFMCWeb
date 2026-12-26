@@ -171,7 +171,7 @@ function PostCard({
     // Copy and open in the same tap: Safari blocks either one after an await.
     const copying = copyRich(sub.body);
     window.open(sub.submit_url, "_blank", "noopener");
-    copying.then((ok) => setCopied(ok ? "rich" : "failed"));
+    copying.then(setCopied);
     claimSubreddit(token, sub.name, run.id).catch(() => {});
   }
 
@@ -241,11 +241,7 @@ function PostCard({
               : "The title is filled in for you. Paste into the empty Rich Text editor."}
       </p>
       <div className="mt-2 flex flex-wrap gap-3">
-        <button
-          type="button"
-          className={quietButtonClass}
-          onClick={() => copyRich(sub.body).then((ok) => setCopied(ok ? "rich" : "failed"))}
-        >
+        <button type="button" className={quietButtonClass} onClick={() => copyRich(sub.body).then(setCopied)}>
           Copy rich text
         </button>
         <button

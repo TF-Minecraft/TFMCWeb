@@ -10,6 +10,13 @@ it("normalizes the saved ad without losing paragraphs, bullets, links or hard br
   expect(richHtml(ad)).toContain('<ul>\n<li>Vehicles - planes</li>\n<li><a href="https://example.com">Map</a></li>');
 });
 
+it("resolves community and user links against Reddit without allowing arbitrary relative links", () => {
+  const html = richHtml("[m](/r/smp) [u](/u/test) [other](//example.com)");
+  expect(html).toContain('href="https://www.reddit.com/r/smp"');
+  expect(html).toContain('href="https://www.reddit.com/u/test"');
+  expect(html).not.toContain('href="//example.com"');
+});
+
 it("does not inject staff HTML, load images or render unsafe links", () => {
   const html = richHtml("<img src=x onerror=alert(1)> ![pic](https://example.com) [x](javascript:alert(1))");
   expect(html).not.toMatch(/<img|href="javascript:/i);
