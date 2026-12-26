@@ -35,6 +35,8 @@ CAPABILITIES = {
     "view_diagnostics": "mod",
     # The weekly Reddit ad the Discord bot posts; the bot reaches it with its own key.
     "manage_reddit_ad": "mod",
+    # Take either of Wrapped's pages down for maintenance and put it back; audited.
+    "manage_wrapped": "admin",
     # Browse, query and edit the site's databases; every statement is audited.
     "use_database": "root",
 }
