@@ -1,5 +1,6 @@
 "use client";
 
+import RedditPreview from "../reddit/RedditPreview";
 import Link from "next/link";
 import { type FormEvent, useRef, useState } from "react";
 
@@ -227,6 +228,7 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
               />
             </label>
             <span className={`${mutedClass} text-xs`}>{body.length.toLocaleString()} characters</span>
+            <RedditPreview body={body} />
           </div>
 
           <div className="mt-6">
@@ -266,6 +268,7 @@ export default function RedditAdEditor({ initial }: { initial: RedditAd }) {
                         placeholder="Empty: the ad's text"
                         onChange={(e) => edit(index, "body", e.target.value)}
                       />
+                      <RedditPreview body={row.body.trim() || body} />
                     </details>
                     <input
                       className={inputClass}

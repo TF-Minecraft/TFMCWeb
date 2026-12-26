@@ -12,6 +12,7 @@ import {
   panelClass,
   quietButtonClass,
 } from "@/app/components/admin/ui";
+import { cleanMarkdown, copyRich } from "@/lib/admin/redditFormatting";
 import { adminErrorMessage } from "@/lib/admin/api";
 import {
   claimSubreddit,
@@ -160,8 +161,7 @@ function PostCard({
   token: string | null;
   onSaved: (run: RedditRun, name: string) => void;
 }) {
-  const [opened, setOpened] = useState(false);
-  const [copied, setCopied] = useState<"text" | "failed" | null>(null);
+  const [copied, setCopied] = useState<"rich" | "markdown" | "failed" | null>(null);
   const [link, setLink] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -169,10 +169,9 @@ function PostCard({
 
   function openReddit() {
     // Copy and open in the same tap: Safari blocks either one after an await.
-    const copying = copy(sub.body);
+    const copying = copyRich(sub.body);
     window.open(sub.submit_url, "_blank", "noopener");
-    setOpened(true);
-    copying.then((ok) => setCopied(ok ? "text" : "failed"));
+    copying.then((ok) => setCopied(ok ? "rich" : "failed"));
     claimSubreddit(token, sub.name, run.id).catch(() => {});
   }
 
@@ -230,29 +229,46 @@ function PostCard({
       {sub.note ? <Reminder note={sub.note} /> : null}
 
       <button type="button" className={`mt-5 w-full py-3 text-base ${buttonClass}`} onClick={openReddit}>
-        Copy text &amp; open r/{sub.name}
+        Copy rich text &amp; open r/{sub.name}
       </button>
-      {opened ? (
-        <p className={`mt-2 ${copied === "failed" ? errorClass : mutedClass}`} role="status">
-          {copied === "failed"
-            ? "Couldn’t copy the text. Use Copy text below, then paste it on Reddit."
-            : "Text copied. On Reddit: check the title, paste the text, add flair and images, then Post."}
-        </p>
-      ) : (
-        <p className={`mt-2 ${mutedClass}`}>The title is filled in for you. Paste the text into the body.</p>
-      )}
+      <p className={`mt-2 ${copied === "failed" ? errorClass : mutedClass}`} role="status">
+        {copied === "failed"
+          ? "Copy failed. Switch to Markdown on Reddit and paste the text below manually."
+          : copied === "markdown"
+            ? "Markdown copied. Switch to Markdown on Reddit, clear the body, then paste."
+            : copied === "rich"
+              ? "Rich text copied. Paste into the Reddit Rich Text editor. Check formatting, flair and images before posting."
+              : "The title is filled in for you. Paste into the empty Rich Text editor."}
+      </p>
       <div className="mt-2 flex flex-wrap gap-3">
         <button
           type="button"
           className={quietButtonClass}
-          onClick={() => copy(sub.body).then((ok) => setCopied(ok ? "text" : "failed"))}
+          onClick={() => copyRich(sub.body).then((ok) => setCopied(ok ? "rich" : "failed"))}
         >
-          Copy text
+          Copy rich text
+        </button>
+        <button
+          type="button"
+          className={quietButtonClass}
+          onClick={() => copy(cleanMarkdown(sub.body)).then((ok) => setCopied(ok ? "markdown" : "failed"))}
+        >
+          Copy Markdown
         </button>
         <button type="button" className={quietButtonClass} onClick={() => copy(sub.title)}>
           Copy title
         </button>
       </div>
+      {copied === "failed" && (
+        <textarea
+          readOnly
+          aria-label="Markdown to copy"
+          className="mt-2 w-full"
+          rows={6}
+          value={cleanMarkdown(sub.body)}
+          onFocus={(event) => event.target.select()}
+        />
+      )}
 
       <div className="mt-6 border-t border-[color-mix(in_srgb,var(--tfmc-cream)_12%,transparent)] pt-4">
         <p className="text-sm text-[var(--tfmc-cream)]">After posting: on Reddit tap Share, then Copy link.</p>
