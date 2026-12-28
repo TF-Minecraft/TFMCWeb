@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import * as THREE from "three";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { buildExtrudedItemGroup, MAX_EXTRUDE_DIM } from "../../../lib/skins/extrudeItem";
+import { buildExtrudedItemGroup, ExtrudeDimensionError, MAX_EXTRUDE_DIM } from "../../../lib/skins/extrudeItem";
 import SkinPreviewSandbox from "./SkinPreviewSandbox";
 
 const modelPreviewSpy = vi.fn();
@@ -106,6 +106,6 @@ describe("SkinPreviewSandbox", () => {
       height: 16,
       data: new Uint8ClampedArray((MAX_EXTRUDE_DIM + 1) * 16 * 4),
     } as unknown as ImageData;
-    expect(() => buildExtrudedItemGroup(oversized, new THREE.Texture())).toThrow(/up to 256×256/i);
+    expect(() => buildExtrudedItemGroup(oversized, new THREE.Texture())).toThrow(ExtrudeDimensionError);
   });
 });

@@ -11,7 +11,12 @@ import {
   handTabName,
   type DisplayKind,
 } from "../../../lib/skins/displayTransform";
-import { buildExtrudedItemGroup, loadImageDataFromFile } from "../../../lib/skins/extrudeItem";
+import {
+  buildExtrudedItemGroup,
+  ExtrudeDimensionError,
+  loadImageDataFromFile,
+  MAX_EXTRUDE_TOTAL_PIXELS,
+} from "../../../lib/skins/extrudeItem";
 import { resolveFlatDisplayTab, type FlatDisplayKind } from "../../../lib/skins/flatItemDisplay";
 import { resolveHandDisplayTab } from "../../../lib/skins/handDisplay";
 import { resolveShieldBlockingTab } from "../../../lib/skins/shieldBlockingDisplay";
@@ -562,6 +567,12 @@ export default function ModelPreview3d({
         if (activeMcmeta) {
           // The outline can change per frame, so each frame gets its own mesh.
           const animated = await loadAnimatedFrames(activeFlatTexture, activeMcmeta);
+          const totalPixels = animated.frames.reduce((sum, c) => sum + c.width * c.height, 0);
+          if (totalPixels > MAX_EXTRUDE_TOTAL_PIXELS) {
+            throw new ExtrudeDimensionError(
+              `Animated flat item preview exceeds the ${MAX_EXTRUDE_TOTAL_PIXELS.toLocaleString()}-pixel limit (${totalPixels.toLocaleString()} px across ${animated.frames.length} frames)`,
+            );
+          }
           const root = new THREE.Group();
           root.name = "animatedItem";
           const textures = animated.frames.map(textureFromCanvas);
@@ -571,7 +582,8 @@ export default function ModelPreview3d({
               frameRoot = buildExtrudedItemGroup(canvasImageData(canvas), textures[i]!, {
                 center: !onMannequin,
               });
-            } catch {
+            } catch (err) {
+              if (err instanceof ExtrudeDimensionError) throw err;
               // A blank frame is valid (blinks, flashes): the item disappears for it.
               frameRoot = new THREE.Group();
             }
