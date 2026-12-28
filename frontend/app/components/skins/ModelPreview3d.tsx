@@ -479,12 +479,21 @@ export default function ModelPreview3d({
 
   const contentSignature = useMemo(() => {
     const placement = meshOnMannequin ? "m" : "f";
-    if (potionTintMode) return "potion:generated";
+    if (potionTintMode) return `${pipelineKey}:potion:generated`;
     if (flat) {
-      return `flat:${fileIdentity(activeFlatTexture)}:${fileIdentity(activeMcmeta)}:${placement}`;
+      return `${pipelineKey}:flat:${fileIdentity(activeFlatTexture)}:${fileIdentity(activeMcmeta)}:${placement}`;
     }
-    return `3d:${fileIdentity(activeModelFile)}:${fileIdentity(textureFile)}:${fileIdentity(activeMcmeta)}:${placement}`;
-  }, [potionTintMode, flat, activeFlatTexture, activeModelFile, textureFile, activeMcmeta, meshOnMannequin]);
+    return `${pipelineKey}:3d:${fileIdentity(activeModelFile)}:${fileIdentity(textureFile)}:${fileIdentity(activeMcmeta)}:${placement}`;
+  }, [
+    pipelineKey,
+    potionTintMode,
+    flat,
+    activeFlatTexture,
+    activeModelFile,
+    textureFile,
+    activeMcmeta,
+    meshOnMannequin,
+  ]);
 
   const layoutSignature = `${slot}:${frame}:${shieldMode}:${fileIdentity(playerSkinFile)}`;
 

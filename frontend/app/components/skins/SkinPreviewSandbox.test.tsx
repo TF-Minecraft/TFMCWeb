@@ -1,8 +1,10 @@
 /** @vitest-environment jsdom */
 
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import * as THREE from "three";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { buildExtrudedItemGroup, MAX_EXTRUDE_DIM } from "../../../lib/skins/extrudeItem";
 import SkinPreviewSandbox from "./SkinPreviewSandbox";
 
 const modelPreviewSpy = vi.fn();
@@ -96,5 +98,14 @@ describe("SkinPreviewSandbox", () => {
     expect(screen.getByLabelText("Helmet model")).toBeTruthy();
     expect(screen.getByLabelText("Helmet texture")).toBeTruthy();
     expect(screen.getByTestId("armor-preview").getAttribute("data-helmet3d")).toBe("true");
+  });
+
+  it("caps flat item extrusion dimensions to prevent browser freezes", () => {
+    const oversized = {
+      width: MAX_EXTRUDE_DIM + 1,
+      height: 16,
+      data: new Uint8ClampedArray((MAX_EXTRUDE_DIM + 1) * 16 * 4),
+    } as unknown as ImageData;
+    expect(() => buildExtrudedItemGroup(oversized, new THREE.Texture())).toThrow(/up to 256×256/i);
   });
 });

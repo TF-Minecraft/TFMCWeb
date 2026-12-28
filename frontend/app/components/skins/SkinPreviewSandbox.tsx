@@ -90,6 +90,7 @@ export default function SkinPreviewSandbox() {
   const [helmet3d, setHelmet3d] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [sizeNotes, setSizeNotes] = useState<Record<string, string>>({});
+  const [resetGen, setResetGen] = useState(0);
   const helpId = useKindHelpId();
 
   const fields = useMemo(() => previewFields(kind, helmet3d), [kind, helmet3d]);
@@ -102,6 +103,7 @@ export default function SkinPreviewSandbox() {
   function clearFiles() {
     setFiles({});
     setSizeNotes({});
+    setResetGen((g) => g + 1);
   }
 
   function changeKind(next: PreviewKind) {
@@ -295,6 +297,7 @@ export default function SkinPreviewSandbox() {
 
         {isArmor ? (
           <ArmorPreview
+            key={`armor-${resetGen}`}
             layer1File={files.layer_1 ?? null}
             layer2File={files.layer_2 ?? null}
             helmet3d={helmet3d}
@@ -305,6 +308,7 @@ export default function SkinPreviewSandbox() {
           />
         ) : (
           <ModelPreview
+            key={`${kind}-${resetGen}`}
             kind={kind}
             modelFile={isModel3d ? (files.model ?? null) : null}
             textureFile={files.texture ?? null}
