@@ -3,6 +3,10 @@ import Link from "next/link";
 import BackToGateButton from "./components/site/BackToGateButton";
 import HubAtmosphere from "./components/site/HubAtmosphere";
 import JoinServer from "./components/site/JoinServer";
+import WrappedButton from "./components/site/WrappedButton";
+
+// The Wrapped button follows its maintenance switch within a minute or so.
+export const revalidate = 60;
 
 type Destination = { href: string; label: string; blurb: string; icon: keyof typeof icons; featured?: boolean };
 
@@ -71,6 +75,7 @@ export default function HubPage() {
         <div className="animate-hub-rise-delay mt-6">
           <JoinServer />
         </div>
+        <WrappedButton />
 
         <nav aria-label="Site" className="animate-hub-fade-delay mt-10 grid w-full max-w-3xl gap-3 sm:grid-cols-2">
           {destinations.map((item) => (
