@@ -33,6 +33,8 @@ type Props = {
   helmetTextureMcmetaFile?: File | null;
   /** Fills its parent on a transparent background, without the editor's label and skin controls. */
   stage?: boolean;
+  /** Height class for the 3D canvas frame when not in stage mode. Defaults to h-[240px]. */
+  canvasClassName?: string;
   className?: string;
 };
 
@@ -49,6 +51,7 @@ export default function ArmorPreview3d({
   helmetTextureFile = null,
   helmetTextureMcmetaFile = null,
   stage = false,
+  canvasClassName = "h-[240px]",
   className = "",
 }: Props) {
   const stageRef = useRef(stage);
@@ -254,7 +257,7 @@ export default function ArmorPreview3d({
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
       {stage ? null : <span className="text-sm font-medium text-[var(--tfmc-stone)]">Armor preview</span>}
-      <div className={stage ? "relative h-full" : `relative h-[240px] ${frameClass}`}>
+      <div className={stage ? "relative h-full" : `relative ${canvasClassName} ${frameClass}`}>
         <div ref={hostRef} className="absolute inset-0" />
         {status === "loading" ? (
           <LoadingSkeleton

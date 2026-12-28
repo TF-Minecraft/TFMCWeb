@@ -17,7 +17,9 @@ export default function ModelPreview(props: ComponentProps<typeof ModelPreview3d
     <PreviewErrorBoundary className={props.className}>
       <Suspense
         fallback={
-          <div className={`relative ${props.stage ? "h-full" : "h-[240px]"} ${props.className ?? ""}`}>
+          <div
+            className={`relative ${props.stage ? "h-full" : (props.canvasClassName ?? "h-[240px]")} ${props.className ?? ""}`}
+          >
             <LoadingSkeleton variant="model" label="Loading preview…" className="absolute inset-0" />
           </div>
         }

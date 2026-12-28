@@ -79,7 +79,12 @@ export default function ArmourShopPage() {
         id="custom-skins"
         intro={
           <>
-            Supporters (<RankName rank="Noble" /> rank and above) can design their own skins on the website.
+            Supporters (<RankName rank="Noble" /> rank and above) can design their own skins on the website. Any player
+            with a linked profile can test textures and 3D models first in the{" "}
+            <Link href="/profile?tab=skins&skin=preview" className={link}>
+              skin previewer
+            </Link>{" "}
+            without using a token.
           </>
         }
       >

@@ -76,6 +76,8 @@ type Props = {
   onPreviewError?: (message: string | null) => void;
   /** Fills its parent on a transparent background, without the editor's label and skin controls. */
   stage?: boolean;
+  /** Height class for the 3D canvas frame when not in stage mode. Defaults to h-[240px]. */
+  canvasClassName?: string;
   className?: string;
 };
 
@@ -416,6 +418,7 @@ export default function ModelPreview3d({
   potionTintColor = null,
   onPreviewError,
   stage = false,
+  canvasClassName = "h-[240px]",
   className = "",
 }: Props) {
   const stageRef = useRef(stage);
@@ -1095,7 +1098,7 @@ export default function ModelPreview3d({
         className={
           stage
             ? "relative min-h-0 flex-1"
-            : "relative h-[240px] overflow-hidden rounded-sm border border-[color-mix(in_srgb,var(--tfmc-cream)_18%,transparent)] bg-[var(--tfmc-forest-deep)]"
+            : `relative ${canvasClassName} overflow-hidden rounded-sm border border-[color-mix(in_srgb,var(--tfmc-cream)_18%,transparent)] bg-[var(--tfmc-forest-deep)]`
         }
       >
         <div ref={hostRef} className="absolute inset-0" />

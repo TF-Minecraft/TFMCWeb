@@ -2,7 +2,7 @@
 
 import LoadingSkeleton from "@/app/components/shared/LoadingSkeleton";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type MouseEvent } from "react";
 import { ProfileApiError, type ProfileDrinkSubmission, type ProfileSkinSubmission } from "../../../lib/profile/api";
 import { getCodeWardrobe, type CodeWardrobe as CodeWardrobeData } from "../../../lib/profile/codes";
 import { drinkPath, skinPath } from "../../../lib/profile/paths";
@@ -43,11 +43,26 @@ export function SkinWardrobe({
   codeSession = false,
   onOpen,
 }: Props<ProfileSkinSubmission>) {
+  function openPreview(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    onOpen("preview");
+  }
+
   return (
     <Wardrobe
       noun="skin"
       allowance={allowance}
       onOpen={onOpen}
+      extraAction={
+        <a
+          href={skinPath("preview")}
+          onClick={openPreview}
+          className="text-sm text-[var(--tfmc-stone)] underline-offset-2 hover:text-[var(--tfmc-cream)] hover:underline"
+        >
+          Preview a skin
+        </a>
+      }
       onStart={async () => {
         if (!codeSession) {
           const result = await startSkinFromProfile(sessionToken);

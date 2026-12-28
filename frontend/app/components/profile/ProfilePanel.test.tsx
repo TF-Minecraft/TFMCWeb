@@ -106,6 +106,9 @@ vi.mock("../skins/UploadForm", () => ({
     </button>
   ),
 }));
+vi.mock("../skins/SkinPreviewSandbox", () => ({
+  default: () => <div data-testid="skin-preview-sandbox" />,
+}));
 vi.mock("../../../lib/profile/codes", async (importOriginal) => ({
   ...(await importOriginal<typeof import("../../../lib/profile/codes")>()),
   getCodeWardrobe: vi.fn(),
@@ -942,6 +945,23 @@ it("lays skins out as a wardrobe and starts a new one without a code", async () 
   expect(screen.getByRole("tab", { name: "Skins" }).getAttribute("aria-selected")).toBe("true");
   expect(startSkinFromProfile).toHaveBeenCalledWith("linked-token");
   expect(getSkinsSession()).toMatchObject({ session_token: "skin-token", from_profile: true });
+  fireEvent.click(screen.getByRole("link", { name: "← Skins" }));
+  expect(await screen.findByRole("link", { name: /Emberfang/ })).toBeTruthy();
+  expect(window.location.search).toBe("?tab=skins");
+});
+
+it("opens the skin previewer from the Skins tab without starting a skin token", async () => {
+  vi.mocked(getAccount).mockResolvedValue(account({ minecraft: linked() }));
+  vi.mocked(getProfileDashboard).mockResolvedValue(wardrobe({ skins: [SKIN] }));
+  visit("skins");
+  render(<ProfilePanel />);
+  const previewLink = await screen.findByRole("link", { name: "Preview a skin" });
+  expect(previewLink.getAttribute("href")).toBe("/profile?tab=skins&skin=preview");
+  fireEvent.click(previewLink);
+  expect(await screen.findByRole("heading", { level: 2, name: "Preview a skin" })).toBeTruthy();
+  expect(screen.getByTestId("skin-preview-sandbox")).toBeTruthy();
+  expect(window.location.search).toBe("?tab=skins&skin=preview");
+  expect(startSkinFromProfile).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("link", { name: "← Skins" }));
   expect(await screen.findByRole("link", { name: /Emberfang/ })).toBeTruthy();
   expect(window.location.search).toBe("?tab=skins");
