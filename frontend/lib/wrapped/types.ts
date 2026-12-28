@@ -64,6 +64,38 @@ export type Board =
   | "earned";
 export type Fleet = { total: number; top: Counted[] };
 
+export type Rank = "noble" | "gilded" | "ascended" | "legacy";
+/** A model's cubes in the game's format. */
+export type Cube = {
+  from: number[];
+  to: number[];
+  rotation?: { angle?: number; axis?: "x" | "y" | "z"; origin: [number, number, number] };
+  faces: Record<string, { uv: number[]; texture?: string; rotation?: number }>;
+};
+/** The art of something a player added to the game; pictures are data URLs. */
+export type Look =
+  | { flat: string }
+  /** The vanilla potion in this colour. */
+  | { tint: string }
+  /** Armour, from the helmet down. */
+  | { pieces: string[] }
+  | { model: Cube[]; texture: string }
+  | { vehicle: string; textures: string[] };
+export type Made = { id: string; name: string; kind: "skin" | "drink"; look: Look };
+/** The part of a page only supporters have: backend/src/wrapped/supporters.py. */
+export type Supporter = {
+  /** The rank they hold now, or the best they held that season once it has ended. */
+  rank: Rank;
+  /** Whether they hold it now. A former supporter keeps their chapters, and has the same card as everyone else. */
+  current: boolean;
+  /** How many supporters the season had, by the best rank each held. */
+  supporters: Partial<Record<Rank, number>>;
+  /** What their XP boosts gave everybody. */
+  boosts: { boosts: number; minutes: number; xp: number; people: number; from: string } | null;
+  /** All of them on their own page; on a shared one, only what they chose to show. */
+  items: Made[];
+};
+
 /** What a shared link shows. */
 export type PublicPage = {
   name: string;
@@ -81,6 +113,7 @@ export type PublicPage = {
   typical: Partial<Record<Board | "earned", number>>;
   ranks: Partial<Record<Board, Place>>;
   shelf: Award[];
+  supporter?: Supporter;
 };
 
 /** What only the player sees. */
@@ -167,5 +200,5 @@ export type Overview = {
   can_manage: boolean;
   preview: boolean;
 };
-export type Own = { edition: Edition; page: PlayerPage; share: string | null };
+export type Own = { edition: Edition; page: PlayerPage; share: string | null; item: string | null };
 export type PreviewPlayer = { uuid: string; name: string; minutes: number };

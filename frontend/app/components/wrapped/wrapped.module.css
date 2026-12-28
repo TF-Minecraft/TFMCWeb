@@ -156,6 +156,18 @@
   width: auto;
   max-width: 100%;
 }
+.choice {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.choice select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  background: var(--tfmc-moss);
+  border-radius: 4px;
+}
 .actions {
   display: flex;
   flex-wrap: wrap;

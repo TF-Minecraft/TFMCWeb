@@ -1,4 +1,5 @@
-import { measure, num } from "@/lib/wrapped/format";
+import { measure, num, roughly } from "@/lib/wrapped/format";
+import { rankLetters, rankLook, rankNow, RANKS } from "@/lib/wrapped/ranks";
 import type { Edition, PlayerPage, PublicPage } from "@/lib/wrapped/types";
 import type { Line } from "./stage/kit";
 import { loadPicture } from "./stage/picture";
@@ -10,7 +11,8 @@ export const POSTER = { width: 1080, height: 1350, foot: 0.74 };
 
 /** The numbers a poster and a shared page lead with. */
 export function figures(page: PublicPage & Pick<PlayerPage, "money">): { label: string; value: string }[] {
-  const { time, travel, mined, talk, fights, voyages, money } = page;
+  const { time, travel, mined, talk, fights, voyages, money, supporter } = page;
+  const given = supporter?.boosts?.xp;
   return [
     { label: "hours", value: num(time.active / 60) },
     { label: "blocks dug", value: num(mined.total) },
@@ -24,16 +26,26 @@ export function figures(page: PublicPage & Pick<PlayerPage, "money">): { label: 
     ...(money?.earned
       ? [
           { label: "denars earned", value: num(money.earned) },
-          { label: "creatures killed", value: num(fights.mobs) },
+          given
+            ? { label: "XP given to all", value: num(roughly(given)) }
+            : { label: "creatures killed", value: num(fights.mobs) },
         ]
-      : []),
+      : given
+        ? [
+            { label: "XP given to all", value: num(roughly(given)) },
+            { label: "creatures killed", value: num(fights.mobs) },
+          ]
+        : []),
   ];
 }
 
 /** "The Fieldkeeper" as the poster's title: the article small, the rest in gold. */
 export function posterTitle(page: PublicPage): Line[] {
+  const rank = rankNow(page);
   const [first, ...rest] = page.archetype.title.toUpperCase().split(" ");
-  return first === "THE" ? [{ text: first }, { text: rest.join(" "), gold: true }] : [{ text: page.name, gold: true }];
+  return first === "THE"
+    ? [{ text: first }, { text: rest.join(" "), gold: true, rank }]
+    : [{ text: page.name, gold: true, rank }];
 }
 
 /** The poster: the scene and its title, with the player's name and numbers. Shows only what a shared page may show. */
@@ -91,10 +103,21 @@ export async function drawPoster(
   ctx.font = `700 56px ${sans}`;
   ctx.fillText(page.name, left, 110);
   write(`TFMC Wrapped: ${edition.title}`, left, 166);
+  const look = rankLook(page);
+  const { supporter } = page;
+  if (supporter) {
+    const { name } = RANKS[supporter.rank];
+    const letters = rankLetters(name);
+    let x = left + (supporter.current ? 0 : write("Former ", left, 222));
+    [...name].forEach((letter, i) => {
+      x += write(letter, x, 222, true, letters[i]);
+    });
+    write(" supporter", x, 222);
+  }
   const line = height * POSTER.foot + 80;
   figures(page).forEach(({ label, value }, i) => {
     const [x, y] = [left + (i % 2) * 490, line + Math.floor(i / 2) * 60];
-    write(label, x + write(value, x, y, true, GOLD) + 12, y);
+    write(label, x + write(value, x, y, true, look?.accent ?? GOLD) + 12, y);
   });
   write("tfminecraft.net/wrapped", left, height - 64);
 }

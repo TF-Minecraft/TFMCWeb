@@ -4,29 +4,47 @@ import { useEffect, useRef, useState } from "react";
 
 import HubAtmosphere from "@/app/components/site/HubAtmosphere";
 import { sharePage, unsharePage } from "@/lib/wrapped/api";
-import type { Edition, PublicPage } from "@/lib/wrapped/types";
+import type { Edition, Made, PublicPage } from "@/lib/wrapped/types";
 import { drawPoster, POSTER } from "./poster";
 import css from "./wrapped.module.css";
 
 type Props = {
   edition: Edition;
   page: PublicPage;
-  /** The last chapter's scene, 1080 by 930. */
-  scene: HTMLCanvasElement;
+  /** Draws the scene, with one of the player's own things in it if they chose one. */
+  pose: (item: Made | null) => Promise<HTMLCanvasElement | null>;
   onClose: () => void;
   /** Present on the player's own page: their link, or null while it is private. */
-  sharing?: { token: string | null; onChange: (token: string | null) => void; disabled?: string };
+  sharing?: {
+    token: string | null;
+    /** The item their shared page shows. */
+    item: string | null;
+    onChange: (token: string | null, item: string | null) => void;
+    disabled?: string;
+  };
 };
 
 /** The poster to keep, and the page's public link. */
-export default function Keepsake({ edition, page, scene, sharing, onClose }: Props) {
+export default function Keepsake({ edition, page, pose, sharing, onClose }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [status, setStatus] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const items = page.supporter?.items ?? [];
+  // On a shared page the one item there is the one its player chose.
+  const [item, setItem] = useState<Made | null>(
+    () => (sharing ? items.find(({ id }) => id === sharing.item) : items[0]) ?? null,
+  );
+
   useEffect(() => {
-    if (canvas.current) void drawPoster(canvas.current, edition, page, scene);
-  }, [edition, page, scene]);
+    let stale = false;
+    void pose(item).then((scene) => {
+      if (!stale && scene && canvas.current) void drawPoster(canvas.current, edition, page, scene);
+    });
+    return () => {
+      stale = true;
+    };
+  }, [edition, page, pose, item]);
 
   const run = async (work: () => Promise<string>) => {
     setBusy(true);
@@ -68,8 +86,8 @@ export default function Keepsake({ edition, page, scene, sharing, onClose }: Pro
     run(async () => {
       let token = sharing?.token ?? null;
       if (!token) {
-        token = (await sharePage()).share;
-        sharing?.onChange(token);
+        token = (await sharePage(item?.id ?? null)).share;
+        sharing?.onChange(token, item?.id ?? null);
       }
       try {
         await navigator.clipboard.writeText(address(token));
@@ -78,10 +96,20 @@ export default function Keepsake({ edition, page, scene, sharing, onClose }: Pro
         return `Your link: ${address(token)}`;
       }
     });
+  const choose = (id: string) => {
+    const next = items.find((one) => one.id === id) ?? null;
+    setItem(next);
+    if (!sharing?.token) return;
+    void run(async () => {
+      const { share: token } = await sharePage(next?.id ?? null);
+      sharing.onChange(token, next?.id ?? null);
+      return "Your shared page shows this too.";
+    });
+  };
   const stop = () =>
     run(async () => {
       await unsharePage();
-      sharing?.onChange(null);
+      sharing?.onChange(null, null);
       return "Your page is private again.";
     });
 
@@ -106,6 +134,20 @@ export default function Keepsake({ edition, page, scene, sharing, onClose }: Pro
           <p className="mb-5" role="status">
             {status ?? rest}
           </p>
+        )}
+        {sharing && items.length > 0 && (
+          <label className={css.choice}>
+            Show something you made
+            <select value={item?.id ?? ""} disabled={busy} onChange={(event) => choose(event.target.value)}>
+              <option value="">Nothing</option>
+              {[...items].reverse().map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </select>
+            {item && <span>Players who know this item may also know your character.</span>}
+          </label>
         )}
         <div className="grid grid-cols-2 gap-3">
           <button type="button" onClick={copy} disabled={busy} className={css.button}>

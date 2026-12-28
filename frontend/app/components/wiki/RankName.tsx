@@ -8,7 +8,7 @@ export interface RankNameProps {
 
 const PATREON_URL = "https://patreon.com/c/tfmcrp";
 
-const RANK_STYLES: Record<DonorRank, { colours: string[]; bold: boolean }> = {
+export const RANK_STYLES: Record<DonorRank, { colours: string[]; bold: boolean }> = {
   Commoner: {
     colours: ["#AAAAAA", "#AAAAAA", "#AAAAAA", "#AAAAAA", "#AAAAAA", "#AAAAAA", "#AAAAAA", "#AAAAAA"],
     bold: false,
@@ -22,17 +22,22 @@ const RANK_STYLES: Record<DonorRank, { colours: string[]; bold: boolean }> = {
   Legacy: { colours: ["#3AE38C", "#33CB7C", "#2CB36C", "#259C5D", "#1E844D", "#176C3D"], bold: true },
 };
 
-export default function RankName({ rank }: RankNameProps): ReactNode {
-  const style = RANK_STYLES[rank];
-  const name = (
+/** The rank's name in its colours from the game, a letter at a time. */
+export function RankLetters({ rank, colours = RANK_STYLES[rank].colours }: RankNameProps & { colours?: string[] }) {
+  return (
     <span aria-hidden="true">
       {[...rank].map((letter, index) => (
-        <span key={`${rank}-${index}`} style={{ color: style.colours[index] }}>
+        <span key={`${rank}-${index}`} style={{ color: colours[index] }}>
           {letter}
         </span>
       ))}
     </span>
   );
+}
+
+export default function RankName({ rank }: RankNameProps): ReactNode {
+  const style = RANK_STYLES[rank];
+  const name = <RankLetters rank={rank} />;
   const className = style.bold ? "font-bold" : undefined;
   if (rank === "Noble" || rank === "Gilded" || rank === "Ascended") {
     return (

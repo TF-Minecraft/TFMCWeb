@@ -4,6 +4,7 @@ import {
   Path,
   ExtrudeGeometry,
   Color,
+  Box3,
   BufferAttribute,
   CircleGeometry,
   BoxGeometry,
@@ -18,13 +19,28 @@ import {
   MeshDepthMaterial,
   MeshLambertMaterial,
   Object3D,
+  PlaneGeometry,
   Vector3,
 } from "three";
 
 import { measure, num } from "@/lib/wrapped/format";
 import { awardPicture } from "@/lib/wrapped/emblem";
 import { decodeGrid, parseRgb } from "@/lib/wrapped/map";
-import type { Alloy, Award, Cell, Counted, Talk, Travel, WorldMap } from "@/lib/wrapped/types";
+import { composeTintedPotionCanvas } from "@/lib/drinks/potionTint";
+import { RANKS } from "@/lib/wrapped/ranks";
+import type {
+  Alloy,
+  Award,
+  Cell,
+  Counted,
+  Look,
+  Made,
+  Rank,
+  Supporter,
+  Talk,
+  Travel,
+  WorldMap,
+} from "@/lib/wrapped/types";
 import { niceUnit } from "@/lib/wrapped/units";
 import {
   asTexture,
@@ -32,9 +48,13 @@ import {
   chance,
   clamp,
   Cubes,
+  custom,
+  type Dot,
   drawing,
   itemDots,
+  loadTexture,
   musket,
+  painted,
   lerp,
   linear,
   furniture,
@@ -350,6 +370,8 @@ function lineup(items: Item[], room: Room, fits = 2, wideFits = 5): StageSet {
   const group = new Group();
   const tags: Tag[] = [];
   const high = 17;
+  // Three rows on a phone are drawn smaller, but their labels are not.
+  const under = rows.length > 2 ? 4.6 : 2.6;
   // Room for the label, however small the thing: on a phone, as much as the screen has at this height.
   const least = room.narrow ? ((24 + (rows.length - 1) * high) * 0.85) / across - 2 : 8.5;
   const wide = ({ width }: Item) => Math.max(width, least);
@@ -362,7 +384,7 @@ function lineup(items: Item[], room: Room, fits = 2, wideFits = 5): StageSet {
       item.thing.position.x = x;
       item.thing.position.y -= r * high;
       group.add(item.thing);
-      tags.push({ at: at(x, -2.6 - r * high, reach), text: item.label, strong: item.strong });
+      tags.push({ at: at(x, -under - r * high, reach), text: item.label, strong: item.strong });
       x += wide(item) / 2 + 2;
     }
   });
@@ -388,8 +410,9 @@ function lineup(items: Item[], room: Room, fits = 2, wideFits = 5): StageSet {
 }
 
 /** An item from the game built from cubes, standing on the floor. */
-async function carved(url: string, size: number, tint?: string): Promise<{ mesh: InstancedMesh; width: number }> {
-  const dots = await itemDots(url, tint);
+const carved = async (url: string, size: number, tint?: string) => carve(await itemDots(url, tint), size);
+
+function carve(dots: Dot[], size: number): { mesh: InstancedMesh; width: number } {
   const [xs, ys] = [dots.map((dot) => dot.x), dots.map((dot) => dot.y)];
   const [left, right, low, high] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   const unit = size / Math.max(right - left + 1, high - low + 1);
@@ -918,22 +941,183 @@ export async function awards(best: Award[], room: Room): Promise<StageSet> {
   return lineup(items, room, 3);
 }
 
+// --------------------
+// Supporters
+// --------------------
+/** Something a player added to the game, as it looks there. */
+async function made(look: Look, size: number): Promise<{ thing: Object3D; width: number }> {
+  if ("model" in look || "vehicle" in look) {
+    const thing =
+      "model" in look
+        ? await custom(look.model, look.texture, size)
+        : ((await painted(look.vehicle, look.textures, size)) ?? new Group());
+    const { length = size, depth = size, height = size } = thing.userData as Record<string, number | undefined>;
+    if ("vehicle" in look || height > 0.45 * Math.max(length, depth)) {
+      thing.rotation.y = 0.6;
+      return { thing, width: length * 0.83 + depth * 0.56 };
+    }
+    // Something that lies flat, such as a fiddle, tips up so its top can be seen.
+    thing.rotation.set(1, 0.45, 0, "XYZ");
+    const box = new Box3().setFromObject(thing);
+    thing.position.y = -box.min.y;
+    const stand = new Group().add(thing);
+    return { thing: stand, width: box.max.x - box.min.x };
+  }
+  const { mesh, width } = carve(await flatDots(look), size);
+  mesh.rotation.y = 0.35;
+  return { thing: mesh, width };
+}
+
+async function flatDots(look: Exclude<Look, { model: unknown } | { vehicle: unknown }>): Promise<Dot[]> {
+  if ("flat" in look) return itemDots(look.flat);
+  if ("tint" in look) {
+    const [overlay, bottle] = await Promise.all(
+      ["potion_overlay", "glass_bottle"].map((name) => loadPicture(`/drinks/assets/${name}.png`)),
+    );
+    const potion =
+      overlay && bottle && composeTintedPotionCanvas(look.tint, { overlay, bottle, width: 16, height: 16 });
+    return potion ? itemDots(potion.toDataURL()) : [];
+  }
+  // A suit of armour stands as it is worn: each piece on top of the next.
+  const pieces = await Promise.all(look.pieces.map((piece) => itemDots(piece)));
+  let foot = 0;
+  return pieces.reverse().flatMap((dots) => {
+    const low = Math.min(...dots.map(({ y }) => y));
+    const up = foot - low;
+    foot += Math.max(...dots.map(({ y }) => y)) - low + 1;
+    return dots.map((dot) => ({ ...dot, y: dot.y + up }));
+  });
+}
+
+/** How many of the things a player made are shown at once. */
+export const madeShown = (room: Room) => (room.narrow ? 6 : 8);
+
+/** What a player added to the game, the newest first. */
+export async function creations(items: Made[], room: Room): Promise<StageSet> {
+  const shown = items.slice(-madeShown(room)).reverse();
+  const size = shown.length === 1 ? 16 : shown.length < 4 ? 12 : 9.5;
+  const things = await Promise.all(
+    shown.map(async ({ name, look }) => ({ ...(await made(look, size)), reach: size * 0.35, label: name })),
+  );
+  return lineup(things, room, 2, 4);
+}
+
+/** What one orb in the heap is worth. */
+const ORB = 600;
+
+/** The XP a player's boosts gave everybody, in the game's own orbs. The view never changes, as in `treasury`. */
+export async function orbs(xp: number): Promise<StageSet> {
+  const [size, pitch] = [3, 0.3];
+  const places = heapPlaces(Math.max(1, Math.round(xp / ORB)));
+  // Flat and turned to the reader, as they are in the game.
+  const geometry = new PlaneGeometry(1, 1).rotateX(-pitch);
+  const material = new MeshBasicMaterial({
+    map: await loadTexture("/wrapped/orb.png"),
+    alphaTest: 0.5,
+    toneMapped: false,
+  });
+  const cubes = new Cubes(places.length, { geometry, material });
+  places.forEach(([x, y, z], i) => {
+    const wide = size * (1 + chance(i, 8) * 0.7);
+    cubes.box(i, x * size, y * size * 1.5 + wide * 0.42, z * size, wide, wide, 1);
+    // From green to yellow, the way they shimmer.
+    cubes.rgb(i, 0.15 + chance(i, 9) * 0.75, 1, 0.06);
+  });
+  cubes.flush(true);
+  const rain = Math.min(1.7, 0.15 + places.length / 90);
+  return {
+    group: new Group().add(cubes.mesh),
+    play: arriving(cubes.mesh, {
+      wait: (i) => (i / places.length) * rain,
+      away: (_, left) => [0, left * 28, 0],
+      left: drop,
+    }),
+    lasts: rain + 0.8,
+    view: { target: [0, 4, 0], width: 38, height: 27, yaw: 0, pitch },
+    floor: 0,
+  };
+}
+
+/** A block for every supporter of the season, in their ranks' own blocks, and this player's on top. */
+export async function supporters(counts: Supporter["supporters"], mine: Rank, room: Room): Promise<StageSet> {
+  // Apart enough to be counted.
+  const [size, gap] = [3, 4];
+  const kinds = (Object.keys(RANKS) as Rank[]).flatMap((rank) => Array<Rank>(counts[rank] ?? 0).fill(rank));
+  const own = kinds.indexOf(mine);
+  // Their own stands apart from the rest.
+  if (own >= 0) kinds.splice(own, 1);
+  const across = Math.max(1, Math.ceil(Math.sqrt(kinds.length * (room.narrow ? 1 : 1.5))));
+  const rows = Math.max(1, Math.ceil(kinds.length / across));
+  const models = Object.fromEntries(
+    await Promise.all(
+      [...new Set([mine, ...kinds])].map(async (rank) => [rank, await block(RANKS[rank].block, size)] as const),
+    ),
+  );
+  const group = new Group();
+  const things = kinds.map((rank, i) => {
+    const thing = models[rank]?.clone() ?? new Group();
+    const row = Math.floor(i / across);
+    const wide = Math.min(across, kinds.length - row * across);
+    thing.position.set(((i % across) - (wide - 1) / 2) * gap, 0, (row - (rows - 1) / 2) * gap);
+    group.add(thing);
+    return thing;
+  });
+  const top = (await block(RANKS[mine].block, size * 1.7)) ?? new Group();
+  group.add(top);
+  return {
+    group,
+    play(t) {
+      things.forEach((thing, i) => {
+        const since = t - chance(i, 2) * 0.6;
+        thing.visible = since > 0;
+        thing.position.y = drop(since) * 22;
+      });
+      top.visible = t > 0.9;
+      top.position.y = (things.length ? size : 0) + drop(t - 0.9) * 22;
+    },
+    lasts: 1.9,
+    view: {
+      target: [0, size, 0],
+      width: Math.max(16, across * gap * 1.2),
+      height: Math.max(13, rows * gap * 0.6 + 9),
+      yaw: 0.35,
+      pitch: 0.5,
+    },
+    floor: 0,
+    tags: [{ at: at(0, size * 3.6, 0), text: "You", strong: true }],
+  };
+}
+
 const HERO: StageSet["view"] = { target: [0, 0, 0], width: 25, height: 26, yaw: 0, pitch: 0.12 };
 
 /**
  * What stands for the player, built from cubes; a captain gets the vessel they drove most.
- * It stands in the heap of what they earned, where that may be shown.
+ * It stands in the heap of what they earned, where that may be shown. A supporter's stands on the
+ * blocks of their rank, with something they made beside it if they chose to show it.
  */
 export async function trophy(
   item: string,
-  { vessel, denars }: { vessel?: string; denars?: number } = {},
+  { vessel, denars, rank, beside }: { vessel?: string; denars?: number; rank?: Rank; beside?: Look } = {},
 ): Promise<StageSet> {
   const group = new Group();
   const ground = -10.5;
-  const ship = vessel ? await parked(modelName(vessel), 21).catch(() => null) : null;
-  const figure = ship ? null : (await carved(item, 21)).mesh;
+  const base = rank ? await plinth(rank, beside ? 4 : 3) : null;
+  const foot = ground + (base ? STEP : 0);
+  const size = beside ? 13.5 : base ? 21 - STEP : 21;
+  const ship = vessel ? await parked(modelName(vessel), size).catch(() => null) : null;
+  const figure = ship ? null : (await carved(item, size)).mesh;
   const thing = ship ?? figure ?? new Group();
-  thing.position.y = ground;
+  thing.position.y = foot;
+  if (base) {
+    base.position.y = ground;
+    group.add(base);
+  }
+  const own = beside ? (await made(beside, 9.5)).thing : null;
+  if (own) {
+    thing.position.x = -4;
+    own.position.set(6, foot, 1);
+    group.add(own);
+  }
   thing.rotation.y = ship ? 0.75 : 0.42;
   group.add(thing);
   // Its cubes fly together; a vessel comes down from above.
@@ -944,9 +1128,11 @@ export async function trophy(
       away: (i, left) => [(chance(i, 6) - 0.5) * 44 * left, (chance(i, 7) - 0.3) * 40 * left, 30 * left],
       left: (t) => 1 - out3(t / 0.6),
     });
-  const pile = denars ? await heap(denars, 2) : null;
+  const crowded = base || beside;
+  const pile = denars ? await heap(denars, crowded ? 1.4 : 2) : null;
   if (pile) {
-    pile.group.position.y = ground;
+    // In front of the blocks, or of two things, rather than under them.
+    pile.group.position.set(0, ground, crowded ? STEP * 1.5 : 0);
     group.add(pile.group);
   }
   return {
@@ -955,7 +1141,11 @@ export async function trophy(
       [
         (t) => {
           build?.(t);
-          if (ship) ship.position.y = ground + (1 - out3(t / 1.1)) * 30;
+          if (ship) ship.position.y = foot + (1 - out3(t / 1.1)) * 30;
+          if (own) {
+            own.visible = t > 0.5;
+            own.position.y = foot + drop(t - 0.5) * 26;
+          }
           (ship?.userData.play as Motion | undefined)?.(t);
         },
         0,
@@ -963,9 +1153,25 @@ export async function trophy(
       [pile?.play, 0.7],
     ),
     lasts: Math.max(1.6, 0.7 + (pile?.lasts ?? 0)),
-    view: HERO,
+    // Blocks and coins reach nearer than a trophy alone.
+    view: base ? { ...HERO, target: [0, -1.5, 0], width: 27, height: 30 } : HERO,
     floor: ground,
   };
+}
+
+/** How high a rank's blocks lift the trophy. */
+const STEP = 4.6;
+
+/** The blocks of a supporter's rank, two deep. */
+async function plinth(rank: Rank, across: number): Promise<Group> {
+  const group = new Group();
+  const one = await block(RANKS[rank].block, STEP);
+  for (let i = 0; one && i < across * 2; i++) {
+    const part = one.clone();
+    part.position.set(((i % across) - (across - 1) / 2) * STEP, 0, (Math.floor(i / across) - 0.5) * STEP);
+    group.add(part);
+  }
+  return group;
 }
 
 /** TFMC's badge as a solid coin: a stone rim around the painting, and the letters standing off it. */

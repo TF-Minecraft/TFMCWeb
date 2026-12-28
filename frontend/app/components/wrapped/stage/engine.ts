@@ -158,21 +158,32 @@ export class Stage {
     this.renderer.dispose();
   }
 
-  /** The scene with a title of its own under it. `foot` is how far down the title ends, from 0 to 1. */
-  poster(width: number, height: number, title: Line[], foot: number): HTMLCanvasElement {
+  /** A chapter's scene with a title of its own under it. `foot` is how far down the title ends, from 0 to 1. */
+  async poster(width: number, height: number, chapter: Chapter, foot: number): Promise<HTMLCanvasElement | null> {
+    const posed = await this.prepare(chapter).catch(() => null);
+    if (this.gone) return null;
     this.stop();
+    const shown = this.set;
+    const swap = (set: StageSet | null) => {
+      this.set?.group.removeFromParent();
+      this.set = set;
+      if (set) this.scene.add(set.group);
+      this.light();
+    };
+    swap(posed);
     this.set?.play?.(Infinity);
     this.shards.mesh.visible = false;
     this.fit(width, height, 1);
     this.aim(width, height, 1, true);
     const wide = TALL * (width / height);
-    const used = this.headline.set(title, { width: wide * 0.88, big: TALL * 0.12, small: TALL * 0.034 });
+    const used = this.headline.set(chapter.title, { width: wide * 0.88, big: TALL * 0.12, small: TALL * 0.034 });
     this.headline.group.position.set(-wide * 0.44, TALL * (0.5 - foot) + used, -DEPTH);
     this.headline.group.rotation.y = 0;
     this.render();
     const copy = document.createElement("canvas");
     [copy.width, copy.height] = [width, height];
     copy.getContext("2d")?.drawImage(this.canvas, 0, 0);
+    swap(shown);
     this.finish();
     return copy;
   }

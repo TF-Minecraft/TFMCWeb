@@ -74,3 +74,9 @@ export function distanceLine(km: number): string | null {
     ? `That’s ${trip[1]}, ${times === 2 ? "twice" : `${num(times)} times`} over.`
     : `That’s further than ${trip[1]}.`;
 }
+
+/** To two figures: an XP count worked out from blocks is no more exact than that. */
+export function roughly(value: number): number {
+  const step = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(1, value))) - 1);
+  return Math.round(value / step) * step;
+}

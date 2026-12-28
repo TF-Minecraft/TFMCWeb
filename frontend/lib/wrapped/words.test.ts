@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import { bars, CAP, setLine } from "../../app/components/wrapped/stage/glyphs";
 import { killer, playerPages, serverPages, type SetsModule } from "../../app/components/wrapped/chapters";
 import { byClass, className, knownClass } from "./classes";
-import type { Edition, PlayerPage, ServerPage, WorldMap } from "./types";
+import type { Edition, Made, PlayerPage, ServerPage, Supporter, WorldMap } from "./types";
 
 const sets = {} as SetsModule;
 const edition: Edition = {
@@ -184,5 +184,60 @@ describe("wrapped chapters", () => {
     const [{ faces }] = models.oak_log.elements;
     expect(faces.up.uv).not.toEqual(faces.north.uv);
     expect(Math.max(...models.tall_grass.elements.map(({ to }: { to: number[] }) => to[1]))).toBeGreaterThan(16);
+  });
+
+  const cube = { flat: "data:," };
+  const supporter: Supporter = {
+    rank: "ascended",
+    current: true,
+    supporters: { ascended: 60, noble: 3 },
+    boosts: null,
+    items: [],
+  };
+  const extra = (given: Partial<Supporter>, own = true) =>
+    playerPages({
+      sets,
+      edition,
+      page: { ...shared, ...(own && { uuid: "u" }), supporter: { ...supporter, ...given } },
+      map: null,
+      offsetMinutes: 0,
+    }).filter(({ id }) => ["added", "boosts", "supporter"].includes(id));
+
+  it("gives every supporter a chapter of their own", () => {
+    const boosts = { boosts: 9, minutes: 540, xp: 81_640, people: 65, from: "2026-09-28" };
+    const items: Made[] = [
+      { id: "skin:a", name: "Hat", kind: "skin", look: cube },
+      { id: "drink:b", name: "Tea", kind: "drink", look: cube },
+    ];
+    expect(lines(extra({}))).toEqual(["YOU ARE ONE OF", "63", "SUPPORTERS"]);
+    expect(lines(extra({ boosts, items }))).toEqual([
+      "YOU ADDED",
+      "2",
+      "THINGS TO THE GAME",
+      "YOUR BOOSTS GAVE EVERYONE",
+      "82,000",
+      "EXTRA XP",
+    ]);
+    expect(extra({ items })[0].words[0]).toBe("1 skin and 1 drink, made by you.");
+    // A boost nobody earned anything in is no chapter.
+    expect(extra({ boosts: { ...boosts, xp: 0 } }).map(({ id }) => id)).toEqual(["supporter"]);
+  });
+
+  it("does not list a supporter's things on a shared page", () => {
+    const items: Made[] = [{ id: "shown", name: "", kind: "skin", look: cube }];
+    expect(lines(extra({ items }, false))).toEqual(["THEY ARE ONE OF", "63", "SUPPORTERS"]);
+  });
+
+  it("sets the last title in the metal of the rank", () => {
+    const rank = (page: PlayerPage) =>
+      playerPages({ sets, edition, page, map: null, offsetMinutes: 0 }).at(-1)?.title.at(-1)?.rank;
+    expect([rank(shared), rank({ ...shared, supporter })]).toEqual([undefined, "ascended"]);
+    expect(rank({ ...shared, supporter: { ...supporter, current: false } })).toBeUndefined();
+  });
+
+  it("speaks of a former supporter in the past", () => {
+    const [page] = extra({ current: false });
+    expect(lines([page])).toEqual(["YOU WERE ONE OF", "63", "SUPPORTERS"]);
+    expect(page.words[0]).toBe("Thank you. You helped keep TFMC running.");
   });
 });

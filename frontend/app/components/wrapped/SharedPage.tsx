@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
-import type { Own } from "@/lib/wrapped/types";
+import { rankLook } from "@/lib/wrapped/ranks";
+import type { Made, Own } from "@/lib/wrapped/types";
 import Block from "./Block";
-import { playerPages } from "./chapters";
+import { playerPages, posterChapter } from "./chapters";
 import Front from "./Front";
-import Journey from "./Journey";
+import Journey, { type Poser } from "./Journey";
 import Keepsake from "./Keepsake";
-import { posterTitle } from "./poster";
 import { useStage } from "./useStage";
 import css from "./wrapped.module.css";
 
@@ -18,7 +18,11 @@ export default function SharedPage({ edition, page }: Pick<Own, "edition" | "pag
   const [open, setOpen] = useState(false);
   const loaded = useStage();
   const kit = loaded === "failed" ? null : loaded;
-  const [scene, setScene] = useState<HTMLCanvasElement | null>(null);
+  const [poser, setPoser] = useState<Poser | null>(null);
+  const pose = useCallback(
+    async (item: Made | null) => (poser && kit ? poser(posterChapter(kit.sets, page, item)) : null),
+    [poser, kit, page],
+  );
   const pages = useMemo(
     () => (kit ? playerPages({ sets: kit.sets, edition, page, map: null, offsetMinutes: 0 }) : null),
     [kit, edition, page],
@@ -30,7 +34,9 @@ export default function SharedPage({ edition, page }: Pick<Own, "edition" | "pag
     <>
       <Front title={`${page.name} ${page.archetype.title}`} kit={kit} busy={open && !!pages}>
         <p className={`${css.lead} mb-4 font-bold`}>{page.name}</p>
-        <Block text={page.archetype.title.toUpperCase()} unit={7} className="mt-4 text-[#f2b21c]" />
+        <div style={{ color: rankLook(page)?.accent ?? "#f2b21c" }}>
+          <Block text={page.archetype.title.toUpperCase()} unit={7} className="mt-4" />
+        </div>
         <p className={css.lead}>{page.archetype.line}</p>
         <p className={css.lead}>TFMC Wrapped: {edition.title}</p>
         <div className={`${css.actions} mt-6`}>
@@ -48,16 +54,16 @@ export default function SharedPage({ edition, page }: Pick<Own, "edition" | "pag
           pages={pages}
           label={`${page.name}’s season`}
           onClose={() => {
-            setScene(null);
+            setPoser(null);
             setOpen(false);
           }}
           ending={(poster) => (
-            <button type="button" className={css.button} onClick={() => setScene(poster(posterTitle(page)))}>
+            <button type="button" className={css.button} onClick={() => setPoser(() => poster)}>
               See the poster
             </button>
           )}
         >
-          {scene && <Keepsake edition={edition} page={page} scene={scene} onClose={() => setScene(null)} />}
+          {poser && <Keepsake edition={edition} page={page} pose={pose} onClose={() => setPoser(null)} />}
         </Journey>
       )}
     </>
