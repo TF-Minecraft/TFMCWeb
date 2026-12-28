@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Wrapped · TFMC",
   description: "The season so far, for the server and for you.",
-  // Nothing on the site links here yet, and nothing should.
+  // The homepage links here, but search engines are not to list it.
   robots: { index: false, follow: false },
 };
 

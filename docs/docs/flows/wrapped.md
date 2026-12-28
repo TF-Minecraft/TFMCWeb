@@ -66,7 +66,7 @@ A shared page shows the rank and the boosts. It shows none of the things the pla
 
 ## Maintenance
 
-Both pages start down, on every site, and stay down until an admin shows them. Until then `/wrapped` works for website staff only, everyone else gets a maintenance message, and shared links work for nobody. Nothing on the site links to `/wrapped`.
+Both pages start down, on every site, and stay down until an admin shows them. Until then `/wrapped` works for website staff only, everyone else gets a maintenance message, and shared links work for nobody. The homepage has a button to `/wrapped` while the server's page is released and shown, and it follows the switch within a minute or two. Nothing else links there.
 
 The server's page and the players' pages go down separately. Admins (`manage_wrapped`) press **Maintenance** on `/wrapped`; each change is in `admin_audit` as `wrapped.maintenance`. Staff can still open a page that is down, at `/wrapped`. From the host: `python -m src.wrapped.store maintenance server|players on|off`.
 
