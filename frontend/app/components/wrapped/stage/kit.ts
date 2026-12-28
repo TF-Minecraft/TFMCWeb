@@ -28,7 +28,10 @@ import {
   type WebGLRenderer,
 } from "three";
 
+import { vehicleModelUrl, vehicleTextureMap } from "@/lib/skins/vehicleSkins";
 import { num } from "@/lib/wrapped/format";
+import { RANKS } from "@/lib/wrapped/ranks";
+import type { Cube, Rank } from "@/lib/wrapped/types";
 import { bars, CAP, setLine } from "./glyphs";
 import { out3, spring } from "./motion";
 import { loadPicture } from "./picture";
@@ -283,16 +286,15 @@ function goldLight(renderer: WebGLRenderer): Texture {
 
 const TILE = 6.4 / 0.86;
 
-/** The logo's gold: lighter towards the top, with painted diagonal facets that repeat along a line. */
-function goldPaint(): CanvasTexture {
+const GOLD = ["#d9860f", "#f0b41c", "#f8d640", "#ffee86", "#fffbd0"];
+
+/** The logo's gold, or a rank's metal: lighter towards the top, with painted diagonal facets that repeat along a line. */
+function metalPaint(colours: string[]): CanvasTexture {
   const [canvas, ctx] = drawing(128, 108);
-  const stops: [number, number[]][] = [
-    [0, [217, 134, 15]],
-    [0.3, [240, 180, 28]],
-    [0.62, [248, 214, 64]],
-    [0.86, [255, 238, 134]],
-    [1.3, [255, 251, 208]],
-  ];
+  const stops = [0, 0.3, 0.62, 0.86, 1.3].map((at, i): [number, number[]] => [
+    at,
+    [1, 3, 5].map((c) => Number.parseInt(colours[i].slice(c, c + 2), 16)),
+  ]);
   for (let py = 0; py < 108; py++) {
     for (let px = 0; px < 128; px++) {
       const x = (px / 128) * TILE;
@@ -353,7 +355,32 @@ function letter(char: string): BufferGeometry {
 
 const letters = new Map<string, BufferGeometry>();
 const plain = new Map<string, BufferGeometry>();
-let metals: Material[] | null = null;
+/** The outline, the sides and the face of a letter, in gold or in a rank's own metal. */
+const metals = new Map<Rank | "gold", Material[]>();
+
+function metal(renderer: WebGLRenderer, rank?: Rank): Material[] {
+  const key = rank ?? "gold";
+  let found = metals.get(key);
+  if (!found) {
+    const [plate, side] = rank ? RANKS[rank].plate : ["#3a0b0d", "#a63a12"];
+    found = [
+      new MeshLambertMaterial({ color: plate }),
+      new MeshLambertMaterial({ color: side, emissive: rank ? plate : "#3a0f04" }),
+      new MeshStandardMaterial({
+        map: metalPaint(rank ? RANKS[rank].metal : GOLD),
+        metalness: 0.3,
+        roughness: 0.3,
+        envMap: goldLight(renderer),
+        // The studio's warm light would turn a cool metal brown.
+        envMapIntensity: rank ? 0.3 : 0.55,
+        emissive: rank ? RANKS[rank].metal[2] : "#ffb020",
+        emissiveIntensity: 0.16,
+      }),
+    ];
+    metals.set(key, found);
+  }
+  return found;
+}
 
 /** The same letter without its depth, for the words around a number. */
 function flatLetter(char: string): BufferGeometry {
@@ -366,7 +393,8 @@ function flatLetter(char: string): BufferGeometry {
   return geometry;
 }
 
-export type Line = { text: string; gold?: boolean };
+/** `gold` stands out, in the metal of `rank` if it has one. */
+export type Line = { text: string; gold?: boolean; rank?: Rank };
 /** A number on its way up to what it will say; anything else as it is. */
 export function countUp(text: string, t: number): string {
   if (!/^\d[\d,]+$/.test(text)) return text;
@@ -379,20 +407,8 @@ export class Headline {
   readonly group = new Group();
   private readonly ink = new MeshBasicMaterial({ color: "#e8e4d9", toneMapped: false });
 
-  constructor(renderer: WebGLRenderer) {
-    metals ??= [
-      new MeshLambertMaterial({ color: "#3a0b0d" }),
-      new MeshLambertMaterial({ color: "#a63a12", emissive: "#3a0f04" }),
-      new MeshStandardMaterial({
-        map: goldPaint(),
-        metalness: 0.3,
-        roughness: 0.3,
-        envMap: goldLight(renderer),
-        envMapIntensity: 0.55,
-        emissive: "#ffb020",
-        emissiveIntensity: 0.16,
-      }),
-    ];
+  constructor(private readonly renderer: WebGLRenderer) {
+    metal(renderer);
   }
 
   /**
@@ -405,7 +421,7 @@ export class Headline {
     const widest = Math.max(1, ...widths.filter((_, i) => lines[i].gold));
     const big = Math.min(box.width / widest, box.big / CAP);
     let y = 0;
-    lines.forEach(({ text, gold }, i) => {
+    lines.forEach(({ text, gold, rank }, i) => {
       const scale = gold ? big : Math.min(box.small / CAP, box.width / Math.max(1, widths[i]));
       y -= CAP * scale;
       const line = new Group();
@@ -417,7 +433,7 @@ export class Headline {
       [...shown].forEach((char, n) => {
         let shape = cut.get(char);
         if (!shape) cut.set(char, (shape = gold ? letter(char) : flatLetter(char)));
-        const mesh = new Mesh(shape, gold ? (metals ?? undefined) : this.ink);
+        const mesh = new Mesh(shape, gold ? metal(this.renderer, rank) : this.ink);
         const since = t - i * 0.06 - n * (gold ? 0.025 : 0.006);
         if (since <= 0) return;
         const left = 1 - (gold ? spring(since, 2.8, 0.55) : out3(since / 0.2));
@@ -549,6 +565,14 @@ export const furniture = (id: string, size: number) =>
 /** The musket, the one class with a model of its own. It lies along z. */
 export const musket = (size: number) =>
   model("/wrapped/classes/musketeer.json", () => "/wrapped/classes/musketeer.png", size);
+
+/** A vehicle in the textures a player painted for it. */
+export const painted = (id: string, textures: string[], size: number) =>
+  model(vehicleModelUrl(id), (key) => vehicleTextureMap(id, textures)[key], size);
+
+/** A model a player made, with its one picture. */
+export const custom = (cubes: Cube[], picture: string, size: number) =>
+  assemble(cubes, () => loadTexture(picture), size, {});
 
 async function model(
   url: string,

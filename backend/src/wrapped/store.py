@@ -32,6 +32,8 @@ SHARED = ("name", "archetype", "travel", "mined", "placed", "fights", "talk", "c
 SHARED_TIME = ("online", "active", "sessions", "days")
 # A place among everyone says as much as the number behind it.
 PRIVATE_RANKS = ("lore", "met", "earned")
+# Supporter ranks, lowest first: LuckPerms groups of the same names.
+RANKS = ("noble", "gilded", "ascended", "legacy")
 
 
 def map_name() -> str:
@@ -110,25 +112,66 @@ def players(edition: str) -> list[dict]:
                   key=lambda row: -row["minutes"])
 
 
-def public(page: dict) -> dict:
-    return {**{key: page[key] for key in SHARED}, "time": {key: page["time"][key] for key in SHARED_TIME},
-            "ranks": {board: place for board, place in page["ranks"].items() if board not in PRIVATE_RANKS}}
+def best(ranks) -> str | None:
+    """The highest supporter rank among these."""
+    return max((rank for rank in ranks if rank in RANKS), key=RANKS.index, default=None)
 
 
-def share_token(edition: str, uuid: str) -> str | None:
+def rank_now(uuid: str, conn) -> str | None:
+    """The supporter rank a player holds in game at this moment."""
+    rows = conn.execute("SELECT key, contexts FROM lp_user_nodes WHERE lower(uuid) = %s AND key = ANY(%s) AND value "
+                        "AND (expiry = 0 OR expiry > extract(epoch FROM now()))",
+                        (uuid, [f"group.{rank}" for rank in RANKS])).fetchall()
+    # A rank given on another server only, such as Dev, does not count.
+    return best(row["key"].removeprefix("group.") for row in rows if "main" in (row["contexts"].get("server") or ["main"]))
+
+
+def patreon_now(patreon_id: str, conn) -> str | None:
+    """The tier somebody pays for on Patreon, for those who never linked their Minecraft account to it."""
+    row = conn.execute("SELECT last_tier FROM patreon_members WHERE patreon_user_id = %s AND declined_since IS NULL",
+                       (patreon_id,)).fetchone()
+    return best([row["last_tier"]]) if row else None
+
+
+def with_supporter(edition: str, page: dict) -> dict:
+    """The page with its supporter's part, if they held a rank that season: see supporters.py."""
+    found = _read(edition, "supporters", f"{page['uuid']}.json")
+    if found is None:
+        return page
     with database.connect() as conn:
-        row = conn.execute("SELECT token FROM wrapped_shares WHERE edition = %s AND player_uuid = %s",
+        now = rank_now(page["uuid"], conn) or (patreon_now(found["patreon"], conn) if found.get("patreon") else None)
+    return {**page, "supporter": {**{key: value for key, value in found.items() if key not in ("held", "patreon")},
+                                   # Once it ends, the best rank they held that season, as a former supporter.
+                                   "rank": now or found["held"], "current": now is not None}}
+
+
+def public(page: dict, item: str | None = None) -> dict:
+    """What a shared page shows. Of what a supporter made, only the one thing they chose:
+    whoever knows an item from the game also knows the character who carries it."""
+    out = {**{key: page[key] for key in SHARED}, "time": {key: page["time"][key] for key in SHARED_TIME},
+           "ranks": {board: place for board, place in page["ranks"].items() if board not in PRIVATE_RANKS}}
+    if supporter := page.get("supporter"):
+        # Its id is made from its name, so that stays behind too.
+        chosen = [{**one, "id": "shown", "name": ""} for one in supporter["items"] if one["id"] == item]
+        out["supporter"] = {**supporter, "items": chosen}
+    return out
+
+
+def share_row(edition: str, uuid: str) -> dict:
+    """The player's link and what they chose to show there, both None while it is private."""
+    with database.connect() as conn:
+        row = conn.execute("SELECT token, item FROM wrapped_shares WHERE edition = %s AND player_uuid = %s",
                            (edition, uuid)).fetchone()
-    return row["token"] if row else None
+    return {"share": row["token"], "item": row["item"]} if row else {"share": None, "item": None}
 
 
-def share(edition: str, uuid: str) -> str:
-    """The player's link, made on first use. Asking again returns the same one."""
+def share(edition: str, uuid: str, item: str | None = None) -> dict:
+    """The player's link, made on first use. Asking again keeps it and changes what it shows."""
     with database.connect() as conn:
-        conn.execute("INSERT INTO wrapped_shares (edition, player_uuid, token) VALUES (%s, %s, %s) "
-                     "ON CONFLICT (edition, player_uuid) DO NOTHING", (edition, uuid, secrets.token_urlsafe(16)))
-        return conn.execute("SELECT token FROM wrapped_shares WHERE edition = %s AND player_uuid = %s",
-                            (edition, uuid)).fetchone()["token"]
+        return dict(conn.execute(
+            "INSERT INTO wrapped_shares (edition, player_uuid, token, item) VALUES (%s, %s, %s, %s) "
+            "ON CONFLICT (edition, player_uuid) DO UPDATE SET item = excluded.item RETURNING token AS share, item",
+            (edition, uuid, secrets.token_urlsafe(16), item)).fetchone())
 
 
 def unshare(edition: str, uuid: str) -> None:
@@ -141,9 +184,9 @@ def shared(token: str) -> tuple[str, dict] | None:
     if not TOKEN_RE.fullmatch(token or ""):
         return None
     with database.connect() as conn:
-        row = conn.execute("SELECT edition, player_uuid FROM wrapped_shares WHERE token = %s", (token,)).fetchone()
+        row = conn.execute("SELECT edition, player_uuid, item FROM wrapped_shares WHERE token = %s", (token,)).fetchone()
     page = player(row["edition"], row["player_uuid"]) if row else None
-    return (row["edition"], public(page)) if page else None
+    return (row["edition"], public(with_supporter(row["edition"], page), row["item"])) if page else None
 
 
 def set_released(name: str, released: bool) -> None:

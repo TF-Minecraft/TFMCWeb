@@ -38,7 +38,13 @@ export function getFaces(): Promise<HTMLImageElement | null> {
 }
 
 export const getOwnPage = () => call<Own>("/me");
-export const sharePage = () => call<{ share: string }>("/me/share", { method: "POST" });
+/** Make the link, or change which item it shows. */
+export const sharePage = (item: string | null) =>
+  call<{ share: string }>("/me/share", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ item }),
+  });
 export const unsharePage = () => call<{ share: null }>("/me/share", { method: "DELETE" });
 export const setMaintenance = (page: keyof Maintenance, on: boolean) =>
   call<{ maintenance: Maintenance }>("/maintenance", {

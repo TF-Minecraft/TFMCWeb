@@ -6,10 +6,12 @@ import { spread } from "@/lib/wrapped/labels";
 import HubAtmosphere from "@/app/components/site/HubAtmosphere";
 import type { Page } from "./chapters";
 import { POSTER } from "./poster";
-import type { PlacedTag } from "./stage/engine";
-import type { Line } from "./stage/kit";
+import type { Chapter, PlacedTag } from "./stage/engine";
 import type { StageKit } from "./useStage";
 import css from "./wrapped.module.css";
+
+/** Draws a chapter as the poster's picture. Null without WebGL. */
+export type Poser = (chapter: Chapter) => Promise<HTMLCanvasElement | null>;
 
 type Props = {
   kit: StageKit;
@@ -17,7 +19,7 @@ type Props = {
   label: string;
   onClose: () => void;
   /** Buttons for the last page. */
-  ending: (poster: (title: Line[]) => HTMLCanvasElement | null) => ReactNode;
+  ending: (poster: Poser) => ReactNode;
   /** Shown over everything, such as the poster. */
   children?: ReactNode;
 };
@@ -140,7 +142,7 @@ export default function Journey({ kit: { stage }, pages, label, onClose, ending,
         ))}
         {page.ending && (
           <div className={`${css.actions} mt-5`}>
-            {ending((lines) => stage?.poster(POSTER.width, POSTER.height, lines, POSTER.foot) ?? null)}
+            {ending(async (chapter) => stage?.poster(POSTER.width, POSTER.height, chapter, POSTER.foot) ?? null)}
           </div>
         )}
       </section>

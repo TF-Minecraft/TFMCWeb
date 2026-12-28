@@ -1,22 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import { DiscordSignInLink } from "@/app/components/account/BrandButtons";
 import LoadingSkeleton from "@/app/components/shared/LoadingSkeleton";
 import { discordSignInUrl } from "@/lib/account/api";
 import { getOverview, getOwnPage, getPreviewPage, getWorldMap, WrappedError } from "@/lib/wrapped/api";
 import { longDay } from "@/lib/wrapped/format";
-import type { Overview, Own, WorldMap } from "@/lib/wrapped/types";
+import type { Made, Overview, Own, WorldMap } from "@/lib/wrapped/types";
 import Block from "./Block";
-import { playerPages, serverPages } from "./chapters";
+import { playerPages, posterChapter, serverPages } from "./chapters";
 import Front from "./Front";
-import Journey from "./Journey";
+import Journey, { type Poser } from "./Journey";
 import Keepsake from "./Keepsake";
 import MaintenanceSwitches from "./MaintenanceSwitches";
 import PreviewPicker from "./PreviewPicker";
-import { posterTitle } from "./poster";
 import { useStage } from "./useStage";
 import css from "./wrapped.module.css";
 
@@ -60,7 +59,7 @@ export default function WrappedHome({ initial }: { initial: Overview | null }) {
   const loaded = useStage();
   const [own, setOwn] = useState<OwnState>({ kind: "loading" });
   const [open, setOpen] = useState<"server" | "player" | null>(null);
-  const [scene, setScene] = useState<HTMLCanvasElement | null>(null);
+  const [poser, setPoser] = useState<Poser | null>(null);
   const [offsetMinutes] = useState(() => -new Date().getTimezoneOffset());
 
   useEffect(() => {
@@ -81,6 +80,10 @@ export default function WrappedHome({ initial }: { initial: Overview | null }) {
   // The page itself, so sharing it does not restart the journey.
   const [edition, page] = [mine?.edition, mine?.page];
   const kit = loaded === "failed" ? null : loaded;
+  const pose = useCallback(
+    async (item: Made | null) => (poser && kit && page ? poser(posterChapter(kit.sets, page, item)) : null),
+    [poser, kit, page],
+  );
   const land = map === "failed" ? null : map;
   const [shownEdition, server] = [found?.edition, found?.server];
   const journeys = useMemo(
@@ -174,12 +177,12 @@ export default function WrappedHome({ initial }: { initial: Overview | null }) {
           pages={pages}
           label={open === "server" ? "The server’s season" : "Your season"}
           onClose={() => {
-            setScene(null);
+            setPoser(null);
             setOpen(null);
           }}
           ending={(poster) =>
             open === "player" && page ? (
-              <button type="button" className={css.button} onClick={() => setScene(poster(posterTitle(page)))}>
+              <button type="button" className={css.button} onClick={() => setPoser(() => poster)}>
                 Get your poster
               </button>
             ) : (
@@ -191,16 +194,17 @@ export default function WrappedHome({ initial }: { initial: Overview | null }) {
             )
           }
         >
-          {scene && mine && (
+          {poser && mine && (
             <Keepsake
               edition={mine.edition}
               page={mine.page}
-              scene={scene}
-              onClose={() => setScene(null)}
+              pose={pose}
+              onClose={() => setPoser(null)}
               sharing={{
                 token: mine.share,
-                onChange: (token) =>
-                  setOwn((now) => (now.kind === "ready" ? { kind: "ready", own: { ...now.own, share: token } } : now)),
+                item: mine.item,
+                onChange: (share, item) =>
+                  setOwn((now) => (now.kind === "ready" ? { kind: "ready", own: { ...now.own, share, item } } : now)),
                 disabled: preview
                   ? "Share links need a real sign-in, so they are off on this test site."
                   : found.maintenance.players

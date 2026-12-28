@@ -2,7 +2,11 @@
 
 Runs on the game host, not in the backend, and uses only the standard library:
 
-    sudo -n -u amp python3 -I - <minecraft-dir> 2026-09-19 < export.py > export.json
+    sudo -n -u amp python3 -I - <minecraft-dir> 2026-09-19 2026-12-27 < export.py > export.json
+
+The second date is the last day to count, for movement and voyages. The other
+files only hold totals, so for an exact end <minecraft-dir> can be a copy of
+them from the backup taken after that day.
 
 Everything is opened read-only. Positions, chat and transactions are reduced to
 counts here, so none of them leave the host: a player's movement becomes minutes
@@ -18,6 +22,7 @@ from __future__ import annotations
 import collections
 import datetime
 import json
+import math
 import os
 import re
 import sqlite3
@@ -149,7 +154,8 @@ class Movement:
         }
 
 
-def movement(path: str, world: str, since: int, pause: float = PAUSE_SECONDS) -> tuple[dict[str, dict], int | None]:
+def movement(path: str, world: str, since: int, pause: float = PAUSE_SECONDS,
+             until: float = math.inf) -> tuple[dict[str, dict], int | None]:
     """(player UUID -> movement, when pings began)."""
     worlds = {name: wid for wid, name in query(path, "SELECT id, world FROM co_world")}
     users = {uid: uuid for uid, uuid in query(path, "SELECT id, uuid FROM co_user WHERE uuid IS NOT NULL")}
@@ -159,7 +165,7 @@ def movement(path: str, world: str, since: int, pause: float = PAUSE_SECONDS) ->
     for rows in slices(path, last, pause):
         for at, user, wid, x, y, z, action in rows:
             uuid = users.get(user)
-            if uuid is None or at < since:
+            if uuid is None or not since <= at < until:
                 continue
             if action != PING:
                 if pings_from is None and action in (LOGIN, LOGOUT):
@@ -277,7 +283,7 @@ def _json(path: str):
         return json.load(handle)
 
 
-def voyages(folder: str, since: int, players: dict[str, str]) -> dict[str, dict[str, int]]:
+def voyages(folder: str, since: int, players: dict[str, str], until: float = math.inf) -> dict[str, dict[str, int]]:
     """Player UUID -> vessel -> times they took its captain's seat."""
     by_name = {name.lower(): uuid for uuid, name in players.items()}
     out: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
@@ -288,7 +294,7 @@ def voyages(folder: str, since: int, players: dict[str, str]) -> dict[str, dict[
         with open(path, encoding="utf-8", errors="replace") as handle:
             for day, year, name, vessel in _VOYAGE.findall(handle.read()):
                 at = datetime.datetime.strptime(f"{day} {year} +0000", "%b %d %Y %z").timestamp()
-                if at >= since and name.lower() in by_name:
+                if since <= at < until and name.lower() in by_name:
                     out[by_name[name.lower()]][plain(vessel)] += 1
     return {uuid: dict(count) for uuid, count in out.items()}
 
@@ -413,18 +419,19 @@ def names(path: str) -> dict[str, str]:
         return {row["uuid"]: row["name"] for row in json.load(handle)}
 
 
-def export(root: str, opened: str, world: str = "TFMC_Map") -> dict:
+def export(root: str, opened: str, through: str | None = None, world: str = "TFMC_Map") -> dict:
     plugins = os.path.join(root, "plugins")
-    since = int(datetime.datetime.fromisoformat(opened).replace(tzinfo=datetime.timezone.utc).timestamp())
+    midnight = lambda day: int(datetime.datetime.fromisoformat(day).replace(tzinfo=datetime.timezone.utc).timestamp())  # noqa: E731
+    since, until = midnight(opened), midnight(through) + 86_400 if through else math.inf
     owners = character_owners(os.path.join(plugins, "RPCharacters", "data", "characterdata"))
     characters = collections.Counter(owners.values())
     stats = vanilla_stats(os.path.join(root, world, "stats"))
     tfmc = tfmc_stats(os.path.join(plugins, "TFMCCore", "stats.db"))
     purse = money(os.path.join(plugins, "DenarEconomy", "ledger.db"), owners)
     homes = nations(os.path.join(plugins, "SimpleFactions", "Data"), owners)
-    moves, pings_from = movement(os.path.join(plugins, "CoreProtect", "database.db"), world, since)
+    moves, pings_from = movement(os.path.join(plugins, "CoreProtect", "database.db"), world, since, until=until)
     known = names(os.path.join(root, "usercache.json"))
-    sailed = voyages(os.path.join(plugins, "VehicleFramework", "logs"), since, known)
+    sailed = voyages(os.path.join(plugins, "VehicleFramework", "logs"), since, known, until)
     found = lore(os.path.join(plugins, "Codex", "characters"), owners)
     folk = people(os.path.join(plugins, "RPCharacters", "data", "characterdata"), owners)
     actors = cast(os.path.join(plugins, "RPCharacters", "data", "characterdata"),
@@ -466,4 +473,4 @@ def export(root: str, opened: str, world: str = "TFMC_Map") -> dict:
 
 if __name__ == "__main__":
     os.nice(19)
-    json.dump(export(sys.argv[1], sys.argv[2]), sys.stdout, separators=(",", ":"))
+    json.dump(export(*sys.argv[1:4]), sys.stdout, separators=(",", ":"))

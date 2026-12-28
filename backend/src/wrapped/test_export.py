@@ -69,6 +69,12 @@ def test_movement_leaves_out_idle_time_and_splits_sessions(tmp_path):
     assert person["cells"] == [[0, 0, 1], [1, 0, 1], [3, 0, 5]]
 
 
+def test_nothing_after_the_last_day_is_counted(tmp_path):
+    path = coreprotect(tmp_path / "database.db", [(OPENED + 60 * n, 1, 1, 200 * n, 10, export.PING) for n in range(5)])
+    moved, _ = export.movement(path, "TFMC_Map", OPENED, pause=0, until=OPENED + 120)
+    assert moved[PLAYER]["minutes"] == 2
+
+
 def test_logins_stand_in_for_pings_until_those_begin(tmp_path):
     hour = 3600
     path = coreprotect(tmp_path / "database.db", [

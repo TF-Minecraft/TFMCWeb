@@ -13,11 +13,25 @@ import {
   placeText,
   plural,
   quietHours,
+  roughly,
 } from "@/lib/wrapped/format";
+import { RankLetters } from "@/app/components/wiki/RankName";
+import { rankLetters, rankNow, RANKS } from "@/lib/wrapped/ranks";
 import { getFaces } from "@/lib/wrapped/api";
 import { byClass, className, knownClass } from "@/lib/wrapped/classes";
 import { emblem } from "@/lib/wrapped/emblem";
-import type { Alloy, Character, Edition, PlayerPage, ServerPage, WorldMap } from "@/lib/wrapped/types";
+import type {
+  Alloy,
+  Character,
+  Edition,
+  Made,
+  PlayerPage,
+  PublicPage,
+  ServerPage,
+  Supporter,
+  WorldMap,
+} from "@/lib/wrapped/types";
+import { posterTitle } from "./poster";
 import type { Chapter } from "./stage/engine";
 import type { Line } from "./stage/kit";
 import type * as Sets from "./stage/sets";
@@ -326,6 +340,7 @@ export function playerPages({ sets, edition, page, map, offsetMinutes }: PlayerO
       ],
       build: (room) => sets.awards(shelf, room),
     },
+    ...(page.supporter ? supporterPages(sets, page.supporter, own) : []),
     {
       id: "finale",
       title: [
@@ -334,16 +349,96 @@ export function playerPages({ sets, edition, page, map, offsetMinutes }: PlayerO
           .toUpperCase()
           .replace(/^THE /, "")
           .split(" ")
-          .map((text) => ({ text, gold: true })),
+          .map((text) => ({ text, gold: true, rank: rankNow(page) })),
       ],
-      words: [page.archetype.line],
+      words: [
+        page.archetype.line,
+        page.supporter && own && (
+          <>
+            {page.supporter.current ? "Thank you for supporting TFMC," : "Thank you for supporting TFMC this season as"}{" "}
+            <b>
+              <span className="sr-only">{RANKS[page.supporter.rank].name}</span>
+              <RankLetters
+                rank={RANKS[page.supporter.rank].name}
+                colours={rankLetters(RANKS[page.supporter.rank].name)}
+              />
+            </b>
+            .
+          </>
+        ),
+      ],
       ending: true,
-      build: () =>
-        sets.trophy(emblem(page.archetype.id), {
-          vessel: page.archetype.id === "captain" ? voyages.top[0]?.id : undefined,
-          denars: money?.earned,
-        }),
+      build: () => pose(sets, page),
     },
+  ]);
+}
+
+/** What stands for the player at the end and on their poster, with one of their own things beside it if they chose one. */
+function pose(sets: SetsModule, page: PublicPage & Pick<PlayerPage, "money">, item?: Made | null) {
+  return sets.trophy(emblem(page.archetype.id), {
+    vessel: page.archetype.id === "captain" ? page.voyages.top[0]?.id : undefined,
+    denars: page.money?.earned,
+    rank: rankNow(page),
+    beside: item?.look,
+  });
+}
+
+/** The poster's scene and title. */
+export const posterChapter = (sets: SetsModule, page: PlayerPage, item: Made | null): Chapter => ({
+  id: "poster",
+  title: posterTitle(page),
+  build: () => pose(sets, page, item),
+});
+
+/** What a supporter did for everybody else. Every supporter gets at least one of these. */
+function supporterPages(
+  sets: SetsModule,
+  { rank, current, supporters, boosts, items }: Supporter,
+  own: boolean,
+): Page[] {
+  const skins = items.filter(({ kind }) => kind === "skin").length;
+  const drinks = items.length - skins;
+  const all = Object.values(supporters).reduce((sum, count) => sum + count, 0);
+  // A shared page has only the item its player chose, for the poster.
+  const added = own && items.length > 0;
+  return kept([
+    added && {
+      id: "added",
+      title: says("YOU ADDED", num(items.length), `${word(items.length, "thing")} TO THE GAME`),
+      words: [
+        `${[skins && plural(skins, "skin"), drinks && plural(drinks, "drink")].filter(Boolean).join(" and ")}, made by you.`,
+        items.length > 6 && "The newest come first.",
+      ],
+      build: (room) => sets.creations(items, room),
+    },
+    boosts &&
+      boosts.xp > 0 && {
+        id: "boosts",
+        title: says(
+          own ? "YOUR BOOSTS GAVE EVERYONE" : "THEIR BOOSTS GAVE EVERYONE",
+          num(roughly(boosts.xp)),
+          "EXTRA XP",
+        ),
+        words: [
+          <>
+            <strong>{plural(boosts.people, "other player")}</strong> earned more in {own ? "your" : "their"}{" "}
+            {plural(boosts.boosts, "boost")}.
+          </>,
+          "About this much, from mining, wood and crops.",
+          `Counted since ${longDay(boosts.from)}.`,
+        ],
+        build: () => sets.orbs(boosts.xp),
+      },
+    !added &&
+      !boosts?.xp && {
+        id: "supporter",
+        title: says(`${own ? "YOU" : "THEY"} ${current ? "ARE" : "WERE"} ONE OF`, num(all), word(all, "supporter")),
+        words: [
+          `${own ? "Thank you. You" : "They"} ${current ? "help" : "helped"} keep TFMC running.`,
+          "Each block is one supporter this season, in the colour of their rank.",
+        ],
+        build: (room) => sets.supporters(supporters, rank, room),
+      },
   ]);
 }
 

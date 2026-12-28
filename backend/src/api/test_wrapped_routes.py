@@ -4,6 +4,7 @@ import json
 import pytest
 from fastapi import FastAPI
 
+from src import database
 from src.api import auth_routes, wrapped_routes
 from src.api.prod_guard import assert_production_safe
 from src.auth.test_admin import ORIGIN, account, audit_rows, client, discord_id_of
@@ -115,9 +116,38 @@ def test_a_page_is_public_only_while_shared(app, edition):
     edition(False)
     assert client(app).get(f"/wrapped/shared/{token}").status_code == 404
     edition(True)
-    assert ann.delete("/wrapped/me/share", headers=ORIGIN).json() == {"share": None}
+    assert ann.delete("/wrapped/me/share", headers=ORIGIN).json() == {"share": None, "item": None}
     assert client(app).get(f"/wrapped/shared/{token}").status_code == 404
     assert client(app).get("/wrapped/shared/nonsense").status_code == 404
+
+
+def test_a_supporter_shares_their_rank_and_only_the_item_they_chose(app, tmp_path):
+    ann = signed_in(app, "ann", ANN)
+    assert "supporter" not in ann.get("/wrapped/me").json()["page"]
+    folder = tmp_path / "main" / "wrapped" / "season-5" / "supporters"
+    folder.mkdir()
+    items = [{"id": f"skin:ann_{name}", "name": f"Secret {name}", "kind": "skin", "look": {"flat": name}} for name in ("bow", "hat")]
+    (folder / f"{ANN}.json").write_text(json.dumps({"held": "gilded", "supporters": {"gilded": 1}, "boosts": None, "items": items}))
+    own = ann.get("/wrapped/me").json()
+    # Their rank has ended, so this is the season's, and says so.
+    assert own["page"]["supporter"]["current"] is False
+    assert (own["page"]["supporter"]["rank"], len(own["page"]["supporter"]["items"]), own["item"]) == ("gilded", 2, None)
+    with database.connect() as conn:
+        conn.execute("INSERT INTO lp_user_nodes (uuid, key, value, contexts, expiry) VALUES (%s, 'group.ascended', true, '{}', 0)", (ANN,))
+    now = ann.get("/wrapped/me").json()["page"]["supporter"]
+    assert (now["rank"], now["current"]) == ("ascended", True)
+
+    token = ann.post("/wrapped/me/share", headers=ORIGIN).json()["share"]
+    shared = client(app).get(f"/wrapped/shared/{token}").json()["page"]["supporter"]
+    assert (shared["rank"], shared["current"], shared["items"]) == ("ascended", True, [])
+
+    assert ann.post("/wrapped/me/share", headers=ORIGIN, json={"item": "skin:bob_axe"}).status_code == 404
+    assert ann.post("/wrapped/me/share", headers=ORIGIN, json={"item": "skin:ann_hat"}).json() == {"share": token, "item": "skin:ann_hat"}
+    assert ann.get("/wrapped/me").json()["item"] == "skin:ann_hat"
+    answer = client(app).get(f"/wrapped/shared/{token}")
+    assert [item["look"] for item in answer.json()["page"]["supporter"]["items"]] == [{"flat": "hat"}]
+    # Neither its name nor its id, which could tell whose character carries it.
+    assert "Secret" not in answer.text and "ann_" not in answer.text
 
 
 def test_each_page_goes_down_for_maintenance_on_its_own(app):

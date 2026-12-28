@@ -11,8 +11,10 @@ Pages are built once from an export and saved, so a visit never reads the game s
 1. **Export** on the game host. `export.py` uses only the standard library, opens everything read-only and prints one JSON file. Positions, chat and transactions are reduced to counts there. It reads CoreProtect's `co_session` in small slices with a pause after each, because a reader holds off the server's writer (see [CoreProtect](../integrations/coreprotect.md)); allow about four minutes.
 
    ```sh
-   sudo -n -u amp ionice -c3 python3 -I - <Minecraft directory> 2026-09-19 < backend/src/wrapped/export.py > export.json
+   sudo -n -u amp ionice -c3 python3 -I - <Minecraft directory> 2026-09-19 2026-12-27 < backend/src/wrapped/export.py > export.json
    ```
+
+   The second date is the last day to count. Statistics, denars, lore and nations are totals with no dates, so for an exact end run it on a copy of those files from the backup taken the next morning, with `plugins/CoreProtect` linked to the live one.
 
 2. **Build** on the site host, from `backend/`. It joins the export with the map chronicle's daily `nation` snapshots and writes `output/<map>/wrapped/<edition>/`.
 
@@ -29,6 +31,38 @@ Pages are built once from an export and saved, so a visit never reads the game s
    python -m src.wrapped.store release season-5-first-100-days
    python -m src.wrapped.store withdraw season-5-first-100-days
    ```
+
+## Supporters
+
+Players who held a supporter rank during the season get one more chapter or two, and a card in their rank's colours. Their part is saved beside the pages, in `supporters/<uuid>.json`, so it can be added or changed without building the edition again.
+
+1. **Count the boosts** on the game host. `boosts.py` works out what each `/tfmc booster` gave everybody, from the server's logs and CoreProtect. It makes thousands of short reads, so allow 15 to 45 minutes.
+
+   ```sh
+   sudo -n -u amp ionice -c3 python3 -I - <Minecraft directory> 2026-09-19 2026-12-27 < backend/src/wrapped/boosts.py > boosts.json
+   ```
+
+2. **Draft the list**, then check it by hand. Our records begin on 3 October 2026 and miss ranks given by command, and staff can give boosts without being supporters. `build` reads the columns `player` (a name) or `uuid`, and `rank`. For a paying member whose Minecraft account is not linked, add their Patreon user ID in a `patreon` column, so their card still knows whether they pay.
+
+   ```sh
+   python -m src.wrapped.supporters draft --edition season-5-first-100-days --boosts boosts.json > supporters.csv
+   ```
+
+3. **Build** their pages. This reads their skins and drinks from the site's database and files.
+
+   ```sh
+   python -m src.wrapped.supporters build --edition season-5-first-100-days --list supporters.csv --boosts boosts.json
+   ```
+
+| Chapter | Shown to |
+|---------|----------|
+| What they added to the game | Supporters whose skins or drinks went live that season |
+| What their boosts gave everyone | Supporters who gave a boost: Ascended and Legacy only |
+| One of so many supporters | Everyone else on the list |
+
+The card follows the rank a player holds in game at that moment: its blocks, its colour and "Ascended supporter". Once it has ended they are a former supporter. They keep their chapters, told in the past, and get the same gold card as everyone else with "Former Ascended supporter" on it, for the best rank they held that season. Extra XP is an estimate, shown to two figures: MMOCore keeps no record of XP as it is earned, so it is the blocks broken while the boost ran, at the XP each gives. Boosts queue up rather than multiply, and a restart ends them. Smelting, fishing and animals are left out.
+
+A shared page shows the rank and the boosts. It shows none of the things the player made, except one if they choose it, without its name: whoever knows an item from the game also knows the character who carries it.
 
 ## Maintenance
 
@@ -48,6 +82,7 @@ The server's page and the players' pages go down separately. Admins (`manage_wra
 | Voyages | VehicleFramework logs | Times a player took a captain's seat. Matched by name, so a player who renamed loses their earlier ones. |
 | Secrets | Codex | Achievements are left out. |
 | Characters met | RPCharacters | Different characters spoken with, over all of a player's own. |
+| Boosts | Server logs, CoreProtect | See [Supporters](#supporters). |
 | Alloys | AdvancedCrafting | The server page skips rude names (`_RUDE` in `build.py`). |
 
 Rankings cover players with an hour or more. `store.SHARED` lists what a shared page may show: it leaves out the map, hours, denars, secrets, characters and nations, which together could say who a character is.
@@ -59,7 +94,7 @@ Rankings cover players with an hour or more. `store.SHARED` lists what a shared 
 | `GET /wrapped` | public once released and shown | Edition, server page, maintenance state |
 | `GET /wrapped/map` | public once released and shown | Province grid, nations and daily changes |
 | `GET /wrapped/me` | Discord session with a linked Minecraft account | The player's own page (`401`, `409 not_linked`, `404 no_page`) |
-| `POST`, `DELETE /wrapped/me/share` | same, site origin | Make or remove the public link |
+| `POST`, `DELETE /wrapped/me/share` | same, site origin | Make or remove the public link. `POST {item}` also picks the one thing it shows |
 | `GET /wrapped/shared/{token}` | the link | The public part of a page |
 | `PUT /wrapped/maintenance` | `manage_wrapped`, site origin | `{page: "server" \| "players", on}` |
 

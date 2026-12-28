@@ -15,7 +15,7 @@ from fastapi import Path as PathParam
 from src.api.auth_routes import _config, current_user, require_same_origin
 from src.api.http_headers import conditional_file_response
 from src.api.staff_access import require_staff_account
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from src import database
 from src.auth import audit, roles
@@ -70,7 +70,7 @@ def _own_page(request: Request, edition: dict) -> dict:
     page = store.player(edition["id"], uuid)
     if page is None:
         raise HTTPException(404, detail="no_page")
-    return page
+    return store.with_supporter(edition["id"], page)
 
 
 @wrapped_router.get("")
@@ -127,15 +127,24 @@ def get_own_page(request: Request, response: Response) -> dict:
     edition = _visible(request, store.latest())
     page = _own_page(request, edition)
     response.headers["Cache-Control"] = PRIVATE
-    return {"edition": edition, "page": page, "share": store.share_token(edition["id"], page["uuid"])}
+    return {"edition": edition, "page": page, **store.share_row(edition["id"], page["uuid"])}
+
+
+class ShareBody(BaseModel):
+    # One of the things the player added to the game, to show on the shared page.
+    item: str | None = Field(default=None, max_length=200)
 
 
 @wrapped_router.post("/me/share")
-def share_own_page(request: Request) -> dict:
+def share_own_page(request: Request, body: ShareBody | None = None) -> dict:
     require_same_origin(request, _config())
     _sharing_open()
     edition = _visible(request, store.latest())
-    return {"share": store.share(edition["id"], _own_page(request, edition)["uuid"])}
+    page = _own_page(request, edition)
+    item = body.item if body else None
+    if item and item not in {one["id"] for one in (page.get("supporter") or {}).get("items", [])}:
+        raise HTTPException(404, detail="no_item")
+    return store.share(edition["id"], page["uuid"], item)
 
 
 @wrapped_router.delete("/me/share")
@@ -143,7 +152,7 @@ def unshare_own_page(request: Request) -> dict:
     require_same_origin(request, _config())
     edition = _visible(request, store.latest())
     store.unshare(edition["id"], _own_page(request, edition)["uuid"])
-    return {"share": None}
+    return {"share": None, "item": None}
 
 
 @wrapped_router.get("/shared/{token}")
@@ -175,4 +184,5 @@ def preview_player(uuid: str = PathParam(max_length=36), shared: bool = False) -
     page = store.player(edition["id"], uuid)
     if page is None:
         raise HTTPException(404, detail="no_page")
-    return {"edition": edition, "page": store.public(page) if shared else page, "share": None}
+    page = store.with_supporter(edition["id"], page)
+    return {"edition": edition, "page": store.public(page) if shared else page, "share": None, "item": None}
