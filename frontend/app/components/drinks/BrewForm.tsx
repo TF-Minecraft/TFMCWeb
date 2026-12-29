@@ -2,7 +2,7 @@
 
 import LoadingSkeleton from "@/app/components/shared/LoadingSkeleton";
 
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import {
   createSubmission,
   getCatalog,
@@ -237,7 +237,7 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
       wood: wood || null,
       age: Math.max(0, Math.floor(age)),
       difficulty: Math.min(10, Math.max(1, Math.floor(difficulty))),
-      alcohol: Math.min(100, Math.max(0, Math.floor(alcohol))),
+      alcohol: Math.min(100, Math.max(-100, Math.trunc(alcohol))),
       effects: effects
         .filter((ef) => ef.type.trim())
         .map((ef) => ({
@@ -309,7 +309,7 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
   const editingEffect = effectModal.editIndex != null ? effects[effectModal.editIndex] || null : null;
 
   return (
-    <form onSubmit={onSubmit} className="mt-8 flex w-full flex-col gap-8">
+    <form onSubmit={onSubmit} onKeyDown={keepEnterFromSubmitting} className="mt-8 flex w-full flex-col gap-8">
       <section className="space-y-4">
         <h2 className="text-sm font-medium text-[var(--tfmc-stone)]">Names</h2>
         <label className="flex flex-col gap-1.5">
@@ -405,7 +405,14 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
         <NumberField label="Cooking time (minutes)" value={cookingTime} onChange={setCookingTime} min={0} />
         <NumberField label="Age (years)" value={age} onChange={setAge} min={0} />
         <NumberField label="Difficulty (1–10)" value={difficulty} onChange={setDifficulty} min={1} max={10} />
-        <NumberField label="Alcohol (0–100)" value={alcohol} onChange={setAlcohol} min={0} max={100} />
+        <NumberField
+          label="Alcohol (-100 to 100)"
+          hint="Below 0 sobers the drinker up."
+          value={alcohol}
+          onChange={setAlcohol}
+          min={-100}
+          max={100}
+        />
         <label className="flex flex-col gap-1.5 sm:col-span-2">
           <span className="text-xs text-[var(--tfmc-mist)]">Barrel wood</span>
           <select className={fieldClass} value={wood} onChange={(e) => setWood(e.target.value)}>
@@ -654,30 +661,45 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
   );
 }
 
+/** Enter in a field, the pickers' included, never submits: only the button does. */
+function keepEnterFromSubmitting(event: KeyboardEvent<HTMLFormElement>) {
+  if (event.key === "Enter" && event.target instanceof HTMLInputElement) event.preventDefault();
+}
+
 function NumberField({
   label,
+  hint,
   value,
   onChange,
   min,
   max,
 }: {
   label: string;
+  hint?: string;
   value: number;
   onChange: (n: number) => void;
   min?: number;
   max?: number;
 }) {
+  // The text as typed: turning a lone "-" or an emptied field into 0 would wipe it mid-typing.
+  const [text, setText] = useState(String(value));
+  const shown = Number(text) === value ? text : String(value);
   return (
     <label className="flex flex-col gap-1.5">
       <span className="text-xs text-[var(--tfmc-mist)]">{label}</span>
       <input
         type="number"
         className={fieldClass}
-        value={value}
+        value={shown}
         min={min}
         max={max}
-        onChange={(e) => onChange(Number(e.target.value))}
+        onChange={(e) => {
+          setText(e.target.value);
+          onChange(Number(e.target.value));
+        }}
+        onBlur={() => setText(String(value))}
       />
+      {hint ? <span className="text-xs text-[var(--tfmc-stone)]">{hint}</span> : null}
     </label>
   );
 }

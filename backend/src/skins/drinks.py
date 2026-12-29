@@ -524,12 +524,15 @@ def _validate_recipe(
         if not COLOR_RE.match(color):
             raise DrinkError("color must be #RRGGBB")
 
-    def _nonneg(key: str, default: int = 0) -> int:
+    def _integer(key: str, default: int = 0) -> int:
         val = raw.get(key, default)
         try:
-            n = int(val)
-        except (TypeError, ValueError) as e:
+            return int(val)
+        except (TypeError, ValueError, OverflowError) as e:
             raise DrinkError(f"{key} must be an integer") from e
+
+    def _nonneg(key: str, default: int = 0) -> int:
+        n = _integer(key, default)
         if n < 0:
             raise DrinkError(f"{key} must be >= 0")
         return n
@@ -547,6 +550,13 @@ def _validate_recipe(
         glint = glint_raw.strip().lower() in ("1", "true", "yes", "on")
     else:
         glint = bool(glint_raw)
+
+    # Negative alcohol sobers the drinker, so it is the one number that may go below 0.
+    alcohol = 0
+    if raw.get("alcohol") not in (None, ""):
+        alcohol = _integer("alcohol")
+        if not -100 <= alcohol <= 100:
+            raise DrinkError("alcohol must be -100 to 100")
 
     difficulty = 1
     if raw.get("difficulty") not in (None, ""):
@@ -575,7 +585,7 @@ def _validate_recipe(
         "barrel_type": wood if wood is not None else None,
         "age": _nonneg("age", 0),
         "difficulty": difficulty,
-        "alcohol": _clamped("alcohol", 0, 0, 100) if raw.get("alcohol") not in (None, "") else 0,
+        "alcohol": alcohol,
         "effects": effects,
         "color": color,
         "lore": lore,

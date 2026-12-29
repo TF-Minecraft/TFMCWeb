@@ -44,6 +44,11 @@ function plural(n: number, word: string): string {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
 }
 
+function alcoholText(alcohol: number): string {
+  if (alcohol < 0) return `Sobers by ${-alcohol}`;
+  return alcohol ? `${alcohol}% alcohol` : "No alcohol";
+}
+
 type Ingredient = { id: string; amount: number };
 
 function ingredientsOf(recipe: Record<string, unknown>): Ingredient[] {
@@ -136,7 +141,6 @@ export default function DrinkShowcase({
   const ingredients = ingredientsOf(recipe);
   const steps = brewingSteps(recipe);
   const effects = effectsOf(recipe);
-  const alcohol = num(recipe.alcohol);
   const difficulty = num(recipe.difficulty);
   const waiting = ["pending", "pending_pack", "approved"].includes(row.status);
 
@@ -152,7 +156,7 @@ export default function DrinkShowcase({
     >
       <Heading
         title={row.display_name || "Drink"}
-        detail={[alcohol ? `${alcohol}% alcohol` : "No alcohol", difficulty ? `difficulty ${difficulty} of 10` : null]
+        detail={[alcoholText(num(recipe.alcohol)), difficulty ? `difficulty ${difficulty} of 10` : null]
           .filter(Boolean)
           .join(" · ")}
       />

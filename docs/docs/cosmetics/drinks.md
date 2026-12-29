@@ -86,6 +86,9 @@ sequenceDiagram
 - A drink's page shows the potion beside its name, alcohol and difficulty, review state, the in-game tooltip with lore, then ingredients (catalogue names), brewing steps (cook, distil, age and barrel), effects, colour and dates ([`DrinkShowcase.tsx`](../../../frontend/app/components/profile/DrinkShowcase.tsx))
 - Session key `tfmc_drinks_session`; gate texture UI on `allow_drink_texture`
 - Recipe fields: name, ingredients, cooking/distill, lore, effects, message/title, glint, color **xor** PNG/reuse
+- `alcohol` is a whole number from -100 to 100. Below 0 the drink sobers the drinker (BreweryX drains that much
+  drunkenness, scaled by the brew's quality; it never banks any for a sober player), and the drink's page says
+  "Sobers by N". Every other number is 0 or more
 - PNG: 16×16 potion icon
 
 ## Discord
