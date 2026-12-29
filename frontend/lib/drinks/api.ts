@@ -70,6 +70,17 @@ export type DrinkSubmissionPublic = {
   created_at: string;
   reviewed_at: string | null;
   applied_at: string | null;
+  /** The latest edit of this drink. Only on a single drink, not in lists. */
+  edit?: DrinkEditState;
+};
+
+export type DrinkEditState = {
+  status: "pending" | "approved" | "denied" | "closed" | null;
+  deny_reason: string | null;
+  submitted_at: string | null;
+  last_approved_at: string | null;
+  /** When the next edit may come, while that is still ahead. */
+  next_edit_at: string | null;
 };
 
 export type DrinkLoreLine = {
@@ -213,6 +224,24 @@ export async function createSubmission(input: {
     method: "POST",
     headers: { Authorization: `Bearer ${input.sessionToken}` },
     body: form,
+  });
+  const data = await parseJson(res);
+  if (!res.ok) {
+    throw new DrinksApiError(detailMessage(data, `Submit failed (${res.status})`), res.status);
+  }
+  return data as DrinkSubmissionPublic;
+}
+
+/** Puts an edit of the player's own live drink up for review, with a Profile session. */
+export async function editSubmission(
+  id: string,
+  profileToken: string,
+  recipe: Partial<DrinkRecipeInput>,
+): Promise<DrinkSubmissionPublic> {
+  const res = await apiFetch(`${getApiBase()}/drinks/submissions/${encodeURIComponent(id)}/edit`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${profileToken}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ recipe }),
   });
   const data = await parseJson(res);
   if (!res.ok) {

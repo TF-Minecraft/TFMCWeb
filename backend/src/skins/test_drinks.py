@@ -432,6 +432,20 @@ class DrinkApiTest(unittest.TestCase):
         self.assertEqual(out["drink_message"], "You feel tipsy.")
         self.assertEqual(out["color"], "#C45A12")
 
+    def test_alcohol_may_be_negative_and_nothing_else(self) -> None:
+        from src.skins.drinks import DrinkError, _validate_recipe
+
+        self._seed_catalog()
+        base = {"name": "Range Test", "ingredients": [{"id": "grape", "amount": 1}], "color": "#112233"}
+        for raw, stored in ((-100, -100), (100, 100), ("-50", -50), (0, 0), ("", 0), (None, 0)):
+            self.assertEqual(_validate_recipe({**base, "alcohol": raw})["alcohol"], stored, raw)
+        for raw in (-101, 101, "strong", float("inf")):
+            with self.assertRaises(DrinkError, msg=raw):
+                _validate_recipe({**base, "alcohol": raw})
+        for key in ("age", "cooking_time", "distill_runs", "distill_time", "difficulty"):
+            with self.assertRaises(DrinkError, msg=key):
+                _validate_recipe({**base, key: -1})
+
     def test_wood_names_become_brewery_codes(self) -> None:
         from src.skins.drinks import DrinkError, _validate_recipe
 
