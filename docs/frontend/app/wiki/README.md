@@ -89,13 +89,13 @@ Source artwork that the site does not serve stays outside `public/`. The ammunit
 
 ## Refresh the reward guides
 
-The guide may publish the effective chance of established public rewards from Mining, Woodcutting, Fishing, Gathering, the Arcane Trace Detector, Resource Nodes, Trial Room keys, Animal Husbandry and Recycling. Give new content at least two weeks of discovery and confirm it is public and obtainable in the current Act before adding it. Trial Room chests list what they can hold without odds, because those depend on the key. All other secrecy rules still apply: no ruins or other secret spots, no artifact sources, no spawn rates, no anti-abuse details. Keep private inputs, internal weights and unapproved entries out of the repository, fixtures, logs and client data.
+The guide may publish the effective chance of established public rewards from Mining, Woodcutting, Farming, Fishing, Gathering, the Arcane Trace Detector, Resource Nodes, Trial Room keys, Animal Husbandry and Recycling. Give new content at least two weeks of discovery and confirm it is public and obtainable in the current Act before adding it. Trial Room chests list what they can hold without odds, because those depend on the key. All other secrecy rules still apply: no ruins or other secret spots, no artifact sources, no spawn rates, no anti-abuse details. Keep private inputs, internal weights and unapproved entries out of the repository, fixtures, logs and client data.
 
 `app/wiki/data/rewards.ts` puts every activity in one shape. `RewardGuide` is the picker on each activity page and `RewardSearch` is the Drops & Rewards page. Both keep groups and items in a fixed order, so switching equipment only changes the numbers. State what one chance is for (`per`), because a bite, a block and a cache take very different amounts of time. Never turn chances into hourly rates.
 
 ### Every activity except Fishing
 
-`data/generated/rewards.json` is built by a private script that the server owner keeps outside this repository with its approved item list. It stops when an item is not on that list or when a rule it depends on changed on Main. Take a private snapshot of Main's configs as described below, check the loaded plugin versions and drop logic, then run it with the verification date, first with `--check` to see drift. Format the result and run `npm test -- app/wiki`. Refresh after any change to block drops, denar drops, Gathering, the detector, node production, Trial Rooms, husbandry or recycling.
+`data/generated/rewards.json` is built by a private script that the server owner keeps outside this repository with its approved item list. It stops when an item is not on that list or when a rule it depends on changed on Main. Take a private snapshot of Main's configs as described below, check the loaded plugin versions and drop logic, then run it with the verification date, first with `--check` to see drift. Format the result and run `npm test -- app/wiki`. Refresh after any change to block or crop drops, denar drops, Gathering, the detector, node production, Trial Rooms, husbandry or recycling.
 
 ### Fishing
 

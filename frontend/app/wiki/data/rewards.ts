@@ -40,6 +40,7 @@ export type RewardActivity = {
 const details = {
   Mining: ["/wiki/mining", "Block", "Fortune", ["Materials", "Treasure", "Gemstones", "Coins"]],
   Woodcutting: ["/wiki/woodcutting", "Tree", "Fortune", ["Materials", "Treasure", "Gemstones", "Coins"]],
+  Farming: ["/wiki/farming#drops", "Crop", "Fortune", ["Seeds", "Materials", "Coins"]],
   Gathering: ["/wiki/gathering#finds", "Biome", "", ["Local finds", "Gemstones", "Treasure"]],
   "Arcane Trace Detector": ["/wiki/arcane-trace-detector#rewards", "Cache", "", ["Materials", "Treasure"]],
   "Resource Nodes": ["/wiki/dowsing#output", "Production focus", "Tools", ["Produces"]],
@@ -104,7 +105,7 @@ function fishingActivity(): RewardActivity {
 }
 
 export const rewardActivities: readonly RewardActivity[] = [
-  ...(["Mining", "Woodcutting"] as const).map(generatedActivity),
+  ...(["Mining", "Woodcutting", "Farming"] as const).map(generatedActivity),
   fishingActivity(),
   ...(
     ["Gathering", "Arcane Trace Detector", "Resource Nodes", "Trial Rooms", "Animal Husbandry", "Recycling"] as const

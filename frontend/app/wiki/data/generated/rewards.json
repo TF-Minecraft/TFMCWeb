@@ -1051,6 +1051,278 @@
         }
       ]
     },
+    "Farming": {
+      "places": [
+        {
+          "name": "Ripe wheat, carrots, potatoes or beetroots"
+        },
+        {
+          "name": "Sugar cane"
+        }
+      ],
+      "options": ["No Fortune", "Fortune I", "Fortune II"],
+      "rows": [
+        {
+          "item": "Apple Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Banana Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Basil Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Spice Lover",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Black Pepper Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Spice Lover",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Cherry Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Cinnamon Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Spice Lover",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Corn Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Vegetable Enjoyer",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Cucumber Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Vegetable Enjoyer",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Denars",
+          "group": "Coins",
+          "per": "crop",
+          "chance": [6.0, 7.899911972, 9.761423248],
+          "amount": "0.2–0.4",
+          "places": [0]
+        },
+        {
+          "item": "Garlic Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Vegetable Enjoyer",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Grape Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Lemon Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Lettuce Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Vegetable Enjoyer",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Lime Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Nutmeg Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Spice Lover",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Olive Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Vegetable Enjoyer",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Onion Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Vegetable Enjoyer",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Orange Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Peach Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Pineapple Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Pistachio Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Plum Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Rhubarb Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Vegetable Enjoyer",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Spice Leaf Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Spice Lover",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Strawberry Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Sugar",
+          "group": "Materials",
+          "per": "crop",
+          "chance": [0.5, 0.9975, 1.4925125],
+          "amount": "1",
+          "places": [1]
+        },
+        {
+          "item": "Tomato Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Fruit Connoisseur",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Vanilla Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Spice Lover",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Yeast Seeds",
+          "group": "Seeds",
+          "per": "crop",
+          "needs": "Vegetable Enjoyer",
+          "chance": [0.01, 0.019999, 0.029997],
+          "amount": "1",
+          "places": [0]
+        }
+      ]
+    },
     "Gathering": {
       "places": [
         {
@@ -2268,30 +2540,6 @@
           "places": [8, 14]
         },
         {
-          "item": "Unknown Key",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 1.433823529,
-          "amount": "1–2",
-          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
-        },
-        {
-          "item": "Unknown Key",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 1.720588235,
-          "amount": "1–2",
-          "places": [3, 5, 11, 12, 13, 15, 16]
-        },
-        {
-          "item": "Unknown Key",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 1.918975536,
-          "amount": "1–2",
-          "places": [9]
-        },
-        {
           "item": "Vanilla Seeds",
           "group": "Local finds",
           "per": "harvest",
@@ -2483,14 +2731,6 @@
           "per": "cache",
           "chance": 13.857142857,
           "amount": "1, 2, 4",
-          "places": [0]
-        },
-        {
-          "item": "Unknown Key",
-          "group": "Treasure",
-          "per": "cache",
-          "chance": 3.571428571,
-          "amount": "1",
           "places": [0]
         },
         {

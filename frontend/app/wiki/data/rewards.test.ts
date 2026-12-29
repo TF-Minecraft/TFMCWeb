@@ -1,4 +1,5 @@
 import { expect, it } from "vitest";
+import { cropPlantModels } from "./crop-plant-models";
 import fishing from "./generated/fishing.json";
 import generated from "./generated/rewards.json";
 import { getRewardActivity, rewardActivities, rewardItems, rewardLinks } from "./rewards";
@@ -41,13 +42,14 @@ it("gives every row a valid place, group, chance and amount", () => {
 
 it("keeps later Act and secret finds out", () => {
   expect(rewardItems.join("\n")).not.toMatch(/mythril|stardust|\bartifact\b|adamant/i);
+  expect(rewardItems).not.toContain("Unknown Key");
   const places = rewardActivities.flatMap((activity) => activity.places.map(({ name }) => name));
   expect(places.join("\n")).not.toMatch(/ruin|artifact mine/i);
   expect(rewardActivities.flatMap(({ options }) => options).join("\n")).not.toMatch(/mythril|fortune iii/i);
 });
 
 it("raises chances with Fortune and adds the basic gold chance to Gold Digger", () => {
-  for (const name of ["Mining", "Woodcutting"] as const)
+  for (const name of ["Mining", "Woodcutting", "Farming"] as const)
     for (const { item, chance } of getRewardActivity(name).rows) {
       const [none, one, two] = chance as number[];
       expect(none < one && one < two, item).toBe(true);
@@ -57,6 +59,19 @@ it("raises chances with Fortune and adds the basic gold chance to Gold Digger", 
     [undefined, "Gold Digger", 2],
     ["Gold Digger", undefined, 9.84],
   ]);
+});
+
+it("covers the seed of every custom crop, each behind its Forager perk", () => {
+  const seeds = getRewardActivity("Farming").rows.filter(({ group }) => group === "Seeds");
+  const slugs = seeds.map(({ item }) =>
+    item
+      .replace(/ Seeds$/, "")
+      .toLowerCase()
+      .replace(/ /g, "-"),
+  );
+  expect(slugs.sort()).toEqual(Object.keys(cropPlantModels).sort());
+  const count = (perk: string) => seeds.filter(({ needs }) => needs === perk).length;
+  expect(["Fruit Connoisseur", "Vegetable Enjoyer", "Spice Lover"].map(count)).toEqual([13, 8, 6]);
 });
 
 it("keeps all Fishing chances when reshaping them", () => {
