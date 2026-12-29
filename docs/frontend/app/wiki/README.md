@@ -125,7 +125,7 @@ Compare the diff with Main for each rod and biome. Check amounts, game markers a
 
 The generator stops when a perk is new, gone, checked by nothing on Main, or checked by other configs than `read_by` records. Find out what the perk really unlocks in the plugin that reads it before changing the text. A perk whose effect is not confirmed stays off the page, and so does anything the script prints as "Not published" until the server owner approves it.
 
-Take a private read-only snapshot of Main's plugins directory, outside the checkout, with the same layout. It needs RPCharacters/professions and every path in `READERS` in `generate.py`. From `frontend/`, use the existing date with `--check` alone to see drift, then:
+Take a private read-only snapshot of Main's plugins directory, outside the checkout, with the same layout. It needs `RPCharacters/professions.yml`, the `RPCharacters/professions` folder and every path in `READERS` in `generate.py`. From `frontend/`, use the existing date with `--check` alone to see drift, then:
 
 ```sh
 python -I -X utf8 scripts/perks/generate.py "$PLUGINS" --verified "$DATE"
