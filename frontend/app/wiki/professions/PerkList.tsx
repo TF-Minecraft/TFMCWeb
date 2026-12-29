@@ -35,9 +35,10 @@ export default function PerkList({ professions, topics, verified, totals }: Prop
   useEffect(() => {
     function show(hash: string) {
       const id = hash.slice(1);
-      if (!Object.hasOwn(totals, id)) return;
+      const isPerk = Object.hasOwn(totals, id);
+      setLinked(isPerk ? id : "");
+      if (!isPerk) return;
       clear();
-      setLinked(id);
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
     }
     function onClick(event: MouseEvent) {
@@ -144,11 +145,12 @@ export default function PerkList({ professions, topics, verified, totals }: Prop
           <ul className="mt-2 divide-y divide-[var(--tfmc-border)] border-y border-[var(--tfmc-border)]">
             {perks.map((perk) => {
               const matches = found(perk);
+              // `relative` keeps the sr-only text inside the scrolling page area, or it stretches the document.
               return (
                 <li
                   key={perk.id}
                   id={perk.id}
-                  className={`scroll-mt-[calc(var(--tfmc-sticky-top)+1rem)] px-2 py-3 ${perk.id === linked ? "bg-white/[0.06]" : ""}`}
+                  className={`relative scroll-mt-[calc(var(--tfmc-sticky-top)+1rem)] px-2 py-3 ${perk.id === linked ? "bg-white/[0.06]" : ""}`}
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h4 className="font-semibold text-[var(--tfmc-cream)]">{perk.name}</h4>

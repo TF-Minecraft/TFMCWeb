@@ -54,7 +54,12 @@ it("shows a linked perk even when the filters hid it", () => {
   act(() => {
     window.dispatchEvent(new HashChangeEvent("hashchange"));
   });
-  expect(document.getElementById("goldsmith")).not.toBeNull();
+  expect(document.getElementById("goldsmith")!.className).toContain("bg-white");
+  window.location.hash = "";
+  act(() => {
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  });
+  expect(document.getElementById("goldsmith")!.className).not.toContain("bg-white");
 });
 
 it("shows a hidden perk when a link on the same page is clicked", () => {
