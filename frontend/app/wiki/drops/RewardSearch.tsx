@@ -35,7 +35,8 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
   const [activityName, setActivityName] = useState("");
   const [option, setOption] = useState("");
   const [perk, setPerk] = useState("");
-  const [open, setOpen] = useState<ReadonlySet<string>>(new Set([item]));
+  /** Items the reader opened or closed. The rest open by themselves when they are the only result. */
+  const [open, setOpen] = useState<Record<string, boolean>>({ [item]: true });
 
   const chosen = activities.find(({ name }) => name === activityName);
   const search = query.trim().toLowerCase();
@@ -60,12 +61,6 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
     setActivityName(name);
     setOption("");
     setPerk("");
-  }
-
-  function toggle(name: string) {
-    const next = new Set(open);
-    if (!next.delete(name)) next.add(name);
-    setOpen(next);
   }
 
   return (
@@ -133,14 +128,14 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
       {!results.length && <p className="mt-3">Nothing matches. Try another name or clear the filters.</p>}
       <ul className="mt-3 divide-y divide-[var(--tfmc-border)] border-y border-[var(--tfmc-border)]">
         {results.map(({ name, sources }) => {
-          const shown = open.has(name) || (search !== "" && results.length === 1);
+          const shown = open[name] ?? (search !== "" && results.length === 1);
           return (
             <li key={name}>
               <button
                 type="button"
                 className="flex w-full cursor-pointer flex-wrap items-baseline justify-between gap-x-3 gap-y-1 p-2 text-left hover:bg-white/[0.03]"
                 aria-expanded={shown}
-                onClick={() => toggle(name)}
+                onClick={() => setOpen({ ...open, [name]: !shown })}
               >
                 <span className="font-semibold text-[var(--tfmc-cream)]">{name}</span>
                 <span className="text-xs">{sources.map(({ activity }) => activity.name).join(", ")}</span>

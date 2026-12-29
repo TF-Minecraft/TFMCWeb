@@ -106,6 +106,18 @@ it("opens the linked item with every way to get it", () => {
   expect(screen.getByText(`${rewardItems.length} items`)).toBeTruthy();
 });
 
+it("lets the reader close and reopen the only result", () => {
+  const only = () => screen.getByRole("button", { expanded: true });
+  search("Tin");
+  fireEvent.click(only());
+  expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: /^Tin/ }));
+  expect(only()).toBeTruthy();
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "onion seeds" } });
+  fireEvent.click(only());
+  expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
+});
+
 it("filters the search by activity, equipment and perk", () => {
   search();
   expect(screen.queryByLabelText("Perk")).toBeNull();
