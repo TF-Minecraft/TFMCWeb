@@ -4,6 +4,7 @@ import { afterEach, expect, it } from "vitest";
 import { getRewardActivity, rewardActivities, rewardItems, type RewardActivityName } from "../data/rewards";
 import RewardGuide from "./RewardGuide";
 import RewardSearch from "./RewardSearch";
+import { amountText } from "./rewardUi";
 
 afterEach(cleanup);
 const guide = (name: RewardActivityName, links = {}) =>
@@ -20,7 +21,6 @@ const groups = (container: HTMLElement) =>
 
 it("keeps groups and catches in the same order when comparing rods", () => {
   const { container } = guide("Fishing");
-  choose("Biome", "Ocean");
   const iron = names(container);
   expect(groups(container)).toEqual(["Fish", "Items", "Treasure"]);
   expect(iron.slice(0, 5)).toEqual(["Cod", "Pike", "Sardine", "Sunfish", "Tuna"]);
@@ -75,6 +75,11 @@ it("hides what the chosen tools or genetics can't give and shows sure drops", ()
   choose("Genetics", "875–1000 (5★)");
   expect(screen.getAllByText("Perfect Quality Leather").length).toBeGreaterThan(0);
   expect(screen.getAllByText("Every time").length).toBeGreaterThan(0);
+});
+
+it("shortens amounts only when there are no gaps", () => {
+  expect(amountText("1, 2, 3, 4")).toBe("1–4");
+  for (const amount of ["1", "1, 2", "4, 8, 12", "0.3–0.6"]) expect(amountText(amount)).toBe(amount);
 });
 
 it("lists chest loot without odds", () => {

@@ -1054,55 +1054,55 @@
     "Gathering": {
       "places": [
         {
-          "name": "Jagged Peaks"
-        },
-        {
-          "name": "Stony Peaks"
-        },
-        {
-          "name": "Meadow"
+          "name": "Bamboo Jungle"
         },
         {
           "name": "Cherry Grove"
         },
         {
-          "name": "Taiga"
-        },
-        {
-          "name": "Old Growth Pine Taiga"
-        },
-        {
-          "name": "Windswept Hills"
-        },
-        {
-          "name": "Windswept Gravelly Hills"
-        },
-        {
-          "name": "Forest"
-        },
-        {
           "name": "Dark Forest"
-        },
-        {
-          "name": "Pale Garden"
-        },
-        {
-          "name": "Jungle"
-        },
-        {
-          "name": "Bamboo Jungle"
-        },
-        {
-          "name": "Swamp"
-        },
-        {
-          "name": "Plains"
         },
         {
           "name": "Desert"
         },
         {
+          "name": "Forest"
+        },
+        {
+          "name": "Jagged Peaks"
+        },
+        {
+          "name": "Jungle"
+        },
+        {
+          "name": "Meadow"
+        },
+        {
+          "name": "Old Growth Pine Taiga"
+        },
+        {
+          "name": "Pale Garden"
+        },
+        {
+          "name": "Plains"
+        },
+        {
           "name": "Savanna"
+        },
+        {
+          "name": "Stony Peaks"
+        },
+        {
+          "name": "Swamp"
+        },
+        {
+          "name": "Taiga"
+        },
+        {
+          "name": "Windswept Gravelly Hills"
+        },
+        {
+          "name": "Windswept Hills"
         }
       ],
       "options": [],
@@ -1113,7 +1113,7 @@
           "per": "harvest",
           "chance": 10.294117647,
           "amount": "1",
-          "places": [4, 5]
+          "places": [8, 14]
         },
         {
           "item": "Apatite",
@@ -1121,7 +1121,7 @@
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Apple Seeds",
@@ -1129,23 +1129,7 @@
           "per": "harvest",
           "chance": 17.233455882,
           "amount": "1–2",
-          "places": [2, 3, 4, 5]
-        },
-        {
-          "item": "Apple Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Apple Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [8]
+          "places": [1, 7, 8, 14]
         },
         {
           "item": "Apple Seeds",
@@ -1153,7 +1137,15 @@
           "per": "harvest",
           "chance": 12.761302868,
           "amount": "1–2",
-          "places": [9]
+          "places": [2]
+        },
+        {
+          "item": "Apple Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 8.903952206,
+          "amount": "1–2",
+          "places": [4]
         },
         {
           "item": "Apple Seeds",
@@ -1161,7 +1153,15 @@
           "per": "harvest",
           "chance": 11.744281046,
           "amount": "1–2",
-          "places": [14]
+          "places": [10]
+        },
+        {
+          "item": "Apple Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 12.250850754,
+          "amount": "1–2",
+          "places": [16]
         },
         {
           "item": "Banana Seeds",
@@ -1169,7 +1169,7 @@
           "per": "harvest",
           "chance": 14.665145837,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Basil Seeds",
@@ -1177,7 +1177,7 @@
           "per": "harvest",
           "chance": 8.903952206,
           "amount": "1–2",
-          "places": [2, 3, 8]
+          "places": [1, 4, 7]
         },
         {
           "item": "Black Pepper Seeds",
@@ -1185,7 +1185,7 @@
           "per": "harvest",
           "chance": 14.665145837,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Bone",
@@ -1193,7 +1193,7 @@
           "per": "harvest",
           "chance": 28.422249358,
           "amount": "1–3",
-          "places": [10]
+          "places": [9]
         },
         {
           "item": "Carnelian",
@@ -1201,7 +1201,7 @@
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
-          "places": [2, 3]
+          "places": [1, 7]
         },
         {
           "item": "Cherry Seeds",
@@ -1209,23 +1209,7 @@
           "per": "harvest",
           "chance": 17.233455882,
           "amount": "1–2",
-          "places": [2, 3, 4, 5]
-        },
-        {
-          "item": "Cherry Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Cherry Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [8]
+          "places": [1, 7, 8, 14]
         },
         {
           "item": "Cherry Seeds",
@@ -1233,7 +1217,15 @@
           "per": "harvest",
           "chance": 12.761302868,
           "amount": "1–2",
-          "places": [9]
+          "places": [2]
+        },
+        {
+          "item": "Cherry Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 8.903952206,
+          "amount": "1–2",
+          "places": [4]
         },
         {
           "item": "Cherry Seeds",
@@ -1241,7 +1233,15 @@
           "per": "harvest",
           "chance": 11.744281046,
           "amount": "1–2",
-          "places": [14]
+          "places": [10]
+        },
+        {
+          "item": "Cherry Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 12.250850754,
+          "amount": "1–2",
+          "places": [16]
         },
         {
           "item": "Chrysoprase",
@@ -1249,7 +1249,7 @@
           "per": "harvest",
           "chance": 10.294117647,
           "amount": "1",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Cinnamon Seeds",
@@ -1257,7 +1257,7 @@
           "per": "harvest",
           "chance": 14.665145837,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Coral",
@@ -1265,7 +1265,7 @@
           "per": "harvest",
           "chance": 10.294117647,
           "amount": "1",
-          "places": [16]
+          "places": [11]
         },
         {
           "item": "Corn Seeds",
@@ -1273,7 +1273,7 @@
           "per": "harvest",
           "chance": 11.744281046,
           "amount": "1–2",
-          "places": [14]
+          "places": [10]
         },
         {
           "item": "Corn Seeds",
@@ -1281,15 +1281,7 @@
           "per": "harvest",
           "chance": 9.723889556,
           "amount": "1–2",
-          "places": [16]
-        },
-        {
-          "item": "Cucumber Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [8]
+          "places": [11]
         },
         {
           "item": "Cucumber Seeds",
@@ -1297,7 +1289,15 @@
           "per": "harvest",
           "chance": 7.536255499,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
+        },
+        {
+          "item": "Cucumber Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 8.903952206,
+          "amount": "1–2",
+          "places": [4]
         },
         {
           "item": "Cucumber Seeds",
@@ -1305,7 +1305,7 @@
           "per": "harvest",
           "chance": 11.744281046,
           "amount": "1–2",
-          "places": [14]
+          "places": [10]
         },
         {
           "item": "Dead Bush",
@@ -1313,7 +1313,7 @@
           "per": "harvest",
           "chance": 35.294117647,
           "amount": "1",
-          "places": [0]
+          "places": [5]
         },
         {
           "item": "Dead Bush",
@@ -1321,15 +1321,7 @@
           "per": "harvest",
           "chance": 21.316687018,
           "amount": "1",
-          "places": [10]
-        },
-        {
-          "item": "Enchanted Dust",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 0.140894118,
-          "amount": "1–2",
-          "places": [0, 1, 6, 7, 13, 15, 16]
+          "places": [9]
         },
         {
           "item": "Enchanted Dust",
@@ -1337,7 +1329,15 @@
           "per": "harvest",
           "chance": 0.117411765,
           "amount": "1–2",
-          "places": [2, 3, 4, 5, 8, 9, 11, 12, 14]
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Enchanted Dust",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 0.140894118,
+          "amount": "1–2",
+          "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Enchanted Dust",
@@ -1345,15 +1345,7 @@
           "per": "harvest",
           "chance": 0.535889273,
           "amount": "1–2",
-          "places": [10]
-        },
-        {
-          "item": "Garlic Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 16.544117647,
-          "amount": "1–2",
-          "places": [1]
+          "places": [9]
         },
         {
           "item": "Garlic Seeds",
@@ -1361,31 +1353,7 @@
           "per": "harvest",
           "chance": 8.903952206,
           "amount": "1–2",
-          "places": [2, 3, 8]
-        },
-        {
-          "item": "Garlic Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 17.233455882,
-          "amount": "1–2",
-          "places": [4, 5]
-        },
-        {
-          "item": "Garlic Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Garlic Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 14.814814815,
-          "amount": "1–2",
-          "places": [7]
+          "places": [1, 4, 7]
         },
         {
           "item": "Garlic Seeds",
@@ -1393,7 +1361,47 @@
           "per": "harvest",
           "chance": 12.761302868,
           "amount": "1–2",
-          "places": [9]
+          "places": [2]
+        },
+        {
+          "item": "Garlic Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 18.727490996,
+          "amount": "1–2",
+          "places": [3]
+        },
+        {
+          "item": "Garlic Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 17.233455882,
+          "amount": "1–2",
+          "places": [8, 14]
+        },
+        {
+          "item": "Garlic Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 11.744281046,
+          "amount": "1–2",
+          "places": [10]
+        },
+        {
+          "item": "Garlic Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 9.723889556,
+          "amount": "1–2",
+          "places": [11]
+        },
+        {
+          "item": "Garlic Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 16.544117647,
+          "amount": "1–2",
+          "places": [12]
         },
         {
           "item": "Garlic Seeds",
@@ -1407,15 +1415,7 @@
           "item": "Garlic Seeds",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 11.744281046,
-          "amount": "1–2",
-          "places": [14]
-        },
-        {
-          "item": "Garlic Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 18.727490996,
+          "chance": 14.814814815,
           "amount": "1–2",
           "places": [15]
         },
@@ -1423,7 +1423,7 @@
           "item": "Garlic Seeds",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 9.723889556,
+          "chance": 12.250850754,
           "amount": "1–2",
           "places": [16]
         },
@@ -1433,7 +1433,7 @@
           "per": "harvest",
           "chance": 0.943692985,
           "amount": "1–2",
-          "places": [10]
+          "places": [9]
         },
         {
           "item": "Gold Ingot",
@@ -1441,46 +1441,6 @@
           "per": "harvest",
           "chance": 3.774771941,
           "amount": "1–20",
-          "places": [10]
-        },
-        {
-          "item": "Grape Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 30.882352941,
-          "amount": "1–2",
-          "places": [1]
-        },
-        {
-          "item": "Grape Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [2, 3, 8]
-        },
-        {
-          "item": "Grape Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Grape Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 14.814814815,
-          "amount": "1–2",
-          "places": [7]
-        },
-        {
-          "item": "Grape Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.761302868,
-          "amount": "1–2",
           "places": [9]
         },
         {
@@ -1489,15 +1449,23 @@
           "per": "harvest",
           "chance": 7.536255499,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Grape Seeds",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 11.744281046,
+          "chance": 8.903952206,
           "amount": "1–2",
-          "places": [14]
+          "places": [1, 4, 7]
+        },
+        {
+          "item": "Grape Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 12.761302868,
+          "amount": "1–2",
+          "places": [2]
         },
         {
           "item": "Grape Seeds",
@@ -1505,7 +1473,15 @@
           "per": "harvest",
           "chance": 18.727490996,
           "amount": "1–2",
-          "places": [15]
+          "places": [3]
+        },
+        {
+          "item": "Grape Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 11.744281046,
+          "amount": "1–2",
+          "places": [10]
         },
         {
           "item": "Grape Seeds",
@@ -1513,15 +1489,31 @@
           "per": "harvest",
           "chance": 9.723889556,
           "amount": "1–2",
-          "places": [16]
+          "places": [11]
         },
         {
-          "item": "Handful of Gold Denars",
-          "group": "Treasure",
+          "item": "Grape Seeds",
+          "group": "Local finds",
           "per": "harvest",
-          "chance": 11.230429412,
+          "chance": 30.882352941,
           "amount": "1–2",
-          "places": [0, 1, 6, 7, 13, 15, 16]
+          "places": [12]
+        },
+        {
+          "item": "Grape Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 14.814814815,
+          "amount": "1–2",
+          "places": [15]
+        },
+        {
+          "item": "Grape Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 12.250850754,
+          "amount": "1–2",
+          "places": [16]
         },
         {
           "item": "Handful of Gold Denars",
@@ -1529,7 +1521,15 @@
           "per": "harvest",
           "chance": 9.358691176,
           "amount": "1–2",
-          "places": [2, 3, 4, 5, 8, 9, 11, 12, 14]
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Handful of Gold Denars",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 11.230429412,
+          "amount": "1–2",
+          "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Handful of Gold Denars",
@@ -1537,7 +1537,7 @@
           "per": "harvest",
           "chance": 5.104740642,
           "amount": "1–2",
-          "places": [10]
+          "places": [9]
         },
         {
           "item": "Jasper",
@@ -1545,7 +1545,7 @@
           "per": "harvest",
           "chance": 10.294117647,
           "amount": "1",
-          "places": [15]
+          "places": [3]
         },
         {
           "item": "Labradorite",
@@ -1553,7 +1553,7 @@
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
-          "places": [9, 10]
+          "places": [2, 9]
         },
         {
           "item": "Larimar",
@@ -1569,7 +1569,7 @@
           "per": "harvest",
           "chance": 7.536255499,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Lemon Seeds",
@@ -1577,7 +1577,7 @@
           "per": "harvest",
           "chance": 18.727490996,
           "amount": "1–2",
-          "places": [15]
+          "places": [3]
         },
         {
           "item": "Lemon Seeds",
@@ -1585,7 +1585,7 @@
           "per": "harvest",
           "chance": 9.723889556,
           "amount": "1–2",
-          "places": [16]
+          "places": [11]
         },
         {
           "item": "Lettuce Seeds",
@@ -1593,23 +1593,7 @@
           "per": "harvest",
           "chance": 8.903952206,
           "amount": "1–2",
-          "places": [2, 3, 8]
-        },
-        {
-          "item": "Lettuce Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 17.233455882,
-          "amount": "1–2",
-          "places": [4, 5]
-        },
-        {
-          "item": "Lettuce Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
+          "places": [1, 4, 7]
         },
         {
           "item": "Lettuce Seeds",
@@ -1617,7 +1601,23 @@
           "per": "harvest",
           "chance": 12.761302868,
           "amount": "1–2",
-          "places": [9]
+          "places": [2]
+        },
+        {
+          "item": "Lettuce Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 17.233455882,
+          "amount": "1–2",
+          "places": [8, 14]
+        },
+        {
+          "item": "Lettuce Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 11.744281046,
+          "amount": "1–2",
+          "places": [10]
         },
         {
           "item": "Lettuce Seeds",
@@ -1631,9 +1631,9 @@
           "item": "Lettuce Seeds",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 11.744281046,
+          "chance": 12.250850754,
           "amount": "1–2",
-          "places": [14]
+          "places": [16]
         },
         {
           "item": "Lime Seeds",
@@ -1641,7 +1641,7 @@
           "per": "harvest",
           "chance": 7.536255499,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Lime Seeds",
@@ -1649,15 +1649,7 @@
           "per": "harvest",
           "chance": 9.723889556,
           "amount": "1–2",
-          "places": [16]
-        },
-        {
-          "item": "Lost Knowledge Fragment",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 2.580423529,
-          "amount": "1–2",
-          "places": [0, 1, 6, 7, 13, 15, 16]
+          "places": [11]
         },
         {
           "item": "Lost Knowledge Fragment",
@@ -1665,7 +1657,15 @@
           "per": "harvest",
           "chance": 2.150352941,
           "amount": "1–2",
-          "places": [2, 3, 4, 5, 8, 9, 11, 12, 14]
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Lost Knowledge Fragment",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 2.580423529,
+          "amount": "1–2",
+          "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Lost Knowledge Fragment",
@@ -1673,7 +1673,7 @@
           "per": "harvest",
           "chance": 3.060305757,
           "amount": "1–2",
-          "places": [10]
+          "places": [9]
         },
         {
           "item": "Malachite",
@@ -1681,7 +1681,7 @@
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
-          "places": [16]
+          "places": [11]
         },
         {
           "item": "Nutmeg Seeds",
@@ -1689,39 +1689,7 @@
           "per": "harvest",
           "chance": 14.665145837,
           "amount": "1–2",
-          "places": [11, 12]
-        },
-        {
-          "item": "Olive Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 30.882352941,
-          "amount": "1–2",
-          "places": [1]
-        },
-        {
-          "item": "Olive Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Olive Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 27.88671024,
-          "amount": "1–2",
-          "places": [7]
-        },
-        {
-          "item": "Olive Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [8]
+          "places": [0, 6]
         },
         {
           "item": "Olive Seeds",
@@ -1729,7 +1697,7 @@
           "per": "harvest",
           "chance": 12.761302868,
           "amount": "1–2",
-          "places": [9]
+          "places": [2]
         },
         {
           "item": "Olive Seeds",
@@ -1737,15 +1705,39 @@
           "per": "harvest",
           "chance": 18.727490996,
           "amount": "1–2",
-          "places": [15, 16]
+          "places": [3, 11]
         },
         {
-          "item": "Onion Seeds",
+          "item": "Olive Seeds",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 16.544117647,
+          "chance": 8.903952206,
           "amount": "1–2",
-          "places": [1]
+          "places": [4]
+        },
+        {
+          "item": "Olive Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 30.882352941,
+          "amount": "1–2",
+          "places": [12]
+        },
+        {
+          "item": "Olive Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 27.88671024,
+          "amount": "1–2",
+          "places": [15]
+        },
+        {
+          "item": "Olive Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 12.250850754,
+          "amount": "1–2",
+          "places": [16]
         },
         {
           "item": "Onion Seeds",
@@ -1753,31 +1745,7 @@
           "per": "harvest",
           "chance": 8.903952206,
           "amount": "1–2",
-          "places": [2, 3, 8]
-        },
-        {
-          "item": "Onion Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 17.233455882,
-          "amount": "1–2",
-          "places": [4, 5]
-        },
-        {
-          "item": "Onion Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Onion Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 14.814814815,
-          "amount": "1–2",
-          "places": [7]
+          "places": [1, 4, 7]
         },
         {
           "item": "Onion Seeds",
@@ -1785,7 +1753,47 @@
           "per": "harvest",
           "chance": 12.761302868,
           "amount": "1–2",
-          "places": [9]
+          "places": [2]
+        },
+        {
+          "item": "Onion Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 18.727490996,
+          "amount": "1–2",
+          "places": [3]
+        },
+        {
+          "item": "Onion Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 17.233455882,
+          "amount": "1–2",
+          "places": [8, 14]
+        },
+        {
+          "item": "Onion Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 11.744281046,
+          "amount": "1–2",
+          "places": [10]
+        },
+        {
+          "item": "Onion Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 9.723889556,
+          "amount": "1–2",
+          "places": [11]
+        },
+        {
+          "item": "Onion Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 16.544117647,
+          "amount": "1–2",
+          "places": [12]
         },
         {
           "item": "Onion Seeds",
@@ -1799,15 +1807,7 @@
           "item": "Onion Seeds",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 11.744281046,
-          "amount": "1–2",
-          "places": [14]
-        },
-        {
-          "item": "Onion Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 18.727490996,
+          "chance": 14.814814815,
           "amount": "1–2",
           "places": [15]
         },
@@ -1815,7 +1815,7 @@
           "item": "Onion Seeds",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 9.723889556,
+          "chance": 12.250850754,
           "amount": "1–2",
           "places": [16]
         },
@@ -1825,7 +1825,7 @@
           "per": "harvest",
           "chance": 10.294117647,
           "amount": "1",
-          "places": [9, 10]
+          "places": [2, 9]
         },
         {
           "item": "Orange Seeds",
@@ -1833,7 +1833,7 @@
           "per": "harvest",
           "chance": 7.536255499,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Orange Seeds",
@@ -1841,7 +1841,7 @@
           "per": "harvest",
           "chance": 18.727490996,
           "amount": "1–2",
-          "places": [15]
+          "places": [3]
         },
         {
           "item": "Orange Seeds",
@@ -1849,7 +1849,7 @@
           "per": "harvest",
           "chance": 9.723889556,
           "amount": "1–2",
-          "places": [16]
+          "places": [11]
         },
         {
           "item": "Peach Seeds",
@@ -1857,7 +1857,7 @@
           "per": "harvest",
           "chance": 8.903952206,
           "amount": "1–2",
-          "places": [2, 3, 8]
+          "places": [1, 4, 7]
         },
         {
           "item": "Peach Seeds",
@@ -1865,7 +1865,7 @@
           "per": "harvest",
           "chance": 11.744281046,
           "amount": "1–2",
-          "places": [14]
+          "places": [10]
         },
         {
           "item": "Peach Seeds",
@@ -1873,7 +1873,7 @@
           "per": "harvest",
           "chance": 9.723889556,
           "amount": "1–2",
-          "places": [16]
+          "places": [11]
         },
         {
           "item": "Pearl",
@@ -1881,7 +1881,7 @@
           "per": "harvest",
           "chance": 10.294117647,
           "amount": "1",
-          "places": [8, 14]
+          "places": [4, 10]
         },
         {
           "item": "Peridot",
@@ -1889,7 +1889,7 @@
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
-          "places": [8, 14]
+          "places": [4, 10]
         },
         {
           "item": "Pineapple Seeds",
@@ -1897,39 +1897,7 @@
           "per": "harvest",
           "chance": 14.665145837,
           "amount": "1–2",
-          "places": [11, 12]
-        },
-        {
-          "item": "Pistachio Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 16.544117647,
-          "amount": "1–2",
-          "places": [1]
-        },
-        {
-          "item": "Pistachio Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Pistachio Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 27.88671024,
-          "amount": "1–2",
-          "places": [7]
-        },
-        {
-          "item": "Pistachio Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [8]
+          "places": [0, 6]
         },
         {
           "item": "Pistachio Seeds",
@@ -1937,7 +1905,39 @@
           "per": "harvest",
           "chance": 18.727490996,
           "amount": "1–2",
-          "places": [15, 16]
+          "places": [3, 11]
+        },
+        {
+          "item": "Pistachio Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 8.903952206,
+          "amount": "1–2",
+          "places": [4]
+        },
+        {
+          "item": "Pistachio Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 16.544117647,
+          "amount": "1–2",
+          "places": [12]
+        },
+        {
+          "item": "Pistachio Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 27.88671024,
+          "amount": "1–2",
+          "places": [15]
+        },
+        {
+          "item": "Pistachio Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 12.250850754,
+          "amount": "1–2",
+          "places": [16]
         },
         {
           "item": "Plum Seeds",
@@ -1945,23 +1945,7 @@
           "per": "harvest",
           "chance": 17.233455882,
           "amount": "1–2",
-          "places": [2, 3, 4, 5]
-        },
-        {
-          "item": "Plum Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Plum Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [8]
+          "places": [1, 7, 8, 14]
         },
         {
           "item": "Plum Seeds",
@@ -1969,7 +1953,15 @@
           "per": "harvest",
           "chance": 12.761302868,
           "amount": "1–2",
-          "places": [9]
+          "places": [2]
+        },
+        {
+          "item": "Plum Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 8.903952206,
+          "amount": "1–2",
+          "places": [4]
         },
         {
           "item": "Plum Seeds",
@@ -1977,15 +1969,15 @@
           "per": "harvest",
           "chance": 11.744281046,
           "amount": "1–2",
-          "places": [14]
+          "places": [10]
         },
         {
-          "item": "Pouch of Basic Gemstones",
-          "group": "Treasure",
+          "item": "Plum Seeds",
+          "group": "Local finds",
           "per": "harvest",
-          "chance": 9.1476,
+          "chance": 12.250850754,
           "amount": "1–2",
-          "places": [0, 1, 6, 7, 13, 15, 16]
+          "places": [16]
         },
         {
           "item": "Pouch of Basic Gemstones",
@@ -1993,7 +1985,15 @@
           "per": "harvest",
           "chance": 7.623,
           "amount": "1–2",
-          "places": [2, 3, 4, 5, 8, 9, 11, 12, 14]
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Pouch of Basic Gemstones",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 9.1476,
+          "amount": "1–2",
+          "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Pouch of Basic Gemstones",
@@ -2001,15 +2001,7 @@
           "per": "harvest",
           "chance": 4.158,
           "amount": "1–2",
-          "places": [10]
-        },
-        {
-          "item": "Pouch of Polished Gemstones",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 3.825441176,
-          "amount": "1–2",
-          "places": [0, 1, 6, 7, 13, 15, 16]
+          "places": [9]
         },
         {
           "item": "Pouch of Polished Gemstones",
@@ -2017,7 +2009,15 @@
           "per": "harvest",
           "chance": 3.187867647,
           "amount": "1–2",
-          "places": [2, 3, 4, 5, 8, 9, 11, 12, 14]
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Pouch of Polished Gemstones",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 3.825441176,
+          "amount": "1–2",
+          "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Pouch of Polished Gemstones",
@@ -2025,7 +2025,7 @@
           "per": "harvest",
           "chance": 1.738836898,
           "amount": "1–2",
-          "places": [10]
+          "places": [9]
         },
         {
           "item": "Raw Gold Block",
@@ -2033,7 +2033,7 @@
           "per": "harvest",
           "chance": 0.943692985,
           "amount": "1–2",
-          "places": [10]
+          "places": [9]
         },
         {
           "item": "Rhodonite",
@@ -2041,7 +2041,23 @@
           "per": "harvest",
           "chance": 10.294117647,
           "amount": "1",
-          "places": [2, 3]
+          "places": [1, 7]
+        },
+        {
+          "item": "Rhubarb Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 8.903952206,
+          "amount": "1–2",
+          "places": [1, 4, 7]
+        },
+        {
+          "item": "Rhubarb Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 12.761302868,
+          "amount": "1–2",
+          "places": [2]
         },
         {
           "item": "Rhubarb Seeds",
@@ -2049,15 +2065,7 @@
           "per": "harvest",
           "chance": 35.294117647,
           "amount": "1–2",
-          "places": [0]
-        },
-        {
-          "item": "Rhubarb Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [2, 3, 8]
+          "places": [5]
         },
         {
           "item": "Rhubarb Seeds",
@@ -2065,23 +2073,7 @@
           "per": "harvest",
           "chance": 17.233455882,
           "amount": "1–2",
-          "places": [4, 5]
-        },
-        {
-          "item": "Rhubarb Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Rhubarb Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.761302868,
-          "amount": "1–2",
-          "places": [9]
+          "places": [8, 14]
         },
         {
           "item": "Rhubarb Seeds",
@@ -2090,6 +2082,14 @@
           "chance": 25.411764706,
           "amount": "1–2",
           "places": [13]
+        },
+        {
+          "item": "Rhubarb Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 12.250850754,
+          "amount": "1–2",
+          "places": [16]
         },
         {
           "item": "Rotten Flesh",
@@ -2097,7 +2097,7 @@
           "per": "harvest",
           "chance": 14.211124679,
           "amount": "1–2",
-          "places": [10]
+          "places": [9]
         },
         {
           "item": "Sardonyx",
@@ -2105,7 +2105,7 @@
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
-          "places": [6, 7]
+          "places": [15, 16]
         },
         {
           "item": "Sculk",
@@ -2113,38 +2113,6 @@
           "per": "harvest",
           "chance": 7.105562339,
           "amount": "1",
-          "places": [10]
-        },
-        {
-          "item": "Spice Leaf Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 16.544117647,
-          "amount": "1–2",
-          "places": [1]
-        },
-        {
-          "item": "Spice Leaf Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 14.814814815,
-          "amount": "1–2",
-          "places": [7]
-        },
-        {
-          "item": "Spice Leaf Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [8]
-        },
-        {
-          "item": "Spice Leaf Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.761302868,
-          "amount": "1–2",
           "places": [9]
         },
         {
@@ -2153,7 +2121,23 @@
           "per": "harvest",
           "chance": 7.536255499,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
+        },
+        {
+          "item": "Spice Leaf Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 12.761302868,
+          "amount": "1–2",
+          "places": [2]
+        },
+        {
+          "item": "Spice Leaf Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 8.903952206,
+          "amount": "1–2",
+          "places": [4]
         },
         {
           "item": "Spice Leaf Seeds",
@@ -2161,7 +2145,23 @@
           "per": "harvest",
           "chance": 9.723889556,
           "amount": "1–2",
-          "places": [16]
+          "places": [11]
+        },
+        {
+          "item": "Spice Leaf Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 16.544117647,
+          "amount": "1–2",
+          "places": [12]
+        },
+        {
+          "item": "Spice Leaf Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 14.814814815,
+          "amount": "1–2",
+          "places": [15]
         },
         {
           "item": "Strawberry Seeds",
@@ -2169,31 +2169,7 @@
           "per": "harvest",
           "chance": 17.233455882,
           "amount": "1–2",
-          "places": [2, 3, 4, 5]
-        },
-        {
-          "item": "Strawberry Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 12.250850754,
-          "amount": "1–2",
-          "places": [6]
-        },
-        {
-          "item": "Strawberry Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 14.814814815,
-          "amount": "1–2",
-          "places": [7]
-        },
-        {
-          "item": "Strawberry Seeds",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 8.903952206,
-          "amount": "1–2",
-          "places": [8]
+          "places": [1, 7, 8, 14]
         },
         {
           "item": "Strawberry Seeds",
@@ -2201,7 +2177,23 @@
           "per": "harvest",
           "chance": 12.761302868,
           "amount": "1–2",
-          "places": [9]
+          "places": [2]
+        },
+        {
+          "item": "Strawberry Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 8.903952206,
+          "amount": "1–2",
+          "places": [4]
+        },
+        {
+          "item": "Strawberry Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 11.744281046,
+          "amount": "1–2",
+          "places": [10]
         },
         {
           "item": "Strawberry Seeds",
@@ -2215,17 +2207,17 @@
           "item": "Strawberry Seeds",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 11.744281046,
+          "chance": 14.814814815,
           "amount": "1–2",
-          "places": [14]
+          "places": [15]
         },
         {
-          "item": "Tomato Seeds",
+          "item": "Strawberry Seeds",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 8.903952206,
+          "chance": 12.250850754,
           "amount": "1–2",
-          "places": [2, 3, 8]
+          "places": [16]
         },
         {
           "item": "Tomato Seeds",
@@ -2233,7 +2225,15 @@
           "per": "harvest",
           "chance": 7.536255499,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
+        },
+        {
+          "item": "Tomato Seeds",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 8.903952206,
+          "amount": "1–2",
+          "places": [1, 4, 7]
         },
         {
           "item": "Tomato Seeds",
@@ -2241,7 +2241,7 @@
           "per": "harvest",
           "chance": 11.744281046,
           "amount": "1–2",
-          "places": [14]
+          "places": [10]
         },
         {
           "item": "Tomato Seeds",
@@ -2249,7 +2249,7 @@
           "per": "harvest",
           "chance": 9.723889556,
           "amount": "1–2",
-          "places": [16]
+          "places": [11]
         },
         {
           "item": "Tourmaline",
@@ -2257,7 +2257,7 @@
           "per": "harvest",
           "chance": 10.294117647,
           "amount": "1",
-          "places": [6, 7]
+          "places": [15, 16]
         },
         {
           "item": "Turquoise",
@@ -2265,15 +2265,7 @@
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
-          "places": [4, 5]
-        },
-        {
-          "item": "Unknown Key",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 1.720588235,
-          "amount": "1–2",
-          "places": [0, 1, 6, 7, 13, 15, 16]
+          "places": [8, 14]
         },
         {
           "item": "Unknown Key",
@@ -2281,7 +2273,15 @@
           "per": "harvest",
           "chance": 1.433823529,
           "amount": "1–2",
-          "places": [2, 3, 4, 5, 8, 9, 11, 12, 14]
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Unknown Key",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 1.720588235,
+          "amount": "1–2",
+          "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Unknown Key",
@@ -2289,7 +2289,7 @@
           "per": "harvest",
           "chance": 1.918975536,
           "amount": "1–2",
-          "places": [10]
+          "places": [9]
         },
         {
           "item": "Vanilla Seeds",
@@ -2297,7 +2297,7 @@
           "per": "harvest",
           "chance": 14.665145837,
           "amount": "1–2",
-          "places": [11, 12]
+          "places": [0, 6]
         },
         {
           "item": "Variscite",
@@ -2313,15 +2313,7 @@
           "per": "harvest",
           "chance": 10.294117647,
           "amount": "1",
-          "places": [0, 1]
-        },
-        {
-          "item": "Weak Repair Kit",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 1.787576471,
-          "amount": "1–2",
-          "places": [0, 1, 6, 7, 13, 15, 16]
+          "places": [5, 12]
         },
         {
           "item": "Weak Repair Kit",
@@ -2329,7 +2321,15 @@
           "per": "harvest",
           "chance": 1.489647059,
           "amount": "1–2",
-          "places": [2, 3, 4, 5, 8, 9, 11, 12, 14]
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Weak Repair Kit",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 1.787576471,
+          "amount": "1–2",
+          "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Weak Repair Kit",
@@ -2337,7 +2337,7 @@
           "per": "harvest",
           "chance": 0.812534759,
           "amount": "1–2",
-          "places": [10]
+          "places": [9]
         },
         {
           "item": "Wulfenite",
@@ -2345,7 +2345,7 @@
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
-          "places": [15]
+          "places": [3]
         },
         {
           "item": "Zircon",
@@ -2353,7 +2353,7 @@
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
-          "places": [0, 1]
+          "places": [5, 12]
         }
       ]
     },

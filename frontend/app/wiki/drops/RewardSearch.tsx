@@ -109,7 +109,10 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
           )}
           {chosen && <PerkSelect perks={perksOf(chosen)} value={perk} onChange={setPerk} />}
         </div>
-        <p className="mt-3">New finds stay off this list for at least two weeks after they are added.</p>
+        <p className="mt-3">
+          Infestation loot and recipes aren’t on this list. New finds stay off it for at least two weeks after they are
+          added.
+        </p>
         <ReadingChances />
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <button
@@ -145,7 +148,7 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
               {shown && (
                 <div className="space-y-4 px-2 pb-4">
                   {links[name] && (
-                    <Link className={accent} href={links[name]}>
+                    <Link className={`block ${accent}`} href={links[name]}>
                       About {name}
                     </Link>
                   )}
@@ -162,7 +165,7 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
                           const where =
                             row.places.length === activity.places.length
                               ? activity.places.length > 1 && `Any ${activity.placeLabel.toLowerCase()}`
-                              : row.places.map((place) => activity.places[place].name).join(", ");
+                              : row.places.map((place) => activity.places[place].name).join(" · ");
                           return (
                             <li
                               key={index}

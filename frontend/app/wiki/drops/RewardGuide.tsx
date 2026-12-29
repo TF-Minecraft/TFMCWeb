@@ -28,7 +28,12 @@ export default function RewardGuide({
   children?: ReactNode;
 }) {
   const { places, options, groups, rows, placeLabel, optionLabel } = activity;
-  const [place, setPlace] = useState(0);
+  const [place, setPlace] = useState(() =>
+    Math.max(
+      0,
+      places.findIndex(({ name }) => name === activity.start),
+    ),
+  );
   const [option, setOption] = useState(0);
   const [perk, setPerk] = useState("");
   const [filter, setFilter] = useState("");

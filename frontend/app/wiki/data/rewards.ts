@@ -29,6 +29,8 @@ export type RewardActivity = {
   placeLabel: string;
   optionLabel: string;
   groups: string[];
+  /** The place selected first, when it isn't the first one listed. */
+  start?: string;
   verified: string;
   places: { name: string; type?: string }[];
   options: string[];
@@ -93,6 +95,7 @@ function fishingActivity(): RewardActivity {
     placeLabel: "Biome",
     optionLabel: "Rod",
     groups: ["Fish", "Local finds", "Items", "Treasure"],
+    start: "Ocean",
     verified: fishing.verified,
     places,
     options,
@@ -117,6 +120,7 @@ function generatedActivity(name: keyof typeof details): RewardActivity {
     placeLabel,
     optionLabel,
     groups: [...groups],
+    start: name === "Gathering" ? "Plains" : undefined,
     verified: generated.verified,
   };
 }

@@ -14,6 +14,13 @@ export function at<T>(value: T | (T | null)[] | undefined, option: number): T | 
   return Array.isArray(value) ? value[option] : value;
 }
 
+/** "1, 2, 3, 4" reads better as "1–4". Lists with gaps stay as they are. */
+export function amountText(amount: string): string {
+  const values = amount.split(", ").map(Number);
+  const run = values.length > 2 && values.every((value, index) => value === values[0] + index);
+  return run ? `${values[0]}–${values[values.length - 1]}` : amount;
+}
+
 export function hasOption(row: RewardRow, option: number): boolean {
   return !Array.isArray(row.chance) || row.chance[option] !== null;
 }
@@ -72,7 +79,7 @@ export function RowDetails({ row, option }: { row: RewardRow; option: number }) 
   const amount = at(row.amount, option);
   return (
     <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-      {amount && <span>Amount {amount}</span>}
+      {amount && <span>Amount {amountText(amount)}</span>}
       {row.game && <span className={badge}>Game</span>}
       {row.needs && <span className={badge}>Needs {row.needs}</span>}
       {row.without && <span className={badge}>Only without {row.without}</span>}
@@ -90,7 +97,7 @@ export function OddsGrid({ row, options }: { row: RewardRow; options: string[] }
           <span className="block text-xs">{name}</span>
           <Odds row={row} option={option} />
           {ownAmounts && at(row.amount, option) && (
-            <span className="block text-xs">Amount {at(row.amount, option)}</span>
+            <span className="block text-xs">Amount {amountText(at(row.amount, option)!)}</span>
           )}
         </div>
       ))}
