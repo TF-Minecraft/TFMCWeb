@@ -79,7 +79,8 @@ export default function ArcaneTraceDetectorPage() {
       </p>
       <CacheRewards sizes={cacheSizes} links={rewardLinks(rewards)} verified={rewards.verified} />
       <p className={`mt-3 ${body}`}>
-        The mix of gemstone pouches changes from cache to cache, so the list shows how many of each you can get.
+        The mix of gemstone pouches changes from cache to cache. The list shows the most you can get of each grade, and
+        not every smaller amount can happen.
       </p>
       <p className={`mt-3 ${body}`}>
         Now and then a cache holds an <strong>Unknown Key</strong>. Keep it, because it opens the way into the{" "}

@@ -27,7 +27,7 @@ type Props = {
 
 /** What one chance is for. A cache, a harvest and a node cycle give far more than one block does. */
 function unit({ name }: RewardActivity, row: RewardRow): string {
-  if (name === "Animal Husbandry") return `${row.group}, chance per ${row.per}`;
+  if (name === "Animal Husbandry" || name === "Gathering") return `${row.group}, chance per ${row.per}`;
   if (name === "Resource Nodes") return "Chance for each item in a cycle";
   if (name === "Arcane Trace Detector") return "Chance per cache, one cache every 23 h 30 min";
   if (row.covers) return `As a ${row.item.toLowerCase()}, chance per ${row.per}`;

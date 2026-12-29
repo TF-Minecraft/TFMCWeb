@@ -28,7 +28,10 @@ export default function MiningPage() {
     >
       <WikiSectionHeading id="start">First steps</WikiSectionHeading>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
-        <li>Make a wooden or stone pickaxe at a crafting table, as you would in normal Minecraft.</li>
+        <li>
+          Make a wooden pickaxe at a crafting table, mine some stone with it and make a stone pickaxe, as in normal
+          Minecraft. A wooden one can&apos;t mine iron.
+        </li>
         <li>Mine some iron ore and smelt 2 Iron Ingots.</li>
         <li>
           Sneak and right-click a crafting table to open the <StationLink name="Tool Station" />, and make an{" "}

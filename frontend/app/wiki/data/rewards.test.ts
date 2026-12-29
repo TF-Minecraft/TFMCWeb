@@ -37,7 +37,7 @@ it("gives every row a valid place, group, chance and amount", () => {
       expect(row.places.length, label).toBeGreaterThan(0);
       for (const place of row.places) {
         expect(places[place], label).toBeDefined();
-        const key = [place, row.item, row.per, row.needs].join("|");
+        const key = [place, row.group, row.item, row.per, row.needs].join("|");
         expect(seen.has(key), `${label} twice in one place`).toBe(false);
         seen.add(key);
       }
@@ -98,8 +98,10 @@ it("splits a Gathering harvest into kinds and leaves part of each mixed pool unl
       name,
     ).toBe(true);
   });
+  const dust = rows.filter((row) => row.item === "Enchanted Dust" && places[row.places[0]].name === "Pale Garden");
+  expect(dust.map(({ group }) => group).sort()).toEqual(["Local finds", "Treasure"]);
   const unlisted = rows.filter(({ chance }) => chance === undefined).map(({ item }) => item);
-  expect(unlisted).toEqual(["Bone", "Handful of Gold Denars"]);
+  expect(unlisted).toEqual(["Bone", "Dead Bush", "Handful of Gold Denars", "Rotten Flesh", "Sculk"]);
 });
 
 it("gives every production focus its output and cycle for the tools it allows", () => {

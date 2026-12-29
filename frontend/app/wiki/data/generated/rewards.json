@@ -1879,7 +1879,6 @@
           "item": "Dead Bush",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 21.316687018,
           "amount": "1",
           "places": [9]
         },
@@ -1903,8 +1902,16 @@
           "item": "Enchanted Dust",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 0.535889273,
+          "chance": 0.064042781,
           "amount": "1–2",
+          "places": [9]
+        },
+        {
+          "item": "Enchanted Dust",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 0.471846493,
+          "amount": "1",
           "places": [9]
         },
         {
@@ -2214,8 +2221,16 @@
           "item": "Lost Knowledge Fragment",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 3.060305757,
+          "chance": 1.172919786,
           "amount": "1–2",
+          "places": [9]
+        },
+        {
+          "item": "Lost Knowledge Fragment",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 1.88738597,
+          "amount": "1",
           "places": [9]
         },
         {
@@ -2638,7 +2653,6 @@
           "item": "Rotten Flesh",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 14.211124679,
           "amount": "1–2",
           "places": [9]
         },
@@ -2654,7 +2668,6 @@
           "item": "Sculk",
           "group": "Local finds",
           "per": "harvest",
-          "chance": 7.105562339,
           "amount": "1",
           "places": [9]
         },
@@ -3116,7 +3129,7 @@
             {
               "name": "Gemstone pouches",
               "items": {
-                "Pouch of Basic Gemstones": "5–9",
+                "Pouch of Basic Gemstones": "up to 9",
                 "Pouch of Polished Gemstones": "up to 3",
                 "Pouch of Radiant Gemstones": "up to 1",
                 "Pouch of Mythical Gemstones": "up to 1"
@@ -3169,8 +3182,8 @@
             {
               "name": "Gemstone pouches",
               "items": {
-                "Pouch of Basic Gemstones": "12–14",
-                "Pouch of Polished Gemstones": "3–4",
+                "Pouch of Basic Gemstones": "up to 14",
+                "Pouch of Polished Gemstones": "up to 4",
                 "Pouch of Radiant Gemstones": "up to 3",
                 "Pouch of Mythical Gemstones": "up to 2"
               }
@@ -3221,9 +3234,9 @@
             {
               "name": "Gemstone pouches",
               "items": {
-                "Pouch of Basic Gemstones": "17–20",
-                "Pouch of Polished Gemstones": "7",
-                "Pouch of Radiant Gemstones": "3–4",
+                "Pouch of Basic Gemstones": "up to 20",
+                "Pouch of Polished Gemstones": "up to 7",
+                "Pouch of Radiant Gemstones": "up to 4",
                 "Pouch of Mythical Gemstones": "up to 3"
               }
             }
@@ -3272,9 +3285,9 @@
             {
               "name": "Gemstone pouches",
               "items": {
-                "Pouch of Basic Gemstones": "50–52",
-                "Pouch of Polished Gemstones": "19–20",
-                "Pouch of Radiant Gemstones": "9–10",
+                "Pouch of Basic Gemstones": "up to 52",
+                "Pouch of Polished Gemstones": "up to 20",
+                "Pouch of Radiant Gemstones": "up to 10",
                 "Pouch of Mythical Gemstones": "up to 5"
               }
             }
