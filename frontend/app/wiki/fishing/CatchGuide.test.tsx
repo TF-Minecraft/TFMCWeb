@@ -22,7 +22,29 @@ it("keeps the approved rod and biome coverage and only ships public fields", () 
     }
   }
   expect(names).toEqual(new Set(Object.keys(data.rewards)));
-  for (const item of Object.values(data.rewards)) expect(Object.keys(item).sort()).toEqual(["amounts", "game"]);
+  for (const item of Object.values(data.rewards))
+    expect(Object.keys(item).sort()).toEqual(["amounts", "category", "game"]);
+});
+
+it("keeps groups and catches in the same order when comparing rods", () => {
+  const { container, unmount } = render(<CatchGuide links={{}} />);
+  const groups = () => [...container.querySelectorAll("#catches h3")].map((el) => el.textContent);
+  const names = () => [...container.querySelectorAll("#catches li")].map((el) => el.querySelector("span")?.textContent);
+  const iron = names();
+  expect(groups()).toEqual(["Fish", "Items", "Treasure"]);
+  expect(iron.slice(0, 5)).toEqual(["Cod", "Pike", "Sardine", "Sunfish", "Tuna"]);
+  fireEvent.click(screen.getByText("Compare the rods"));
+  const all = names();
+  expect(all.filter((name) => iron.includes(name))).toEqual(iron);
+  for (const rod of ["Steel", "Abyssalite"]) {
+    fireEvent.change(screen.getByLabelText("Rod"), { target: { value: rod } });
+    expect(names()).toEqual(all);
+  }
+  fireEvent.change(screen.getByLabelText("Biome"), { target: { value: "Forest" } });
+  expect(groups()).toEqual(["Local finds", "Items", "Treasure"]);
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Oak Log" } });
+  expect(groups()).toEqual(["Local finds"]);
+  unmount();
 });
 
 it("keeps the filter in comparisons and updates catches with the selected biome", () => {

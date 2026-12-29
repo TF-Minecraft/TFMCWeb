@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import fishing from "../data/generated/fishing.json";
 
+const categories = ["Fish", "Local finds", "Items", "Treasure"] as const;
 const rods = ["Iron", "Steel", "Abyssalite"] as const;
 type Rod = (typeof rods)[number];
 type Catch = keyof typeof fishing.rewards;
@@ -45,7 +46,7 @@ export default function CatchGuide({ links }: { links: Record<string, string> })
   const shown = compare ? rods : [rod];
   const matches = (Object.keys(fishing.rewards) as Catch[])
     .filter((name) => shown.some((key) => rates[key][name]) && name.toLowerCase().includes(filter.trim().toLowerCase()))
-    .sort((a, b) => (rates[rod][b] ?? 0) - (rates[rod][a] ?? 0) || a.localeCompare(b, "en"));
+    .sort((a, b) => a.localeCompare(b, "en"));
   return (
     <div className="mt-4 text-sm text-[var(--tfmc-mist)]">
       <div className="rounded-lg border border-[var(--tfmc-border)] p-3 sm:p-4">
@@ -122,49 +123,57 @@ export default function CatchGuide({ links }: { links: Record<string, string> })
         {!matches.length ? (
           <p>{compare ? "Nothing by that name bites here." : "Nothing by that name bites here with this rod."}</p>
         ) : (
-          <>
-            <div className="flex justify-between px-2 py-2 font-semibold text-[var(--tfmc-cream)]">
-              <span>Catch</span>
-              <span>Chance per bite</span>
-            </div>
-            <ul className="divide-y divide-[var(--tfmc-border)] border-y border-[var(--tfmc-border)]">
-              {matches.map((name) => {
-                const { game, amounts } = fishing.rewards[name];
-                return (
-                  <li
-                    key={name}
-                    className={`grid items-center gap-2 p-2 odd:bg-white/[0.03] ${compare ? "sm:grid-cols-[2fr_3fr]" : "grid-cols-[1fr_auto]"}`}
-                  >
-                    <div className="min-w-0">
-                      {links[name] ? (
-                        <Link className={accent} href={links[name]}>
-                          {name}
-                        </Link>
-                      ) : (
-                        <span className="text-[var(--tfmc-cream)]">{name}</span>
-                      )}
-                      <div className="mt-1 text-xs">
-                        Amount {amounts.join(", ")}
-                        {game && (
-                          <span className="ml-2 rounded border border-[var(--tfmc-border)] px-1.5 py-0.5">Game</span>
-                        )}
-                      </div>
-                    </div>
-                    <div
-                      className={`grid gap-1 tabular-nums ${compare ? "grid-cols-3 text-center sm:text-right" : "text-right"}`}
-                    >
-                      {shown.map((key) => (
-                        <div key={key} className="min-w-0 [overflow-wrap:anywhere]">
-                          {compare && <span className="block text-xs">{key}</span>}
-                          <Odds rate={rates[key][name]} />
+          categories.map((category) => {
+            const names = matches.filter((name) => fishing.rewards[name].category === category);
+            if (!names.length) return null;
+            return (
+              <section key={category} className="mt-4">
+                <div className="flex justify-between px-2 py-2 font-semibold text-[var(--tfmc-cream)]">
+                  <h3 className="text-base text-[var(--tfmc-accent)]">{category}</h3>
+                  <span>Chance per bite</span>
+                </div>
+                <ul className="divide-y divide-[var(--tfmc-border)] border-y border-[var(--tfmc-border)]">
+                  {names.map((name) => {
+                    const { game, amounts } = fishing.rewards[name];
+                    return (
+                      <li
+                        key={name}
+                        className={`grid items-center gap-2 p-2 odd:bg-white/[0.03] ${compare ? "sm:grid-cols-[2fr_3fr]" : "grid-cols-[1fr_auto]"}`}
+                      >
+                        <div className="min-w-0">
+                          {links[name] ? (
+                            <Link className={accent} href={links[name]}>
+                              {name}
+                            </Link>
+                          ) : (
+                            <span className="text-[var(--tfmc-cream)]">{name}</span>
+                          )}
+                          <div className="mt-1 text-xs">
+                            Amount {amounts.join(", ")}
+                            {game && (
+                              <span className="ml-2 rounded border border-[var(--tfmc-border)] px-1.5 py-0.5">
+                                Game
+                              </span>
+                            )}
+                          </div>
                         </div>
-                      ))}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </>
+                        <div
+                          className={`grid gap-1 tabular-nums ${compare ? "grid-cols-3 text-center sm:text-right" : "text-right"}`}
+                        >
+                          {shown.map((key) => (
+                            <div key={key} className="min-w-0 [overflow-wrap:anywhere]">
+                              {compare && <span className="block text-xs">{key}</span>}
+                              <Odds rate={rates[key][name]} />
+                            </div>
+                          ))}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            );
+          })
         )}
       </div>
     </div>

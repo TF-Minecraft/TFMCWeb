@@ -2,458 +2,572 @@
   "verified": "2026-12-29",
   "rewards": {
     "Abyssalite Fragment": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1", "4"]
     },
     "Arcane Crystal": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Bark": {
+      "category": "Items",
       "game": true,
       "amounts": ["1–3"]
     },
     "Coal": {
+      "category": "Items",
       "game": true,
       "amounts": ["5"]
     },
     "Cod": {
+      "category": "Fish",
       "game": false,
       "amounts": ["2"]
     },
     "Diamond Fragment": {
+      "category": "Items",
       "game": false,
       "amounts": ["1–10"]
     },
     "Enchanted Dust": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Feather": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Flower Core": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Gold Denar": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Handful of Gold Denars": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Ignitium": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1", "4", "16"]
     },
     "Leather": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Music Disc 13": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Blocks": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Cat": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Chirp": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Far": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Fragment": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Niter": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Pike": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Pouch of Basic Gemstones": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Pouch of Mythical Gemstones": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Pouch of Polished Gemstones": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Pouch of Radiant Gemstones": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Raw Gold Fragment": {
+      "category": "Items",
       "game": false,
       "amounts": ["1–10"]
     },
     "Raw Iron Fragment": {
+      "category": "Items",
       "game": false,
       "amounts": ["1–10"]
     },
     "Sardine": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Stone Core": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Sunfish": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Tin": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1", "4"]
     },
     "Tuna": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "White Wool": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Wood Core": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Good Quality Feather": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Good Quality Leather": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Good Quality Wool": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Great Quality Feather": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Great Quality Leather": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Great Quality Wool": {
+      "category": "Items",
       "game": true,
       "amounts": ["1"]
     },
     "Pouch of Gold Denars": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Stack of Gold Denars": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["1"]
     },
     "Catfish": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Mall": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Mellohi": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Stal": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Strad": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Tears": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Ward": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Salmon": {
+      "category": "Fish",
       "game": false,
       "amounts": ["2"]
     },
     "Sturgeon": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Void Salmon": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Woodskip": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Blue Jellyfish": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc 11": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc 5": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Lava Chicken": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Otherside": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Wait": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Octopus": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Pink Jellyfish": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Pufferfish": {
+      "category": "Fish",
       "game": false,
       "amounts": ["2"]
     },
     "Red Snapper": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Tropical Fish": {
+      "category": "Fish",
       "game": false,
       "amounts": ["2"]
     },
     "Carp": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Goldfish": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Mullet": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Creator": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Creator (Music Box)": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Pigstep": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Precipice": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Music Disc Relic": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Perch": {
+      "category": "Fish",
       "game": false,
       "amounts": ["1"]
     },
     "Angler Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Archer Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Arms Up Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Bone": {
+      "category": "Items",
       "game": false,
       "amounts": ["4"]
     },
     "Ice": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Rotten Flesh": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Snowball": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["16"]
     },
     "Spider Eye": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "String": {
+      "category": "Items",
       "game": false,
       "amounts": ["1"]
     },
     "Blade Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Brewer Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Burn Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Cherry Log": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Birch Log": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Danger Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Dark Oak Log": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Explorer Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Flow Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Oak Log": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Friend Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Guster Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Heart Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Spruce Log": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Heartbreak Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Howl Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Jungle Log": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Miner Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Lily Pad": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Mangrove Log": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Mourner Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Plenty Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Prize Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Honey Bottle": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Honeycomb": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Scrape Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Sheaf Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Shelter Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Red Sand": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Sand": {
+      "category": "Local finds",
       "game": false,
       "amounts": ["4"]
     },
     "Skull Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     },
     "Snort Pottery Sherd": {
+      "category": "Treasure",
       "game": true,
       "amounts": ["4"]
     }

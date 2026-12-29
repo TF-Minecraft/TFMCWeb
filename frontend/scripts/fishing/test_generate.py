@@ -10,6 +10,14 @@ reward = generator["reward"]
 
 
 class FishingTests(unittest.TestCase):
+    def test_headings_are_required_and_do_not_become_entries(self):
+        parse = generator["grouped_entries"]
+        headings = [{"heading": name} for name in ("Fish", "Items", "Treasure")]
+        self.assertEqual(list(parse([headings[0], "a:+1", headings[1], headings[2], "b:+2"])),
+                         [("Fish", "a:+1"), ("Treasure", "b:+2")])
+        with self.assertRaises(ValueError):
+            list(parse(headings[1:]))
+
     def test_stale_snapshot(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "snapshot.json"

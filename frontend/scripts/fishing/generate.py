@@ -83,6 +83,20 @@ def check_effects(effects, groups):
                              "multiple-loot", "size-multiplier"})
 
 
+def grouped_entries(entries):
+    # Main labels each list with three comments. Never use them in the odds.
+    headings = iter(("Fish", "Items", "Treasure"))
+    category = None
+    for entry in entries:
+        if isinstance(entry, dict):
+            category = next(headings, None)
+            require(category and entry == {"heading": category})
+        else:
+            require(category is not None)
+            yield category, entry
+    require(next(headings, None) is None)
+
+
 def generate(root):
     cf = root / "CustomFishing"
     content = cf / "contents"
@@ -108,7 +122,11 @@ def generate(root):
         approved[key] = name, amount, not item.get("disable-game", default)
     pools = {}
     active_groups = set()
-    for table in read(cf / "loot-conditions.yml").values():
+    categories = {}
+    source = (cf / "loot-conditions.yml").read_text(encoding="utf8")
+    # Keep only the approved heading names. Discard the rest of each comment.
+    tagged = re.sub(r"^( +)#(Fish|Items|Treasure)\b.*$", r"\1- heading: \2", source, flags=re.MULTILINE)
+    for table in yaml.safe_load(tagged).values():
         rods = table["conditions"]["rod"]
         if not set(rods).intersection(RODS):
             continue
@@ -121,12 +139,19 @@ def generate(root):
             require(set(labels) <= set(public["biomes"]))
             choices = pools.setdefault(labels, {})
             require(rod not in choices)
-            for entry in section["list"]:
+            entries = []
+            for category, entry in grouped_entries(section["list"]):
+                entries.append(entry)
                 target = entry.rsplit(":", 1)[0]
                 members = groups[target[12:]] if target.startswith("group_total:") else [target]
                 for member in members:
                     active_groups.update(items[member].get("group", []))
-            choices[rod] = outcomes(section["list"], groups, approved)
+                    if member in approved:
+                        name = approved[member][0]
+                        # Inland biome drops occupy the first slot instead of fish.
+                        label = "Local finds" if category == "Fish" and target.endswith("_blocks") else category
+                        require(categories.setdefault(name, label) == label)
+            choices[rod] = outcomes(entries, groups, approved)
     labels = [label for pool in pools for label in pool]
     require(len(labels) == len(set(labels)) and set(labels) == set(public["biomes"]))
     check_effects(rules["global-effects"], active_groups)
@@ -145,7 +170,7 @@ def generate(root):
             rates[rod] = {}
             for row in rows:
                 name = row["name"]
-                details = dict(game=row["game"], amounts=row["amounts"])
+                details = dict(category=categories[name], game=row["game"], amounts=row["amounts"])
                 require(rewards.setdefault(name, details) == details and name not in rates[rod])
                 rates[rod][name] = row["percent"]
         result.append(dict(biomes=biomes, rods=rates))
