@@ -1,50 +1,50 @@
 biomes:
-- Badlands
-- Bamboo Jungle
-- Beach
-- Birch Forest
-- Cherry Grove
-- Cold Ocean
-- Dark Forest
-- Deep Cold Ocean
-- Deep Frozen Ocean
-- Deep Lukewarm Ocean
-- Deep Ocean
-- Desert
-- Eroded Badlands
-- Flower Forest
-- Forest
-- Frozen Ocean
-- Frozen Peaks
-- Grove
-- Ice Spikes
-- Jagged Peaks
-- Jungle
-- Lukewarm Ocean
-- Mangrove Swamp
-- Meadow
-- Ocean
-- Old Growth Birch Forest
-- Old Growth Pine Taiga
-- Old Growth Spruce Taiga
-- Pale Garden
-- Plains
-- River
-- Savanna Plateau
-- Snowy Plains
-- Snowy Slopes
-- Snowy Taiga
-- Sparse Jungle
-- Stony Peaks
-- Sunflower Plains
-- Swamp
-- Taiga
-- Warm Ocean
-- Windswept Forest
-- Windswept Gravelly Hills
-- Windswept Hills
-- Windswept Savanna
-- Wooded Badlands
+  - Badlands
+  - Bamboo Jungle
+  - Beach
+  - Birch Forest
+  - Cherry Grove
+  - Cold Ocean
+  - Dark Forest
+  - Deep Cold Ocean
+  - Deep Frozen Ocean
+  - Deep Lukewarm Ocean
+  - Deep Ocean
+  - Desert
+  - Eroded Badlands
+  - Flower Forest
+  - Forest
+  - Frozen Ocean
+  - Frozen Peaks
+  - Grove
+  - Ice Spikes
+  - Jagged Peaks
+  - Jungle
+  - Lukewarm Ocean
+  - Mangrove Swamp
+  - Meadow
+  - Ocean
+  - Old Growth Birch Forest
+  - Old Growth Pine Taiga
+  - Old Growth Spruce Taiga
+  - Pale Garden
+  - Plains
+  - River
+  - Savanna Plateau
+  - Snowy Plains
+  - Snowy Slopes
+  - Snowy Taiga
+  - Sparse Jungle
+  - Stony Peaks
+  - Sunflower Plains
+  - Swamp
+  - Taiga
+  - Warm Ocean
+  - Windswept Forest
+  - Windswept Gravelly Hills
+  - Windswept Hills
+  - Windswept Savanna
+  - Wooded Badlands
 items:
   abyssalite_fragment: Abyssalite Fragment
   abyssalite_fragment_cluster: Abyssalite Fragment
