@@ -20,6 +20,15 @@ import {
   RowDetails,
 } from "./rewardUi";
 
+/** An animal gives a few random entries of its list, never everything on it. */
+function bundleText(group: string, bundles: number): string {
+  const start =
+    group === "Slaughter" ? "You get the roast and" : group === "Shedding" ? "Each time it sheds, you get" : "You get";
+  return bundles === 1
+    ? `${start} 1 bundle of one random material from this list.`
+    : `${start} ${bundles} bundles. Each one is a random material from this list, so you never get the highest amount of everything.`;
+}
+
 /** The reward picker every activity page shares. Rows keep the same order whatever is selected. */
 export default function RewardGuide({
   activity,
@@ -116,12 +125,12 @@ export default function RewardGuide({
         </div>
         {here.split && (
           <div className="mt-3">
-            <p>One harvest gives you one of these:</p>
+            <p>One harvest gives you finds of one kind:</p>
             <ul className="mt-1 list-disc space-y-1 pl-5">
               {here.split.map(({ group, chance, finds }) => (
                 <li key={group}>
-                  {group}: <strong className="text-[var(--tfmc-cream)]">{chanceText(chance)}</strong>, {finds}{" "}
-                  {finds === 1 ? "find" : "finds"}
+                  {group}: <strong className="text-[var(--tfmc-cream)]">{chanceText(chance)}</strong> of harvests,{" "}
+                  {finds} {finds === 1 ? "find" : "finds"}
                 </li>
               ))}
             </ul>
@@ -172,17 +181,19 @@ export default function RewardGuide({
         </div>
       </div>
       <div id="rewards-list" className="mt-3">
-        {!matches.length && (filter || !here.items) && <p>Nothing here matches that name.</p>}
+        {!matches.length && (filter || !here.items) && <p>Nothing here fits your choices.</p>}
         {groups.map((group) => {
           const inGroup = matches.filter((row) => row.group === group);
           if (!inGroup.length) return null;
           const units = new Set(inGroup.map((row) => row.per));
+          const bundles = here.bundles?.[group]?.[option];
           return (
             <section key={group} className="mt-4">
               <div className="flex justify-between gap-2 px-2 py-2 font-semibold text-[var(--tfmc-cream)]">
                 <h3 className="text-base text-[var(--tfmc-accent)]">{group}</h3>
                 <span>{units.size === 1 ? `Chance per ${inGroup[0].per}` : "Chance"}</span>
               </div>
+              {bundles && !compare && <p className="px-2 pb-2">{bundleText(group, bundles)}</p>}
               <ul className="divide-y divide-[var(--tfmc-border)] border-y border-[var(--tfmc-border)]">
                 {inGroup.map((row) => {
                   const compared = compare && Array.isArray(row.chance);

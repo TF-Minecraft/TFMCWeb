@@ -38,14 +38,16 @@ export type RewardPlace = {
   items?: (number | null)[];
   fastest?: (number | null)[];
   slowest?: (number | null)[];
+  /** How many random entries of a group one Animal Husbandry action gives, by genetics. */
+  bundles?: Partial<Record<string, number[]>>;
 };
 
 export type CacheSize = {
   name: string;
   chance: number;
   always: Record<string, string>;
-  /** One of these comes on top. A set without a chance is what the others leave over. */
-  sets: { name: string; chance?: number; items: Record<string, string> }[];
+  /** One of these comes on top, all equally likely. */
+  sets: Record<string, string>[];
 };
 
 export type RewardActivity = {
@@ -140,7 +142,7 @@ export const rewardActivities: readonly RewardActivity[] = [
 function generatedActivity(name: keyof typeof details): RewardActivity {
   const [href, placeLabel, optionLabel, groups] = details[name];
   return {
-    places: generated.activities[name].places,
+    places: generated.activities[name].places as RewardPlace[],
     options: generated.activities[name].options,
     rows: generated.activities[name].rows as unknown as RewardRow[],
     name,
@@ -172,7 +174,6 @@ export function rewardHref(item: string): string {
   return `/wiki/drops?item=${encodeURIComponent(item)}`;
 }
 
-/** An item's own guide page, or its other sources when it has no page and more than one activity gives it. */
 /** Where to read about the perks that change these drops. */
 export function perkLinks(activities: readonly RewardActivity[]): Record<string, string> {
   const links: Record<string, string> = {};
@@ -183,6 +184,7 @@ export function perkLinks(activities: readonly RewardActivity[]): Record<string,
   return links;
 }
 
+/** An item's own guide page, or its other sources when it has no page and more than one activity gives it. */
 export function rewardLinks(activity: RewardActivity): Record<string, string> {
   const links: Record<string, string> = {};
   for (const item of activity.rows.flatMap(itemsOf)) {

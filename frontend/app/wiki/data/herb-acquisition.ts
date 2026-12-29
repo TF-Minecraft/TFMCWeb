@@ -4,7 +4,7 @@ import type { DropOnlyMaterial, MaterialAcquisition } from "./types";
 export function collectorSource(): MaterialAcquisition {
   return {
     method: "Harvest with an Alchemist Collector",
-    detail: "Gather this herb with an Alchemist Collector.",
+    detail: "Gather this herb with an Alchemist Collector. Plants and blocks that a player placed give none.",
   };
 }
 

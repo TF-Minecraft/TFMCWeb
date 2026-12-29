@@ -36,9 +36,9 @@ export default function GemInfusionPage() {
           Crafter
         </Link>{" "}
         perks <PerkLink name="Gemstone Miner I" /> to IV, and while you chop logs and wood with the Herborist perks{" "}
-        <PerkLink name="Tree Gatherer I" /> to IV. Logs a player placed don&apos;t drop any. Ore means the overworld
-        ores, with coal ore and the deepslate versions included. Nether ores don&apos;t drop gemstones. Each tier of a
-        perk adds the next kind: I gives Basic gemstones, II Polished, III Radiant and IV Mythical.
+        <PerkLink name="Tree Gatherer I" /> to IV. Ores and logs that a player placed don&apos;t drop any. Ore means the
+        overworld ores, with coal ore and the deepslate versions included. Nether ores don&apos;t drop gemstones. Each
+        tier of a perk adds the next kind: I gives Basic gemstones, II Polished, III Radiant and IV Mythical.
       </p>
       <p className={`mt-3 ${body}`}>
         Gemstone pouches come from{" "}

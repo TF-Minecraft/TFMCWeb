@@ -114,7 +114,7 @@ export default function MiningPage() {
           <Link href="/wiki/economy#coins" className={link}>
             coins
           </Link>
-          . Stone you placed yourself doesn&apos;t, and ores never do.
+          . Ores never do.
         </li>
       </ul>
 
@@ -175,6 +175,7 @@ export default function MiningPage() {
         Pick a block and your Fortune level to see what can drop. Some drops need a perk, and the list shows which one.
       </p>
       <RewardGuide activity={activity} links={rewardLinks(activity)}>
+        <p>Only natural stone and ore count. A block that a player placed gives no coins and none of these drops.</p>
         <p>
           These drops come on top of what the block normally gives, and deepslate ores work the same as normal ones.
           Fortune II is the highest you can get for now. <PerkLink name="Gold Digger" /> replaces the basic gold chances

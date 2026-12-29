@@ -49,7 +49,7 @@ it("keeps the search while the rod, the biome and the comparison change", () => 
   fireEvent.click(screen.getByText("Compare rods"));
   for (const chance of ["4.1%", "4.75%", "7.1%"]) expect(screen.getByText(chance)).toBeTruthy();
   choose("Biome", "Forest");
-  expect(screen.getByText(/Nothing here matches/)).toBeTruthy();
+  expect(screen.getByText(/Nothing here fits/)).toBeTruthy();
 });
 
 it("filters mining drops by perk and says when a perk replaces a row", () => {
@@ -118,8 +118,8 @@ it("shows a node's output and cycle time next to the chances", () => {
 
 it("shows how a harvest splits and hides unlisted chances", () => {
   guide("Gathering");
-  expect(screen.getByText("One harvest gives you one of these:")).toBeTruthy();
-  expect(screen.getAllByText("Not listed")).toHaveLength(1);
+  expect(screen.getByText("One harvest gives you finds of one kind:")).toBeTruthy();
+  expect(screen.getAllByText("Kept secret")).toHaveLength(1);
 });
 
 it("lists the four cache sizes with their items", () => {
@@ -130,7 +130,17 @@ it("lists the four cache sizes with their items", () => {
     "Epic cache",
     "Legendary cache",
   ]);
-  expect(screen.getAllByText("Otherwise")).toHaveLength(4);
+  expect(screen.getAllByText("Plus one of these 7 sets, all equally likely:")).toHaveLength(4);
+  const common = screen.getByRole("heading", { name: "Common cache" }).closest("section")!;
+  expect([...common.querySelectorAll("li")].map((el) => el.textContent)).toEqual([
+    "Gemstone pouches: 9× Basic, 2× Polished",
+    "Gemstone pouches: 5× Basic, 1× Radiant",
+    "Gemstone pouches: 5× Basic, 3× Polished, 1× Mythical",
+    "1× Enchanted Dust, 1× Niter, 1× Arcane Crystal, gemstone pouches: 2× Polished, 2× Radiant, 1× Mythical",
+    "1× Tool Repair Kit, 1× Weak Repair Kit",
+    "1× Tin",
+    "1× Abyssalite Fragment",
+  ]);
   expect(screen.getByText("29 December 2026")).toBeTruthy();
 });
 
@@ -164,6 +174,19 @@ it("finds a gemstone under its grade and shows cache amounts by size", () => {
   cleanup();
   search("Ignitium");
   expect(screen.getByText("Common cache: 4 · Rare cache: 8 · Epic cache: 12 · Legendary cache: 32")).toBeTruthy();
+  cleanup();
+  search("Pouch of Basic Gemstones");
+  expect(screen.getByText(/^Common cache: 5 or 9 · /)).toBeTruthy();
+});
+
+it("says how many random bundles an animal gives", () => {
+  guide("Animal Husbandry");
+  expect(screen.getByText("You get the roast and 1 bundle of one random material from this list.")).toBeTruthy();
+  choose("Genetics", "875–1000 (5★)");
+  expect(screen.getByText(/^You get the roast and 3 bundles\./)).toBeTruthy();
+  expect(screen.getByText(/^Each time it sheds, you get 4 bundles\./)).toBeTruthy();
+  choose("Animal", "Pig");
+  expect(screen.queryByText(/bundle/)).toBeNull();
 });
 
 it("lets the reader close and reopen the only result", () => {

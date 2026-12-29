@@ -105,7 +105,7 @@ export function PerkSelect({
 }
 
 export function Odds({ row, option }: { row: RewardRow; option: number }) {
-  if (row.chance === undefined) return <span>{row.group === "Chest loot" ? "Varies" : "Not listed"}</span>;
+  if (row.chance === undefined) return <span>{row.group === "Chest loot" ? "Varies" : "Kept secret"}</span>;
   const chance = at(row.chance, option);
   if (!chance) return <span aria-label="Unavailable">N/A</span>;
   const tries = 100 / chance;

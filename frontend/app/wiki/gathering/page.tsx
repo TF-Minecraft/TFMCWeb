@@ -81,7 +81,8 @@ export default function GatheringPage() {
         <Link href="/wiki/farming#custom-crops" className={link}>
           custom crops
         </Link>
-        . Now and then a seed spot holds treasure instead.
+        . Now and then a seed spot holds treasure instead. The Pale Garden has no seeds: its spots hold bones, rotten
+        flesh, sculk and dead bushes, and sometimes gold. In the Jagged Peaks you can get a Dead Bush instead of a seed.
       </p>
       <p className={`mt-3 ${body}`}>
         <strong>Gemstone spots</strong> are rarer and give 1 blank gemstone for{" "}
@@ -94,7 +95,10 @@ export default function GatheringPage() {
       <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
         <p>
           Below is your chance to get each item from one harvest, whatever the spot turns out to be. The few rarer spots
-          aren’t counted. Items marked <strong>Not listed</strong> can drop too, but their chance isn’t shown.
+          aren’t counted. With 2 finds you can get the same item twice, but never more than 2 finds in all.
+        </p>
+        <p>
+          Items marked <strong>Kept secret</strong> can drop too. We leave a few chances for you to find out yourself.
         </p>
       </RewardGuide>
       <p className={`mt-4 ${body}`}>

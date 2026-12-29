@@ -77,13 +77,12 @@ export default function ArcaneTraceDetectorPage() {
         A cache comes in one of four sizes. Every size always holds Ignitium and iron ingots, and one more set of items
         on top. You can open one cache every 23 hours 30 minutes.
       </p>
+      <p className={`mt-3 ${body}`}>
+        Every gemstone pouch opens into 1 random gemstone of its grade: Basic, Polished, Radiant or Mythical.
+      </p>
       <CacheRewards sizes={cacheSizes} links={rewardLinks(rewards)} verified={rewards.verified} />
       <p className={`mt-3 ${body}`}>
-        The mix of gemstone pouches changes from cache to cache. The list shows the most you can get of each grade, and
-        not every smaller amount can happen.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        Now and then a cache holds an <strong>Unknown Key</strong>. Keep it, because it opens the way into the{" "}
+        Now and then a cache also holds an <strong>Unknown Key</strong>. Keep it, because it opens the way into the{" "}
         <Link href="/wiki/trial-rooms" className={link}>
           Trial Rooms
         </Link>

@@ -213,13 +213,14 @@ export default function FarmingPage() {
       <WikiSectionHeading id="drops">Extra finds</WikiSectionHeading>
       <p className={body}>
         Wheat, carrots, potatoes and beetroots can drop something extra when you harvest them ripe, with a hoe or by
-        hand. The perk that lets you grow a custom crop also lets you find its seed this way. With each of those perks,
-        about 1 in 770 ripe crops drops one of its seeds.
+        hand, and sugar cane can drop Sugar. Sugar cane and pumpkins only count once they have grown by themselves: one
+        that a player placed gives nothing extra. The perk that lets you grow a custom crop also lets you find its seed
+        this way. With each of those perks and no Fortune, about 1 in 770 ripe crops drops one of its seeds.
       </p>
       <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
         <p>
-          Each crop in the hoe’s area has its own chance. Fortune raises your chances, and Fortune II is the highest you
-          can get for now.
+          Each crop in the hoe’s area has its own chance. Fortune raises your chances: steel hoes have Fortune I and
+          abyssalite hoes Fortune II, the highest you can get for now.
         </p>
       </RewardGuide>
 

@@ -3008,6 +3008,13 @@
           "item": "Pouch of Basic Gemstones",
           "group": "Treasure",
           "per": "cache",
+          "chance": 42.857142857,
+          "sizes": {
+            "Common": "5 or 9",
+            "Rare": "12 or 14",
+            "Epic": "17 or 20",
+            "Legendary": "50 or 52"
+          },
           "amount": "",
           "places": [0]
         },
@@ -3015,6 +3022,13 @@
           "item": "Pouch of Mythical Gemstones",
           "group": "Treasure",
           "per": "cache",
+          "chance": 29.0,
+          "sizes": {
+            "Common": "1",
+            "Rare": "2",
+            "Epic": "2 or 3",
+            "Legendary": "4 or 5"
+          },
           "amount": "",
           "places": [0]
         },
@@ -3022,6 +3036,13 @@
           "item": "Pouch of Polished Gemstones",
           "group": "Treasure",
           "per": "cache",
+          "chance": 46.428571429,
+          "sizes": {
+            "Common": "2 or 3",
+            "Rare": "3 or 4",
+            "Epic": "7",
+            "Legendary": "19 or 20"
+          },
           "amount": "",
           "places": [0]
         },
@@ -3029,6 +3050,13 @@
           "item": "Pouch of Radiant Gemstones",
           "group": "Treasure",
           "per": "cache",
+          "chance": 34.571428571,
+          "sizes": {
+            "Common": "1 or 2",
+            "Rare": "2 or 3",
+            "Epic": "1, 3 or 4",
+            "Legendary": "9 or 10"
+          },
           "amount": "",
           "places": [0]
         },
@@ -3093,47 +3121,35 @@
           },
           "sets": [
             {
-              "name": "Repair kits",
-              "items": {
-                "Tool Repair Kit": "1",
-                "Weak Repair Kit": "1"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "9",
+              "Pouch of Polished Gemstones": "2"
             },
             {
-              "name": "Tin",
-              "items": {
-                "Tin": "1"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "5",
+              "Pouch of Radiant Gemstones": "1"
             },
             {
-              "name": "Abyssalite Fragments",
-              "items": {
-                "Abyssalite Fragment": "1"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "5",
+              "Pouch of Polished Gemstones": "3",
+              "Pouch of Mythical Gemstones": "1"
             },
             {
-              "name": "Enchanted Dust, Niter and Arcane Crystals",
-              "items": {
-                "Arcane Crystal": "1",
-                "Enchanted Dust": "1",
-                "Niter": "1",
-                "Pouch of Polished Gemstones": "2",
-                "Pouch of Radiant Gemstones": "2",
-                "Pouch of Mythical Gemstones": "1"
-              },
-              "chance": 14.285714286
+              "Enchanted Dust": "1",
+              "Niter": "1",
+              "Arcane Crystal": "1",
+              "Pouch of Polished Gemstones": "2",
+              "Pouch of Radiant Gemstones": "2",
+              "Pouch of Mythical Gemstones": "1"
             },
             {
-              "name": "Gemstone pouches",
-              "items": {
-                "Pouch of Basic Gemstones": "up to 9",
-                "Pouch of Polished Gemstones": "up to 3",
-                "Pouch of Radiant Gemstones": "up to 1",
-                "Pouch of Mythical Gemstones": "up to 1"
-              }
+              "Tool Repair Kit": "1",
+              "Weak Repair Kit": "1"
+            },
+            {
+              "Tin": "1"
+            },
+            {
+              "Abyssalite Fragment": "1"
             }
           ]
         },
@@ -3146,47 +3162,37 @@
           },
           "sets": [
             {
-              "name": "Repair kits",
-              "items": {
-                "Medium Repair Kit": "1",
-                "Tool Repair Kit": "2"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "14",
+              "Pouch of Polished Gemstones": "3"
             },
             {
-              "name": "Tin",
-              "items": {
-                "Tin": "1"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "12",
+              "Pouch of Polished Gemstones": "4",
+              "Pouch of Radiant Gemstones": "2"
             },
             {
-              "name": "Abyssalite Fragments",
-              "items": {
-                "Abyssalite Fragment": "1"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "12",
+              "Pouch of Polished Gemstones": "4",
+              "Pouch of Radiant Gemstones": "3",
+              "Pouch of Mythical Gemstones": "2"
             },
             {
-              "name": "Enchanted Dust, Niter and Arcane Crystals",
-              "items": {
-                "Arcane Crystal": "2",
-                "Enchanted Dust": "2",
-                "Niter": "2",
-                "Pouch of Polished Gemstones": "3",
-                "Pouch of Radiant Gemstones": "2",
-                "Pouch of Mythical Gemstones": "2"
-              },
-              "chance": 14.285714286
+              "Enchanted Dust": "2",
+              "Niter": "2",
+              "Arcane Crystal": "2",
+              "Pouch of Polished Gemstones": "3",
+              "Pouch of Radiant Gemstones": "2",
+              "Pouch of Mythical Gemstones": "2"
             },
             {
-              "name": "Gemstone pouches",
-              "items": {
-                "Pouch of Basic Gemstones": "up to 14",
-                "Pouch of Polished Gemstones": "up to 4",
-                "Pouch of Radiant Gemstones": "up to 3",
-                "Pouch of Mythical Gemstones": "up to 2"
-              }
+              "Medium Repair Kit": "1",
+              "Tool Repair Kit": "2"
+            },
+            {
+              "Tin": "1"
+            },
+            {
+              "Abyssalite Fragment": "1"
             }
           ]
         },
@@ -3199,46 +3205,38 @@
           },
           "sets": [
             {
-              "name": "Repair kits",
-              "items": {
-                "Magical Repair Kit": "1",
-                "Strong Repair Kit": "1",
-                "Tool Repair Kit": "4"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "20",
+              "Pouch of Polished Gemstones": "7",
+              "Pouch of Radiant Gemstones": "3"
             },
             {
-              "name": "Tin",
-              "items": {
-                "Tin": "2"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "20",
+              "Pouch of Polished Gemstones": "7",
+              "Pouch of Radiant Gemstones": "4",
+              "Pouch of Mythical Gemstones": "2"
             },
             {
-              "name": "Abyssalite Fragments",
-              "items": {
-                "Abyssalite Fragment": "2"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "17",
+              "Pouch of Polished Gemstones": "7",
+              "Pouch of Radiant Gemstones": "3",
+              "Pouch of Mythical Gemstones": "3"
             },
             {
-              "name": "Enchanted Dust, Niter and Arcane Crystals",
-              "items": {
-                "Arcane Crystal": "2",
-                "Enchanted Dust": "2",
-                "Niter": "2",
-                "Pouch of Radiant Gemstones": "1"
-              },
-              "chance": 14.285714286
+              "Enchanted Dust": "2",
+              "Niter": "2",
+              "Arcane Crystal": "2",
+              "Pouch of Radiant Gemstones": "1"
             },
             {
-              "name": "Gemstone pouches",
-              "items": {
-                "Pouch of Basic Gemstones": "up to 20",
-                "Pouch of Polished Gemstones": "up to 7",
-                "Pouch of Radiant Gemstones": "up to 4",
-                "Pouch of Mythical Gemstones": "up to 3"
-              }
+              "Magical Repair Kit": "1",
+              "Strong Repair Kit": "1",
+              "Tool Repair Kit": "4"
+            },
+            {
+              "Tin": "2"
+            },
+            {
+              "Abyssalite Fragment": "2"
             }
           ]
         },
@@ -3251,45 +3249,37 @@
           },
           "sets": [
             {
-              "name": "Repair kits",
-              "items": {
-                "Magical Repair Kit": "2",
-                "Strong Repair Kit": "2"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "50",
+              "Pouch of Polished Gemstones": "19",
+              "Pouch of Radiant Gemstones": "9"
             },
             {
-              "name": "Tin",
-              "items": {
-                "Tin": "4"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "52",
+              "Pouch of Polished Gemstones": "19",
+              "Pouch of Radiant Gemstones": "10",
+              "Pouch of Mythical Gemstones": "5"
             },
             {
-              "name": "Abyssalite Fragments",
-              "items": {
-                "Abyssalite Fragment": "4"
-              },
-              "chance": 14.285714286
+              "Pouch of Basic Gemstones": "52",
+              "Pouch of Polished Gemstones": "20",
+              "Pouch of Radiant Gemstones": "10",
+              "Pouch of Mythical Gemstones": "5"
             },
             {
-              "name": "Enchanted Dust, Niter and Arcane Crystals",
-              "items": {
-                "Arcane Crystal": "6",
-                "Enchanted Dust": "6",
-                "Niter": "6",
-                "Pouch of Mythical Gemstones": "4"
-              },
-              "chance": 14.285714286
+              "Enchanted Dust": "6",
+              "Niter": "6",
+              "Arcane Crystal": "6",
+              "Pouch of Mythical Gemstones": "4"
             },
             {
-              "name": "Gemstone pouches",
-              "items": {
-                "Pouch of Basic Gemstones": "up to 52",
-                "Pouch of Polished Gemstones": "up to 20",
-                "Pouch of Radiant Gemstones": "up to 10",
-                "Pouch of Mythical Gemstones": "up to 5"
-              }
+              "Magical Repair Kit": "2",
+              "Strong Repair Kit": "2"
+            },
+            {
+              "Tin": "4"
+            },
+            {
+              "Abyssalite Fragment": "4"
             }
           ]
         }
@@ -4465,34 +4455,66 @@
     "Animal Husbandry": {
       "places": [
         {
-          "name": "Cow"
+          "name": "Cow",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+            "Shedding": [1, 1, 2, 2, 2, 2, 3, 3, 3, 4]
+          }
         },
         {
-          "name": "Pig"
+          "name": "Pig",
+          "bundles": {}
         },
         {
-          "name": "Sheep"
+          "name": "Sheep",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+            "Shearing": [1, 1, 2, 2, 2, 2, 3, 3, 3, 4]
+          }
         },
         {
-          "name": "Chicken"
+          "name": "Chicken",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+            "Shedding": [1, 1, 2, 2, 2, 2, 3, 3, 3, 4]
+          }
         },
         {
-          "name": "Goat"
+          "name": "Goat",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+            "Shearing": [1, 1, 2, 2, 2, 2, 3, 3, 3, 4]
+          }
         },
         {
-          "name": "Horse"
+          "name": "Horse",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         },
         {
-          "name": "Donkey"
+          "name": "Donkey",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         },
         {
-          "name": "Mule"
+          "name": "Mule",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         },
         {
-          "name": "Camel"
+          "name": "Camel",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         },
         {
-          "name": "Llama"
+          "name": "Llama",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         }
       ],
       "options": [

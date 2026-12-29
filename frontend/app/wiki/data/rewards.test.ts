@@ -17,7 +17,7 @@ it("ships only the public fields", () => {
     "sizes",
     "covers",
   ]);
-  const placeFields = new Set(["name", "type", "split", "items", "fastest", "slowest"]);
+  const placeFields = new Set(["name", "type", "split", "items", "fastest", "slowest", "bundles"]);
   for (const [name, activity] of Object.entries(generated.activities)) {
     const caches = name === "Arcane Trace Detector" ? ["caches"] : [];
     expect(Object.keys(activity).sort()).toEqual([...caches, "options", "places", "rows"]);
@@ -49,8 +49,7 @@ it("gives every row a valid place, group, chance and amount", () => {
         expect(chance, label).toBeGreaterThan(0);
         expect(chance, label).toBeLessThanOrEqual(100);
       }
-      if (row.chance === undefined)
-        expect(["Trial Rooms", "Gathering", "Arcane Trace Detector"], label).toContain(name);
+      if (row.chance === undefined) expect(["Trial Rooms", "Gathering"], label).toContain(name);
     }
   }
 });
@@ -72,9 +71,17 @@ it("shows a cache as one size with one set on top", () => {
   ]);
   for (const { always, sets } of cacheSizes) {
     expect(Object.keys(always)).toEqual(["Ignitium", "Iron Ingot"]);
-    expect(sets).toHaveLength(5);
-    expect(sets.filter(({ chance }) => chance === undefined).map(({ name }) => name)).toEqual(["Gemstone pouches"]);
+    expect(sets).toHaveLength(7);
+    for (const set of sets.slice(0, 3)) expect(Object.keys(set).join()).toMatch(/^(Pouch of \w+ Gemstones,?)+$/);
+    expect(Object.keys(sets[3]).slice(0, 3)).toEqual(["Enchanted Dust", "Niter", "Arcane Crystal"]);
+    expect(Object.keys(sets[4]).join()).toMatch(/Repair Kit/);
+    expect(sets.slice(5).map((set) => Object.keys(set))).toEqual([["Tin"], ["Abyssalite Fragment"]]);
   }
+  expect(cacheSizes[0].sets.slice(0, 3)).toEqual([
+    { "Pouch of Basic Gemstones": "9", "Pouch of Polished Gemstones": "2" },
+    { "Pouch of Basic Gemstones": "5", "Pouch of Radiant Gemstones": "1" },
+    { "Pouch of Basic Gemstones": "5", "Pouch of Polished Gemstones": "3", "Pouch of Mythical Gemstones": "1" },
+  ]);
   const rows = getRewardActivity("Arcane Trace Detector").rows;
   expect(rows.find(({ item }) => item === "Ignitium")?.sizes).toEqual({
     Common: "4",
@@ -82,7 +89,19 @@ it("shows a cache as one size with one set on top", () => {
     Epic: "12",
     Legendary: "32",
   });
-  for (const row of rows) if (row.item.startsWith("Pouch of")) expect(row.chance, row.item).toBeUndefined();
+  // Each row's chance and amounts are what the listed sets add up to.
+  for (const { item, group, chance, sizes } of rows) {
+    if (group !== "Treasure") continue;
+    const total = cacheSizes.reduce(
+      (sum, size) => sum + (size.chance * size.sets.filter((set) => item in set).length) / size.sets.length,
+      0,
+    );
+    expect(chance, item).toBeCloseTo(total, 6);
+    for (const size of cacheSizes) {
+      const amounts = [...new Set(size.sets.flatMap((set) => set[item] ?? []))].sort((a, b) => Number(a) - Number(b));
+      expect(sizes?.[size.name]?.split(/, | or /) ?? [], item).toEqual(amounts);
+    }
+  }
 });
 
 it("splits a Gathering harvest into kinds and leaves part of each mixed pool unlisted", () => {

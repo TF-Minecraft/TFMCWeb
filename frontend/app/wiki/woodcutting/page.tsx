@@ -154,12 +154,13 @@ export default function WoodcuttingPage() {
 
       <WikiSectionHeading id="finds">What you can find</WikiSectionHeading>
       <p className={body}>
-        Pick your Fortune level to see what can drop. Almost every tree gives the same. Some drops need a perk, and the
-        list shows which one.
+        Pick your Fortune level to see what can drop. Every tree gives the same, except that pale oak never drops coins.
+        Some drops need a perk, and the list shows which one.
       </p>
       <RewardGuide activity={activity} links={rewardLinks(activity)}>
         <p>
-          Naturally grown logs and wood count, but placed logs, stripped logs and Nether stems don’t. Fortune II is the
+          Trees count when they grew by themselves, also from a sapling you planted. Logs and wood that a player placed
+          give no coins and none of these drops, and neither do stripped logs and Nether stems. Fortune II is the
           highest you can get for now.
         </p>
       </RewardGuide>

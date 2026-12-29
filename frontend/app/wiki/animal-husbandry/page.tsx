@@ -188,13 +188,16 @@ export default function AnimalHusbandryPage() {
         columns={[{ header: "Animal" }, { header: "While alive" }, { header: "When killed" }]}
         rows={[
           ["Cow", "Milk with a bucket every 20 minutes. Sheds leather now and then.", "Beef roast and leather"],
-          ["Goat", "Milk with a bucket every 20 minutes. Shear for wool.", "Goat roast and wool"],
-          ["Sheep", "Shear for wool, with extra wool from well-bred sheep.", "Mutton roast and wool"],
+          ["Goat", "Milk with a bucket every 20 minutes. Shear for wool every 4 hours.", "Goat roast and wool"],
+          ["Sheep", "Shear for its normal wool, plus extra wool once every 4 hours.", "Mutton roast and wool"],
           ["Chicken", "Lays 1 egg an hour. Sheds feathers now and then.", "Chicken roast and feathers"],
           [
             "Pig",
             <WikiItemText key="pig" text="With 3 stars or more of genetics, now and then sheds Enchanted Dust." />,
-            <WikiItemText key="pig-death" text="Pork roast, sometimes Enchanted Dust" />,
+            <WikiItemText
+              key="pig-death"
+              text="Pork roast. With 3 stars or more of genetics, sometimes Enchanted Dust."
+            />,
           ],
           ["Horse, donkey, mule, camel", "Nothing", "A roast of that animal and leather"],
           ["Llama", "Nothing", "Llama roast and feathers"],
@@ -237,7 +240,8 @@ export default function AnimalHusbandryPage() {
       <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
         <p>
           These chances are for grown, claimed animals with full care (200). Lower care gives you less. Eggs and
-          shedding need a happy animal, and shedding is checked every 4 hours while someone is nearby.
+          shedding need a happy animal, and shedding is checked every 4 hours while someone is nearby. For sheep,
+          Shearing shows the extra wool that comes on top of the normal wool.
         </p>
         <p>
           Some items come in fixed steps. An amount of 4–24 in steps of 4 means you get 4, 8, 12 and so on, never 5.

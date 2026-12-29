@@ -61,17 +61,17 @@ export default function DowsingPage() {
       <WikiSectionHeading id="types">Node types</WikiSectionHeading>
       <p className={body}>
         A cycle is the time the node takes to produce one batch. Its menu shows the time until the next output. The node
-        takes materials from the barrel on a separate 24-hour timer.
+        takes materials from the barrel on a separate 24-hour timer. How long a cycle takes depends on your fittings and
+        is listed under{" "}
+        <a href="#output" className={link}>
+          What a node produces
+        </a>
+        .
       </p>
       <DataTable
         className="mt-4"
-        columns={[
-          { header: "Type" },
-          { header: "Production focus" },
-          { header: "Fittings" },
-          { header: "Cycle at level 10", align: "right", nowrap: true },
-        ]}
-        rows={nodeTypes.map((type) => [type.name, type.focuses.join(", "), type.fittings.join(", "), type.cycle])}
+        columns={[{ header: "Type" }, { header: "Production focus" }, { header: "Fittings" }]}
+        rows={nodeTypes.map((type) => [type.name, type.focuses.join(", "), type.fittings.join(", ")])}
       />
       <p className={`mt-3 ${body}`}>
         The focus decides what the node produces. Fittings mostly change how long a cycle takes, and better fittings are

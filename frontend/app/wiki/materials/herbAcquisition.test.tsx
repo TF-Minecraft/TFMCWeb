@@ -26,7 +26,9 @@ describe("Alchemist Collector herb acquisition", () => {
     for (const herb of collectorHerbMaterials) {
       const source = herb.acquisition?.[0];
       expect(herb.acquisition).toHaveLength(1);
-      expect(source?.detail).toBe("Gather this herb with an Alchemist Collector.");
+      expect(source?.detail).toBe(
+        "Gather this herb with an Alchemist Collector. Plants and blocks that a player placed give none.",
+      );
       expect(source?.detail).not.toMatch(/break|leaves|logs|grass|pumpkin|kelp/i);
     }
   });

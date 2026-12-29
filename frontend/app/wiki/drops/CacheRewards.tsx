@@ -2,21 +2,31 @@ import Link from "next/link";
 import type { CacheSize } from "../data/rewards";
 import { accent, chanceText, checkedOn } from "./rewardUi";
 
-/** "4× Ignitium, 5× Iron Ingot", each linked to its page. */
+const POUCH = /^Pouch of (\w+) Gemstones$/;
+
+/** "4× Ignitium, 5× Iron Ingot", each linked to its page. Pouches read "Gemstone pouches: 9× Basic, 2× Polished". */
 function Items({ items, links }: { items: Record<string, string>; links: Record<string, string> }) {
-  return Object.entries(items).map(([name, amount], index) => (
-    <span key={name}>
-      {index > 0 && ", "}
-      {amount}×{" "}
-      {links[name] ? (
-        <Link className={accent} href={links[name]}>
-          {name}
-        </Link>
-      ) : (
-        name
-      )}
-    </span>
-  ));
+  const names = Object.keys(items);
+  const firstPouch = names.findIndex((name) => POUCH.test(name));
+  return names.map((name, index) => {
+    const text = POUCH.exec(name)?.[1] ?? name;
+    return (
+      <span key={name}>
+        {index > 0 && ", "}
+        {index === firstPouch && (index > 0 ? "gemstone pouches: " : "Gemstone pouches: ")}
+        <span className="whitespace-nowrap">
+          {items[name]}×{" "}
+          {links[name] ? (
+            <Link className={accent} href={links[name]}>
+              {text}
+            </Link>
+          ) : (
+            text
+          )}
+        </span>
+      </span>
+    );
+  });
 }
 
 /** An Arcane Cache as the player opens it: its size, what is always inside and the one set that comes with it. */
@@ -49,20 +59,13 @@ export default function CacheRewards({
             <p className="mt-2">
               <strong className="text-[var(--tfmc-cream)]">Always:</strong> <Items items={always} links={links} />
             </p>
-            <p className="mt-2 font-semibold text-[var(--tfmc-cream)]">Plus one of these:</p>
+            <p className="mt-2 font-semibold text-[var(--tfmc-cream)]">
+              Plus one of these {sets.length} sets, all equally likely:
+            </p>
             <ul className="mt-1 divide-y divide-[var(--tfmc-border)]">
               {sets.map((set) => (
-                <li key={set.name} className="grid grid-cols-[1fr_auto] gap-3 py-1.5">
-                  <span>
-                    <Items items={set.items} links={links} />
-                  </span>
-                  <span className="text-right tabular-nums">
-                    {set.chance ? (
-                      <strong className="text-[var(--tfmc-cream)]">{chanceText(set.chance)}</strong>
-                    ) : (
-                      "Otherwise"
-                    )}
-                  </span>
+                <li key={JSON.stringify(set)} className="py-1.5">
+                  <Items items={set} links={links} />
                 </li>
               ))}
             </ul>

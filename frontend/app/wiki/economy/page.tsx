@@ -81,8 +81,8 @@ export default function EconomyPage() {
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
           Mining stone, andesite, diorite, granite, tuff or deepslate, chopping logs and harvesting fully grown wheat,
-          carrots, potatoes or beetroot sometimes drops a few coins. Fortune makes it more likely. Stone that a player
-          placed never drops any.
+          carrots, potatoes or beetroot sometimes drops a few coins. Fortune makes it more likely. Stone and logs that a
+          player placed never drop any.
         </li>
         <li>
           Sell raw goods at a{" "}

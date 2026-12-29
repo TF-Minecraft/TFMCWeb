@@ -23,7 +23,7 @@ const LOG_LIST = "a natural log or wood block of any tree";
 
 const luckyMiner: MaterialAcquisition = {
   method: "Mining with Lucky Miner I",
-  detail: `Mine ${ORE_LIST}. You need the Crafter perk Lucky Miner I.`,
+  detail: `Mine ${ORE_LIST}. You need the Crafter perk Lucky Miner I. Ore that a player placed gives nothing.`,
 };
 const treeGatherer = (tier: "I" | "II" | "III" | "IV"): MaterialAcquisition => ({
   method: `Logging with Tree Gatherer ${tier}`,
@@ -329,7 +329,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       {
         method: "Mining gold ore",
         detail:
-          "Mine gold ore or deepslate gold ore. No perk is needed, but the Crafter perk Gold Digger finds gold far more often.",
+          "Mine gold ore or deepslate gold ore. No perk is needed, but the Crafter perk Gold Digger finds gold far more often. Ore that a player placed gives nothing.",
       },
       node("Gold Quarry", "Quarry"),
     ],
@@ -344,7 +344,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       {
         method: "Mining gold ore",
         detail:
-          "Mine gold ore or deepslate gold ore. No perk is needed, but the Crafter perk Gold Digger finds gold far more often.",
+          "Mine gold ore or deepslate gold ore. No perk is needed, but the Crafter perk Gold Digger finds gold far more often. Ore that a player placed gives nothing.",
       },
       node("Gold Quarry", "Quarry"),
     ],
@@ -359,7 +359,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       {
         method: "Mining gold ore",
         detail:
-          "Mine gold ore or deepslate gold ore. No perk is needed, but the Crafter perk Gold Digger finds gold far more often.",
+          "Mine gold ore or deepslate gold ore. No perk is needed, but the Crafter perk Gold Digger finds gold far more often. Ore that a player placed gives nothing.",
       },
       node("Gold Quarry", "Quarry"),
     ],
@@ -394,7 +394,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
     acquisition: [
       {
         method: "Logging",
-        detail: `Break ${LOG_LIST}. No perk is needed. The Herborist perk Tree Gatherer IV gives more.`,
+        detail: `Break ${LOG_LIST}. No perk is needed. The Herborist perk Tree Gatherer IV gives more. Logs that a player placed give nothing.`,
       },
       node("Bark Forestry", "Forestry"),
       fishing,
@@ -419,7 +419,8 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
     acquisition: [
       {
         method: "Mining stone",
-        detail: "Mine stone, andesite, diorite, granite, deepslate or tuff. No perk is needed.",
+        detail:
+          "Mine stone, andesite, diorite, granite, deepslate or tuff. No perk is needed. Stone that a player placed gives nothing.",
       },
       luckyMiner,
       node("Stone Quarry", "Quarry"),
