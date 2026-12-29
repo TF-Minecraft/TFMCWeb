@@ -877,7 +877,9 @@ def get_drink_submission_for_owner(
         return None
     if str(row["player_uuid"]).lower() != str(player_uuid).lower():
         return None
-    return _public_row(row)
+    from .drink_edits import edit_state
+
+    return {**_public_row(row), "edit": edit_state(row)}
 
 
 def owner_drink_texture(submission_id: str, player_uuid: str) -> Path | None:
@@ -928,6 +930,9 @@ def list_drink_submissions_for_player(
 
 
 def list_pending_drinks() -> list[dict[str, Any]]:
+    """What waits for staff: new drinks, and edits of live ones under the drink's own id."""
+    from .drink_edits import list_waiting_edits
+
     with database.connect() as conn:
         rows = conn.execute(
             """
@@ -936,13 +941,13 @@ def list_pending_drinks() -> list[dict[str, Any]]:
             ORDER BY created_at ASC
             """
         ).fetchall()
+    waiting = [_public_row(row) for row in rows] + list_waiting_edits()
     result = []
-    for row in rows:
-        names = _link_names(row["player_uuid"])
-        public = _public_row(row)
+    for public in sorted(waiting, key=lambda one: one["created_at"]):
+        names = _link_names(public["player_uuid"])
         public["minecraft_name"] = names.get("minecraft_name")
         public["discord_username"] = names.get("discord_username")
-        public["files"] = _list_files(row["id"])
+        public["files"] = _list_files(public["id"])
         result.append(public)
     return result
 
@@ -967,6 +972,10 @@ def resolve_drink_submission_file(
 
 
 def approve_drink_submission(submission_id: str) -> dict[str, Any]:
+    """Approve a new drink, or the waiting edit of a live one."""
+    from .drink_edits import approve_waiting, drop_review_sheet
+
+    edited: dict[str, Any] | None = None
     with database.connect() as conn:
         # Locked so a deny or a second approval meanwhile waits and then finds it decided.
         row = conn.execute(
@@ -976,32 +985,36 @@ def approve_drink_submission(submission_id: str) -> dict[str, Any]:
         if row is None:
             raise DrinkError("Submission not found")
         if row["status"] != "pending":
-            raise DrinkError("Only pending submissions can be approved")
-
-        texture_id = row["texture_id"]
-        next_status = "approved"
-        if row["new_texture"]:
-            next_status = "pending_pack"
-        elif texture_id:
-            tex = conn.execute(
-                "SELECT custom_model_data FROM drink_textures WHERE id = %s",
-                (texture_id,),
-            ).fetchone()
-            if tex is None or tex["custom_model_data"] is None:
+            edited = approve_waiting(conn, row)
+            if edited is None:
+                raise DrinkError("Only pending submissions can be approved")
+        else:
+            texture_id = row["texture_id"]
+            next_status = "approved"
+            if row["new_texture"]:
                 next_status = "pending_pack"
+            elif texture_id:
+                tex = conn.execute(
+                    "SELECT custom_model_data FROM drink_textures WHERE id = %s",
+                    (texture_id,),
+                ).fetchone()
+                if tex is None or tex["custom_model_data"] is None:
+                    next_status = "pending_pack"
 
-        row = conn.execute(
-            """
-            UPDATE drink_submissions
-            SET status = %s, reviewed_at = %s, deny_reason = NULL
-            WHERE id = %s
-            RETURNING *
-            """,
-            (next_status, _utcnow(), submission_id),
-        ).fetchone()
+            row = conn.execute(
+                """
+                UPDATE drink_submissions
+                SET status = %s, reviewed_at = %s, deny_reason = NULL
+                WHERE id = %s
+                RETURNING *
+                """,
+                (next_status, _utcnow(), submission_id),
+            ).fetchone()
 
-    result = _public_row(row)
-    discord_user_id = row["discord_user_id"]
+    result = edited or _public_row(row)
+    if edited:
+        drop_review_sheet(submission_id)
+    discord_user_id = result["discord_user_id"]
     if discord_user_id:
         enqueue_drink_notification(
             "approved",
@@ -1009,9 +1022,9 @@ def approve_drink_submission(submission_id: str) -> dict[str, Any]:
             str(discord_user_id),
             {
                 "submission_id": submission_id,
-                "display_name": row["display_name"],
-                "slug": row["slug"],
-                "status": next_status,
+                "display_name": result["display_name"],
+                "slug": result["slug"],
+                "status": result["status"],
             },
         )
     return result
@@ -1070,6 +1083,9 @@ def _release_texture(texture_id: str | None, *, was_new: bool = False) -> dict[s
 
 
 def deny_drink_submission(submission_id: str, reason: str) -> dict[str, Any]:
+    """Deny and delete a new drink, or end the waiting edit of a live one, which stays live."""
+    from .drink_edits import deny_waiting
+
     try:
         reason = assert_prose(reason, min_len=1, max_len=200, field="deny reason")
     except TextValidationError as e:
@@ -1079,7 +1095,22 @@ def deny_drink_submission(submission_id: str, reason: str) -> dict[str, Any]:
     if row is None:
         raise DrinkError("Submission not found")
     if row["status"] != "pending":
-        raise DrinkError("Only pending submissions can be denied")
+        edited = deny_waiting(submission_id, reason)
+        if edited is None:
+            raise DrinkError("Only pending submissions can be denied")
+        if edited["discord_user_id"]:
+            enqueue_drink_notification(
+                "denied",
+                submission_id,
+                str(edited["discord_user_id"]),
+                {
+                    "submission_id": submission_id,
+                    "display_name": edited["display_name"],
+                    "slug": edited["slug"],
+                    "deny_reason": reason,
+                },
+            )
+        return edited
 
     payload = _public_row(row)
     payload["status"] = "denied"
@@ -1197,6 +1228,8 @@ def get_drink_for_plugin(submission_id: str) -> dict[str, Any] | None:
 
 def revoke_drink_submission(submission_id: str) -> dict[str, Any]:
     """Staff/plugin hard-delete of an active (post-pending) drink."""
+    from .drink_edits import close_waiting
+
     sid = (submission_id or "").strip()
     if not sid:
         raise DrinkError("submission id is required")
@@ -1216,6 +1249,7 @@ def revoke_drink_submission(submission_id: str) -> dict[str, Any]:
             raise DrinkError(
                 "Only approved, pending_pack, or applied drinks can be revoked"
             )
+        close_waiting(conn, sid)
         texture_id = row["texture_id"]
         # Texture meta before release (for plugin IA cleanup).
         tex = conn.execute(

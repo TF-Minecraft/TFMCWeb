@@ -2,6 +2,7 @@
 
 Texture submissions: NN-upscaled texture.png.
 Color-only: tinted potion_overlay + untinted glass_bottle + hex caption.
+An edit of a live drink adds the changed values, old -> new, and how often edits are used.
 Assets are synced from DrinkBuilder into data/drinks/assets/.
 """
 
@@ -16,11 +17,14 @@ from PIL import Image, ImageDraw, ImageFont
 from src import database
 
 from . import db
+from .drink_edits import review_lines, waiting_edit
 
 REVIEW_SHEET_NAME = "review_sheet.png"
 TILE_DISPLAY = 128
 PAD = 16
 CAPTION_H = 28
+LINE_H = 20
+EDIT_WIDTH = 640
 BG = (32, 32, 36, 255)
 CAPTION_COLOR = (220, 220, 220, 255)
 COLOR_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
@@ -139,10 +143,32 @@ def _compose_colored_potion(color: str) -> Image.Image:
     return canvas
 
 
-def _compose_sheet(tile: Image.Image, caption: str) -> Image.Image:
+def _wrap(text: str, font: ImageFont.ImageFont, width: int) -> list[str]:
+    """Break text to the width, inside a word when one is wider than a whole line."""
+    lines = [""]
+    for word in text.split(" "):
+        joined = f"{lines[-1]} {word}".strip()
+        if font.getlength(joined) <= width:
+            lines[-1] = joined
+            continue
+        if lines[-1]:
+            lines.append("")
+        for char in word:
+            if font.getlength(lines[-1] + char) > width:
+                lines.append("")
+            lines[-1] += char
+    return lines
+
+
+def _compose_sheet(tile: Image.Image, caption: str, notes: list[str] | None = None) -> Image.Image:
     scaled = _scale_nn(tile, TILE_DISPLAY)
-    width = max(scaled.width, 160) + PAD * 2
-    height = scaled.height + PAD * 2 + CAPTION_H
+    width = EDIT_WIDTH if notes else max(scaled.width, 160) + PAD * 2
+    text = [
+        ("  " if i else "") + line
+        for note in notes or []
+        for i, line in enumerate(_wrap(note, _font(14), width - PAD * 3))
+    ]
+    height = scaled.height + PAD * 2 + CAPTION_H + LINE_H * len(text)
     canvas = Image.new("RGBA", (width, height), BG)
     ox = (width - scaled.width) // 2
     canvas.paste(scaled, (ox, PAD), scaled)
@@ -154,6 +180,8 @@ def _compose_sheet(tile: Image.Image, caption: str) -> Image.Image:
         fill=CAPTION_COLOR,
         font=font,
     )
+    for i, line in enumerate(text):
+        draw.text((PAD, PAD + scaled.height + CAPTION_H + 6 + LINE_H * i), line, fill=CAPTION_COLOR, font=font)
     return canvas
 
 
@@ -179,11 +207,13 @@ def build_drink_review_sheet(submission_id: str) -> bytes | None:
     if not out_dir.is_dir():
         raise DrinkReviewSheetError("Submission files directory missing")
 
+    edit = waiting_edit(submission_id) if row["status"] != "pending" else None
+    notes = review_lines(edit) if edit else None
     cached = out_dir / REVIEW_SHEET_NAME
-    if cached.is_file() and cached.stat().st_size > 0:
+    if edit is None and cached.is_file() and cached.stat().st_size > 0:
         return cached.read_bytes()
 
-    recipe = row["recipe"]
+    recipe = edit["recipe_after"] if edit else row["recipe"]
     if not isinstance(recipe, dict):
         recipe = {}
 
@@ -198,14 +228,16 @@ def build_drink_review_sheet(submission_id: str) -> bytes | None:
         except OSError as e:
             raise DrinkReviewSheetError("Cannot read texture.png") from e
         caption = "custom texture"
-        if row["texture_id"] and not int(row["new_texture"] or 0):
+        if edit:
+            caption = "unchanged texture"
+        elif row["texture_id"] and not int(row["new_texture"] or 0):
             caption = f"reuse {row['texture_id']}"
         elif row["texture_id"]:
             caption = f"new texture {row['texture_id']}"
-        canvas = _compose_sheet(tile, caption)
+        canvas = _compose_sheet(tile, caption, notes)
     elif color:
         tile = _compose_colored_potion(color)
-        canvas = _compose_sheet(tile, f"color {color.upper()}")
+        canvas = _compose_sheet(tile, f"color {color.upper()}", notes)
     else:
         raise DrinkReviewSheetError(
             "Submission has neither texture.png nor recipe.color"
@@ -214,6 +246,8 @@ def build_drink_review_sheet(submission_id: str) -> bytes | None:
     buf = io.BytesIO()
     canvas.save(buf, format="PNG")
     data = buf.getvalue()
+    if edit:
+        return data
     try:
         cached.write_bytes(data)
     except OSError:

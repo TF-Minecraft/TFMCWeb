@@ -2,7 +2,7 @@
 
 import LoadingSkeleton from "@/app/components/shared/LoadingSkeleton";
 
-import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import UploadForm from "../skins/UploadForm";
 import SkinPreviewSandbox from "../skins/SkinPreviewSandbox";
 import BrewForm from "../drinks/BrewForm";
@@ -18,7 +18,9 @@ import * as skins from "../../../lib/skins/session";
 import { getSubmission as getDrink, startDrinkFromProfile, type DrinkSubmissionPublic } from "../../../lib/drinks/api";
 import * as drinks from "../../../lib/drinks/session";
 import { profileHref } from "../../../lib/profile/paths";
-import { renewUpload } from "../../../lib/profile/renewUpload";
+import { renewProfileToken, renewUpload } from "../../../lib/profile/renewUpload";
+import { sameUuid } from "../../../lib/account/profileSession";
+import * as profile from "../../../lib/profile/session";
 import { resolveOwnerToken, type WardrobeSessionStore } from "../../../lib/profile/session";
 
 type Props = {
@@ -273,10 +275,47 @@ function DrinkView({ id, onBack, onLeave }: Omit<Props, "onShow">) {
     getDrink,
     onLeave,
   );
+  const [editing, setEditing] = useState(false);
+  // Editing needs Profile's own session; a drink code only shows the drink.
+  const owner = useMemo<drinks.DrinksSession | null>(() => {
+    const stored = profile.getSession();
+    return row && stored && profile.isSessionValid(stored) && sameUuid(stored.player_uuid, row.player_uuid)
+      ? { session_token: stored.session_token, player_uuid: stored.player_uuid, expires_at: stored.expires_at }
+      : null;
+  }, [row]);
+
+  if (editing && row && owner) {
+    return (
+      <ItemFrame
+        tab="drinks"
+        title="Edit drink"
+        backLabel={row.display_name || "Drink"}
+        backHref={profileHref("drinks", row.id)}
+        onBack={() => setEditing(false)}
+      >
+        <BrewForm
+          edit={row}
+          session={owner}
+          renewSession={() => renewProfileToken(owner.player_uuid, owner.session_token)}
+          onSubmitted={() => {
+            setEditing(false);
+            void load();
+          }}
+        />
+      </ItemFrame>
+    );
+  }
   return (
     <ItemFrame tab="drinks" onBack={onBack}>
       <ItemBody loading={loading} error={error}>
-        {row && token ? <DrinkShowcase row={row} sessionToken={token} onRefresh={() => void load()} /> : null}
+        {row && token ? (
+          <DrinkShowcase
+            row={row}
+            sessionToken={token}
+            onRefresh={() => void load()}
+            onEdit={owner ? () => setEditing(true) : undefined}
+          />
+        ) : null}
       </ItemBody>
     </ItemFrame>
   );

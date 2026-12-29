@@ -22,6 +22,7 @@ from src.api.path_safety import is_safe_filename, is_safe_segment, resolve_withi
 from src.skins import db as skins_db
 from src.skins.codes import CodeError, get_session, redeem_drink_code
 from src.skins.drink_review_sheet import DrinkReviewSheetError, build_drink_review_sheet
+from src.skins.drink_edits import submit_drink_edit
 from src.skins.drinks import (
     DrinkError,
     DrinkNotificationError,
@@ -58,6 +59,10 @@ class RedeemBody(BaseModel):
 
 class DenyBody(BaseModel):
     reason: str = Field(..., min_length=1)
+
+
+class EditBody(BaseModel):
+    recipe: dict
 
 
 class TextureCmdBody(BaseModel):
@@ -196,6 +201,23 @@ def get_submission(
     if row is None:
         raise HTTPException(status_code=404, detail="Submission not found")
     return row
+
+
+@drinks_router.post("/submissions/{submission_id}/edit")
+def post_edit(
+    submission_id: str,
+    body: EditBody,
+    authorization: str | None = Header(default=None),
+):
+    """Put an edit of the player's own live drink up for review. Needs Profile, not a drink code."""
+    session = _session_from_auth(authorization)
+    if str(session.get("scope") or "").strip().lower() != "profile":
+        raise HTTPException(status_code=403, detail="Profile session required")
+    try:
+        return submit_drink_edit(submission_id, session["player_uuid"], body.recipe)
+    except DrinkError as e:
+        status = 404 if "not found" in str(e).lower() else 400
+        raise HTTPException(status_code=status, detail=str(e)) from e
 
 
 @drinks_router.get("/submissions/{submission_id}/texture")

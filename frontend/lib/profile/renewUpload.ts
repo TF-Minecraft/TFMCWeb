@@ -47,6 +47,13 @@ export async function renewUpload<R>(
   }
 }
 
+/** A Profile token for the same player after `endedToken` ended, for editing a live drink. */
+export async function renewProfileToken(playerUuid: string, endedToken: string): Promise<string> {
+  const profile = await profileOf(playerUuid);
+  if (!profile || profile.session_token === endedToken) throw sessionEnded("drink");
+  return profile.session_token;
+}
+
 /** Runs an upload request; if its session has ended, renews the session and runs it once more. */
 export async function withRenewal<T>(
   token: string,

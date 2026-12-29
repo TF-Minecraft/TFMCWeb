@@ -5,11 +5,13 @@ import LoadingSkeleton from "@/app/components/shared/LoadingSkeleton";
 import { FormEvent, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import {
   createSubmission,
+  editSubmission,
   getCatalog,
   getTextures,
   DrinksApiError,
   type DrinkCatalog,
   type DrinkIngredient,
+  type DrinkSubmissionPublic,
   type DrinkTexture,
 } from "../../../lib/drinks/api";
 import { getPlayerMeta } from "../../../lib/skins/api";
@@ -20,6 +22,13 @@ import {
   WOOD_OPTIONS,
   effectLabel,
 } from "../../../lib/drinks/constants";
+import {
+  NEW_DRINK,
+  drinkFormValues,
+  keepLoreColours,
+  type EffectRow,
+  type IngredientRow,
+} from "../../../lib/drinks/recipeForm";
 import { withRenewal } from "../../../lib/profile/renewUpload";
 import { setLastSubmissionId, setSession, type DrinksSession } from "../../../lib/drinks/session";
 import NameColourPicker from "../shared/NameColourPicker";
@@ -30,14 +39,13 @@ import EffectPickerModal from "./EffectPickerModal";
 import FancyCheckbox from "./FancyCheckbox";
 import IngredientPickerModal from "./IngredientPickerModal";
 
-type IngredientRow = { id: string; amount: number };
-type EffectRow = { type: string; level: number; duration: number };
-
 type Props = {
   session: DrinksSession;
   /** Starts the session again after it ended and resolves to its new token. */
   renewSession: () => Promise<string>;
-  /** Shows the new drink once it's in. */
+  /** The live drink being edited, with a Profile session. Without it the form makes a new drink. */
+  edit?: DrinkSubmissionPublic;
+  /** Shows the drink once it's in. */
   onSubmitted: (id: string) => void;
 };
 
@@ -47,7 +55,8 @@ const fieldClass =
 const btnGhost = "text-xs text-[var(--tfmc-accent)] hover:underline disabled:opacity-50";
 const btnDanger = "text-xs text-[#e8a0a0] hover:underline";
 
-export default function BrewForm({ session, renewSession, onSubmitted }: Props) {
+export default function BrewForm({ session, renewSession, edit, onSubmitted }: Props) {
+  const [start] = useState(() => (edit ? drinkFormValues(edit.display_name, edit.recipe) : NEW_DRINK));
   const [allowTexture, setAllowTexture] = useState(session.allow_drink_texture === true);
   const [allowDrinkMessage, setAllowDrinkMessage] = useState(session.allow_drink_message === true);
   const [colourStops, setColourStops] = useState(Math.max(0, Math.floor(session.name_colour_stops ?? 0)));
@@ -58,27 +67,27 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loadingCatalog, setLoadingCatalog] = useState(true);
 
-  const [name, setName] = useState("");
+  const [name, setName] = useState(start.name);
   const [nameColours, setNameColours] = useState<string[]>([]);
-  const [nameBad, setNameBad] = useState("");
-  const [nameGood, setNameGood] = useState("");
-  const [ingredients, setIngredients] = useState<IngredientRow[]>([]);
-  const [cookingTime, setCookingTime] = useState(5);
-  const [distillEnabled, setDistillEnabled] = useState(false);
-  const [distillRuns, setDistillRuns] = useState(1);
-  const [distillTime, setDistillTime] = useState(40);
-  const [wood, setWood] = useState("2");
-  const [age, setAge] = useState(0);
-  const [difficulty, setDifficulty] = useState(3);
-  const [alcohol, setAlcohol] = useState(0);
-  const [loreLines, setLoreLines] = useState<string[]>([]);
-  const [drinkMessage, setDrinkMessage] = useState("");
-  const [drinkMessageColours, setDrinkMessageColours] = useState<string[]>([]);
-  const [messageEnabled, setMessageEnabled] = useState(false);
-  const [glint, setGlint] = useState(false);
-  const [effects, setEffects] = useState<EffectRow[]>([]);
+  const [nameBad, setNameBad] = useState(start.nameBad);
+  const [nameGood, setNameGood] = useState(start.nameGood);
+  const [ingredients, setIngredients] = useState<IngredientRow[]>(start.ingredients);
+  const [cookingTime, setCookingTime] = useState(start.cookingTime);
+  const [distillEnabled, setDistillEnabled] = useState(start.distillRuns > 0);
+  const [distillRuns, setDistillRuns] = useState(start.distillRuns || 1);
+  const [distillTime, setDistillTime] = useState(start.distillTime);
+  const [wood, setWood] = useState(start.wood);
+  const [age, setAge] = useState(start.age);
+  const [difficulty, setDifficulty] = useState(start.difficulty);
+  const [alcohol, setAlcohol] = useState(start.alcohol);
+  const [loreLines, setLoreLines] = useState<string[]>(start.loreLines);
+  const [drinkMessage, setDrinkMessage] = useState(start.message);
+  const [drinkMessageColours, setDrinkMessageColours] = useState<string[]>(start.messageColours);
+  const [messageEnabled, setMessageEnabled] = useState(Boolean(start.message));
+  const [glint, setGlint] = useState(start.glint);
+  const [effects, setEffects] = useState<EffectRow[]>(start.effects);
   const [appearance, setAppearance] = useState<AppearanceMode>("color");
-  const [color, setColor] = useState("#C45A12");
+  const [color, setColor] = useState(start.color ?? "");
   const [textureFile, setTextureFile] = useState<File | null>(null);
   const [existingTextureId, setExistingTextureId] = useState("");
   const [previewFile, setPreviewFile] = useState<File | null>(null);
@@ -105,6 +114,8 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
         setAllowDrinkMessage(meta.allow_drink_message === true);
         setColourStops(Math.max(0, Math.floor(meta.name_colour_stops)));
         setMetaSynced(meta.meta_synced !== false);
+        // An edit runs on Profile's session, which is not the drink wardrobe's to store.
+        if (edit) return;
         setSession({
           ...session,
           allow_drink_texture: meta.allow_drink_texture === true,
@@ -132,7 +143,7 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
         if (cancelled) return;
         setCatalog(cat);
         loaded.current = true;
-        if (allowTexture) {
+        if (allowTexture && !edit) {
           const tex = await getTextures(session.session_token);
           if (!cancelled) setTextures(tex);
         }
@@ -164,6 +175,11 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
     }
   }, [appearance, textureFile]);
 
+  // A textured drink stays textured and a coloured one coloured.
+  const keepsTexture = Boolean(edit) && start.color === null;
+  // A rank that has lapsed keeps its message or takes it off.
+  const showMessage = messageEnabled && (allowDrinkMessage || Boolean(start.message));
+
   const ingredientById = useMemo(() => {
     const map = new Map<string, DrinkIngredient>();
     for (const item of catalog?.ingredients || []) {
@@ -188,6 +204,7 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
         return "Ingredient amounts must be at least 1";
       }
     }
+    if (keepsTexture) return null;
     if (appearance === "color") {
       if (!/^#[0-9A-Fa-f]{6}$/.test(color.trim())) {
         return "Enter a colour like #C45A12";
@@ -218,15 +235,13 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
     }
     if (!catalog) return;
 
+    const message = showMessage ? drinkMessage.trim() : "";
     const names =
       nameBad.trim() || nameGood.trim()
         ? [nameBad.trim() || name.trim(), name.trim(), nameGood.trim() || name.trim()]
         : undefined;
 
     const recipe = {
-      name: name.trim(),
-      ...(names ? { names } : {}),
-      ...(nameColours.length ? { name_colours: nameColours } : {}),
       ingredients: ingredients.map((r) => ({
         id: r.id.trim(),
         amount: Math.floor(r.amount),
@@ -245,15 +260,11 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
           level: Math.max(1, Math.floor(ef.level || 1)),
           duration: Math.max(1, Math.floor(ef.duration || 1)),
         })),
-      lore: loreLines.map((line) => line.trim()).filter(Boolean),
-      ...(messageEnabled && allowDrinkMessage
-        ? {
-            drink_message: drinkMessage.trim() || null,
-            ...(drinkMessageColours.length ? { drink_message_colours: drinkMessageColours } : {}),
-          }
-        : {}),
+      lore: keepLoreColours(loreLines.map((line) => line.trim()).filter(Boolean), edit?.recipe ?? {}),
+      drink_message: message || null,
+      drink_message_colours: message ? drinkMessageColours : [],
       glint,
-      color: appearance === "color" ? color.trim() : null,
+      color: appearance === "color" && !keepsTexture ? color.trim() : null,
     };
 
     if (appearance === "upload" && textureFile) {
@@ -266,10 +277,20 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
 
     setSubmitting(true);
     try {
+      if (edit) {
+        await withRenewal(session.session_token, renewSession, (token) => editSubmission(edit.id, token, recipe));
+        onSubmitted(edit.id);
+        return;
+      }
       const created = await withRenewal(session.session_token, renewSession, (token) =>
         createSubmission({
           sessionToken: token,
-          recipe,
+          recipe: {
+            ...recipe,
+            name: name.trim(),
+            ...(names ? { names } : {}),
+            ...(nameColours.length ? { name_colours: nameColours } : {}),
+          },
           texture: appearance === "upload" ? textureFile : null,
           existingTextureId: appearance === "reuse" ? existingTextureId.trim() : null,
         }),
@@ -310,6 +331,7 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
 
   return (
     <form onSubmit={onSubmit} onKeyDown={keepEnterFromSubmitting} className="mt-8 flex w-full flex-col gap-8">
+      {edit ? <EditNotes /> : null}
       <section className="space-y-4">
         <h2 className="text-sm font-medium text-[var(--tfmc-stone)]">Names</h2>
         <label className="flex flex-col gap-1.5">
@@ -319,13 +341,20 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={48}
+            disabled={Boolean(edit)}
             required
           />
         </label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="flex flex-col gap-1.5">
             <span className="text-xs text-[var(--tfmc-mist)]">Bad quality name (optional)</span>
-            <input className={fieldClass} value={nameBad} onChange={(e) => setNameBad(e.target.value)} maxLength={48} />
+            <input
+              className={fieldClass}
+              value={nameBad}
+              onChange={(e) => setNameBad(e.target.value)}
+              maxLength={48}
+              disabled={Boolean(edit)}
+            />
           </label>
           <label className="flex flex-col gap-1.5">
             <span className="text-xs text-[var(--tfmc-mist)]">Good quality name (optional)</span>
@@ -334,21 +363,32 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
               value={nameGood}
               onChange={(e) => setNameGood(e.target.value)}
               maxLength={48}
+              disabled={Boolean(edit)}
             />
           </label>
         </div>
-        <NameColourPicker
-          colours={nameColours}
-          onChange={setNameColours}
-          previewText={name.trim() || "Preview"}
-          maxStops={colourStops}
-          lockedMessage={
-            !metaSynced && colourStops <= 0
-              ? "Join the server once to unlock your rank perks."
-              : "Name colours require a donator rank"
-          }
-        />
-        <p className="text-xs text-[var(--tfmc-mist)]">Same colours apply to normal, bad, and good quality names.</p>
+        {edit ? (
+          <p className="text-xs text-[var(--tfmc-mist)]">
+            Names and their colours can’t be changed: bottles already brewed are recognised by them.
+          </p>
+        ) : (
+          <>
+            <NameColourPicker
+              colours={nameColours}
+              onChange={setNameColours}
+              previewText={name.trim() || "Preview"}
+              maxStops={colourStops}
+              lockedMessage={
+                !metaSynced && colourStops <= 0
+                  ? "Join the server once to unlock your rank perks."
+                  : "Name colours require a donator rank"
+              }
+            />
+            <p className="text-xs text-[var(--tfmc-mist)]">
+              Same colours apply to normal, bad, and good quality names.
+            </p>
+          </>
+        )}
       </section>
 
       <section className="space-y-3">
@@ -482,13 +522,18 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
       </section>
 
       <section className="space-y-4">
-        <AppearancePicker
-          value={appearance}
-          onChange={setAppearance}
-          allowTexture={allowTexture}
-          reuseDisabled={textures.length === 0}
-        />
-        {appearance === "color" ? (
+        {edit ? (
+          <h2 className="text-sm font-medium text-[var(--tfmc-stone)]">Appearance</h2>
+        ) : (
+          <AppearancePicker
+            value={appearance}
+            onChange={setAppearance}
+            allowTexture={allowTexture}
+            reuseDisabled={textures.length === 0}
+          />
+        )}
+        {keepsTexture ? <p className="text-xs text-[var(--tfmc-mist)]">This drink keeps its texture.</p> : null}
+        {appearance === "color" && !keepsTexture ? (
           <label className="flex flex-col gap-1.5">
             <span className="text-xs text-[var(--tfmc-mist)]">Colour</span>
             <div className="flex gap-2">
@@ -542,7 +587,7 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
             </select>
           </label>
         ) : null}
-        {appearance === "color" || previewFile ? (
+        {(appearance === "color" && !keepsTexture) || previewFile ? (
           <div className="space-y-2">
             <span className="text-xs text-[var(--tfmc-mist)]">Preview</span>
             <ModelPreview
@@ -574,12 +619,12 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
         <FancyCheckbox
           checked={messageEnabled}
           onChange={setMessageEnabled}
-          locked={!allowDrinkMessage}
+          locked={!allowDrinkMessage && !start.message}
           label="Drink message"
           description="Show a short message when someone drinks your brew"
           lockedDescription="Requires Ascended rank"
         />
-        {messageEnabled && allowDrinkMessage ? (
+        {showMessage ? (
           <>
             <label className="flex flex-col gap-1.5">
               <span className="text-xs text-[var(--tfmc-mist)]">Message text</span>
@@ -588,19 +633,26 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
                 value={drinkMessage}
                 onChange={(e) => setDrinkMessage(e.target.value)}
                 maxLength={120}
+                disabled={!allowDrinkMessage}
               />
             </label>
-            <NameColourPicker
-              colours={drinkMessageColours}
-              onChange={setDrinkMessageColours}
-              previewText={drinkMessage.trim() || "Drink message"}
-              maxStops={colourStops}
-              lockedMessage={
-                !metaSynced && colourStops <= 0
-                  ? "Join the server once to unlock your rank perks."
-                  : "Message colours require a donator rank"
-              }
-            />
+            {allowDrinkMessage ? (
+              <NameColourPicker
+                colours={drinkMessageColours}
+                onChange={setDrinkMessageColours}
+                previewText={drinkMessage.trim() || "Drink message"}
+                maxStops={colourStops}
+                lockedMessage={
+                  !metaSynced && colourStops <= 0
+                    ? "Join the server once to unlock your rank perks."
+                    : "Message colours require a donator rank"
+                }
+              />
+            ) : (
+              <p className="text-xs text-[var(--tfmc-mist)]">
+                Changing the message requires Ascended rank. You can still turn it off.
+              </p>
+            )}
           </>
         ) : null}
 
@@ -623,7 +675,7 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
         disabled={submitting}
         className="inline-flex items-center justify-center rounded-sm bg-[var(--tfmc-accent)] px-5 py-2.5 text-sm font-semibold text-[var(--tfmc-forest-deep)] transition-opacity hover:opacity-90 disabled:opacity-50"
       >
-        {submitting ? "Submitting…" : "Submit drink"}
+        {submitting ? "Submitting…" : edit ? "Submit edit" : "Submit drink"}
       </button>
 
       <IngredientPickerModal
@@ -658,6 +710,17 @@ export default function BrewForm({ session, renewSession, onSubmitted }: Props) 
         }}
       />
     </form>
+  );
+}
+
+function EditNotes() {
+  return (
+    <ul className="list-disc space-y-1 pl-5 text-sm text-[var(--tfmc-stone)]">
+      <li>Staff review every edit. Until then the drink stays as it is.</li>
+      <li>Finished bottles take on the new effects and strength. Sealed ones keep their alcohol.</li>
+      <li>Brews still ageing or distilling are judged by the new recipe, so a changed one can ruin them.</li>
+      <li>Once an edit is approved, the next one can come 3 days later.</li>
+    </ul>
   );
 }
 

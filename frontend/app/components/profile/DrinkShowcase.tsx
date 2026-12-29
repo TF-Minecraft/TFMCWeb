@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getCatalog, type DrinkLoreLine, type DrinkSubmissionPublic } from "../../../lib/drinks/api";
+import {
+  getCatalog,
+  type DrinkEditState,
+  type DrinkLoreLine,
+  type DrinkSubmissionPublic,
+} from "../../../lib/drinks/api";
 import { effectLabel, WOOD_OPTIONS } from "../../../lib/drinks/constants";
 import { previewColourStopRuns } from "../../../lib/skins/namePreview";
 import { DrinkPicture } from "./WardrobePictures";
@@ -17,7 +22,8 @@ import {
   Tooltip,
 } from "./ItemShowcase";
 
-function statusMessage(status: string): string {
+function statusMessage(status: string, edited: boolean): string {
+  if (status === "approved" && edited) return "Edit approved. The drink changes in game soon.";
   switch (status) {
     case "pending":
       return "Waiting for staff review. Discord tells you when it’s decided.";
@@ -123,15 +129,63 @@ function prettyId(id: string): string {
   return words ? words[0]!.toUpperCase() + words.slice(1) : id;
 }
 
+const WHEN = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "long", hour: "numeric", minute: "2-digit" });
+
+/** The latest edit of a live drink, and the way to the next one. */
+function EditBlock({ edit, onEdit, onRefresh }: { edit?: DrinkEditState; onEdit?: () => void; onRefresh: () => void }) {
+  if (edit?.status === "pending") {
+    return (
+      <StatusBlock
+        status="pending"
+        message="Your edit is waiting for staff review. Until then the drink stays as it is."
+        action={
+          <button type="button" onClick={onRefresh} className={quietActionClass}>
+            Check again
+          </button>
+        }
+      />
+    );
+  }
+  const denied = edit?.status === "denied";
+  if (!denied && !onEdit) return null;
+  return (
+    <div className="space-y-3">
+      {denied ? (
+        <StatusBlock
+          status="denied"
+          message="Your last edit was denied. The drink stays as it was."
+          reason={edit.deny_reason?.trim() || "No reason given."}
+        />
+      ) : null}
+      {!onEdit ? null : edit?.next_edit_at ? (
+        <p className="text-sm text-[var(--tfmc-mist)]">
+          You can edit this drink again on {WHEN.format(new Date(edit.next_edit_at))}.
+        </p>
+      ) : (
+        <button
+          type="button"
+          onClick={onEdit}
+          className="rounded-sm bg-[var(--tfmc-moss)] px-4 py-2 text-sm font-medium text-[var(--tfmc-cream)] transition hover:brightness-110"
+        >
+          Edit drink
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function DrinkShowcase({
   row,
   sessionToken,
   onRefresh,
+  onEdit,
 }: {
   row: DrinkSubmissionPublic;
   /** The owner's drinks or Profile session. */
   sessionToken: string;
   onRefresh: () => void;
+  /** Opens the drink's editor, when this visitor may edit it. */
+  onEdit?: () => void;
 }) {
   const recipe = row.recipe || {};
   const color = typeof recipe.color === "string" ? recipe.color : null;
@@ -162,7 +216,7 @@ export default function DrinkShowcase({
       />
       <StatusBlock
         status={row.status}
-        message={statusMessage(row.status)}
+        message={statusMessage(row.status, row.edit?.status === "approved")}
         reason={
           row.status === "denied" || row.status === "rejected" ? row.deny_reason?.trim() || "No reason given." : null
         }
@@ -174,6 +228,7 @@ export default function DrinkShowcase({
           ) : null
         }
       />
+      {row.status === "applied" ? <EditBlock edit={row.edit} onEdit={onEdit} onRefresh={onRefresh} /> : null}
       <Tooltip name={name} lore={loreOf(recipe)} />
       <Facts
         facts={[
@@ -221,7 +276,9 @@ export default function DrinkShowcase({
             : null,
           formatDay(row.created_at) ? { label: "Made", value: formatDay(row.created_at) } : null,
           formatDay(row.reviewed_at) ? { label: "Reviewed", value: formatDay(row.reviewed_at) } : null,
-          formatDay(row.applied_at) ? { label: "Live since", value: formatDay(row.applied_at) } : null,
+          formatDay(row.applied_at)
+            ? { label: row.edit?.last_approved_at ? "Last changed" : "Live since", value: formatDay(row.applied_at) }
+            : null,
         ]}
       />
     </Showcase>
