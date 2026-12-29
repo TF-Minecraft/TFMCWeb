@@ -256,6 +256,21 @@ def test_fields_left_out_keep_their_value():
     assert stored(drink)["recipe"] == {**before, "alcohol": -50}
 
 
+def test_a_full_length_lore_line_survives_an_edit():
+    drink = live_drink("Long Ale", lore=["x" * 48])
+    before = stored(drink)["recipe"]
+    assert before["lore"] == [{"text": "§7" + "x" * 48}]
+
+    refused("at most 48", drink, lore=["x" * 49])
+    refused("at most 48", drink, lore=["§7" + "y" * 48])
+    # Left out, as an unchanged line, and as the form sends it.
+    for lore in ({}, {"lore": before["lore"]}, {"lore": ["§7" + "x" * 48]}):
+        edit(drink, alcohol=-50, **lore)
+        after = testing.rows("SELECT recipe_after FROM drink_edits WHERE drink_id = %s ORDER BY id DESC", (drink,))
+        assert after[0]["recipe_after"]["lore"] == before["lore"]
+        drinks.deny_drink_submission(drink, "No")
+
+
 def test_a_lapsed_rank_keeps_what_it_has_but_adds_nothing():
     drink = live_drink(
         "Rich Ale",

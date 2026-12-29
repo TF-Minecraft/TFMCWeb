@@ -379,8 +379,9 @@ def _parse_colours(
 
 
 def _validate_lore(
-    raw: dict[str, Any], *, colour_cap: int
+    raw: dict[str, Any], *, colour_cap: int, saved: frozenset[str] = frozenset()
 ) -> list[dict[str, Any]]:
+    """`saved` holds a live drink's own lines. They stay as they are: the grey added below can put them over the limit."""
     lore_in = raw.get("lore")
     if lore_in is None:
         lore_in = []
@@ -405,18 +406,19 @@ def _validate_lore(
             raise DrinkError(f"lore[{i}] must be a string or object")
         if not text:
             continue
-        try:
-            text = assert_prose(
-                text,
-                min_len=1,
-                max_len=48,
-                field=f"lore[{i}]",
-                allow_colour_codes=True,
-            )
-        except TextValidationError as e:
-            raise DrinkError(str(e)) from e
-        if not _lore_line_has_leading_colour(text):
-            text = "§7" + text
+        if text not in saved:
+            try:
+                text = assert_prose(
+                    text,
+                    min_len=1,
+                    max_len=48,
+                    field=f"lore[{i}]",
+                    allow_colour_codes=True,
+                )
+            except TextValidationError as e:
+                raise DrinkError(str(e)) from e
+            if not _lore_line_has_leading_colour(text):
+                text = "§7" + text
         entry: dict[str, Any] = {"text": text}
         if colours:
             entry["colours"] = colours
@@ -439,7 +441,7 @@ def _lore_line_has_leading_colour(line: str) -> bool:
 
 
 def _validate_recipe(
-    raw: dict[str, Any], *, colour_cap: int = 0
+    raw: dict[str, Any], *, colour_cap: int = 0, saved_lore: frozenset[str] = frozenset()
 ) -> dict[str, Any]:
     if not isinstance(raw, dict):
         raise DrinkError("recipe must be a JSON object")
@@ -543,7 +545,7 @@ def _validate_recipe(
             raise DrinkError(f"{key} must be {lo}-{hi}")
         return n
 
-    lore = _validate_lore(raw, colour_cap=colour_cap)
+    lore = _validate_lore(raw, colour_cap=colour_cap, saved=saved_lore)
     wood = _validate_wood(raw)
     glint_raw = raw.get("glint", False)
     if isinstance(glint_raw, str):
