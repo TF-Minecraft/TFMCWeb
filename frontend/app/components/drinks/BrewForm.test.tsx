@@ -187,6 +187,10 @@ describe("editing a live drink", () => {
     expect((await submitted({ wood: "dark_oak" })).wood).toBe("6");
   });
 
+  it("keeps a distill time of 0", async () => {
+    expect((await submitted({ distill_time: 0 })).distill_time).toBe(0);
+  });
+
   it("lets a lapsed rank keep or drop its message, not change it", async () => {
     vi.mocked(getPlayerMeta).mockResolvedValueOnce({
       allow_drink_texture: false,

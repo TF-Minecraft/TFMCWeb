@@ -234,7 +234,9 @@ def test_names_and_their_colours_are_locked(change):
 
 
 def test_colour_and_texture_do_not_switch():
-    refused("can't switch", live_drink(), color=None)
+    coloured = live_drink()
+    for blank in (None, "", "   "):
+        refused("can't switch", coloured, color=blank)
     refused("can't switch", live_drink("Tex", texture=True), color="#112233")
 
 

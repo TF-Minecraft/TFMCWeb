@@ -79,11 +79,12 @@ def _edited_recipe(
     for key in LOCKED_FIELDS:
         if key in raw and raw[key] != live.get(key):
             raise drinks.DrinkError("A drink's name and name colours can't be changed")
-    if bool(live.get("color")) != bool({**live, **raw}.get("color")):
-        raise drinks.DrinkError("A drink can't switch between a colour and a texture")
 
     editable = {k: v for k, v in {**live, **raw}.items() if k not in LOCKED_FIELDS and k != "barrel_type"}
     recipe = drinks._validate_recipe({**editable, "name": "Drink"}, colour_cap=MAX_NAME_COLOURS)
+    # Checked on the validated colour: a blank one counts as none.
+    if bool(live.get("color")) != bool(recipe["color"]):
+        raise drinks.DrinkError("A drink can't switch between a colour and a texture")
     for key in LOCKED_FIELDS:
         recipe[key] = live.get(key)
 

@@ -64,6 +64,7 @@ const loreText = (line: unknown) => (typeof line === "string" ? line : text((lin
 export function drinkFormValues(name: string, recipe: Recipe): DrinkFormValues {
   const [nameBad = "", , nameGood = ""] = text(recipe.names).split("/");
   // Older recipes store the wood's name, newer ones its BreweryX index.
+  const runs = whole(recipe.distill_runs, 0);
   const wood = String(recipe.wood ?? "0").toLowerCase();
   const option = WOOD_OPTIONS.find((w) => w.id === wood || w.label.toLowerCase().replace(/ /g, "_") === wood);
   return {
@@ -72,8 +73,9 @@ export function drinkFormValues(name: string, recipe: Recipe): DrinkFormValues {
     nameGood,
     ingredients: rows(recipe.ingredients).map((row) => ({ id: text(row.id), amount: whole(row.amount, 1) })),
     cookingTime: whole(recipe.cooking_time, 0),
-    distillRuns: whole(recipe.distill_runs, 0),
-    distillTime: whole(recipe.distill_time, 0) || NEW_DRINK.distillTime,
+    distillRuns: runs,
+    // 0 is a distilled drink's own choice; an undistilled one has none yet.
+    distillTime: runs ? whole(recipe.distill_time, 0) : NEW_DRINK.distillTime,
     wood: option?.id ?? "0",
     age: whole(recipe.age, 0),
     difficulty: whole(recipe.difficulty, 1),
