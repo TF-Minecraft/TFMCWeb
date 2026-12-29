@@ -121,9 +121,10 @@ export default function VehiclesPage() {
         seats, so riders stand on its deck. While aboard, sneak to open the seat menu again. In a plane or airship,
         sneak and left-click instead. Sneak alone makes a flying airship go down, and in a plane you hold sneak to steer
         and set the throttle. To leave a plane or airship in flight, click Dismount twice within 2 seconds. If the
-        captain of an airship disconnects in flight, it stops and hovers. If you lose your connection aboard anything
-        that flies, or the server restarts, you get your seat back when you return. If someone has taken it, your first
-        fall does no damage.
+        captain of an airship disconnects in flight, it stops and hovers. If you lose your connection in flight, or the
+        server restarts, you get your seat back when you return. After 5 minutes away, that only works if the aircraft
+        is still near where you left. If someone has taken your seat, your first fall does no damage. If the aircraft
+        was destroyed, you get neither.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         <strong>Drive:</strong> run <code className="text-[var(--tfmc-accent)]">/vf keybinds</code> in your seat to see
