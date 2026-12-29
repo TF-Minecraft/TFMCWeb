@@ -93,6 +93,10 @@ The guide may publish the effective chance of established public rewards from Mi
 
 `app/wiki/data/rewards.ts` puts every activity in one shape. `RewardGuide` is the picker on each activity page and `RewardSearch` is the Drops & Rewards page. Both keep groups and items in a fixed order, so switching equipment only changes the numbers. State what one chance is for (`per`), because a bite, a block and a cache take very different amounts of time. Never turn chances into hourly rates.
 
+Show a reward the way the player gets it. An Arcane Cache is one size with fixed items and one set on top (`CacheRewards`), a Gathering harvest is one kind of spot (`split` on the place), and a node cycle is a number of items with one chance each (`items`, `fastest` and `slowest` on the place). Items that share one chance can be one row with `covers`, which the search still finds by name. Amounts become ranges only through `amountText`, which names the step and any gap.
+
+Never publish chances that let a reader work out an entry you left out: check what the rest of its pool adds up to, in the page, the JSON, tests and PR text. A row without a `chance` shows as **Not listed**. Where a number is missing on purpose, only the server owner decides to add it.
+
 ### Every activity except Fishing
 
 `data/generated/rewards.json` is built by a private script that the server owner keeps outside this repository with its approved item list. It stops when an item is not on that list or when a rule it depends on changed on Main. Take a private snapshot of Main's configs as described below, check the loaded plugin versions and drop logic, then run it with the verification date, first with `--check` to see drift. Format the result and run `npm test -- app/wiki`. Refresh after any change to block or crop drops, denar drops, Gathering, the detector, node production, Trial Rooms, husbandry or recycling.

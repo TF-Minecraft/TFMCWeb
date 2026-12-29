@@ -1,4 +1,4 @@
-import type { RewardActivity, RewardRow } from "../data/rewards";
+import type { RewardActivity, RewardPlace, RewardRow } from "../data/rewards";
 
 export const field =
   "mt-1 block w-full min-w-0 rounded border border-[var(--tfmc-border)] bg-[var(--tfmc-forest-deep)] p-2 text-base text-[var(--tfmc-cream)]";
@@ -14,11 +14,54 @@ export function at<T>(value: T | (T | null)[] | undefined, option: number): T | 
   return Array.isArray(value) ? value[option] : value;
 }
 
-/** "1, 2, 3, 4" reads better as "1–4". Lists with gaps stay as they are. */
+/** "1, 2, 3, 4" reads better as "1–4". The text names the step and any amount inside the range that can't happen. */
 export function amountText(amount: string): string {
   const values = amount.split(", ").map(Number);
-  const run = values.length > 2 && values.every((value, index) => value === values[0] + index);
-  return run ? `${values[0]}–${values[values.length - 1]}` : amount;
+  if (values.length < 3) return amount;
+  const first = values[0];
+  const last = values[values.length - 1];
+  const step = values[1] - first;
+  const missing: number[] = [];
+  for (let value = first; value <= last; value += step) if (!values.includes(value)) missing.push(value);
+  if (!values.every((value) => (value - first) % step === 0)) return amount;
+  if (missing.length > (values.length > 5 ? 1 : 0)) return amount;
+  return `${first}–${last}${step > 1 ? ` in steps of ${step}` : ""}${missing.length ? `, never ${missing[0]}` : ""}`;
+}
+
+export function chanceText(chance: number): string {
+  return `${percent.format(chance)}%`;
+}
+
+export function checkedOn(date: string): string {
+  return new Date(date).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+/** "5 h 48 min" */
+export function duration(minutes: number): string {
+  const hours = Math.floor(minutes / 60);
+  return [hours && `${hours} h`, minutes % 60 && `${minutes % 60} min`].filter(Boolean).join(" ");
+}
+
+/** How much of one item a Resource Node makes in a cycle, on average. */
+export function perCycle(row: RewardRow, place: RewardPlace, option: number): string | null {
+  const chance = at(row.chance, option);
+  const items = place.items?.[option];
+  if (!chance || !items) return null;
+  if (chance === 100) return `${items} per cycle`;
+  const average = (items * chance) / 100;
+  return average < 1
+    ? `about 1 every ${oneDecimal.format(1 / average)} cycles`
+    : `about ${oneDecimal.format(average)} per cycle`;
+}
+
+/** True for rows the search text matches, by the row's name or by an item it stands for. */
+export function matchesText(row: RewardRow, text: string): boolean {
+  return [row.item, ...(row.covers ?? [])].some((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
 }
 
 export function hasOption(row: RewardRow, option: number): boolean {
@@ -61,13 +104,13 @@ export function PerkSelect({
 }
 
 export function Odds({ row, option }: { row: RewardRow; option: number }) {
-  if (row.chance === undefined) return <span>Varies</span>;
+  if (row.chance === undefined) return <span>{row.group === "Chest loot" ? "Varies" : "Not listed"}</span>;
   const chance = at(row.chance, option);
   if (!chance) return <span aria-label="Unavailable">N/A</span>;
   const tries = 100 / chance;
   return (
     <>
-      <strong className="text-[var(--tfmc-cream)]">{percent.format(chance)}%</strong>
+      <strong className="text-[var(--tfmc-cream)]">{chanceText(chance)}</strong>
       <span className="block text-xs">
         {chance === 100 ? "Every time" : `About 1 in ${(tries < 100 ? oneDecimal : whole).format(tries)}`}
       </span>
@@ -75,11 +118,20 @@ export function Odds({ row, option }: { row: RewardRow; option: number }) {
   );
 }
 
-export function RowDetails({ row, option }: { row: RewardRow; option: number }) {
+export function RowDetails({ row, option, place }: { row: RewardRow; option: number; place?: RewardPlace }) {
   const amount = at(row.amount, option);
+  const cycle = place && perCycle(row, place, option);
   return (
     <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
       {amount && <span>Amount {amountText(amount)}</span>}
+      {cycle && <span className="first-letter:uppercase">{cycle}</span>}
+      {row.sizes && (
+        <span>
+          {Object.entries(row.sizes)
+            .map(([size, count]) => `${size} cache: ${count}`)
+            .join(" · ")}
+        </span>
+      )}
       {row.game && <span className={badge}>Game</span>}
       {row.needs && <span className={badge}>Needs {row.needs}</span>}
       {row.without && <span className={badge}>Only without {row.without}</span>}
@@ -88,7 +140,7 @@ export function RowDetails({ row, option }: { row: RewardRow; option: number }) 
 }
 
 /** One column per option, for side by side comparisons. */
-export function OddsGrid({ row, options }: { row: RewardRow; options: string[] }) {
+export function OddsGrid({ row, options, place }: { row: RewardRow; options: string[]; place?: RewardPlace }) {
   const ownAmounts = Array.isArray(row.amount);
   return (
     <div className="grid grid-cols-3 gap-x-1 gap-y-3 text-center tabular-nums sm:text-right">
@@ -98,6 +150,9 @@ export function OddsGrid({ row, options }: { row: RewardRow; options: string[] }
           <Odds row={row} option={option} />
           {ownAmounts && at(row.amount, option) && (
             <span className="block text-xs">Amount {amountText(at(row.amount, option)!)}</span>
+          )}
+          {place && perCycle(row, place, option) && (
+            <span className="block text-xs first-letter:uppercase">{perCycle(row, place, option)}</span>
           )}
         </div>
       ))}

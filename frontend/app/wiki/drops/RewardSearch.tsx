@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import type { RewardActivity } from "../data/rewards";
+import type { RewardActivity, RewardRow } from "../data/rewards";
 import {
   accent,
+  checkedOn,
   field,
   hasOption,
   matchesPerk,
@@ -23,6 +24,15 @@ type Props = {
   /** Guide pages of the items that have one. */
   links: Record<string, string>;
 };
+
+/** What one chance is for. A cache, a harvest and a node cycle give far more than one block does. */
+function unit({ name }: RewardActivity, row: RewardRow): string {
+  if (name === "Animal Husbandry") return `${row.group}, chance per ${row.per}`;
+  if (name === "Resource Nodes") return "Chance for each item in a cycle";
+  if (name === "Arcane Trace Detector") return "Chance per cache, one cache every 23 h 30 min";
+  if (row.covers) return `As a ${row.item.toLowerCase()}, chance per ${row.per}`;
+  return `Chance per ${row.per}`;
+}
 
 /** Opens the item named in the address, so guide pages can link straight to it. */
 export function LinkedRewardSearch(props: Props) {
@@ -50,7 +60,10 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
         .map((activity) => ({
           activity,
           rows: activity.rows.filter(
-            (row) => row.item === name && matchesPerk(row, perk) && (!option || hasOption(row, Number(option))),
+            (row) =>
+              (row.covers ?? [row.item]).includes(name) &&
+              matchesPerk(row, perk) &&
+              (!option || hasOption(row, Number(option))),
           ),
         }))
         .filter(({ rows }) => rows.length),
@@ -67,7 +80,7 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
     <div className="mt-4 text-sm text-[var(--tfmc-mist)]">
       <div className="rounded-lg border border-[var(--tfmc-border)] p-3 sm:p-4">
         <p className="text-right text-xs">
-          Checked on Main <time dateTime={activities[0].verified}>{activities[0].verified}</time>
+          Chances checked on <time dateTime={activities[0].verified}>{checkedOn(activities[0].verified)}</time>
         </p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="min-w-0">
@@ -168,17 +181,15 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
                             >
                               <div className="min-w-0">
                                 {where && <span>{where}</span>}
-                                <span className="block text-xs">
-                                  {activity.name === "Animal Husbandry" ? `${row.group}, chance` : "Chance"} per{" "}
-                                  {row.per}
-                                </span>
+                                <span className="block text-xs">{unit(activity, row)}</span>
                                 <RowDetails
                                   row={many && Array.isArray(row.amount) ? { ...row, amount: "" } : row}
                                   option={Number(option)}
+                                  place={many ? undefined : activity.places[row.places[0]]}
                                 />
                               </div>
                               {many ? (
-                                <OddsGrid row={row} options={activity.options} />
+                                <OddsGrid row={row} options={activity.options} place={activity.places[row.places[0]]} />
                               ) : (
                                 <div className="text-right tabular-nums">
                                   <Odds row={row} option={Number(option)} />

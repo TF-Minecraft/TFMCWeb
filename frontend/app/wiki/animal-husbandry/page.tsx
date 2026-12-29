@@ -230,6 +230,9 @@ export default function AnimalHusbandryPage() {
           These chances are for grown, claimed animals with full care (200). Lower care gives you less. Eggs and
           shedding need a happy animal, and shedding is checked every 4 hours while someone is nearby.
         </p>
+        <p>
+          Some items come in fixed steps. An amount of 4–24 in steps of 4 means you get 4, 8, 12 and so on, never 5.
+        </p>
       </RewardGuide>
 
       <WikiSectionHeading id="mounts">Mounts</WikiSectionHeading>

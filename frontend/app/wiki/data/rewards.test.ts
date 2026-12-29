@@ -2,12 +2,26 @@ import { expect, it } from "vitest";
 import { cropPlantModels } from "./crop-plant-models";
 import fishing from "./generated/fishing.json";
 import generated from "./generated/rewards.json";
-import { getRewardActivity, rewardActivities, rewardItems, rewardLinks } from "./rewards";
+import { cacheSizes, getRewardActivity, itemsOf, rewardActivities, rewardItems, rewardLinks } from "./rewards";
 
 it("ships only the public fields", () => {
-  const allowed = new Set(["item", "group", "per", "places", "chance", "amount", "needs", "without"]);
-  for (const activity of Object.values(generated.activities)) {
-    expect(Object.keys(activity).sort()).toEqual(["options", "places", "rows"]);
+  const allowed = new Set([
+    "item",
+    "group",
+    "per",
+    "places",
+    "chance",
+    "amount",
+    "needs",
+    "without",
+    "sizes",
+    "covers",
+  ]);
+  const placeFields = new Set(["name", "type", "split", "items", "fastest", "slowest"]);
+  for (const [name, activity] of Object.entries(generated.activities)) {
+    const caches = name === "Arcane Trace Detector" ? ["caches"] : [];
+    expect(Object.keys(activity).sort()).toEqual([...caches, "options", "places", "rows"]);
+    for (const place of activity.places) expect(Object.keys(place).filter((key) => !placeFields.has(key))).toEqual([]);
     for (const row of activity.rows) expect(Object.keys(row).filter((key) => !allowed.has(key))).toEqual([]);
   }
   for (const item of Object.values(fishing.rewards))
@@ -35,7 +49,8 @@ it("gives every row a valid place, group, chance and amount", () => {
         expect(chance, label).toBeGreaterThan(0);
         expect(chance, label).toBeLessThanOrEqual(100);
       }
-      if (row.chance === undefined) expect(row.group, label).toBe("Chest loot");
+      if (row.chance === undefined)
+        expect(["Trial Rooms", "Gathering", "Arcane Trace Detector"], label).toContain(name);
     }
   }
 });
@@ -46,6 +61,69 @@ it("keeps later Act and secret finds out", () => {
   const places = rewardActivities.flatMap((activity) => activity.places.map(({ name }) => name));
   expect(places.join("\n")).not.toMatch(/ruin|artifact mine/i);
   expect(rewardActivities.flatMap(({ options }) => options).join("\n")).not.toMatch(/mythril|fortune iii/i);
+});
+
+it("shows a cache as one size with one set on top", () => {
+  expect(cacheSizes.map(({ name, chance }) => [name, chance])).toEqual([
+    ["Common", 65],
+    ["Rare", 25],
+    ["Epic", 7],
+    ["Legendary", 3],
+  ]);
+  for (const { always, sets } of cacheSizes) {
+    expect(Object.keys(always)).toEqual(["Ignitium", "Iron Ingot"]);
+    expect(sets).toHaveLength(5);
+    expect(sets.filter(({ chance }) => chance === undefined).map(({ name }) => name)).toEqual(["Gemstone pouches"]);
+  }
+  const rows = getRewardActivity("Arcane Trace Detector").rows;
+  expect(rows.find(({ item }) => item === "Ignitium")?.sizes).toEqual({
+    Common: "4",
+    Rare: "8",
+    Epic: "12",
+    Legendary: "32",
+  });
+  for (const row of rows) if (row.item.startsWith("Pouch of")) expect(row.chance, row.item).toBeUndefined();
+});
+
+it("splits a Gathering harvest into kinds and leaves part of each mixed pool unlisted", () => {
+  const { places, rows } = getRewardActivity("Gathering");
+  places.forEach(({ name, split }, index) => {
+    expect(
+      split!.reduce((sum, { chance }) => sum + chance, 0),
+      name,
+    ).toBeCloseTo(100, 6);
+    const here = rows.filter((row) => row.places.includes(index));
+    expect(
+      here.some((row) => row.group === "Treasure" && row.chance === undefined),
+      name,
+    ).toBe(true);
+  });
+  const unlisted = rows.filter(({ chance }) => chance === undefined).map(({ item }) => item);
+  expect(unlisted).toEqual(["Bone", "Handful of Gold Denars"]);
+});
+
+it("gives every production focus its output and cycle for the tools it allows", () => {
+  const { places, options } = getRewardActivity("Resource Nodes");
+  expect(options).toEqual(["Stone", "Iron", "Diamond", "Steel", "Abyssalite"]);
+  for (const { name, items, fastest, slowest } of places)
+    options.forEach((_, tool) => {
+      if (items![tool] === null) return expect([fastest![tool], slowest![tool]], name).toEqual([null, null]);
+      expect(items![tool], name).toBeGreaterThan(0);
+      expect(fastest![tool]!, name).toBeLessThan(slowest![tool]!);
+    });
+  expect(places.find(({ name }) => name === "Iron Ore Mine")?.items).toEqual([33, 33, 33, 46, 59]);
+});
+
+it("groups recycled gemstones by grade and still finds each gem", () => {
+  const gems = getRewardActivity("Recycling").rows.filter(({ group }) => group === "Gemstones");
+  expect(gems.map((row) => [row.item, row.chance, itemsOf(row).length])).toEqual([
+    ["Basic gemstone", 1, 10],
+    ["Mythical gemstone", 75, 10],
+    ["Polished gemstone", 25, 10],
+    ["Radiant gemstone", 50, 10],
+  ]);
+  expect(rewardItems).toContain("Agate");
+  expect(rewardItems).not.toContain("Basic gemstone");
 });
 
 it("raises chances with Fortune and adds the basic gold chance to Gold Digger", () => {
@@ -72,6 +150,13 @@ it("covers the seed of every custom crop, each behind its Forager perk", () => {
   expect(slugs.sort()).toEqual(Object.keys(cropPlantModels).sort());
   const count = (perk: string) => seeds.filter(({ needs }) => needs === perk).length;
   expect(["Fruit Connoisseur", "Vegetable Enjoyer", "Spice Lover"].map(count)).toEqual([13, 8, 6]);
+  // The Farming page says about 1 in 770 ripe crops for each perk.
+  for (const perk of ["Fruit Connoisseur", "Vegetable Enjoyer", "Spice Lover"]) {
+    const none = seeds
+      .filter(({ needs }) => needs === perk)
+      .reduce((miss, { chance }) => miss * (1 - (chance as number[])[0] / 100), 1);
+    expect(Math.round(1 / (1 - none) / 10) * 10, perk).toBe(770);
+  }
 });
 
 it("keeps all Fishing chances when reshaping them", () => {

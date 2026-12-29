@@ -93,8 +93,8 @@ export default function GatheringPage() {
       <p className={`mt-3 ${body}`}>Pick a biome to see what its spots can give you.</p>
       <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
         <p>
-          This is your chance each time you harvest an ordinary spot in that biome. The few rarer spots aren’t counted.
-          A seed spot or treasure can give 2 finds.
+          Below is your chance to get each item from one harvest, whatever the spot turns out to be. The few rarer spots
+          aren’t counted. Items marked <strong>Not listed</strong> can drop too, but their chance isn’t shown.
         </p>
       </RewardGuide>
       <p className={`mt-4 ${body}`}>

@@ -88,15 +88,30 @@ export default function DowsingPage() {
           Steam-powered irrigation needs iron hoes or better on a farm or plantation, and iron axes or better in a
           forestry.
         </li>
-        <li>Arcane irrigation needs diamond hoes on a farm or plantation, and diamond axes in a forestry.</li>
+        <li>
+          Arcane irrigation needs diamond hoes or better on a farm or plantation, and diamond axes or better in a
+          forestry.
+        </li>
       </ul>
 
       <WikiSectionHeading id="output">What a node produces</WikiSectionHeading>
-      <p className={body}>Pick a production focus and your tools to see what the node can give your guild.</p>
+      <p className={body}>
+        Each cycle produces a fixed number of items, and each of those items is picked separately. Pick a production
+        focus and your tools to see how many you get and what they can be. The node&apos;s menu shows the same for your
+        own node, as <strong>Yield</strong> and <strong>Time</strong>.
+      </p>
       <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
         <p>
-          This is the chance for each item the node produces in a cycle. Stone and iron tools sometimes produce nothing.
-          Diamond, steel and abyssalite tools always produce something, and steel and abyssalite also produce more.
+          The cycle times are for a node at 100%{" "}
+          <Link href="#efficiency" className={link}>
+            efficiency
+          </Link>
+          . At 50%, where every new node starts, a cycle takes 2.5 times as long. Levels and fittings make it shorter,
+          but only steel and abyssalite tools make more items.
+        </p>
+        <p>
+          The percentage is the chance for each single item in a cycle. With stone and iron tools some of the items come
+          out as nothing, and the averages below already count that.
         </p>
       </RewardGuide>
 
