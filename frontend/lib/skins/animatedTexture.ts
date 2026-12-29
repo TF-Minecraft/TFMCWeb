@@ -47,12 +47,12 @@ export async function loadAnimatedFrames(
   const width = image.naturalWidth || image.width;
   const height = image.naturalHeight || image.height;
   const grid = frameGrid(width, height, metadata.animation);
-  if (limits?.maxFrameDim && (grid.frameW > limits.maxFrameDim || grid.frameH > limits.maxFrameDim)) {
+  if (limits?.maxFrameDim && (grid.size.w > limits.maxFrameDim || grid.size.h > limits.maxFrameDim)) {
     throw new ExtrudeDimensionError(
-      `Flat item preview supports textures up to ${limits.maxFrameDim}×${limits.maxFrameDim} (got ${grid.frameW}×${grid.frameH})`,
+      `Flat item preview supports textures up to ${limits.maxFrameDim}×${limits.maxFrameDim} (got ${grid.size.w}×${grid.size.h})`,
     );
   }
-  const totalPixels = grid.count * grid.frameW * grid.frameH;
+  const totalPixels = grid.count * grid.size.w * grid.size.h;
   if (limits?.maxTotalPixels && totalPixels > limits.maxTotalPixels) {
     throw new ExtrudeDimensionError(
       `Animated flat item preview exceeds the ${limits.maxTotalPixels.toLocaleString()}-pixel limit (${totalPixels.toLocaleString()} px across ${grid.count} frames)`,
