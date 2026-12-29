@@ -20,7 +20,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function CharactersPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Characters"
       intro={
         <>
@@ -41,7 +41,7 @@ export default function CharactersPage() {
         use the arrows to look through them, then click <strong>Play</strong> to enter the world where that character
         left off. Each character keeps its own inventory, ender chest, position, health and experience levels.
         Profession levels are shared between them (see{" "}
-        <Link href="/wiki/classes#professions" className={link}>
+        <Link href="/wiki/professions" className={link}>
           Professions
         </Link>
         ). You must link your Discord account before you can play (see{" "}
@@ -222,7 +222,7 @@ export default function CharactersPage() {
           Class, age, background traits and attributes lock after 5 days. After that you can still change class for a
           fee (see{" "}
           <Link href="/wiki/classes" className={link}>
-            Classes &amp; Professions
+            Classes
           </Link>
           ).
         </li>

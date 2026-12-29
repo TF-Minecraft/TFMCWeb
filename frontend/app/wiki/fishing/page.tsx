@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { PerkLink, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { rodRecipes } from "../data/fishing";
 import { getRewardActivity, rewardLinks } from "../data/rewards";
@@ -26,7 +26,7 @@ export default function FishingPage() {
       <p className={body}>
         Right-click with your rod to cast into water, then right-click again when you get a bite. Some catches start a
         short game. Win it to keep the catch. If you lose, it gets away. Fishing earns XP for the{" "}
-        <Link href="/wiki/classes#professions" className={link}>
+        <Link href="/wiki/professions" className={link}>
           Forager
         </Link>{" "}
         profession.
@@ -81,7 +81,7 @@ export default function FishingPage() {
           <Link href="/wiki/stations/fishing-station" className={link}>
             Fishing Station
           </Link>{" "}
-          without a perk. To craft a Steel Rod, an Abyssalite Rod or any hook there, buy Fisher in{" "}
+          without a perk. To craft a Steel Rod, an Abyssalite Rod or any hook there, buy <PerkLink name="Fisher" /> in{" "}
           <code>/profession</code>. It costs 2 Forager points.
         </p>
       </details>

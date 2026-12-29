@@ -23,6 +23,9 @@ export type { DataTableAlign, DataTableCell, DataTableColumn, DataTableProps } f
 export { default as ItemChip } from "./ItemChip";
 export type { ItemChipProps } from "./ItemChip";
 
+export { default as PerkLink, PerkTable, RequirementText } from "./PerkLink";
+export type { PerkLinkProps } from "./PerkLink";
+
 export { default as RankName, RankText } from "./RankName";
 export type { DonorRank, RankNameProps } from "./RankName";
 

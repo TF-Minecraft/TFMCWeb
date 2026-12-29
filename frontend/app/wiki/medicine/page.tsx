@@ -3,6 +3,7 @@ import {
   Callout,
   CommandTable,
   DataTable,
+  PerkLink,
   SeeAlso,
   StationLink,
   WikiPage,
@@ -17,14 +18,15 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function MedicinePage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-29"
       title={medicineSection.nav.label}
       intro="A physician can operate on another character's healing injury to cure it, and makes the prosthetic limbs that replace a lost arm or leg."
     >
       <WikiSectionHeading id="physician">Becoming a physician</WikiSectionHeading>
       <p className={body}>
-        Buy the Herborist perk <strong>Physician</strong> for 2 points in <code className={code}>/profession</code> (see{" "}
-        <Link href="/wiki/classes#professions" className={link}>
+        Buy the Herborist perk <PerkLink name="Physician" /> for 2 points in <code className={code}>/profession</code>{" "}
+        (see{" "}
+        <Link href="/wiki/professions" className={link}>
           Professions
         </Link>
         ). It lets your character operate, and it unlocks the recipes at the <StationLink name="Medicine Station" />,

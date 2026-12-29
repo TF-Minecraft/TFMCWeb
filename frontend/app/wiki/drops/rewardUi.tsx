@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { RewardActivity, RewardPlace, RewardRow } from "../data/rewards";
 
 export const field =
@@ -118,7 +119,28 @@ export function Odds({ row, option }: { row: RewardRow; option: number }) {
   );
 }
 
-export function RowDetails({ row, option, place }: { row: RewardRow; option: number; place?: RewardPlace }) {
+/** A perk or a fitting a row needs, linked when `links` knows a page for it. */
+function Need({ name, links }: { name: string; links?: Record<string, string> }) {
+  return links?.[name] ? (
+    <Link className={accent} href={links[name]}>
+      {name}
+    </Link>
+  ) : (
+    name
+  );
+}
+
+export function RowDetails({
+  row,
+  option,
+  place,
+  links,
+}: {
+  row: RewardRow;
+  option: number;
+  place?: RewardPlace;
+  links?: Record<string, string>;
+}) {
   const amount = at(row.amount, option);
   const cycle = place && perCycle(row, place, option);
   return (
@@ -133,8 +155,16 @@ export function RowDetails({ row, option, place }: { row: RewardRow; option: num
         </span>
       )}
       {row.game && <span className={badge}>Game</span>}
-      {row.needs && <span className={badge}>Needs {row.needs}</span>}
-      {row.without && <span className={badge}>Only without {row.without}</span>}
+      {row.needs && (
+        <span className={badge}>
+          Needs <Need name={row.needs} links={links} />
+        </span>
+      )}
+      {row.without && (
+        <span className={badge}>
+          Only without <Need name={row.without} links={links} />
+        </span>
+      )}
     </div>
   );
 }

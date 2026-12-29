@@ -3,6 +3,7 @@ import {
   CommandTable,
   DataTable,
   ItemChip,
+  PerkLink,
   SeeAlso,
   StationLink,
   WikiPage,
@@ -24,6 +25,7 @@ import {
 } from "../data/advanced-crafting";
 import type { StationRecipeTemplate, TemplateIngredient } from "../data/advanced-crafting";
 import { T, V } from "../data/helpers";
+import { getPerk } from "../data/perks";
 
 const code = "text-[var(--tfmc-accent)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
@@ -40,13 +42,8 @@ const qualityTiers = [
   ["100%", "Masterwork", "Mythical"],
 ];
 
-/** Crafter perks that unlock metals and woods (`RPCharacters/professions/crafter.yml`, AC `ingredients.yml`). */
-const smithPerks: [string, string, string[]][] = [
-  ["Iron Smith", "1", ["Iron Ingot", "Refined Barkwood"]],
-  ["Steel Smith", "2", ["Steel Ingot", "Refined Maplewood"]],
-  ["Abyssalite Smith", "3", ["Abyssalite Ingot", "Bronze Ingot", "Refined Elderwood"]],
-  ["Mythril Smith", "4", ["Mythril Ingot", "Refined Demonwood"]],
-];
+/** The Crafter perks that unlock metals and woods. */
+const smithPerks = ["Iron Smith", "Steel Smith", "Abyssalite Smith", "Mythril Smith"].map(getPerk);
 
 const gemstones = [
   "Agate",
@@ -196,7 +193,7 @@ const recipeCount = armorRecipeTemplates.length + weaponRecipeTemplates.length +
 export default function AdvancedCraftingPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-29"
       title="Advanced Crafting"
       intro={
         <>
@@ -217,11 +214,11 @@ export default function AdvancedCraftingPage() {
       <DataTable
         className="mt-4"
         columns={[{ header: "Crafter perk" }, { header: "Points", align: "right" }, { header: "Unlocks" }]}
-        rows={smithPerks.map(([perk, cost, materials]) => [
-          perk,
+        rows={smithPerks.map(({ name: perk, cost, unlocks }) => [
+          <PerkLink key="perk" name={perk} />,
           cost,
-          <span key={perk} className="inline-flex flex-wrap gap-x-3 gap-y-1">
-            {materials.map((name) => (
+          <span key="unlocks" className="inline-flex flex-wrap gap-x-3 gap-y-1">
+            {unlocks.map((name) => (
               <ItemChip key={name} name={name} texture={name === "Iron Ingot" ? V("iron_ingot.png") : undefined} />
             ))}
           </span>,

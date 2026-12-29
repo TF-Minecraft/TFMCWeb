@@ -8,7 +8,7 @@ const link = "text-[var(--tfmc-accent)] hover:underline";
 const sources: Array<[string, string, string]> = [
   [
     "Profession perks",
-    "/wiki/classes#professions",
+    "/wiki/professions#perks",
     "Crafter and Herborist perks make mining and logging drop extra materials.",
   ],
   ["Resource nodes", "/wiki/dowsing", "A node set to the right focus produces a material for its owners."],
@@ -30,7 +30,7 @@ export default function MaterialsPage() {
 
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Materials"
       width="lg"
       intro="The server's own materials you craft with. Open one to see where to find it and everything it makes."

@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { DataTable, SeeAlso, StationLink, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import {
+  DataTable,
+  PerkLink,
+  PerkTable,
+  SeeAlso,
+  StationLink,
+  WikiItemLink,
+  WikiPage,
+  WikiSectionHeading,
+} from "@/app/components/wiki";
 import { getRewardActivity, rewardLinks } from "../data/rewards";
 import RewardGuide from "../drops/RewardGuide";
 
@@ -8,14 +17,14 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
 
 const perks = [
-  ["Pickaxe Maker I", "1", "None", "You can make Steel Pickaxes."],
-  ["Pickaxe Maker II", "2", "Pickaxe Maker I", "You can make Abyssalite Pickaxes."],
-  ["Lucky Miner I", "2", "None", "Every ore except coal can drop rare materials."],
-  ["Gemstone Miner I", "1", "None", "Every ore can drop basic gemstones."],
-  ["Gemstone Miner II", "2", "Gemstone Miner I", "Adds polished gemstones."],
-  ["Gemstone Miner III", "3", "Gemstone Miner II", "Adds radiant gemstones."],
-  ["Gemstone Miner IV", "4", "Gemstone Miner III", "Adds mythical gemstones."],
-  ["Gold Digger", "2", "Goldsmith (2 points)", "Gold ore drops goldsmithing gold far more often."],
+  "Pickaxe Maker I",
+  "Pickaxe Maker II",
+  "Lucky Miner I",
+  "Gemstone Miner I",
+  "Gemstone Miner II",
+  "Gemstone Miner III",
+  "Gemstone Miner IV",
+  "Gold Digger",
 ];
 
 export default function MiningPage() {
@@ -63,7 +72,7 @@ export default function MiningPage() {
             <span key="steel-cost">
               1 <WikiItemLink name="Steel Ingot" />, 2 Sticks
             </span>,
-            "Pickaxe Maker I",
+            <PerkLink key="perk" name="Pickaxe Maker I" />,
             "1,200",
             "I",
           ],
@@ -72,7 +81,7 @@ export default function MiningPage() {
             <span key="abyssalite-cost">
               1 <WikiItemLink name="Abyssalite Ingot" />, 2 Sticks
             </span>,
-            "Pickaxe Maker II",
+            <PerkLink key="perk" name="Pickaxe Maker II" />,
             "2,400",
             "II",
           ],
@@ -95,10 +104,10 @@ export default function MiningPage() {
         </li>
         <li>
           Smelting gives Crafter EXP too. The{" "}
-          <Link href="/wiki/classes#profession-crafter" className={link}>
+          <Link href="/wiki/professions#profession-crafter" className={link}>
             full list
           </Link>{" "}
-          is on the Classes &amp; Professions page.
+          is on the Professions &amp; Perks page.
         </li>
         <li>
           Stone, andesite, diorite, granite, tuff and deepslate sometimes drop{" "}
@@ -112,21 +121,12 @@ export default function MiningPage() {
       <WikiSectionHeading id="perks">Useful perks</WikiSectionHeading>
       <p className={body}>
         These perks belong to the{" "}
-        <Link href="/wiki/classes#professions" className={link}>
+        <Link href="/wiki/professions#perks" className={link}>
           Crafter
         </Link>{" "}
         profession.
       </p>
-      <DataTable
-        className="mt-4"
-        columns={[
-          { header: "Perk" },
-          { header: "Points", align: "center" },
-          { header: "Needs first" },
-          { header: "What it does" },
-        ]}
-        rows={perks}
-      />
+      <PerkTable names={perks} />
 
       <WikiSectionHeading id="uses">What the drops are for</WikiSectionHeading>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
@@ -169,7 +169,8 @@ export default function MiningPage() {
       <RewardGuide activity={activity} links={rewardLinks(activity)}>
         <p>
           These drops come on top of what the block normally gives, and deepslate ores work the same as normal ones.
-          Fortune II is the highest you can get for now. Gold Digger replaces the basic gold chances with better ones.
+          Fortune II is the highest you can get for now. <PerkLink name="Gold Digger" /> replaces the basic gold chances
+          with better ones.
         </p>
       </RewardGuide>
       <SeeAlso hrefs={["/wiki/drops", "/wiki/woodcutting", "/wiki/gem-infusion", "/wiki/dowsing"]} />

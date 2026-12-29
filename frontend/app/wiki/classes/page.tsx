@@ -9,7 +9,7 @@ import {
   WikiPage,
   WikiSectionHeading,
 } from "@/app/components/wiki";
-import { attributes, baseClasses, classesCommands, professions, skills, slotRows, subclasses } from "../data/classes";
+import { attributes, baseClasses, classesCommands, skills, slotRows, subclasses } from "../data/classes";
 
 const code = "text-[var(--tfmc-accent)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
@@ -41,9 +41,9 @@ const statuses: [string, string][] = [
 export default function ClassesPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
-      title="Classes & Professions"
-      intro="Your class decides what equipment you can use and which skills you get. Professions are levelled separately, through gathering and crafting."
+      lastModified="2026-12-29"
+      title="Classes"
+      intro="Your class decides what equipment you can use and which skills you get."
       width="lg"
     >
       <WikiSectionHeading id="start">Picking a class</WikiSectionHeading>
@@ -274,66 +274,45 @@ export default function ClassesPage() {
       <p className={body}>
         Your starting attributes are set while creating your character. An <WikiItemLink name="Attribute Tome" /> gives
         you more points to spend in <code className={code}>/attributes</code>. Each attribute takes up to 20 points.
+        Some of them also help outside combat, and all 6 count when you{" "}
+        <Link href="/wiki/characters#rolling" className={link}>
+          roll dice
+        </Link>{" "}
+        for them.
       </p>
       <div className="mt-4">
         <DataTable
-          columns={[{ header: "Attribute", nowrap: true }, { header: "What it improves" }]}
-          rows={attributes.map((a) => [a.name, a.perPoint])}
+          columns={[{ header: "Attribute", nowrap: true }, { header: "In combat" }, { header: "Outside combat" }]}
+          rows={attributes.map(({ name, inCombat, outside }) => [
+            name,
+            inCombat,
+            outside.length ? (
+              <ul key={name} className="space-y-1">
+                {outside.map(({ text, href, label }) => (
+                  <li key={text}>
+                    {text}{" "}
+                    <Link href={href} className={link}>
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              "Dice rolls"
+            ),
+          ])}
         />
       </div>
 
       <WikiSectionHeading id="professions">Professions</WikiSectionHeading>
       <p className={body}>
-        Professions are shared by all your characters. Each character uses the highest level any of them has reached.
-        Points are not shared. Every character gets its own points to spend in <code className={code}>/profession</code>
-        , and the perks it buys are its own.
+        Crafter, Forager and Herborist level up on their own, whatever class you play. How to level them and every perk
+        you can buy are on{" "}
+        <Link href="/wiki/professions" className={link}>
+          Professions &amp; Perks
+        </Link>
+        .
       </p>
-      <ul className={`mt-3 list-disc space-y-1 pl-5 ${body}`}>
-        <li>Each profession level gives you 1 point to spend on that profession&apos;s perks.</li>
-        <li>
-          A character can spend at most 40 points in all. The menu shows this as <strong>Spent Points</strong>.
-        </li>
-        <li>Most perks are in lines, and each perk in a line needs the one before it.</li>
-        <li>
-          To remove a perk, click it, then run <code className={code}>/profession confirm</code> within 60 seconds. You
-          do not get the points back, and you cannot remove a perk that another of your perks needs.
-        </li>
-      </ul>
-      <div className="mt-4">
-        <DataTable
-          columns={[{ header: "Profession" }, { header: "How to level it" }]}
-          rows={professions.map((p) => [p.displayName, <WikiItemText key={p.id} text={p.howItLevels} />])}
-        />
-      </div>
-      <h3 className={h3}>What gives profession EXP</h3>
-      <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        {professions.map((p) => (
-          <section
-            key={p.id}
-            id={`profession-${p.id}`}
-            className="rounded-md border border-[color-mix(in_srgb,var(--tfmc-cream)_12%,transparent)] bg-[color-mix(in_srgb,var(--tfmc-forest-deep)_55%,transparent)] p-4"
-          >
-            <h4 className="font-[family-name:var(--font-fraunces)] text-lg text-[var(--tfmc-cream)]">
-              {p.displayName}
-            </h4>
-            {p.activities.map((group) => (
-              <div key={group.label} className="mt-4">
-                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--tfmc-stone)]">{group.label}</p>
-                <ul className="mt-2 flex flex-wrap gap-1.5">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded border border-[color-mix(in_srgb,var(--tfmc-accent)_30%,transparent)] px-2 py-0.5 text-xs text-[var(--tfmc-mist)]"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-        ))}
-      </div>
 
       <WikiSectionHeading id="parties">Parties</WikiSectionHeading>
       <p className={body}>
@@ -351,7 +330,14 @@ export default function ClassesPage() {
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>
       <CommandTable commands={classesCommands.commands} />
       <SeeAlso
-        hrefs={["/wiki/characters", "/wiki/equipment-slots", "/wiki/magic", "/wiki/guns", "/wiki/advanced-crafting"]}
+        hrefs={[
+          "/wiki/professions",
+          "/wiki/characters",
+          "/wiki/equipment-slots",
+          "/wiki/magic",
+          "/wiki/guns",
+          "/wiki/advanced-crafting",
+        ]}
       />
     </WikiPage>
   );

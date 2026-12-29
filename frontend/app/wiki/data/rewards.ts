@@ -1,6 +1,7 @@
 import fishing from "./generated/fishing.json";
 import generated from "./generated/rewards.json";
 import { resolveWikiItemHref } from "./items";
+import { perkHref } from "./perks";
 
 // ---------- Drops & Rewards ----------
 //
@@ -172,6 +173,16 @@ export function rewardHref(item: string): string {
 }
 
 /** An item's own guide page, or its other sources when it has no page and more than one activity gives it. */
+/** Where to read about the perks that change these drops. */
+export function perkLinks(activities: readonly RewardActivity[]): Record<string, string> {
+  const links: Record<string, string> = {};
+  for (const name of activities.flatMap(({ rows }) => rows.flatMap((row) => [row.needs, row.without]))) {
+    const href = name && perkHref(name);
+    if (href) links[name] = href;
+  }
+  return links;
+}
+
 export function rewardLinks(activity: RewardActivity): Record<string, string> {
   const links: Record<string, string> = {};
   for (const item of activity.rows.flatMap(itemsOf)) {
@@ -181,5 +192,5 @@ export function rewardLinks(activity: RewardActivity): Record<string, string> {
     const href = resolveWikiItemHref(item) ?? (elsewhere ? rewardHref(item) : undefined);
     if (href) links[item] = href;
   }
-  return links;
+  return { ...links, ...perkLinks([activity]) };
 }

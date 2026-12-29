@@ -1,6 +1,7 @@
 import {
   Callout,
   DataTable,
+  PerkLink,
   SeeAlso,
   StationLink,
   WikiItemLink,
@@ -22,14 +23,14 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function WoodworkingPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Woodworking"
       intro={`Woodworkers carve decorative furniture at a Woodworking Station: ${woodworkingProjects.length} pieces in ${woodworkingCategories.length} styles.`}
       width="lg"
     >
       <Callout title="Artisan perk">
-        You need the Herborist perk <strong>Artisan</strong> (4 points) to use a Woodworking Station. Without it you get
-        &quot;You are not skilled enough to work wood.&quot; The perk also unlocks the woodworking tools at the{" "}
+        You need the Herborist perk <PerkLink name="Artisan" /> (4 points) to use a Woodworking Station. Without it you
+        get &quot;You are not skilled enough to work wood.&quot; The perk also unlocks the woodworking tools at the{" "}
         <StationLink name="Tool Station" />.
       </Callout>
 
@@ -70,8 +71,9 @@ export default function WoodworkingPage() {
         .
       </p>
       <p className={`mt-3 ${body}`}>
-        With the Herborist perk Tree Gatherer III, chopping an oak, spruce, birch, jungle, acacia, dark oak, mangrove,
-        cherry or pale oak log or wood block can drop them. Stripped logs and nether stems don&apos;t count. A{" "}
+        With the Herborist perk <PerkLink name="Tree Gatherer III" />, chopping an oak, spruce, birch, jungle, acacia,
+        dark oak, mangrove, cherry or pale oak log or wood block can drop them. Stripped logs and nether stems
+        don&apos;t count. A{" "}
         <Link href="/wiki/dowsing" className={link}>
           Forestry node
         </Link>{" "}

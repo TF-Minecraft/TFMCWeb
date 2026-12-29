@@ -183,6 +183,7 @@ export default function RewardSearch({ activities, items, links, item = "" }: Pr
                                 {where && <span>{where}</span>}
                                 <span className="block text-xs">{unit(activity, row)}</span>
                                 <RowDetails
+                                  links={links}
                                   row={many && Array.isArray(row.amount) ? { ...row, amount: "" } : row}
                                   option={Number(option)}
                                   place={many ? undefined : activity.places[row.places[0]]}

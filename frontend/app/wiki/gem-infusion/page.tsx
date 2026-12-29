@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { Callout, DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import {
+  Callout,
+  DataTable,
+  PerkLink,
+  SeeAlso,
+  WikiItemLink,
+  WikiPage,
+  WikiSectionHeading,
+} from "@/app/components/wiki";
 import ItemGallery from "@/app/components/wiki/ItemGallery";
 import { gemSocketTypes, gemStats, goldMaterials, goldTools, jewelleryProjects } from "../data/gem-infusion";
 
@@ -10,7 +18,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function GemInfusionPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-29"
       title="Gems & Goldsmithing"
       width="lg"
       intro="Blank gemstones are infused with a stat at an Enchanting Table. Infused gems go into the sockets of forged gear, or a goldsmith sets one in gold jewellery."
@@ -23,13 +31,13 @@ export default function GemInfusionPage() {
       </p>
       <p className={`mt-3 ${body}`}>
         Blank gemstones drop while you mine ore with the{" "}
-        <Link href="/wiki/classes#professions" className={link}>
+        <Link href="/wiki/professions" className={link}>
           Crafter
         </Link>{" "}
-        perks Gemstone Miner I to IV, and while you chop logs and wood with the Herborist perks Tree Gatherer I to IV.
-        Ore means the overworld ores, with coal ore and the deepslate versions included. Nether ores don&apos;t drop
-        gemstones. Each tier of a perk adds the next kind: I gives Basic gemstones, II Polished, III Radiant and IV
-        Mythical.
+        perks <PerkLink name="Gemstone Miner I" /> to IV, and while you chop logs and wood with the Herborist perks{" "}
+        <PerkLink name="Tree Gatherer I" /> to IV. Ore means the overworld ores, with coal ore and the deepslate
+        versions included. Nether ores don&apos;t drop gemstones. Each tier of a perk adds the next kind: I gives Basic
+        gemstones, II Polished, III Radiant and IV Mythical.
       </p>
       <p className={`mt-3 ${body}`}>
         Gemstone pouches come from{" "}
@@ -160,16 +168,16 @@ export default function GemInfusionPage() {
 
       <WikiSectionHeading id="goldsmithing">Goldsmithing</WikiSectionHeading>
       <Callout title="Goldsmith perk">
-        Jewellery needs the <strong>Goldsmith</strong> perk (2 Crafter points). It also unlocks the goldsmith tools at
-        the{" "}
+        Jewellery needs the <PerkLink name="Goldsmith" /> perk (2 Crafter points). It also unlocks the goldsmith tools
+        at the{" "}
         <Link href="/wiki/stations/tool-station" className={link}>
           Tool Station
         </Link>
         . Without it, the Smithing Table says &quot;You are not skilled enough to practise goldsmithing.&quot;
       </Callout>
       <p className={`mt-3 ${body}`}>
-        Gold ore and deepslate gold ore can drop Rough, Moldable and Shiny Gold. The <strong>Gold Digger</strong> perk,
-        which needs Goldsmith, makes those drops more likely.
+        Gold ore and deepslate gold ore can drop Rough, Moldable and Shiny Gold. The <PerkLink name="Gold Digger" />{" "}
+        perk, which needs Goldsmith, makes those drops more likely.
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>

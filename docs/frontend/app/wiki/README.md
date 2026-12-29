@@ -119,6 +119,24 @@ npm test -- app/wiki
 
 Compare the diff with Main for each rod and biome. Check amounts, game markers and links, then run the checks below. Update the public regression expectations only after confirming the change.
 
+## Refresh the perk list
+
+`app/wiki/data/generated/perks.json` feeds the list on Professions & Perks and every perk table and link on other pages. Costs, names and what each perk needs come from Main's configs. What a perk does is reviewed text in `frontend/scripts/perks/public.yml`. On other pages, write a perk as `<PerkLink name="..." />` and a table as `<PerkTable names={[...]} />` instead of repeating its cost or effect.
+
+The generator stops when a perk is new, gone, checked by nothing on Main, or checked by other configs than `read_by` records. Find out what the perk really unlocks in the plugin that reads it before changing the text. A perk whose effect is not confirmed stays off the page, and so does anything the script prints as "Not published" until the server owner approves it.
+
+Take a private read-only snapshot of Main's plugins directory, outside the checkout, with the same layout. It needs RPCharacters/professions and every path in `READERS` in `generate.py`. From `frontend/`, use the existing date with `--check` alone to see drift, then:
+
+```sh
+python -I -X utf8 scripts/perks/generate.py "$PLUGINS" --verified "$DATE"
+npm run format -- --write app/wiki/data/generated/perks.json
+python -I -X utf8 scripts/perks/generate.py "$PLUGINS" --verified "$DATE" --check
+python -I -X utf8 scripts/perks/test_generate.py
+npm test -- app/wiki
+```
+
+The first picks and the notes on removing perks are written by hand in `app/wiki/professions/page.tsx`. Check them too when a cost or a line changes, or after an RPCharacters update.
+
 ## Validation
 
 From `frontend/`, run `npm run lint`, `npm run format:check`, `npm test` and `npx tsc --noEmit --pretty false`, then the guarded production build with `PS_PRODUCTION=1 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 npm run build`. Check every `SeeAlso` target, every top-level wiki route, dynamic detail routes, referenced assets, visible command filtering, and a rendered-output scan for prohibited player-facing copy. Verify the desktop sidebar has its own bounded vertical scroll and that smaller layouts retain normal page flow.

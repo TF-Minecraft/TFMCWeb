@@ -3,6 +3,7 @@ import {
   Callout,
   CommandTable,
   DataTable,
+  PerkLink,
   RankName,
   SeeAlso,
   StationLink,
@@ -42,7 +43,7 @@ const ammunitionName = (name: string) => {
 export default function VehiclesPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Vehicles & Construction"
       width="lg"
       intro="Build a cart, crew a ship or fly an airship. Choose a vehicle below for its materials, build time, fuel and 3D preview."
@@ -61,20 +62,22 @@ export default function VehiclesPage() {
         <li>
           Open <code className="text-[var(--tfmc-accent)]">/profession</code> and buy the Engineer perk your vehicle
           needs in the{" "}
-          <Link href="/wiki/classes#professions" className={linkClass}>
+          <Link href="/wiki/professions" className={linkClass}>
             Crafter profession
           </Link>
           . The Small Car, Wooden Cart, Scout, Windrider and Karve need no perk, so skip this step for those 5.
           <ul className="mt-2 list-disc space-y-2 pl-5">
             <li>
-              Engineer I costs 1 point. It unlocks land vehicles, trains and fixed guns: the Horse Cart, Simple
-              Locomotive, Coal Car, Flat Car, Passenger Car, Anti-Air Turret, Anti-Air, Field Artillery and Fixed
-              Artillery.
+              <PerkLink name="Engineer I" /> costs 1 point. It unlocks land vehicles, trains and fixed guns: the Horse
+              Cart, Simple Locomotive, Coal Car, Flat Car, Passenger Car, Anti-Air Turret, Anti-Air, Field Artillery and
+              Fixed Artillery.
             </li>
-            <li>Engineer II needs Engineer I and costs 2 more points. It unlocks ships.</li>
             <li>
-              Engineer III needs Engineer II and costs 3 more points. It unlocks planes and airships. That is 6 points
-              in all.
+              <PerkLink name="Engineer II" /> needs Engineer I and costs 2 more points. It unlocks ships.
+            </li>
+            <li>
+              <PerkLink name="Engineer III" /> needs Engineer II and costs 3 more points. It unlocks planes and
+              airships. That is 6 points in all.
             </li>
           </ul>
         </li>
@@ -458,7 +461,7 @@ export default function VehiclesPage() {
         ]}
       />
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
-        Vehicle Mechanic is a Crafter perk. It costs 2 points and needs no other perk first.
+        <PerkLink name="Vehicle Mechanic" /> is a Crafter perk. It costs 2 points and needs no other perk first.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         Keep a ship&apos;s pumps repaired to hold back flooding. Repair engines and wings to get performance back. A

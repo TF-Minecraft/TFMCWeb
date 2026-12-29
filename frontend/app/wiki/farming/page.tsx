@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { DataTable, PerkLink, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CropGallery from "@/app/components/wiki/CropGallery";
 import { cropPlantModels } from "../data/crop-plant-models";
 import { getRewardActivity, rewardLinks } from "../data/rewards";
@@ -130,8 +130,8 @@ export default function FarmingPage() {
       />
       <p className={`mt-3 ${body}`}>
         Steel, abyssalite and mythril hoes sometimes add a star to what they harvest, more often the better the hoe.
-        Each crop harvested costs the hoe 1 durability. Crafting the steel, abyssalite and mythril hoes needs the Hoe
-        Maker perks from the Forager profession.
+        Each crop harvested costs the hoe 1 durability. Crafting the steel, abyssalite and mythril hoes needs the{" "}
+        <PerkLink name="Hoe Maker I">Hoe Maker</PerkLink> perks from the Forager profession.
       </p>
       <p className={`mt-3 ${body}`}>
         Jumping on farmland with a field crop on it does not turn it back to dirt, but the crop drops back to a
@@ -141,8 +141,8 @@ export default function FarmingPage() {
 
       <WikiSectionHeading id="custom-crops">Custom crops</WikiSectionHeading>
       <p className={body}>
-        Each custom crop needs a perk from the Forager profession: <strong>{FRUIT}</strong>,{" "}
-        <strong>{VEGETABLE}</strong> or <strong>{SPICE}</strong>. Each costs 2 Forager points in{" "}
+        Each custom crop needs a perk from the Forager profession: <PerkLink name={FRUIT} />,{" "}
+        <PerkLink name={VEGETABLE} /> or <PerkLink name={SPICE} />. Each costs 2 Forager points in{" "}
         <code className={code}>/profession</code> and needs no other perk first. Without the right perk you cannot
         plant, harvest or break that crop.
       </p>

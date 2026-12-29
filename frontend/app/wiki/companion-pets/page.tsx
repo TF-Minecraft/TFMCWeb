@@ -5,6 +5,7 @@ import {
   Callout,
   DataTable,
   ItemChip,
+  PerkLink,
   SeeAlso,
   StationLink,
   WikiItemLink,
@@ -37,7 +38,7 @@ function MedicineStation() {
 export default function CompanionPetsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Companion Pets"
       intro="A companion pet follows you around. You hatch it from an egg, name it, feed and brush it, play fetch with it and teach it tricks."
     >
@@ -51,11 +52,8 @@ export default function CompanionPetsPage() {
       </p>
       <CompanionPetGallery station={<AnimalStation />} />
       <p className={`mt-3 ${body}`}>
-        Craft the eggs at the <AnimalStation />. Half of them (10) need the Forager perk{" "}
-        <Link href="/wiki/classes#professions" className={link}>
-          Pet Master
-        </Link>
-        . The other 10 need a{" "}
+        Craft the eggs at the <AnimalStation />. Half of them (10) need the Forager perk <PerkLink name="Pet Master" />.
+        The other 10 need a{" "}
         <Link href="/wiki/characters#rank-benefits" className={link}>
           supporter rank
         </Link>{" "}
@@ -83,7 +81,7 @@ export default function CompanionPetsPage() {
       </p>
       <p className={`mt-3 ${body}`}>
         Ordinary wolves and cats can be companions too. Craft a Wolf Spawn Egg or Cat Spawn Egg at the Animal Station,
-        which needs the Forager perk Breeder I.
+        which needs the Forager perk <PerkLink name="Breeder I" />.
       </p>
       <p className={`mt-3 ${body}`}>
         You must be playing a character to hatch an egg. You also need the same perk or rank that its recipe asks for.

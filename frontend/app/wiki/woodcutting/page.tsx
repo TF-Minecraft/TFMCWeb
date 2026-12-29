@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { DataTable, SeeAlso, StationLink, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import {
+  DataTable,
+  PerkLink,
+  PerkTable,
+  SeeAlso,
+  StationLink,
+  WikiItemLink,
+  WikiPage,
+  WikiSectionHeading,
+} from "@/app/components/wiki";
 import { getRewardActivity, rewardLinks } from "../data/rewards";
 import RewardGuide from "../drops/RewardGuide";
 
@@ -8,13 +17,13 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
 
 const perks = [
-  ["Axe Maker I", "1", "None", "You can make Steel Hatchets."],
-  ["Axe Maker II", "2", "Axe Maker I", "You can make Abyssalite Hatchets."],
-  ["Tree Gatherer I", "1", "None", "Trees can drop Wood Cores and basic gemstones."],
-  ["Tree Gatherer II", "2", "Tree Gatherer I", "Adds Flower Cores and polished gemstones."],
-  ["Tree Gatherer III", "3", "Tree Gatherer II", "Adds rare carving woods, Silk and radiant gemstones."],
-  ["Tree Gatherer IV", "4", "Tree Gatherer III", "Adds rare materials, mythical gemstones and more Bark."],
-  ["Tree Crafter", "2", "None", "You can turn Wood Cores and Flower Cores into blocks and plants."],
+  "Axe Maker I",
+  "Axe Maker II",
+  "Tree Gatherer I",
+  "Tree Gatherer II",
+  "Tree Gatherer III",
+  "Tree Gatherer IV",
+  "Tree Crafter",
 ];
 
 export default function WoodcuttingPage() {
@@ -60,7 +69,7 @@ export default function WoodcuttingPage() {
             <span key="steel-cost">
               1 <WikiItemLink name="Steel Ingot" />, 2 Sticks
             </span>,
-            "Axe Maker I",
+            <PerkLink key="perk" name="Axe Maker I" />,
             "1,200",
             "I",
           ],
@@ -69,7 +78,7 @@ export default function WoodcuttingPage() {
             <span key="abyssalite-cost">
               1 <WikiItemLink name="Abyssalite Ingot" />, 2 Sticks
             </span>,
-            "Axe Maker II",
+            <PerkLink key="perk" name="Axe Maker II" />,
             "2,400",
             "II",
           ],
@@ -88,10 +97,10 @@ export default function WoodcuttingPage() {
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
           Every log you chop gives Herborist EXP, whatever the tree. The{" "}
-          <Link href="/wiki/classes#profession-herborist" className={link}>
+          <Link href="/wiki/professions#profession-herborist" className={link}>
             full list
           </Link>{" "}
-          is on the Classes &amp; Professions page.
+          is on the Professions &amp; Perks page.
         </li>
         <li>
           Trees sometimes drop{" "}
@@ -105,21 +114,12 @@ export default function WoodcuttingPage() {
       <WikiSectionHeading id="perks">Useful perks</WikiSectionHeading>
       <p className={body}>
         These perks belong to the{" "}
-        <Link href="/wiki/classes#professions" className={link}>
+        <Link href="/wiki/professions#perks" className={link}>
           Herborist
         </Link>{" "}
         profession. Each Tree Gatherer perk keeps what the ones before it gave you.
       </p>
-      <DataTable
-        className="mt-4"
-        columns={[
-          { header: "Perk" },
-          { header: "Points", align: "center" },
-          { header: "Needs first" },
-          { header: "What it does" },
-        ]}
-        rows={perks}
-      />
+      <PerkTable names={perks} />
 
       <WikiSectionHeading id="uses">What the drops are for</WikiSectionHeading>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
@@ -131,8 +131,9 @@ export default function WoodcuttingPage() {
           .
         </li>
         <li>
-          <WikiItemLink name="Wood Core" /> and <WikiItemLink name="Flower Core" />: with Tree Crafter, the{" "}
-          <StationLink name="Forester Station" /> turns them into stacks of logs, plants, dyes and wool.
+          <WikiItemLink name="Wood Core" /> and <WikiItemLink name="Flower Core" />: with{" "}
+          <PerkLink name="Tree Crafter" />, the <StationLink name="Forester Station" /> turns them into stacks of logs,
+          plants, dyes and wool.
         </li>
         <li>
           <WikiItemLink name="Valewood" />, <WikiItemLink name="Runebark" />, <WikiItemLink name="Amberpine" />,{" "}

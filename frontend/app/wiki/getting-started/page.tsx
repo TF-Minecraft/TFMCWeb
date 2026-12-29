@@ -10,7 +10,8 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 
 const nextGuides = [
   ["Join or found a faction", "/wiki/factions", "Factions"],
-  ["Choose your skills and level your professions", "/wiki/classes", "Classes & Professions"],
+  ["Choose your class and skills", "/wiki/classes", "Classes"],
+  ["Level your professions and buy perks", "/wiki/professions", "Professions & Perks"],
   ["Forge weapons, armour and tools", "/wiki/advanced-crafting", "Advanced Crafting"],
   ["Find out where an item is made", "/wiki/stations", "Crafting Stations"],
   ["Grow crops", "/wiki/farming", "Farming"],
@@ -24,7 +25,7 @@ const nextGuides = [
 export default function GettingStartedPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title={gettingStartedSection.nav.label}
       intro="How to get from the server address to your first day as a character. Each step links to the page with the details."
     >

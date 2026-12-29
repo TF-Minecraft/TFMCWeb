@@ -200,6 +200,7 @@ export default function RewardGuide({
                           <span className="text-[var(--tfmc-cream)]">{row.item}</span>
                         )}
                         <RowDetails
+                          links={links}
                           row={compared && Array.isArray(row.amount) ? { ...row, amount: "" } : row}
                           option={option}
                           place={compared ? undefined : here}
