@@ -12,11 +12,15 @@ const sources: Array<[string, string, string]> = [
     "Crafter and Herborist perks make mining and logging drop extra materials.",
   ],
   ["Resource nodes", "/wiki/dowsing", "A node set to the right focus produces a material for its owners."],
-  ["Crafting stations", "/wiki/stations", "Many materials are made from others, such as ingots and alchemy powders."],
+  [
+    "Crafting stations",
+    "/wiki/stations",
+    "Many materials are made from others, such as ingots, alchemy powders and Slime Balls.",
+  ],
   [
     "Fishing",
     "/wiki/fishing",
-    "Any rod brings up Raw Iron, Raw Gold and Diamond Fragments. A Steel Rod also brings up Good Quality leather, wool and feathers, and an Abyssalite Rod brings up Great Quality ones.",
+    "Any rod brings up Raw Iron, Raw Gold and Diamond Fragments. A Steel Rod also brings up Good Quality leather, wool and feathers, and an Abyssalite Rod brings up Great Quality ones. Away from the sea and rivers you can also catch String and Spider Eyes.",
   ],
   [
     "Animals",

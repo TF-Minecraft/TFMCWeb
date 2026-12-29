@@ -80,8 +80,13 @@ export default function CompanionPetsPage() {
         <RankName rank="Gilded" />, <RankName rank="Ascended" />, then <RankName rank="Legacy" />.
       </p>
       <p className={`mt-3 ${body}`}>
-        Ordinary wolves and cats can be companions too. Craft a Wolf Spawn Egg or Cat Spawn Egg at the Animal Station,
-        which needs the Forager perk <PerkLink name="Breeder I" />.
+        Ordinary wolves and cats can be companions too, if you hatch them. Craft a Wolf Spawn Egg or Cat Spawn Egg at
+        the Animal Station, which needs the Forager perk <PerkLink name="Breeder I" />. A wolf or cat you tame in the
+        wild is not a companion, and it{" "}
+        <Link href="/wiki/animal-husbandry#claiming" className={link}>
+          vanishes
+        </Link>{" "}
+        like any other unclaimed animal.
       </p>
       <p className={`mt-3 ${body}`}>
         You must be playing a character to hatch an egg. You also need the same perk or rank that its recipe asks for.

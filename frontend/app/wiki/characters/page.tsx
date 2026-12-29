@@ -321,6 +321,10 @@ export default function CharactersPage() {
         real time even while you are offline, and the penalties ease as the injury heals. A{" "}
         <strong>permanent injury</strong> stays for good.
       </p>
+      <p className={`mt-3 ${body}`}>
+        <code className={code}>/injuries</code> lists the injuries of the character you are playing: which ones are
+        healing and how long they still need, and which ones are permanent.
+      </p>
       <p className={`mt-3 ${body}`}>Your character can get an injury in these ways:</p>
       <ul className={`mt-2 list-disc space-y-1 pl-5 ${body}`}>
         <li>dying in a permadeath zone and surviving</li>
@@ -458,7 +462,8 @@ export default function CharactersPage() {
         yours with <code className={code}>/rpcharacter strikes</code>.
       </p>
       <p className={`mt-3 ${body}`}>
-        An <strong>evil RP session</strong> is the 30 minutes after your latest lockpick, theft or robbery (see{" "}
+        An <strong>evil RP session</strong> is the 30 minutes after your latest lockpick, theft, robbery or looting of
+        someone else&apos;s locked grave (see{" "}
         <Link href="/wiki/thievery" className={link}>
           Thievery
         </Link>

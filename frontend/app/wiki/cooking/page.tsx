@@ -21,7 +21,7 @@ const piece = (name: string) => (
 export default function CookingPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-29"
       title="Cooking"
       width="lg"
       intro="You cook on furniture placed in the world, not in a menu. Food keeps track of how fresh it is, how it was cooked and how it was seasoned, and has a quality from 1 to 5 stars."
@@ -141,7 +141,7 @@ export default function CookingPage() {
             piece("Mixing Bowl"),
             <WikiItemText
               key="mixing"
-              text="Add flour, a cup of water and yeast, in that order. You can also add 1 sugar and up to 2 different fruits. Stir 3 times to make dough."
+              text="Add flour, a cup of water and yeast, in that order. You can also add 1 sugar (made from Sugar Cane at a crafting table) and up to 2 different fruits. Stir 3 times to make dough. It rises while it sits in the bowl too, and keeps its progress when you pick it up."
             />,
           ],
           [

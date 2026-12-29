@@ -18,7 +18,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function WarPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="War & Mercenaries"
       intro={
         <>
@@ -534,7 +534,8 @@ export default function WarPage() {
       <Callout variant="note">
         Staff sometimes run battles outside wars. For those, make your own warband with{" "}
         <code className={code}>/warband create</code>, and its leader enters it with{" "}
-        <code className={code}>/battle join</code>.
+        <code className={code}>/battle join</code>. The warband lasts as long as someone in it is online. If the leader
+        logs out, the member who joined first takes over.
       </Callout>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>

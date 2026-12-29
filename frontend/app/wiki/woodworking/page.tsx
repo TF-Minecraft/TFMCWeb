@@ -39,12 +39,12 @@ export default function WoodworkingPage() {
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Right-click an idle Woodworking Station, choose a style, then a piece.</li>
         <li>
-          Right-click the station with materials to add them one at a time. Each time, text flashes in the middle of
-          your screen with how many materials of that type are in and how many the piece needs, but not which ones. The
-          menu where you choose a piece also lists how many materials and hits of each group it needs.
+          Right-click the station with materials to add them one at a time. Each time, a line above your hotbar shows
+          how many materials of that type are in and how many the piece needs, but not which ones. The menu where you
+          choose a piece also lists how many materials and hits of each group it needs.
         </li>
         <li>
-          Once all the materials are in, left-click the station with the tools. Each hit flashes the same kind of text
+          Once all the materials are in, left-click the station with the tools. Each hit shows the same kind of line
           with the hits done and needed for that tool&apos;s group (see the table below), so full counts don&apos;t mean
           you used the right tools. You can&apos;t finish until every group&apos;s count is full. Only then is the work
           checked.
@@ -73,8 +73,8 @@ export default function WoodworkingPage() {
       </p>
       <p className={`mt-3 ${body}`}>
         With the Herborist perk <PerkLink name="Tree Gatherer III" />, chopping an oak, spruce, birch, jungle, acacia,
-        dark oak, mangrove, cherry or pale oak log or wood block can drop them. Stripped logs and nether stems
-        don&apos;t count. A{" "}
+        dark oak, mangrove, cherry or pale oak log or wood block can drop them. Stripped logs, nether stems and logs a
+        player placed don&apos;t count. A{" "}
         <Link href="/wiki/dowsing" className={link}>
           Forestry node
         </Link>{" "}

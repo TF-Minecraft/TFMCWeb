@@ -36,9 +36,9 @@ export default function GemInfusionPage() {
           Crafter
         </Link>{" "}
         perks <PerkLink name="Gemstone Miner I" /> to IV, and while you chop logs and wood with the Herborist perks{" "}
-        <PerkLink name="Tree Gatherer I" /> to IV. Ore means the overworld ores, with coal ore and the deepslate
-        versions included. Nether ores don&apos;t drop gemstones. Each tier of a perk adds the next kind: I gives Basic
-        gemstones, II Polished, III Radiant and IV Mythical.
+        <PerkLink name="Tree Gatherer I" /> to IV. Logs a player placed don&apos;t drop any. Ore means the overworld
+        ores, with coal ore and the deepslate versions included. Nether ores don&apos;t drop gemstones. Each tier of a
+        perk adds the next kind: I gives Basic gemstones, II Polished, III Radiant and IV Mythical.
       </p>
       <p className={`mt-3 ${body}`}>
         Gemstone pouches come from{" "}
@@ -154,7 +154,8 @@ export default function GemInfusionPage() {
           Tool Station
         </Link>{" "}
         from 1 Iron Ingot and needs no perk. Pick it up in your inventory and click it onto the item, the same way you
-        socket a gem. The tool is used up, and the gem comes back with its stat, name and rarity.
+        socket a gem. The tool is used up, and the gem comes back with its stat, name and rarity. One tool takes out one
+        gem, rune or upgrade item. If the item holds more than one, it is picked at random.
       </p>
       <p className={`mt-3 ${body}`}>
         A very old gem can refuse to come out. Chat then says &quot;The gems have bonded strongly with your item. Cannot

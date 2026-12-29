@@ -121,7 +121,9 @@ export default function VehiclesPage() {
         seats, so riders stand on its deck. While aboard, sneak to open the seat menu again. In a plane or airship,
         sneak and left-click instead. Sneak alone makes a flying airship go down, and in a plane you hold sneak to steer
         and set the throttle. To leave a plane or airship in flight, click Dismount twice within 2 seconds. If the
-        captain of an airship disconnects in flight, it stops and hovers.
+        captain of an airship disconnects in flight, it stops and hovers. If you lose your connection aboard anything
+        that flies, or the server restarts, you get your seat back when you return. If someone has taken it, your first
+        fall does no damage.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         <strong>Drive:</strong> run <code className="text-[var(--tfmc-accent)]">/vf keybinds</code> in your seat to see
@@ -195,6 +197,11 @@ export default function VehiclesPage() {
           upkeep-only
         </Link>
         , the list is emptied and the groups are switched off, but the whitelist stays on or off as it was.
+      </p>
+      <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
+        Right-clicking a vehicle that nobody owns makes it yours, and chat tells you so. That goes for fixed guns too.
+        From then on you pay its upkeep. If you don&apos;t want it, use Remove Ownership or the Delete button in{" "}
+        <code className="text-[var(--tfmc-accent)]">/vf findvehicles</code>.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">The owner opens Ownership Settings from the seat menu.</p>
       <DataTable
@@ -279,7 +286,7 @@ export default function VehiclesPage() {
           personal bank
         </Link>{" "}
         when the new day starts. Bigger and armed vehicles cost more, and each vehicle&apos;s page lists its upkeep. If
-        your bank is short, you get a warning before the charge.
+        your bank is short, you get a warning before the charge with each vehicle and what it costs a day.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         Each hour that upkeep stays unpaid, every part of the vehicle loses more of its condition. Parts never wear away
@@ -413,13 +420,15 @@ export default function VehiclesPage() {
       </p>
       <WikiSectionHeading id="repair">Repair and repaint</WikiSectionHeading>
       <p className="text-sm text-[var(--tfmc-mist)]">
-        Hold Vehicle Repair and right-click a vehicle that is stopped and not flying. A ship sitting still on the water
-        counts. Aboard, repair from a mechanic seat instead. In the menu, the Repair Tool fixes parts and the Water
-        Bucket puts out fires. Keep the menu open and stay near the vehicle until the repair finishes.
+        Vehicles are repaired with Vehicle Repair, the wrench you make at an <StationLink name="Engineer Station" />.
+        Hold it and right-click a vehicle that is stopped and not flying. A ship sitting still on the water counts.
+        Aboard, repair from a mechanic seat instead. In the menu, the Repair Tool fixes parts and the Water Bucket puts
+        out fires. Keep the menu open and stay near the vehicle until the repair finishes.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         Hold <WikiItemLink name="Vehicle Paint" /> and right-click a vehicle to open Select Skin. The paint is not used
-        up. To rename a vehicle, right-click it with a Name Tag and type the name in chat.
+        up. To rename a vehicle, right-click it with a Name Tag and type the name in chat, or type cancel to keep the
+        old one.
       </p>
       <DataTable
         className="mt-4"

@@ -103,10 +103,18 @@ export default function GettingStartedPage() {
             Death and permadeath
           </Link>
         </li>
-        <li>The world has an edge. As you get close, you are warned to turn back, and going any farther hurts you.</li>
         <li>
-          <code className={code}>/guide</code> lists this guide&apos;s topics in chat as links you can click, and{" "}
-          <code className={code}>/guide &lt;topic&gt;</code> sends you the link to one of them.
+          The world has an edge, and crossing it can kill you.{" "}
+          <a href="#world-border" className={link}>
+            What to do at the border
+          </a>
+        </li>
+        <li>
+          <code className={code}>/guide</code> lists this guide&apos;s topics in chat as links you can click.{" "}
+          <code className={code}>/guide &lt;topic&gt;</code> sends you the link to one of them, and any other words
+          search the whole guide, such as <code className={code}>/guide broken leg</code>. If you ask a question in
+          out-of-character chat or <code className={code}>/helpop</code>, you may get a link to the answer that only you
+          can see.
         </li>
         <li>
           <code className={code}>/helpop &lt;message&gt;</code> reaches the staff and helpers who are online. For
@@ -115,6 +123,17 @@ export default function GettingStartedPage() {
         </li>
       </ul>
 
+      <WikiSectionHeading id="world-border">The world border</WikiSectionHeading>
+      <p className={body}>
+        When you come close to the edge of the world, chat warns you to turn back. In a vehicle the warning comes
+        earlier, and in an aircraft earlier still.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        If you cross the border, you have 5 seconds before it starts to hurt. A line above your hotbar counts them down
+        and shows how many blocks away safety is and in which direction. Follow it. While you are heading back, the
+        damage holds off for a short while. If you stay out, it gets worse the longer you are there, and much farther
+        out you die at once.
+      </p>
       <WikiSectionHeading id="activity">Daily tasks</WikiSectionHeading>
       <p className={body}>
         <code className={code}>/activity</code> opens your activity menu. Each day you get a set of tasks, such as
@@ -153,6 +172,32 @@ export default function GettingStartedPage() {
         started, and they keep their points.
       </p>
 
+      <WikiSectionHeading id="return-week">Coming back after a break</WikiSectionHeading>
+      <p className={body}>
+        If you were away for 28 days or more, you get a <strong>Return Week</strong>: 7 days to catch up. Accounts that
+        first joined since 25 October 2026 also need 10 hours of play from before they left. Start it in{" "}
+        <code className={code}>/activity</code>, or let it start by itself after 30 minutes of active play. You can have
+        one every 90 days.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        During that week, progress on daily tasks counts double, except for Voting and Time Played. The normal daily and
+        weekly limits stay the same. There are also 5 goals with their own rewards:
+      </p>
+      <DataTable
+        className="mt-4"
+        columns={[{ header: "Goal" }, { header: "Reward" }]}
+        rows={[
+          ["Play for 60 minutes", "50 denars"],
+          ["Finish 3 different daily tasks", "Metals of the current act and other resources"],
+          ["Play on 3 days, at least 20 minutes each", "Metals of the current act and other resources"],
+          ["Earn 20 activity points", "1 Skin Scroll"],
+          ["Reach all 4 goals above", "Metals of the current act and other resources, twice"],
+        ]}
+      />
+      <p className={`mt-3 ${body}`}>
+        Idle time does not count, and neither do Voting and Time Played for the 3 tasks. You can still claim the rewards
+        for 7 days after the week ends.
+      </p>
       <WikiSectionHeading id="referrals">Referrals</WikiSectionHeading>
       <p className={body}>
         If someone invited you to the server, name them as your inviter and you both get rewards as you play. Open{" "}

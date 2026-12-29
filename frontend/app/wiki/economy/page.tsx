@@ -19,7 +19,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function EconomyPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Money & Market Blocks"
       intro={
         <>
@@ -80,8 +80,9 @@ export default function EconomyPage() {
       <WikiSectionHeading id="earning">Earning money</WikiSectionHeading>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
-          Mining stone or deepslate, chopping logs and harvesting fully grown wheat, carrots, potatoes or beetroot
-          sometimes drops a few coins. Fortune makes it more likely.
+          Mining stone, andesite, diorite, granite, tuff or deepslate, chopping logs and harvesting fully grown wheat,
+          carrots, potatoes or beetroot sometimes drops a few coins. Fortune makes it more likely. Stone that a player
+          placed never drops any.
         </li>
         <li>
           Sell raw goods at a{" "}

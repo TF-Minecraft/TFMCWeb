@@ -154,6 +154,14 @@ export default function MiningPage() {
           <WikiItemLink name="Abyssalite Fragment" /> for abyssalite.
         </li>
         <li>
+          Raw Copper: smelt it into Copper Ingots for the <StationLink name="Copper Station" /> and gun parts. If you
+          need a lot, a{" "}
+          <Link href="/wiki/dowsing" className={link}>
+            resource node
+          </Link>{" "}
+          set to Copper Ore Mine digs it up for you.
+        </li>
+        <li>
           <WikiItemLink name="Salt" /> goes into{" "}
           <Link href="/wiki/cooking" className={link}>
             cooking

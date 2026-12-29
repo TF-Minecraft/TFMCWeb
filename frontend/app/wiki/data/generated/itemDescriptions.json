@@ -17,8 +17,8 @@
   ],
   "mmoitem:BOOKS:SKILL_REALLOCATION_BOOK": ["Right Click to gain a Skill Reallocation Point."],
   "mmoitem:CONSUMABLES:UNSOCKET_TOOL": [
-    "Drag & Click onto an item to unsocket",
-    "its upgrade item, Gemstone, or Rune."
+    "Drag & Click onto an item to take out one",
+    "random upgrade item, Gemstone, or Rune."
   ],
   "mmoitem:CURRENCY:GOLD_COIN": ["Currency of a fallen empire.", "Worth: 1d"],
   "mmoitem:CURRENCY:HANDFUL_OF_COINS": ["Currency of a fallen empire.", "Worth: 5d"],

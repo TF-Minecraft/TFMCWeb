@@ -58,10 +58,8 @@ export const charactersCommands: WikiCommandSet = {
       description: "Offers another player a roleplay injury. They must accept it.",
       notes: "10-block range, 30 seconds to accept.",
     },
-    {
-      command: "/rpcharacter strikes",
-      description: "Shows how many strikes your character has.",
-    },
+    { command: "/injuries", description: "Lists your character's injuries: healing with the time left, or permanent." },
+    { command: "/rpcharacter strikes", description: "Shows how many strikes your character has." },
     {
       command: "/rpcharacter profile [player]",
       description: "Shows your character card, or another player's.",

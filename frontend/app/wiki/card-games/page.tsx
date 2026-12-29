@@ -20,7 +20,7 @@ function Word({ children }: { children: string }) {
 export default function CardGamesPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Card Games"
       intro="Set up a card table almost anywhere and play for real denars: Blackjack, Tenceur Hold'em, Five-Draw or Free play with no rules at all."
     >
@@ -87,7 +87,7 @@ export default function CardGamesPage() {
       <p className={body}>
         Blackjack tables are run by guilds. Every guild has 1, and each level of its <strong>Auto Dealer Tables</strong>{" "}
         upgrade adds 1 more (see{" "}
-        <Link href="/wiki/guilds#guilds" className={link}>
+        <Link href="/wiki/guilds#money" className={link}>
           guilds
         </Link>
         ). Only a guild leader can place one, and only while the guild has a free table. Placing one opens its settings:

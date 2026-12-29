@@ -51,7 +51,7 @@ describe("station registry and source coverage", () => {
       "alchemy-station": 54,
       "animal-station": 57,
       "archeology-station": 12,
-      "block-station": 133,
+      "block-station": 134,
       "copper-station": 119,
       "engineer-station": 18,
       "engineering-table": 19,
@@ -348,7 +348,7 @@ describe("station routes", () => {
   it("groups large catalogues and removes unavailable implementation placeholders", async () => {
     const station = await StationDetailPage({ params: Promise.resolve({ slug: "block-station" }) });
     const html = renderToStaticMarkup(station);
-    expect(html).toContain("Recipes (133)");
+    expect(html).toContain("Recipes (134)");
     expect(html).toContain("<details");
     expect(html).toContain("Stonecutter");
     expect(html).not.toMatch(/Not documented|No 3D model|NPC or command|TEMPORARILY DISABLED/i);

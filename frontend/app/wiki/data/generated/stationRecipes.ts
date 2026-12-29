@@ -4441,6 +4441,22 @@ export const generatedStationRecipes: Recipe[] = [
     },
   },
   {
+    key: "gen-block-station-scaffolding-bulk",
+    title: "Scaffolding",
+    station: "Block Station",
+    time: 16,
+    category: "Blocks & Building",
+    ingredients: [
+      { name: "String", qty: 16, sourceId: "vanilla:string", texture: "/wiki/textures/vanilla/string.png" },
+    ],
+    output: {
+      name: "Scaffolding",
+      qty: 64,
+      sourceId: "vanilla:scaffolding",
+      texture: "/wiki/textures/vanilla/scaffolding.png",
+    },
+  },
+  {
     key: "gen-block-station-quartz",
     title: "Quartz",
     station: "Block Station",
