@@ -26,7 +26,7 @@ def upgrade(name, node, **extra):
 
 def files():
     return {
-        "RPCharacters/professions.yml": dict(max_spending_points=40),
+        "RPCharacters/professions.yml": dict(max_spending_points=40, lock_breeding=["polar_bear"]),
         "RPCharacters/professions/crafter.yml": dict(name="Crafter", upgrades=dict(
             smith_1=upgrade("§6Smith I ", "professions.smith_1"),
             breeder=upgrade("§6Breeder", "", type="breeding", unlocks=["polar_bear"], requires=["smith_1"]))),
@@ -80,6 +80,11 @@ class PerkTests(unittest.TestCase):
             data["surgery/config.yml"]["permission"] = dict(node="professions.smith_1")
         with self.assertRaisesRegex(ValueError, "now checked by"):
             self.build(change)
+
+    def test_breeding_has_to_match_the_animals_main_blocks(self):
+        for animals in ([], ["polar_bear", "goat"]):
+            with self.subTest(animals), self.assertRaisesRegex(ValueError, "Breeding differs"):
+                self.build(lambda data: data["RPCharacters/professions.yml"].update(lock_breeding=animals))
 
     def test_a_removed_perk_is_refused(self):
         public = copy.deepcopy(PUBLIC)

@@ -99,8 +99,8 @@ export default function MiningPage() {
       <WikiSectionHeading id="exp">Crafter EXP and coins</WikiSectionHeading>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
-          Every ore gives Crafter EXP. Gold, lapis, diamond and emerald ore give the most. Stone, andesite, diorite,
-          granite and deepslate give very little.
+          Every overworld ore gives Crafter EXP. Gold, lapis, diamond and emerald ore give the most. Stone, andesite,
+          diorite, granite and deepslate give very little.
         </li>
         <li>
           Smelting gives Crafter EXP too. The{" "}

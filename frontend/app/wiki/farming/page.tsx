@@ -3,6 +3,7 @@ import Link from "next/link";
 import { DataTable, PerkLink, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CropGallery from "@/app/components/wiki/CropGallery";
 import { cropPlantModels } from "../data/crop-plant-models";
+import { perkPoints } from "../data/perks";
 import { getRewardActivity, rewardLinks } from "../data/rewards";
 import RewardGuide from "../drops/RewardGuide";
 
@@ -141,10 +142,10 @@ export default function FarmingPage() {
 
       <WikiSectionHeading id="custom-crops">Custom crops</WikiSectionHeading>
       <p className={body}>
-        Each custom crop needs a perk from the Forager profession: <PerkLink name={FRUIT} />,{" "}
-        <PerkLink name={VEGETABLE} /> or <PerkLink name={SPICE} />. Each costs 2 Forager points in{" "}
-        <code className={code}>/profession</code> and needs no other perk first. Without the right perk you cannot
-        plant, harvest or break that crop.
+        Each custom crop needs a perk from the Forager profession: <PerkLink name={FRUIT} /> ({perkPoints(FRUIT)}),{" "}
+        <PerkLink name={VEGETABLE} /> ({perkPoints(VEGETABLE)}) or <PerkLink name={SPICE} /> ({perkPoints(SPICE)}). Buy
+        it in <code className={code}>/profession</code>. Without the right perk you cannot plant, harvest or break that
+        crop.
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Plant the seed on farmland.</li>

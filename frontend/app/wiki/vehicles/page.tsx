@@ -4,6 +4,7 @@ import {
   CommandTable,
   DataTable,
   PerkLink,
+  PerkTable,
   RankName,
   SeeAlso,
   StationLink,
@@ -15,6 +16,7 @@ import {
 import { vehicleAmmunition, vehicleCommands, vehicleTrackItems, vehicles, vehicleWeapons } from "../data/vehicles";
 import VehicleGallery from "./VehicleGallery";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
+import { getPerk, perkPoints, pointsText, totalCost } from "../data/perks";
 import { constructionStations } from "../data/vehicle-construction";
 
 const linkClass = "text-[var(--tfmc-accent)] underline";
@@ -52,7 +54,7 @@ export default function VehiclesPage() {
         stats={[
           { label: "Vehicles", value: vehicles.length },
           { label: "Construction", value: "5 minutes to 3 days" },
-          { label: "Armed aircraft unlock", value: "6 Crafter points total" },
+          { label: "Armed aircraft unlock", value: `${pointsText(totalCost(getPerk("Engineer III")))} in Crafter` },
         ]}
       />
       <WikiSectionHeading id="catalogue">Choose a vehicle</WikiSectionHeading>
@@ -66,20 +68,7 @@ export default function VehiclesPage() {
             Crafter profession
           </Link>
           . The Small Car, Wooden Cart, Scout, Windrider and Karve need no perk, so skip this step for those 5.
-          <ul className="mt-2 list-disc space-y-2 pl-5">
-            <li>
-              <PerkLink name="Engineer I" /> costs 1 point. It unlocks land vehicles, trains and fixed guns: the Horse
-              Cart, Simple Locomotive, Coal Car, Flat Car, Passenger Car, Anti-Air Turret, Anti-Air, Field Artillery and
-              Fixed Artillery.
-            </li>
-            <li>
-              <PerkLink name="Engineer II" /> needs Engineer I and costs 2 more points. It unlocks ships.
-            </li>
-            <li>
-              <PerkLink name="Engineer III" /> needs Engineer II and costs 3 more points. It unlocks planes and
-              airships. That is 6 points in all.
-            </li>
-          </ul>
+          <PerkTable names={["Engineer I", "Engineer II", "Engineer III"]} />
         </li>
         <li>
           Craft and place a station with one of the recipes below. A <StationLink name="Dockyard" /> builds ships, under
@@ -461,7 +450,7 @@ export default function VehiclesPage() {
         ]}
       />
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
-        <PerkLink name="Vehicle Mechanic" /> is a Crafter perk. It costs 2 points and needs no other perk first.
+        <PerkLink name="Vehicle Mechanic" /> is a Crafter perk. It costs {perkPoints("Vehicle Mechanic")}.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         Keep a ship&apos;s pumps repaired to hold back flooding. Repair engines and wings to get performance back. A

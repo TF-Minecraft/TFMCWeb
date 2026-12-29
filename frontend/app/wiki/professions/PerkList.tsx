@@ -21,6 +21,7 @@ export default function PerkList({ professions, topics, verified, totals }: Prop
   const [professionId, setProfessionId] = useState("");
   const [topic, setTopic] = useState("");
   const [firstOnly, setFirstOnly] = useState(false);
+  const [linked, setLinked] = useState("");
 
   function clear() {
     setQuery("");
@@ -29,16 +30,29 @@ export default function PerkList({ professions, topics, verified, totals }: Prop
     setFirstOnly(false);
   }
 
-  // A link to a perk has to work while the filters hide it.
+  // A link to a perk has to work while the filters hide it. Next.js follows links on the same page without a
+  // hashchange event and without updating :target, so clicks are handled here too.
   useEffect(() => {
-    function show() {
-      const id = window.location.hash.slice(1);
-      if (!(id in totals)) return;
+    function show(hash: string) {
+      const id = hash.slice(1);
+      if (!Object.hasOwn(totals, id)) return;
       clear();
+      setLinked(id);
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
     }
-    window.addEventListener("hashchange", show);
-    return () => window.removeEventListener("hashchange", show);
+    function onClick(event: MouseEvent) {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element && event.target.closest("a");
+      if (anchor && anchor.pathname === window.location.pathname) show(anchor.hash);
+    }
+    const onHash = () => show(window.location.hash);
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      document.removeEventListener("click", onClick);
+    };
   }, [totals]);
 
   const search = query.trim().toLowerCase();
@@ -134,7 +148,7 @@ export default function PerkList({ professions, topics, verified, totals }: Prop
                 <li
                   key={perk.id}
                   id={perk.id}
-                  className="scroll-mt-[calc(var(--tfmc-sticky-top)+1rem)] px-2 py-3 target:bg-white/[0.06]"
+                  className={`scroll-mt-[calc(var(--tfmc-sticky-top)+1rem)] px-2 py-3 ${perk.id === linked ? "bg-white/[0.06]" : ""}`}
                 >
                   <div className="flex items-baseline justify-between gap-3">
                     <h4 className="font-semibold text-[var(--tfmc-cream)]">{perk.name}</h4>

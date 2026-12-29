@@ -16,6 +16,7 @@ import {
   woodworkingMaterials,
   woodworkingProjects,
 } from "../data/woodworking";
+import { perkPoints } from "../data/perks";
 
 const link = "text-[var(--tfmc-accent)] hover:underline";
 const body = "text-sm text-[var(--tfmc-mist)]";
@@ -29,9 +30,9 @@ export default function WoodworkingPage() {
       width="lg"
     >
       <Callout title="Artisan perk">
-        You need the Herborist perk <PerkLink name="Artisan" /> (4 points) to use a Woodworking Station. Without it you
-        get &quot;You are not skilled enough to work wood.&quot; The perk also unlocks the woodworking tools at the{" "}
-        <StationLink name="Tool Station" />.
+        You need the Herborist perk <PerkLink name="Artisan" /> ({perkPoints("Artisan")}) to use a Woodworking Station.
+        Without it you get &quot;You are not skilled enough to work wood.&quot; The perk also unlocks the woodworking
+        tools at the <StationLink name="Tool Station" />.
       </Callout>
 
       <WikiSectionHeading id="making">Making a piece</WikiSectionHeading>

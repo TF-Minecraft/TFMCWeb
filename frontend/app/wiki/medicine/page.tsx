@@ -10,6 +10,7 @@ import {
   WikiSectionHeading,
 } from "@/app/components/wiki";
 import { medicineCommands, medicineSection } from "../data/medicine";
+import { perkPoints } from "../data/perks";
 
 const code = "text-[var(--tfmc-accent)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
@@ -24,8 +25,8 @@ export default function MedicinePage() {
     >
       <WikiSectionHeading id="physician">Becoming a physician</WikiSectionHeading>
       <p className={body}>
-        Buy the Herborist perk <PerkLink name="Physician" /> for 2 points in <code className={code}>/profession</code>{" "}
-        (see{" "}
+        Buy the Herborist perk <PerkLink name="Physician" /> for {perkPoints("Physician")} in{" "}
+        <code className={code}>/profession</code> (see{" "}
         <Link href="/wiki/professions" className={link}>
           Professions
         </Link>

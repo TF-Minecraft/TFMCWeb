@@ -56,3 +56,16 @@ it("shows a linked perk even when the filters hid it", () => {
   });
   expect(document.getElementById("goldsmith")).not.toBeNull();
 });
+
+it("shows a hidden perk when a link on the same page is clicked", () => {
+  // Next.js moves with pushState, which fires no hashchange.
+  const { container } = render(<a href={`${window.location.pathname}#goldsmith`}>Goldsmith link</a>);
+  container.addEventListener("click", (event) => event.preventDefault());
+  Element.prototype.scrollIntoView = vi.fn();
+  search("breeder");
+  expect(document.getElementById("goldsmith")).toBeNull();
+  fireEvent.click(screen.getByText("Goldsmith link"), { ctrlKey: true });
+  expect(document.getElementById("goldsmith")).toBeNull();
+  fireEvent.click(screen.getByText("Goldsmith link"));
+  expect(document.getElementById("goldsmith")).not.toBeNull();
+});

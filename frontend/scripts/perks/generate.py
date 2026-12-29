@@ -111,8 +111,9 @@ class Main:
 
 def generate(root, public):
     main = Main(root, public)
-    limit = read(root / "RPCharacters/professions.yml")["max_spending_points"]
-    result, seen, used = [], set(), set()
+    settings = read(root / "RPCharacters/professions.yml")
+    limit = settings["max_spending_points"]
+    result, seen, used, breeding = [], set(), set(), set()
     for profession in PROFESSIONS:
         config = read(root / f"RPCharacters/professions/{profession}.yml")
         upgrades = config["upgrades"]
@@ -128,6 +129,7 @@ def generate(root, public):
             cost = upgrade["cost"]
             require(isinstance(cost, int) and cost > 0, f"{key} has no plain cost")
             if upgrade["type"] == "breeding":
+                breeding.update(upgrade["unlocks"])
                 readers, unlocks = set(), [title(animal) for animal in upgrade["unlocks"]]
             else:
                 require(upgrade["type"] == "permission" and len(upgrade["unlocks"]) == 1, f"{key} works in a new way")
@@ -147,6 +149,8 @@ def generate(root, public):
             perks.append(perk)
         result.append(dict(id=profession, name=config["name"], perks=perks))
     require(seen == set(public["perks"]), f"Gone from Main: {sorted(set(public['perks']) - seen)}")
+    # Only animals on this list are blocked without the perk, so an extra or missing one makes the page wrong.
+    require(breeding == set(settings["lock_breeding"]), f"Breeding differs: {sorted(breeding ^ set(settings['lock_breeding']))}")
     all_names = [perk["name"] for profession in result for perk in profession["perks"]]
     require(len(all_names) == len(set(all_names)), "Two perks share a name")
     # Printed for the reviewer, never written to the public file.

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PerkLink, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { rodRecipes } from "../data/fishing";
+import { perkPoints } from "../data/perks";
 import { getRewardActivity, rewardLinks } from "../data/rewards";
 import RewardGuide from "../drops/RewardGuide";
 
@@ -82,7 +83,7 @@ export default function FishingPage() {
             Fishing Station
           </Link>{" "}
           without a perk. To craft a Steel Rod, an Abyssalite Rod or any hook there, buy <PerkLink name="Fisher" /> in{" "}
-          <code>/profession</code>. It costs 2 Forager points.
+          <code>/profession</code>. It costs {perkPoints("Fisher")} from Forager.
         </p>
       </details>
       <div className={`grid gap-3 md:grid-cols-3 ${body}`}>

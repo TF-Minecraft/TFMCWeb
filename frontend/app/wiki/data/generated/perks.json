@@ -147,7 +147,7 @@
           "name": "Lucky Miner I",
           "cost": 2,
           "topic": "mining",
-          "does": "Every ore except coal can drop rare materials.",
+          "does": "Every overworld ore except coal can drop rare materials.",
           "page": "/wiki/mining#finds",
           "unlocks": [
             "Ignitium",
@@ -164,7 +164,7 @@
           "name": "Gemstone Miner I",
           "cost": 1,
           "topic": "mining",
-          "does": "Every ore can drop basic gemstones.",
+          "does": "Every overworld ore can drop basic gemstones.",
           "page": "/wiki/mining#finds",
           "unlocks": [
             "Agate",

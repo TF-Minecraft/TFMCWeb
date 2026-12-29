@@ -40,6 +40,16 @@ export function perkHref(name: string): string | undefined {
 }
 
 /** Points for a perk and everything it needs first. */
+/** "1 point" or "2 points". */
+export function pointsText(count: number): string {
+  return `${count} ${count === 1 ? "point" : "points"}`;
+}
+
+/** What one perk costs, such as "2 points". */
+export function perkPoints(name: string): string {
+  return pointsText(getPerk(name).cost);
+}
+
 export function totalCost(perk: Perk): number {
   return perk.cost + (perk.needs ? totalCost(getPerk(perk.needs)) : 0);
 }

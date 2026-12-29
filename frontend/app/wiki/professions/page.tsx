@@ -19,6 +19,7 @@ import {
   perks,
   perksVerified,
   perkTopics,
+  pointsText,
   totalCost,
 } from "../data/perks";
 import { professions, professionsCommands } from "../data/professions";
@@ -33,8 +34,7 @@ const totals = Object.fromEntries(perks.map((perk) => [perk.id, totalCost(perk)]
 
 /** "3 points" for a perk together with everything it needs first. */
 function total(name: string): string {
-  const points = totalCost(getPerk(name));
-  return `${points} ${points === 1 ? "point" : "points"}`;
+  return pointsText(totalCost(getPerk(name)));
 }
 
 export default function ProfessionsPage() {
@@ -103,7 +103,7 @@ export default function ProfessionsPage() {
           cook with and take only that one.
         </li>
         <li>
-          <strong>Breed animals.</strong> This takes the whole line up to <PerkLink name="Breeder IV" />,{" "}
+          <strong>Breed animals.</strong> Most animals need the whole line up to <PerkLink name="Breeder IV" />,{" "}
           {total("Breeder IV")} in all. The first three only let you make spawn eggs, so don&apos;t start unless you
           want to finish it. You can{" "}
           <Link href="/wiki/animal-husbandry" className={link}>

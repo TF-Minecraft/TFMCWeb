@@ -10,6 +10,7 @@ import {
 } from "@/app/components/wiki";
 import ItemGallery from "@/app/components/wiki/ItemGallery";
 import { gemSocketTypes, gemStats, goldMaterials, goldTools, jewelleryProjects } from "../data/gem-infusion";
+import { perkPoints } from "../data/perks";
 
 const link = "text-[var(--tfmc-accent)] hover:underline";
 const body = "text-sm text-[var(--tfmc-mist)]";
@@ -168,8 +169,8 @@ export default function GemInfusionPage() {
 
       <WikiSectionHeading id="goldsmithing">Goldsmithing</WikiSectionHeading>
       <Callout title="Goldsmith perk">
-        Jewellery needs the <PerkLink name="Goldsmith" /> perk (2 Crafter points). It also unlocks the goldsmith tools
-        at the{" "}
+        Jewellery needs the <PerkLink name="Goldsmith" /> perk ({perkPoints("Goldsmith")} from Crafter). It also unlocks
+        the goldsmith tools at the{" "}
         <Link href="/wiki/stations/tool-station" className={link}>
           Tool Station
         </Link>
