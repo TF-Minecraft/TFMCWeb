@@ -94,17 +94,10 @@ export default function GatheringPage() {
       <p className={`mt-3 ${body}`}>Pick a biome to see what its spots can give you.</p>
       <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
         <p>
-          Below is your chance to get each item from one harvest, whatever the spot turns out to be. The few rarer spots
-          aren’t counted. With 2 finds you can get the same item twice, but never more than 2 finds in all.
-        </p>
-        <p>
-          Items marked <strong>Kept secret</strong> can drop too. We leave a few chances for you to find out yourself.
+          Below is your chance to get each item from one harvest, whatever the spot turns out to be. With 2 finds you
+          can get the same item twice, but never more than 2 finds in all.
         </p>
       </RewardGuide>
-      <p className={`mt-4 ${body}`}>
-        A few rarer spots turn up as well. They aren’t counted above and can give a Lost Knowledge Fragment or Enchanted
-        Dust.
-      </p>
 
       <WikiSectionHeading id="treasure">Treasure</WikiSectionHeading>
       <p className={body}>Treasure can be any of these:</p>

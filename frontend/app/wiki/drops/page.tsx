@@ -1,13 +1,12 @@
 import { Suspense } from "react";
 import { SeeAlso, WikiPage } from "@/app/components/wiki";
-import { resolveWikiItemHref } from "../data/items";
-import { perkLinks, rewardActivities, rewardItems } from "../data/rewards";
+import { itemPage, perkLinks, rewardActivities, rewardItems } from "../data/rewards";
 import RewardSearch, { LinkedRewardSearch } from "./RewardSearch";
 
 export default function DropsPage() {
   const links = perkLinks(rewardActivities);
   for (const name of rewardItems) {
-    const href = resolveWikiItemHref(name);
+    const href = itemPage(name);
     if (href) links[name] = href;
   }
   const data = { activities: rewardActivities, items: rewardItems, links };

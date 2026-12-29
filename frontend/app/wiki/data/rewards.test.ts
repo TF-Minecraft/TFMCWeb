@@ -49,16 +49,16 @@ it("gives every row a valid place, group, chance and amount", () => {
         expect(chance, label).toBeGreaterThan(0);
         expect(chance, label).toBeLessThanOrEqual(100);
       }
-      if (row.chance === undefined) expect(["Trial Rooms", "Gathering"], label).toContain(name);
+      if (row.chance === undefined) expect(name, label).toBe("Trial Rooms");
     }
   }
 });
 
 it("keeps later Act and secret finds out", () => {
-  expect(rewardItems.join("\n")).not.toMatch(/mythril|stardust|\bartifact\b|adamant/i);
+  expect(rewardItems.join("\n")).not.toMatch(/mythril|stardust|adamant/i);
   expect(rewardItems).not.toContain("Unknown Key");
   const places = rewardActivities.flatMap((activity) => activity.places.map(({ name }) => name));
-  expect(places.join("\n")).not.toMatch(/ruin|artifact mine/i);
+  expect(places.join("\n")).not.toMatch(/ruin/i);
   expect(rewardActivities.flatMap(({ options }) => options).join("\n")).not.toMatch(/mythril|fortune iii/i);
 });
 
@@ -104,23 +104,34 @@ it("shows a cache as one size with one set on top", () => {
   }
 });
 
-it("splits a Gathering harvest into kinds and leaves part of each mixed pool unlisted", () => {
+it("splits a Gathering harvest into kinds", () => {
   const { places, rows } = getRewardActivity("Gathering");
   places.forEach(({ name, split }, index) => {
     expect(
       split!.reduce((sum, { chance }) => sum + chance, 0),
       name,
     ).toBeCloseTo(100, 6);
-    const here = rows.filter((row) => row.places.includes(index));
     expect(
-      here.some((row) => row.group === "Treasure" && row.chance === undefined),
+      rows.some((row) => row.places.includes(index)),
       name,
     ).toBe(true);
   });
   const dust = rows.filter((row) => row.item === "Enchanted Dust" && places[row.places[0]].name === "Pale Garden");
   expect(dust.map(({ group }) => group).sort()).toEqual(["Local finds", "Treasure"]);
-  const unlisted = rows.filter(({ chance }) => chance === undefined).map(({ item }) => item);
-  expect(unlisted).toEqual(["Bone", "Dead Bush", "Handful of Gold Denars", "Rotten Flesh", "Sculk"]);
+});
+
+it("lists the Artifact Mine by rarity, one artifact per cycle from diamond tools", () => {
+  const { places, rows } = getRewardActivity("Resource Nodes");
+  const mine = places.findIndex(({ name }) => name === "Artifact Mine");
+  expect(places[mine].items).toEqual([null, null, 1, 1, 1]);
+  const found = rows.filter((row) => row.places.includes(mine));
+  expect(Object.fromEntries(found.map(({ item, chance }) => [item, chance]))).toEqual({
+    "Common artifact": [null, null, 65, 65, 65],
+    "Uncommon artifact": [null, null, 25, 25, 25],
+    "Rare artifact": [null, null, 7, 7, 7],
+    "Legendary artifact": [null, null, 3, 3, 3],
+  });
+  expect(rewardLinks(getRewardActivity("Resource Nodes"))["Rare artifact"]).toBe("/wiki/magic#artifacts");
 });
 
 it("gives every production focus its output and cycle for the tools it allows", () => {

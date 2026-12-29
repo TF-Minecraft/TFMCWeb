@@ -116,10 +116,9 @@ it("shows a node's output and cycle time next to the chances", () => {
   expect(duration(48)).toBe("48 min");
 });
 
-it("shows how a harvest splits and hides unlisted chances", () => {
+it("shows how a harvest splits", () => {
   guide("Gathering");
   expect(screen.getByText("One harvest gives you finds of one kind:")).toBeTruthy();
-  expect(screen.getAllByText("Kept secret")).toHaveLength(1);
 });
 
 it("lists the four cache sizes with their items", () => {

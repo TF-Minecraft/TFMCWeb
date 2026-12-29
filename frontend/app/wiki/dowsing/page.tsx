@@ -113,7 +113,7 @@ export default function DowsingPage() {
           The percentage is the chance for each single item in a cycle. With stone and iron tools some of the items come
           out as nothing, and the averages below already count that.
         </p>
-        <p>The Artifact Mine isn’t listed. What it finds is for you to discover.</p>
+        <p>An Artifact Mine always makes 1 artifact per cycle, whichever tools you use.</p>
       </RewardGuide>
 
       <WikiSectionHeading id="efficiency">Efficiency</WikiSectionHeading>

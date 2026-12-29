@@ -184,6 +184,11 @@ export function perkLinks(activities: readonly RewardActivity[]): Record<string,
   return links;
 }
 
+/** The page about an item. Artifacts are listed by rarity, so they share one section. */
+export function itemPage(item: string): string | undefined {
+  return item.endsWith(" artifact") ? "/wiki/magic#artifacts" : (resolveWikiItemHref(item) ?? undefined);
+}
+
 /** An item's own guide page, or its other sources when it has no page and more than one activity gives it. */
 export function rewardLinks(activity: RewardActivity): Record<string, string> {
   const links: Record<string, string> = {};
@@ -191,7 +196,7 @@ export function rewardLinks(activity: RewardActivity): Record<string, string> {
     const elsewhere = rewardActivities.some(
       (other) => other !== activity && other.rows.some((row) => itemsOf(row).includes(item)),
     );
-    const href = resolveWikiItemHref(item) ?? (elsewhere ? rewardHref(item) : undefined);
+    const href = itemPage(item) ?? (elsewhere ? rewardHref(item) : undefined);
     if (href) links[item] = href;
   }
   return { ...links, ...perkLinks([activity]) };

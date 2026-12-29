@@ -107,7 +107,7 @@ export default function WoodcuttingPage() {
           <Link href="/wiki/economy#coins" className={link}>
             coins
           </Link>
-          . Pale oak is the only one that never does.
+          .
         </li>
       </ul>
 
@@ -154,8 +154,8 @@ export default function WoodcuttingPage() {
 
       <WikiSectionHeading id="finds">What you can find</WikiSectionHeading>
       <p className={body}>
-        Pick your Fortune level to see what can drop. Every tree gives the same, except that pale oak never drops coins.
-        Some drops need a perk, and the list shows which one.
+        Pick your Fortune level to see what can drop. Every tree gives the same. Some drops need a perk, and the list
+        shows which one.
       </p>
       <RewardGuide activity={activity} links={rewardLinks(activity)}>
         <p>
