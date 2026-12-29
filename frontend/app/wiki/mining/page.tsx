@@ -47,7 +47,8 @@ export default function MiningPage() {
           <WikiItemLink name="Iron Pickaxe" />. The normal crafting menu can&apos;t make iron tools.
         </li>
         <li>
-          Mine any ore you find. Each Crafter level gives you 1 point to spend on perks in <code>/profession</code>.
+          Mine any ore you find. Each Crafter level you gain gives you 1 point to spend on perks in{" "}
+          <code>/profession</code>.
         </li>
       </ol>
 

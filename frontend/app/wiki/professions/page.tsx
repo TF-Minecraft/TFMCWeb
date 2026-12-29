@@ -43,7 +43,7 @@ export default function ProfessionsPage() {
       lastModified="2026-12-29"
       title="Professions & Perks"
       width="lg"
-      intro="Crafter, Forager and Herborist level up while you mine, farm and chop. Every level gives you a point to spend on perks, and perks decide what you can make, grow and find."
+      intro="Crafter, Forager and Herborist level up while you mine, farm and chop. Every level you gain gives you a point to spend on perks, and perks decide what you can make, grow and find."
     >
       <WikiSectionHeading id="points">Levels and points</WikiSectionHeading>
       <p className={body}>
@@ -51,7 +51,10 @@ export default function ProfessionsPage() {
         moment you click, and the game doesn&apos;t ask if you are sure.
       </p>
       <ul className={`mt-3 list-disc space-y-1 pl-5 ${body}`}>
-        <li>Each profession level gives you 1 point, and you can only spend it on that profession&apos;s perks.</li>
+        <li>
+          You start at level 1 with no points. Each level you gain gives you 1 point, and you can only spend it on that
+          profession&apos;s perks.
+        </li>
         <li>
           One character can have at most {maxPerkPoints} points in perks. All of them together cost {allPerksCost}, so
           you have to choose.

@@ -93,7 +93,7 @@ export const professions: ProfessionInfo[] = [
           "Dark Oak",
           "Cherry",
           "Mangrove",
-          "Pale Oak",
+          "Pale Oak (only the log)",
           "Mangrove Roots",
         ],
       },

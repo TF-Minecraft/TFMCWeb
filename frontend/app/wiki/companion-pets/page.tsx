@@ -89,8 +89,9 @@ export default function CompanionPetsPage() {
         like any other unclaimed animal.
       </p>
       <p className={`mt-3 ${body}`}>
-        You must be playing a character to hatch an egg. You also need the same perk or rank that its recipe asks for.
-        Without it the game tells you &quot;You don&apos;t know how to hatch this egg&quot;.
+        You must be playing a character to hatch an egg. For the companion eggs in the table you also need the perk or
+        rank shown there. Without it the game tells you &quot;You don&apos;t know how to hatch this egg&quot;. Anyone
+        can hatch an ordinary Wolf or Cat Spawn Egg.
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Hold the egg in your main hand and right-click a block or the air.</li>

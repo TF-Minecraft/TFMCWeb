@@ -86,6 +86,13 @@ class PerkTests(unittest.TestCase):
             with self.subTest(animals), self.assertRaisesRegex(ValueError, "Breeding differs"):
                 self.build(lambda data: data["RPCharacters/professions.yml"].update(lock_breeding=animals))
 
+    def test_animals_that_cannot_breed_are_not_listed(self):
+        def change(data):
+            animals = ["polar_bear", "parrot"]
+            data["RPCharacters/professions.yml"]["lock_breeding"] = animals
+            data["RPCharacters/professions/crafter.yml"]["upgrades"]["breeder"]["unlocks"] = animals
+        self.assertEqual(self.build(change)["professions"][0]["perks"][1]["unlocks"], ["Polar Bear"])
+
     def test_a_removed_perk_is_refused(self):
         public = copy.deepcopy(PUBLIC)
         public["perks"]["gone"] = public["perks"]["breeder"]

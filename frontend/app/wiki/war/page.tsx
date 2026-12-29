@@ -535,7 +535,7 @@ export default function WarPage() {
         Staff sometimes run battles outside wars. For those, make your own warband with{" "}
         <code className={code}>/warband create</code>, and its leader enters it with{" "}
         <code className={code}>/battle join</code>. The warband lasts as long as someone in it is online. If the leader
-        logs out, the member who joined first takes over.
+        logs out before the warband has joined a battle, the member who joined first takes over.
       </Callout>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>

@@ -166,8 +166,12 @@ export default function AnimalHusbandryPage() {
       <p className={`mt-4 ${body}`}>
         Breeding most animals needs the Forager perk <PerkLink name="Breeder IV" />, bought in{" "}
         <code className={code}>/profession</code>. Breeding gives Forager EXP. Breed animals with their normal Minecraft
-        breeding food. Both parents must be grown, fed, clean and not neutered. If a parent is owned, it must be yours,
-        shared with you or your guild&apos;s. Wild animals start with 0 to 20 genetics and 0 care.
+        breeding food. Wild livestock can&apos;t breed until you{" "}
+        <a href="#claiming" className={link}>
+          claim
+        </a>{" "}
+        it, so claim both parents first. Both must be grown, fed, clean and not neutered, and each must be yours, shared
+        with you or your guild&apos;s. Wild animals start with 0 to 20 genetics and 0 care.
       </p>
       <p className={`mt-3 ${body}`}>
         Babies inherit genetics from their parents, with a boost that improves when the parents are well cared for.

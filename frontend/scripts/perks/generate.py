@@ -14,6 +14,8 @@ PROFESSIONS = ("crafter", "forager", "herborist")
 READERS = ("AdvancedCrafting/ingredients.yml", "CompanionPets/config.yml", "CustomCrops/contents/crops",
            "GemInfusion/goldsmithing.yml", "GunsAndGadgets", "MMOItems/crafting-stations", "MMOItems/item",
            "TFMCCore/drops.yml", "VFBuilders/blueprints", "Woodworking/config.yml", "surgery/config.yml")
+# Main's lock list has it, but parrots can't breed in Minecraft and the perk only allows breeding that already exists.
+CANT_BREED = {"parrot"}
 NODE = re.compile(r"\b(?:professions|mcpet)\.[a-z_0-9]+")
 
 
@@ -130,7 +132,7 @@ def generate(root, public):
             require(isinstance(cost, int) and cost > 0, f"{key} has no plain cost")
             if upgrade["type"] == "breeding":
                 breeding.update(upgrade["unlocks"])
-                readers, unlocks = set(), [title(animal) for animal in upgrade["unlocks"]]
+                readers, unlocks = set(), [title(animal) for animal in upgrade["unlocks"] if animal not in CANT_BREED]
             else:
                 require(upgrade["type"] == "permission" and len(upgrade["unlocks"]) == 1, f"{key} works in a new way")
                 node = upgrade["unlocks"][0]

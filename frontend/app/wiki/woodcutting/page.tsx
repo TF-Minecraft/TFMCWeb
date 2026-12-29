@@ -43,7 +43,7 @@ export default function WoodcuttingPage() {
           menu can&apos;t make iron tools.
         </li>
         <li>
-          Chop trees that grew naturally. Each Herborist level gives you 1 point to spend on perks in{" "}
+          Chop trees that grew naturally. Each Herborist level you gain gives you 1 point to spend on perks in{" "}
           <code>/profession</code>.
         </li>
       </ol>
@@ -96,7 +96,7 @@ export default function WoodcuttingPage() {
       <WikiSectionHeading id="exp">Herborist EXP and coins</WikiSectionHeading>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
-          Every log you chop gives Herborist EXP, whatever the tree. The{" "}
+          Logs and wood blocks give Herborist EXP, stripped ones too. Of pale oak, only the Pale Oak Log does. The{" "}
           <Link href="/wiki/professions#profession-herborist" className={link}>
             full list
           </Link>{" "}
