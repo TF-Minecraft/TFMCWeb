@@ -15,6 +15,7 @@ import {
   buildExtrudedItemGroup,
   ExtrudeDimensionError,
   loadImageDataFromFile,
+  MAX_EXTRUDE_DIM,
   MAX_EXTRUDE_TOTAL_PIXELS,
 } from "../../../lib/skins/extrudeItem";
 import { resolveFlatDisplayTab, type FlatDisplayKind } from "../../../lib/skins/flatItemDisplay";
@@ -566,7 +567,10 @@ export default function ModelPreview3d({
         }
         if (activeMcmeta) {
           // The outline can change per frame, so each frame gets its own mesh.
-          const animated = await loadAnimatedFrames(activeFlatTexture, activeMcmeta);
+          const animated = await loadAnimatedFrames(activeFlatTexture, activeMcmeta, {
+            maxFrameDim: MAX_EXTRUDE_DIM,
+            maxTotalPixels: MAX_EXTRUDE_TOTAL_PIXELS,
+          });
           const totalPixels = animated.frames.reduce((sum, c) => sum + c.width * c.height, 0);
           if (totalPixels > MAX_EXTRUDE_TOTAL_PIXELS) {
             throw new ExtrudeDimensionError(
@@ -832,7 +836,7 @@ export default function ModelPreview3d({
     scene.add(new THREE.AmbientLight(0xffffff, 1.1));
 
     const widthPx = host.clientWidth || 320;
-    const heightPx = (transparent && host.clientHeight) || 240;
+    const heightPx = host.clientHeight || 240;
     const renderer = new THREE.WebGLRenderer({
       antialias: false,
       alpha: transparent,
@@ -852,7 +856,7 @@ export default function ModelPreview3d({
     const onResize = () => {
       if (!host) return;
       const w = host.clientWidth || 320;
-      const h = (transparent && host.clientHeight) || 240;
+      const h = host.clientHeight || 240;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
@@ -938,6 +942,10 @@ export default function ModelPreview3d({
         reportError(null);
       } catch (err) {
         if (gen !== syncGenRef.current) return;
+        disposeContent(contentRef.current, runtime.scene);
+        contentRef.current = EMPTY_CONTENT();
+        heldItemRef.current = null;
+        steveLiveRef.current = null;
         const message = err instanceof Error ? err.message : "Could not build preview";
         reportError(message);
         setStatus("error");

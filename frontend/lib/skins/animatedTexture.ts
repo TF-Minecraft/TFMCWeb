@@ -5,11 +5,17 @@ import {
   readTextureAnimationFile,
   type ScheduledFrame,
 } from "../textureAnimation";
+import { ExtrudeDimensionError } from "./extrudeItem";
 
 /** An animated PNG cut into one canvas per source frame, plus its play order. */
 export type AnimatedFrames = {
   frames: HTMLCanvasElement[];
   schedule: ScheduledFrame[];
+};
+
+export type AnimatedFrameLimits = {
+  maxFrameDim?: number;
+  maxTotalPixels?: number;
 };
 
 async function loadImage(file: File): Promise<HTMLImageElement> {
@@ -31,12 +37,27 @@ async function loadImage(file: File): Promise<HTMLImageElement> {
  * so a preview can swap whole images instead of shifting UVs (flat items need a
  * separate mesh per frame because the outline can change).
  */
-export async function loadAnimatedFrames(texture: File, mcmeta: File): Promise<AnimatedFrames> {
+export async function loadAnimatedFrames(
+  texture: File,
+  mcmeta: File,
+  limits?: AnimatedFrameLimits,
+): Promise<AnimatedFrames> {
   const metadata = await readTextureAnimationFile(mcmeta);
   const image = await loadImage(texture);
   const width = image.naturalWidth || image.width;
   const height = image.naturalHeight || image.height;
   const grid = frameGrid(width, height, metadata.animation);
+  if (limits?.maxFrameDim && (grid.frameW > limits.maxFrameDim || grid.frameH > limits.maxFrameDim)) {
+    throw new ExtrudeDimensionError(
+      `Flat item preview supports textures up to ${limits.maxFrameDim}×${limits.maxFrameDim} (got ${grid.frameW}×${grid.frameH})`,
+    );
+  }
+  const totalPixels = grid.count * grid.frameW * grid.frameH;
+  if (limits?.maxTotalPixels && totalPixels > limits.maxTotalPixels) {
+    throw new ExtrudeDimensionError(
+      `Animated flat item preview exceeds the ${limits.maxTotalPixels.toLocaleString()}-pixel limit (${totalPixels.toLocaleString()} px across ${grid.count} frames)`,
+    );
+  }
   const schedule = frameSchedule(metadata.animation, grid.count);
   const frames: HTMLCanvasElement[] = [];
   for (let i = 0; i < grid.count; i++) {

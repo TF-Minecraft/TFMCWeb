@@ -16,6 +16,7 @@ import {
   type SkinKind,
 } from "../../../lib/skins/sizes";
 import { acceptForField, isFlatPreviewKind, slotHint, slotLabel } from "../../../lib/skins/slotHelpers";
+import { assertAnimatedTexture, readTextureAnimationFile } from "../../../lib/textureAnimation";
 import ArmorPreview from "./ArmorPreview";
 import FancyCheckbox from "./FancyCheckbox";
 import FileSlot from "./FileSlot";
@@ -122,20 +123,28 @@ export default function SkinPreviewSandbox() {
       const file = files[field];
       const expected = expectedPreviewSize(kind, field);
       if (!file || !expected) continue;
-      const hasAnim = Boolean(files[mcmetaField(field)]);
+      const animFile = files[mcmetaField(field)] ?? null;
 
       checks.push(
         readPngSize(file)
-          .then((actual) => {
-            if (hasAnim && actual.w === expected.w && actual.h >= expected.h && actual.h % expected.h === 0) {
-              return [field, null] as const;
+          .then(async (actual) => {
+            const label = previewSlotLabel(kind, field);
+            if (animFile) {
+              try {
+                const metadata = await readTextureAnimationFile(animFile, label);
+                assertAnimatedTexture(actual, metadata, expected, label);
+                return [field, null] as const;
+              } catch (err) {
+                const detail = err instanceof Error ? err.message : `${label} animation does not match TFMC rules`;
+                return [field, `${detail} — still previewing.`] as const;
+              }
             }
             if (actual.w === expected.w && actual.h === expected.h) {
               return [field, null] as const;
             }
             return [
               field,
-              `${previewSlotLabel(kind, field)} is ${actual.w}×${actual.h} (TFMC submissions expect ${expected.w}×${expected.h}) — still previewing.`,
+              `${label} is ${actual.w}×${actual.h} (TFMC submissions expect ${expected.w}×${expected.h}) — still previewing.`,
             ] as const;
           })
           .catch(() => [field, null] as const),

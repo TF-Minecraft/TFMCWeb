@@ -168,7 +168,7 @@ export default function ArmorPreview3d({
         }
 
         const widthPx = host.clientWidth || 320;
-        const heightPx = (transparent && host.clientHeight) || 240;
+        const heightPx = host.clientHeight || 240;
 
         renderer = new THREE.WebGLRenderer({ antialias: false, alpha: transparent });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -197,7 +197,7 @@ export default function ArmorPreview3d({
         const onResize = () => {
           if (!renderer || !host) return;
           const w = host.clientWidth || 320;
-          const h = (transparent && host.clientHeight) || 240;
+          const h = host.clientHeight || 240;
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
           renderer.setSize(w, h, false);
