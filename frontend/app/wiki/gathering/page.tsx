@@ -102,8 +102,8 @@ export default function GatheringPage() {
         </p>
       </RewardGuide>
       <p className={`mt-4 ${body}`}>
-        A few rarer spots turn up as well. They can give gold ingots, raw gold blocks or gold blocks, Enchanted Dust or
-        a Lost Knowledge Fragment.
+        A few rarer spots turn up as well. They aren’t counted above and can give a Lost Knowledge Fragment or Enchanted
+        Dust.
       </p>
 
       <WikiSectionHeading id="treasure">Treasure</WikiSectionHeading>

@@ -53,11 +53,15 @@ export default function GemInfusionPage() {
         <Link href="/wiki/trial-rooms" className={link}>
           Trial Room
         </Link>{" "}
-        chests and{" "}
+        chests,{" "}
         <Link href="/wiki/arcane-trace-detector" className={link}>
           Arcane Caches
-        </Link>
-        .{" "}
+        </Link>{" "}
+        and{" "}
+        <Link href="/wiki/dowsing" className={link}>
+          resource nodes
+        </Link>{" "}
+        (an Ore Mine with the Gemstone Mine focus).{" "}
         <Link href="/wiki/gathering" className={link}>
           Gathering
         </Link>{" "}

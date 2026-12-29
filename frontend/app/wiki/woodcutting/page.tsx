@@ -96,7 +96,7 @@ export default function WoodcuttingPage() {
       <WikiSectionHeading id="exp">Herborist EXP and coins</WikiSectionHeading>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
-          Logs and wood blocks give Herborist EXP, stripped ones too. Of pale oak, only the Pale Oak Log does. The{" "}
+          Logs and wood blocks of every tree give Herborist EXP, stripped ones too. The{" "}
           <Link href="/wiki/professions#profession-herborist" className={link}>
             full list
           </Link>{" "}
@@ -162,6 +162,9 @@ export default function WoodcuttingPage() {
           Trees count when they grew by themselves, also from a sapling you planted. Logs and wood that a player placed
           give no coins and none of these drops, and neither do stripped logs and Nether stems. Fortune II is the
           highest you can get for now.
+        </p>
+        <p>
+          <PerkLink name="Tree Gatherer IV" /> replaces the basic Bark chance with a higher one.
         </p>
       </RewardGuide>
       <SeeAlso hrefs={["/wiki/drops", "/wiki/mining", "/wiki/woodworking", "/wiki/dowsing"]} />

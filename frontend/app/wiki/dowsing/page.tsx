@@ -107,12 +107,13 @@ export default function DowsingPage() {
             efficiency
           </Link>
           . At 50%, where every new node starts, a cycle takes 2.5 times as long. Levels and fittings make it shorter,
-          but only steel and abyssalite tools make more items.
+          but in Act 1 only steel and abyssalite tools make more items.
         </p>
         <p>
           The percentage is the chance for each single item in a cycle. With stone and iron tools some of the items come
           out as nothing, and the averages below already count that.
         </p>
+        <p>The Artifact Mine isn’t listed. What it finds is for you to discover.</p>
       </RewardGuide>
 
       <WikiSectionHeading id="efficiency">Efficiency</WikiSectionHeading>

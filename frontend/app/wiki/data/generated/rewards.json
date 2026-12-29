@@ -620,7 +620,7 @@
         },
         {
           "item": "Bark",
-          "group": "Treasure",
+          "group": "Materials",
           "per": "block",
           "needs": "Tree Gatherer IV",
           "chance": [6.3232, 12.246571418, 17.795396214],
