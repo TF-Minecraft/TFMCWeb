@@ -87,6 +87,34 @@ Place referenced assets under `frontend/public/wiki`. Ingredient and station lin
 
 Source artwork that the site does not serve stays outside `public/`. The ammunition sprite source is `frontend/assets/wiki/ammo_sheet.png`; the wiki serves the cut 16×16 icons from `frontend/public/wiki/textures/ammunition/`. The grindstone station page renders `models/vanilla/grindstone.json` with the vanilla `grindstone_*` textures under `textures/vanilla/`. The `models/stations/grindstone.json` model and `textures/stations/grindstone/` textures are kept in the repository but are not referenced by the wiki data.
 
+## Refresh the reward guides
+
+The guide may publish the effective chance of established public rewards from Mining, Woodcutting, Farming, Fishing, Gathering, the Arcane Trace Detector, Resource Nodes, Trial Room keys, Animal Husbandry and Recycling. Give new content at least two weeks of discovery and confirm it is public and obtainable in the current Act before adding it. Trial Room chests list what they can hold without odds, because those depend on the key. All other secrecy rules still apply: no ruins or other secret spots, no artifact sources, no spawn rates, no anti-abuse details. Keep private inputs, internal weights and unapproved entries out of the repository, fixtures, logs and client data.
+
+`app/wiki/data/rewards.ts` puts every activity in one shape. `RewardGuide` is the picker on each activity page and `RewardSearch` is the Drops & Rewards page. Both keep groups and items in a fixed order, so switching equipment only changes the numbers. State what one chance is for (`per`), because a bite, a block and a cache take very different amounts of time. Never turn chances into hourly rates.
+
+### Every activity except Fishing
+
+`data/generated/rewards.json` is built by a private script that the server owner keeps outside this repository with its approved item list. It stops when an item is not on that list or when a rule it depends on changed on Main. Take a private snapshot of Main's configs as described below, check the loaded plugin versions and drop logic, then run it with the verification date, first with `--check` to see drift. Format the result and run `npm test -- app/wiki`. Refresh after any change to block or crop drops, denar drops, Gathering, the detector, node production, Trial Rooms, husbandry or recycling.
+
+### Fishing
+
+After a Main balance change, confirm the loaded versions and review the current Act, station recipes, profession perks, game conditions, equipment, commands and Cooking conversions. Check the loaded plugin logic for group division, amount ranges and any modifiers. A bite precedes a game. Winning affects what players keep. Do not infer a player's win rate. Check the gear cards and Act label separately.
+
+1. Outside the checkout, take a private read-only snapshot of Main's plugins directory containing CustomFishing's config.yml, loot-conditions.yml, game-conditions.yml and contents, Cooking/custom-fishing.yml and MMOItems/item/{currency,loot,materials,music}.yml. Keep the directory layout. Never place the snapshot under the web root.
+2. In `frontend/scripts/fishing/public.yml`, review the approved item names and biomes. Check the eligible rods in `generate.py`. Never derive the approved list automatically. Keep the three Main list headings in order. The first group appears as Local finds for inland biome drops. These labels affect display order only. The generator splits group totals equally, counts all eligible outcomes in the denominator, then combines published amounts of the same item. Stop and adapt it if conditions, award semantics or chance modifiers change.
+3. From `frontend/`, using Python 3.11+ with PyYAML, run the following with the private snapshot path and verification date. Use the existing date with `--check` alone to detect drift before refreshing.
+
+```sh
+python -I -X utf8 scripts/fishing/generate.py "$PLUGINS" --verified "$DATE"
+npm run format -- --write app/wiki/data/generated/fishing.json
+python -I -X utf8 scripts/fishing/generate.py "$PLUGINS" --verified "$DATE" --check
+python -I -X utf8 scripts/fishing/test_generate.py
+npm test -- app/wiki
+```
+
+Compare the diff with Main for each rod and biome. Check amounts, game markers and links, then run the checks below. Update the public regression expectations only after confirming the change.
+
 ## Validation
 
 From `frontend/`, run `npm run lint`, `npm run format:check`, `npm test` and `npx tsc --noEmit --pretty false`, then the guarded production build with `PS_PRODUCTION=1 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 npm run build`. Check every `SeeAlso` target, every top-level wiki route, dynamic detail routes, referenced assets, visible command filtering, and a rendered-output scan for prohibited player-facing copy. Verify the desktop sidebar has its own bounded vertical scroll and that smaller layouts retain normal page flow.

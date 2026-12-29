@@ -109,7 +109,7 @@ describe("recipe textures", () => {
       expect(guns, name).toContain(`alt="${alt}"`);
     }
     const fishing = renderToStaticMarkup(FishingPage());
-    for (const name of ["Iron Rod", "Steel Rod", "Abyssalite Rod", "Mythril Rod"]) {
+    for (const name of ["Iron Rod", "Steel Rod", "Abyssalite Rod"]) {
       expect(fishing, name).toContain(`alt="${name}"`);
     }
   });

@@ -21,6 +21,7 @@ import { furnitureSection } from "./furniture";
 import { woodworkingSection } from "./woodworking";
 import { gamesSection } from "./games";
 import { dowsingSection } from "./dowsing";
+import { dropsSection, miningSection, woodcuttingSection } from "./drops";
 import { gemInfusionSection } from "./gem-infusion";
 import { gettingStartedSection } from "./getting-started";
 import { gunsSection } from "./guns";
@@ -62,6 +63,8 @@ export const wikiSections: readonly WikiSection[] = [
   woodworkingSection,
   furnitureSection,
   farmingSection,
+  miningSection,
+  woodcuttingSection,
   fishingSection,
   gatheringSection,
   dowsingSection,
@@ -89,6 +92,7 @@ export const wikiSections: readonly WikiSection[] = [
   gamesSection,
   instrumentsSection,
   recyclerSection,
+  dropsSection,
   materialsSection,
   stationsSection,
   commandIndexSection,

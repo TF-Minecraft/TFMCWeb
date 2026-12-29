@@ -54,4 +54,5 @@ export * from "./thievery";
 export * from "./trial-rooms";
 export * from "./vehicles";
 export * from "./dowsing";
+export * from "./drops";
 export * from "./woodworking";

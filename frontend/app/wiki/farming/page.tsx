@@ -3,6 +3,10 @@ import Link from "next/link";
 import { DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CropGallery from "@/app/components/wiki/CropGallery";
 import { cropPlantModels } from "../data/crop-plant-models";
+import { getRewardActivity, rewardLinks } from "../data/rewards";
+import RewardGuide from "../drops/RewardGuide";
+
+const rewards = getRewardActivity("Farming");
 
 const body = "text-sm text-[var(--tfmc-mist)]";
 const code = "text-[var(--tfmc-accent)]";
@@ -58,7 +62,7 @@ const cropGalleryItems = crops.map(([name, perk, stages, regrows]) => {
 export default function FarmingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Farming"
       width="lg"
       intro={
@@ -197,7 +201,27 @@ export default function FarmingPage() {
         , which you find with <code className={code}>/gather</code>.
       </p>
 
-      <SeeAlso hrefs={["/wiki/cooking", "/wiki/dowsing", "/wiki/animal-husbandry", "/wiki/classes"]} />
+      <p className={`mt-3 ${body}`}>
+        Harvesting ripe field crops can also turn up a custom seed, though{" "}
+        <a href="#drops" className={link}>
+          the chance is tiny
+        </a>
+        .
+      </p>
+
+      <WikiSectionHeading id="drops">Extra finds</WikiSectionHeading>
+      <p className={body}>
+        Wheat, carrots, potatoes and beetroots can drop something extra when you harvest them ripe, with a hoe or by
+        hand. The perk that lets you grow a custom crop also lets you find its seed this way, very rarely.
+      </p>
+      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
+        <p>
+          Each crop in the hoe’s area has its own chance. Fortune raises your chances, and Fortune II is the highest you
+          can get for now.
+        </p>
+      </RewardGuide>
+
+      <SeeAlso hrefs={["/wiki/drops", "/wiki/cooking", "/wiki/dowsing", "/wiki/animal-husbandry", "/wiki/classes"]} />
     </WikiPage>
   );
 }

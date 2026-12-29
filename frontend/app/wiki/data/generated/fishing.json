@@ -1,0 +1,1431 @@
+{
+  "verified": "2026-12-29",
+  "rewards": {
+    "Abyssalite Fragment": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1", "4"]
+    },
+    "Arcane Crystal": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Bark": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1–3"]
+    },
+    "Coal": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["5"]
+    },
+    "Cod": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["2"]
+    },
+    "Diamond Fragment": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1–10"]
+    },
+    "Enchanted Dust": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Feather": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Flower Core": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Gold Denar": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Handful of Gold Denars": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Ignitium": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1", "4", "16"]
+    },
+    "Leather": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Music Disc 13": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Blocks": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Cat": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Chirp": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Far": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Fragment": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Niter": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Pike": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Pouch of Basic Gemstones": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Pouch of Mythical Gemstones": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Pouch of Polished Gemstones": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Pouch of Radiant Gemstones": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Raw Gold Fragment": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1–10"]
+    },
+    "Raw Iron Fragment": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1–10"]
+    },
+    "Sardine": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Stone Core": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Sunfish": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Tin": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1", "4"]
+    },
+    "Tuna": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "White Wool": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Wood Core": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Good Quality Feather": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Good Quality Leather": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Good Quality Wool": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Great Quality Feather": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Great Quality Leather": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Great Quality Wool": {
+      "category": "Items",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Pouch of Gold Denars": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Stack of Gold Denars": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["1"]
+    },
+    "Catfish": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Mall": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Mellohi": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Stal": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Strad": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Tears": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Ward": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Salmon": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["2"]
+    },
+    "Sturgeon": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Void Salmon": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Woodskip": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Blue Jellyfish": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc 11": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc 5": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Lava Chicken": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Otherside": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Wait": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Octopus": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Pink Jellyfish": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Pufferfish": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["2"]
+    },
+    "Red Snapper": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Tropical Fish": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["2"]
+    },
+    "Carp": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Goldfish": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Mullet": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Creator": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Creator (Music Box)": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Pigstep": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Precipice": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Music Disc Relic": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Perch": {
+      "category": "Fish",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Angler Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Archer Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Arms Up Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Bone": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Ice": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Rotten Flesh": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Snowball": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["16"]
+    },
+    "Spider Eye": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "String": {
+      "category": "Items",
+      "game": false,
+      "amounts": ["1"]
+    },
+    "Blade Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Brewer Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Burn Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Cherry Log": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Birch Log": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Danger Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Dark Oak Log": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Explorer Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Flow Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Oak Log": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Friend Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Guster Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Heart Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Spruce Log": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Heartbreak Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Howl Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Jungle Log": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Miner Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Lily Pad": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Mangrove Log": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Mourner Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Plenty Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Prize Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Honey Bottle": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Honeycomb": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Scrape Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Sheaf Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Shelter Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Red Sand": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Sand": {
+      "category": "Local finds",
+      "game": false,
+      "amounts": ["4"]
+    },
+    "Skull Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    },
+    "Snort Pottery Sherd": {
+      "category": "Treasure",
+      "game": true,
+      "amounts": ["4"]
+    }
+  },
+  "pools": [
+    {
+      "biomes": ["Ocean", "Deep Ocean"],
+      "rods": {
+        "Iron": {
+          "Abyssalite Fragment": 0.105,
+          "Arcane Crystal": 0.133,
+          "Bark": 4.0,
+          "Coal": 2.0,
+          "Cod": 30.0,
+          "Diamond Fragment": 3.8666666666666667,
+          "Enchanted Dust": 0.134,
+          "Feather": 3.3333333333333335,
+          "Flower Core": 2.0,
+          "Gold Denar": 6.43,
+          "Handful of Gold Denars": 3.26,
+          "Ignitium": 4.1,
+          "Leather": 3.3333333333333335,
+          "Music Disc 13": 0.18,
+          "Music Disc Blocks": 0.18,
+          "Music Disc Cat": 0.18,
+          "Music Disc Chirp": 0.18,
+          "Music Disc Far": 0.18,
+          "Music Disc Fragment": 3.5,
+          "Niter": 0.133,
+          "Pike": 2.5,
+          "Pouch of Basic Gemstones": 3.38,
+          "Pouch of Mythical Gemstones": 0.32,
+          "Pouch of Polished Gemstones": 1.27,
+          "Pouch of Radiant Gemstones": 0.63,
+          "Raw Gold Fragment": 3.8666666666666667,
+          "Raw Iron Fragment": 3.8666666666666667,
+          "Sardine": 2.5,
+          "Stone Core": 4.0,
+          "Sunfish": 2.5,
+          "Tin": 0.105,
+          "Tuna": 2.5,
+          "White Wool": 3.3333333333333335,
+          "Wood Core": 2.0
+        },
+        "Steel": {
+          "Abyssalite Fragment": 0.12,
+          "Arcane Crystal": 0.15,
+          "Bark": 4.0,
+          "Coal": 2.0,
+          "Cod": 30.0,
+          "Diamond Fragment": 4.333333333333333,
+          "Enchanted Dust": 0.15,
+          "Flower Core": 2.0,
+          "Gold Denar": 3.9,
+          "Good Quality Feather": 3.3333333333333335,
+          "Good Quality Leather": 3.3333333333333335,
+          "Good Quality Wool": 3.3333333333333335,
+          "Handful of Gold Denars": 4.34,
+          "Ignitium": 4.75,
+          "Music Disc 13": 0.12,
+          "Music Disc Blocks": 0.12,
+          "Music Disc Cat": 0.12,
+          "Music Disc Chirp": 0.12,
+          "Music Disc Far": 0.12,
+          "Music Disc Fragment": 2.4,
+          "Niter": 0.15,
+          "Pike": 2.5,
+          "Pouch of Basic Gemstones": 3.82,
+          "Pouch of Mythical Gemstones": 0.36,
+          "Pouch of Polished Gemstones": 1.43,
+          "Pouch of Radiant Gemstones": 0.71,
+          "Raw Gold Fragment": 4.333333333333333,
+          "Raw Iron Fragment": 4.333333333333333,
+          "Sardine": 2.5,
+          "Stone Core": 4.0,
+          "Sunfish": 2.5,
+          "Tin": 0.12,
+          "Tuna": 2.5,
+          "Wood Core": 2.0
+        },
+        "Abyssalite": {
+          "Abyssalite Fragment": 0.18,
+          "Arcane Crystal": 0.21,
+          "Bark": 3.5,
+          "Coal": 1.0,
+          "Cod": 30.0,
+          "Diamond Fragment": 5.733333333333333,
+          "Enchanted Dust": 0.21,
+          "Flower Core": 2.0,
+          "Gold Denar": 0.85,
+          "Great Quality Feather": 3.3333333333333335,
+          "Great Quality Leather": 3.3333333333333335,
+          "Great Quality Wool": 3.3333333333333335,
+          "Ignitium": 7.1,
+          "Music Disc 13": 0.04,
+          "Music Disc Blocks": 0.04,
+          "Music Disc Cat": 0.04,
+          "Music Disc Chirp": 0.04,
+          "Music Disc Far": 0.04,
+          "Music Disc Fragment": 0.6,
+          "Niter": 0.21,
+          "Pike": 2.5,
+          "Pouch of Basic Gemstones": 5.35,
+          "Pouch of Gold Denars": 0.145,
+          "Pouch of Mythical Gemstones": 0.5,
+          "Pouch of Polished Gemstones": 2.0,
+          "Pouch of Radiant Gemstones": 1.0,
+          "Raw Gold Fragment": 5.733333333333333,
+          "Raw Iron Fragment": 5.733333333333333,
+          "Sardine": 2.5,
+          "Stack of Gold Denars": 2.065,
+          "Stone Core": 3.5,
+          "Sunfish": 2.5,
+          "Tin": 0.18,
+          "Tuna": 2.5,
+          "Wood Core": 2.0
+        }
+      }
+    },
+    {
+      "biomes": ["Cold Ocean", "Deep Cold Ocean", "Frozen Ocean", "Deep Frozen Ocean"],
+      "rods": {
+        "Iron": {
+          "Abyssalite Fragment": 0.105,
+          "Arcane Crystal": 0.133,
+          "Bark": 4.0,
+          "Catfish": 2.5,
+          "Coal": 2.0,
+          "Cod": 15.0,
+          "Diamond Fragment": 3.8666666666666667,
+          "Enchanted Dust": 0.134,
+          "Feather": 3.3333333333333335,
+          "Flower Core": 2.0,
+          "Gold Denar": 6.43,
+          "Handful of Gold Denars": 3.26,
+          "Ignitium": 4.1,
+          "Leather": 3.3333333333333335,
+          "Music Disc Fragment": 3.5,
+          "Music Disc Mall": 0.15,
+          "Music Disc Mellohi": 0.15,
+          "Music Disc Stal": 0.15,
+          "Music Disc Strad": 0.15,
+          "Music Disc Tears": 0.15,
+          "Music Disc Ward": 0.15,
+          "Niter": 0.133,
+          "Pouch of Basic Gemstones": 3.38,
+          "Pouch of Mythical Gemstones": 0.32,
+          "Pouch of Polished Gemstones": 1.27,
+          "Pouch of Radiant Gemstones": 0.63,
+          "Raw Gold Fragment": 3.8666666666666667,
+          "Raw Iron Fragment": 3.8666666666666667,
+          "Salmon": 15.0,
+          "Stone Core": 4.0,
+          "Sturgeon": 2.5,
+          "Tin": 0.105,
+          "Void Salmon": 2.5,
+          "White Wool": 3.3333333333333335,
+          "Wood Core": 2.0,
+          "Woodskip": 2.5
+        },
+        "Steel": {
+          "Abyssalite Fragment": 0.12,
+          "Arcane Crystal": 0.15,
+          "Bark": 4.0,
+          "Catfish": 2.5,
+          "Coal": 2.0,
+          "Cod": 15.0,
+          "Diamond Fragment": 4.333333333333333,
+          "Enchanted Dust": 0.15,
+          "Flower Core": 2.0,
+          "Gold Denar": 3.9,
+          "Good Quality Feather": 3.3333333333333335,
+          "Good Quality Leather": 3.3333333333333335,
+          "Good Quality Wool": 3.3333333333333335,
+          "Handful of Gold Denars": 4.34,
+          "Ignitium": 4.75,
+          "Music Disc Fragment": 2.4,
+          "Music Disc Mall": 0.1,
+          "Music Disc Mellohi": 0.1,
+          "Music Disc Stal": 0.1,
+          "Music Disc Strad": 0.1,
+          "Music Disc Tears": 0.1,
+          "Music Disc Ward": 0.1,
+          "Niter": 0.15,
+          "Pouch of Basic Gemstones": 3.82,
+          "Pouch of Mythical Gemstones": 0.36,
+          "Pouch of Polished Gemstones": 1.43,
+          "Pouch of Radiant Gemstones": 0.71,
+          "Raw Gold Fragment": 4.333333333333333,
+          "Raw Iron Fragment": 4.333333333333333,
+          "Salmon": 15.0,
+          "Stone Core": 4.0,
+          "Sturgeon": 2.5,
+          "Tin": 0.12,
+          "Void Salmon": 2.5,
+          "Wood Core": 2.0,
+          "Woodskip": 2.5
+        },
+        "Abyssalite": {
+          "Abyssalite Fragment": 0.18,
+          "Arcane Crystal": 0.21,
+          "Bark": 3.5,
+          "Catfish": 2.5,
+          "Coal": 1.0,
+          "Cod": 15.0,
+          "Diamond Fragment": 5.733333333333333,
+          "Enchanted Dust": 0.21,
+          "Flower Core": 2.0,
+          "Gold Denar": 0.85,
+          "Great Quality Feather": 3.3333333333333335,
+          "Great Quality Leather": 3.3333333333333335,
+          "Great Quality Wool": 3.3333333333333335,
+          "Ignitium": 7.1,
+          "Music Disc Fragment": 0.6,
+          "Music Disc Mall": 0.03333333333333333,
+          "Music Disc Mellohi": 0.03333333333333333,
+          "Music Disc Stal": 0.03333333333333333,
+          "Music Disc Strad": 0.03333333333333333,
+          "Music Disc Tears": 0.03333333333333333,
+          "Music Disc Ward": 0.03333333333333333,
+          "Niter": 0.21,
+          "Pouch of Basic Gemstones": 5.35,
+          "Pouch of Gold Denars": 0.145,
+          "Pouch of Mythical Gemstones": 0.5,
+          "Pouch of Polished Gemstones": 2.0,
+          "Pouch of Radiant Gemstones": 1.0,
+          "Raw Gold Fragment": 5.733333333333333,
+          "Raw Iron Fragment": 5.733333333333333,
+          "Salmon": 15.0,
+          "Stack of Gold Denars": 2.065,
+          "Stone Core": 3.5,
+          "Sturgeon": 2.5,
+          "Tin": 0.18,
+          "Void Salmon": 2.5,
+          "Wood Core": 2.0,
+          "Woodskip": 2.5
+        }
+      }
+    },
+    {
+      "biomes": ["Lukewarm Ocean", "Deep Lukewarm Ocean", "Warm Ocean"],
+      "rods": {
+        "Iron": {
+          "Abyssalite Fragment": 0.105,
+          "Arcane Crystal": 0.133,
+          "Bark": 4.0,
+          "Blue Jellyfish": 2.5,
+          "Coal": 2.0,
+          "Diamond Fragment": 3.8666666666666667,
+          "Enchanted Dust": 0.134,
+          "Feather": 3.3333333333333335,
+          "Flower Core": 2.0,
+          "Gold Denar": 6.43,
+          "Handful of Gold Denars": 3.26,
+          "Ignitium": 4.1,
+          "Leather": 3.3333333333333335,
+          "Music Disc 11": 0.18,
+          "Music Disc 5": 0.18,
+          "Music Disc Fragment": 3.5,
+          "Music Disc Lava Chicken": 0.18,
+          "Music Disc Otherside": 0.18,
+          "Music Disc Wait": 0.18,
+          "Niter": 0.133,
+          "Octopus": 2.5,
+          "Pink Jellyfish": 2.5,
+          "Pouch of Basic Gemstones": 3.38,
+          "Pouch of Mythical Gemstones": 0.32,
+          "Pouch of Polished Gemstones": 1.27,
+          "Pouch of Radiant Gemstones": 0.63,
+          "Pufferfish": 15.0,
+          "Raw Gold Fragment": 3.8666666666666667,
+          "Raw Iron Fragment": 3.8666666666666667,
+          "Red Snapper": 2.5,
+          "Stone Core": 4.0,
+          "Tin": 0.105,
+          "Tropical Fish": 15.0,
+          "White Wool": 3.3333333333333335,
+          "Wood Core": 2.0
+        },
+        "Steel": {
+          "Abyssalite Fragment": 0.12,
+          "Arcane Crystal": 0.15,
+          "Bark": 4.0,
+          "Blue Jellyfish": 2.5,
+          "Coal": 2.0,
+          "Diamond Fragment": 4.333333333333333,
+          "Enchanted Dust": 0.15,
+          "Flower Core": 2.0,
+          "Gold Denar": 3.9,
+          "Good Quality Feather": 3.3333333333333335,
+          "Good Quality Leather": 3.3333333333333335,
+          "Good Quality Wool": 3.3333333333333335,
+          "Handful of Gold Denars": 4.34,
+          "Ignitium": 4.75,
+          "Music Disc 11": 0.12,
+          "Music Disc 5": 0.12,
+          "Music Disc Fragment": 2.4,
+          "Music Disc Lava Chicken": 0.12,
+          "Music Disc Otherside": 0.12,
+          "Music Disc Wait": 0.12,
+          "Niter": 0.15,
+          "Octopus": 2.5,
+          "Pink Jellyfish": 2.5,
+          "Pouch of Basic Gemstones": 3.82,
+          "Pouch of Mythical Gemstones": 0.36,
+          "Pouch of Polished Gemstones": 1.43,
+          "Pouch of Radiant Gemstones": 0.71,
+          "Pufferfish": 15.0,
+          "Raw Gold Fragment": 4.333333333333333,
+          "Raw Iron Fragment": 4.333333333333333,
+          "Red Snapper": 2.5,
+          "Stone Core": 4.0,
+          "Tin": 0.12,
+          "Tropical Fish": 15.0,
+          "Wood Core": 2.0
+        },
+        "Abyssalite": {
+          "Abyssalite Fragment": 0.18,
+          "Arcane Crystal": 0.21,
+          "Bark": 3.5,
+          "Blue Jellyfish": 2.5,
+          "Coal": 1.0,
+          "Diamond Fragment": 5.733333333333333,
+          "Enchanted Dust": 0.21,
+          "Flower Core": 2.0,
+          "Gold Denar": 0.85,
+          "Great Quality Feather": 3.3333333333333335,
+          "Great Quality Leather": 3.3333333333333335,
+          "Great Quality Wool": 3.3333333333333335,
+          "Ignitium": 7.1,
+          "Music Disc 11": 0.04,
+          "Music Disc 5": 0.04,
+          "Music Disc Fragment": 0.6,
+          "Music Disc Lava Chicken": 0.04,
+          "Music Disc Otherside": 0.04,
+          "Music Disc Wait": 0.04,
+          "Niter": 0.21,
+          "Octopus": 2.5,
+          "Pink Jellyfish": 2.5,
+          "Pouch of Basic Gemstones": 5.35,
+          "Pouch of Gold Denars": 0.145,
+          "Pouch of Mythical Gemstones": 0.5,
+          "Pouch of Polished Gemstones": 2.0,
+          "Pouch of Radiant Gemstones": 1.0,
+          "Pufferfish": 15.0,
+          "Raw Gold Fragment": 5.733333333333333,
+          "Raw Iron Fragment": 5.733333333333333,
+          "Red Snapper": 2.5,
+          "Stack of Gold Denars": 2.065,
+          "Stone Core": 3.5,
+          "Tin": 0.18,
+          "Tropical Fish": 15.0,
+          "Wood Core": 2.0
+        }
+      }
+    },
+    {
+      "biomes": ["River", "Beach"],
+      "rods": {
+        "Iron": {
+          "Abyssalite Fragment": 0.105,
+          "Arcane Crystal": 0.133,
+          "Bark": 4.0,
+          "Carp": 2.5,
+          "Coal": 2.0,
+          "Diamond Fragment": 3.8666666666666667,
+          "Enchanted Dust": 0.134,
+          "Feather": 3.3333333333333335,
+          "Flower Core": 2.0,
+          "Gold Denar": 6.43,
+          "Goldfish": 2.5,
+          "Handful of Gold Denars": 3.26,
+          "Ignitium": 4.1,
+          "Leather": 3.3333333333333335,
+          "Mullet": 2.5,
+          "Music Disc Creator": 0.18,
+          "Music Disc Creator (Music Box)": 0.18,
+          "Music Disc Fragment": 3.5,
+          "Music Disc Pigstep": 0.18,
+          "Music Disc Precipice": 0.18,
+          "Music Disc Relic": 0.18,
+          "Niter": 0.133,
+          "Perch": 2.5,
+          "Pouch of Basic Gemstones": 3.38,
+          "Pouch of Mythical Gemstones": 0.32,
+          "Pouch of Polished Gemstones": 1.27,
+          "Pouch of Radiant Gemstones": 0.63,
+          "Raw Gold Fragment": 3.8666666666666667,
+          "Raw Iron Fragment": 3.8666666666666667,
+          "Salmon": 30.0,
+          "Stone Core": 4.0,
+          "Tin": 0.105,
+          "White Wool": 3.3333333333333335,
+          "Wood Core": 2.0
+        },
+        "Steel": {
+          "Abyssalite Fragment": 0.12,
+          "Arcane Crystal": 0.15,
+          "Bark": 4.0,
+          "Carp": 2.5,
+          "Coal": 2.0,
+          "Diamond Fragment": 4.333333333333333,
+          "Enchanted Dust": 0.15,
+          "Flower Core": 2.0,
+          "Gold Denar": 3.9,
+          "Goldfish": 2.5,
+          "Good Quality Feather": 3.3333333333333335,
+          "Good Quality Leather": 3.3333333333333335,
+          "Good Quality Wool": 3.3333333333333335,
+          "Handful of Gold Denars": 4.34,
+          "Ignitium": 4.75,
+          "Mullet": 2.5,
+          "Music Disc Creator": 0.12,
+          "Music Disc Creator (Music Box)": 0.12,
+          "Music Disc Fragment": 2.4,
+          "Music Disc Pigstep": 0.12,
+          "Music Disc Precipice": 0.12,
+          "Music Disc Relic": 0.12,
+          "Niter": 0.15,
+          "Perch": 2.5,
+          "Pouch of Basic Gemstones": 3.82,
+          "Pouch of Mythical Gemstones": 0.36,
+          "Pouch of Polished Gemstones": 1.43,
+          "Pouch of Radiant Gemstones": 0.71,
+          "Raw Gold Fragment": 4.333333333333333,
+          "Raw Iron Fragment": 4.333333333333333,
+          "Salmon": 30.0,
+          "Stone Core": 4.0,
+          "Tin": 0.12,
+          "Wood Core": 2.0
+        },
+        "Abyssalite": {
+          "Abyssalite Fragment": 0.18,
+          "Arcane Crystal": 0.21,
+          "Bark": 3.5,
+          "Carp": 2.5,
+          "Coal": 1.0,
+          "Diamond Fragment": 5.733333333333333,
+          "Enchanted Dust": 0.21,
+          "Flower Core": 2.0,
+          "Gold Denar": 0.85,
+          "Goldfish": 2.5,
+          "Great Quality Feather": 3.3333333333333335,
+          "Great Quality Leather": 3.3333333333333335,
+          "Great Quality Wool": 3.3333333333333335,
+          "Ignitium": 7.1,
+          "Mullet": 2.5,
+          "Music Disc Creator": 0.04,
+          "Music Disc Creator (Music Box)": 0.04,
+          "Music Disc Fragment": 0.6,
+          "Music Disc Pigstep": 0.04,
+          "Music Disc Precipice": 0.04,
+          "Music Disc Relic": 0.04,
+          "Niter": 0.21,
+          "Perch": 2.5,
+          "Pouch of Basic Gemstones": 5.35,
+          "Pouch of Gold Denars": 0.145,
+          "Pouch of Mythical Gemstones": 0.5,
+          "Pouch of Polished Gemstones": 2.0,
+          "Pouch of Radiant Gemstones": 1.0,
+          "Raw Gold Fragment": 5.733333333333333,
+          "Raw Iron Fragment": 5.733333333333333,
+          "Salmon": 30.0,
+          "Stack of Gold Denars": 2.065,
+          "Stone Core": 3.5,
+          "Tin": 0.18,
+          "Wood Core": 2.0
+        }
+      }
+    },
+    {
+      "biomes": [
+        "Jagged Peaks",
+        "Frozen Peaks",
+        "Stony Peaks",
+        "Snowy Slopes",
+        "Snowy Taiga",
+        "Snowy Plains",
+        "Ice Spikes"
+      ],
+      "rods": {
+        "Iron": {
+          "Angler Pottery Sherd": 6.666666666666667,
+          "Archer Pottery Sherd": 6.666666666666667,
+          "Arms Up Pottery Sherd": 6.666666666666667,
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Ice": 20.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Snowball": 20.0,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Steel": {
+          "Angler Pottery Sherd": 6.666666666666667,
+          "Archer Pottery Sherd": 6.666666666666667,
+          "Arms Up Pottery Sherd": 6.666666666666667,
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Ice": 20.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Snowball": 20.0,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Abyssalite": {
+          "Angler Pottery Sherd": 6.666666666666667,
+          "Archer Pottery Sherd": 6.666666666666667,
+          "Arms Up Pottery Sherd": 6.666666666666667,
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Ice": 20.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Snowball": 20.0,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        }
+      }
+    },
+    {
+      "biomes": ["Meadow", "Cherry Grove"],
+      "rods": {
+        "Iron": {
+          "Blade Pottery Sherd": 6.666666666666667,
+          "Bone": 6.25,
+          "Brewer Pottery Sherd": 6.666666666666667,
+          "Burn Pottery Sherd": 6.666666666666667,
+          "Cherry Log": 40.0,
+          "Diamond Fragment": 5.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Steel": {
+          "Blade Pottery Sherd": 6.666666666666667,
+          "Bone": 6.25,
+          "Brewer Pottery Sherd": 6.666666666666667,
+          "Burn Pottery Sherd": 6.666666666666667,
+          "Cherry Log": 40.0,
+          "Diamond Fragment": 5.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Abyssalite": {
+          "Blade Pottery Sherd": 6.666666666666667,
+          "Bone": 6.25,
+          "Brewer Pottery Sherd": 6.666666666666667,
+          "Burn Pottery Sherd": 6.666666666666667,
+          "Cherry Log": 40.0,
+          "Diamond Fragment": 5.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        }
+      }
+    },
+    {
+      "biomes": [
+        "Forest",
+        "Windswept Forest",
+        "Flower Forest",
+        "Birch Forest",
+        "Old Growth Birch Forest",
+        "Dark Forest"
+      ],
+      "rods": {
+        "Iron": {
+          "Birch Log": 13.333333333333334,
+          "Bone": 6.25,
+          "Danger Pottery Sherd": 6.666666666666667,
+          "Dark Oak Log": 13.333333333333334,
+          "Diamond Fragment": 5.0,
+          "Explorer Pottery Sherd": 6.666666666666667,
+          "Flow Pottery Sherd": 6.666666666666667,
+          "Oak Log": 13.333333333333334,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Steel": {
+          "Birch Log": 13.333333333333334,
+          "Bone": 6.25,
+          "Danger Pottery Sherd": 6.666666666666667,
+          "Dark Oak Log": 13.333333333333334,
+          "Diamond Fragment": 5.0,
+          "Explorer Pottery Sherd": 6.666666666666667,
+          "Flow Pottery Sherd": 6.666666666666667,
+          "Oak Log": 13.333333333333334,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Abyssalite": {
+          "Birch Log": 13.333333333333334,
+          "Bone": 6.25,
+          "Danger Pottery Sherd": 6.666666666666667,
+          "Dark Oak Log": 13.333333333333334,
+          "Diamond Fragment": 5.0,
+          "Explorer Pottery Sherd": 6.666666666666667,
+          "Flow Pottery Sherd": 6.666666666666667,
+          "Oak Log": 13.333333333333334,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        }
+      }
+    },
+    {
+      "biomes": [
+        "Taiga",
+        "Old Growth Pine Taiga",
+        "Old Growth Spruce Taiga",
+        "Windswept Hills",
+        "Windswept Gravelly Hills",
+        "Grove"
+      ],
+      "rods": {
+        "Iron": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Friend Pottery Sherd": 6.666666666666667,
+          "Guster Pottery Sherd": 6.666666666666667,
+          "Heart Pottery Sherd": 6.666666666666667,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "Spruce Log": 40.0,
+          "String": 6.25
+        },
+        "Steel": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Friend Pottery Sherd": 6.666666666666667,
+          "Guster Pottery Sherd": 6.666666666666667,
+          "Heart Pottery Sherd": 6.666666666666667,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "Spruce Log": 40.0,
+          "String": 6.25
+        },
+        "Abyssalite": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Friend Pottery Sherd": 6.666666666666667,
+          "Guster Pottery Sherd": 6.666666666666667,
+          "Heart Pottery Sherd": 6.666666666666667,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "Spruce Log": 40.0,
+          "String": 6.25
+        }
+      }
+    },
+    {
+      "biomes": ["Jungle", "Sparse Jungle", "Bamboo Jungle", "Pale Garden"],
+      "rods": {
+        "Iron": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Heartbreak Pottery Sherd": 6.666666666666667,
+          "Howl Pottery Sherd": 6.666666666666667,
+          "Jungle Log": 40.0,
+          "Miner Pottery Sherd": 6.666666666666667,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Steel": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Heartbreak Pottery Sherd": 6.666666666666667,
+          "Howl Pottery Sherd": 6.666666666666667,
+          "Jungle Log": 40.0,
+          "Miner Pottery Sherd": 6.666666666666667,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Abyssalite": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Heartbreak Pottery Sherd": 6.666666666666667,
+          "Howl Pottery Sherd": 6.666666666666667,
+          "Jungle Log": 40.0,
+          "Miner Pottery Sherd": 6.666666666666667,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        }
+      }
+    },
+    {
+      "biomes": ["Swamp", "Mangrove Swamp"],
+      "rods": {
+        "Iron": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Lily Pad": 20.0,
+          "Mangrove Log": 20.0,
+          "Mourner Pottery Sherd": 6.666666666666667,
+          "Plenty Pottery Sherd": 6.666666666666667,
+          "Prize Pottery Sherd": 6.666666666666667,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Steel": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Lily Pad": 20.0,
+          "Mangrove Log": 20.0,
+          "Mourner Pottery Sherd": 6.666666666666667,
+          "Plenty Pottery Sherd": 6.666666666666667,
+          "Prize Pottery Sherd": 6.666666666666667,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Abyssalite": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Lily Pad": 20.0,
+          "Mangrove Log": 20.0,
+          "Mourner Pottery Sherd": 6.666666666666667,
+          "Plenty Pottery Sherd": 6.666666666666667,
+          "Prize Pottery Sherd": 6.666666666666667,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        }
+      }
+    },
+    {
+      "biomes": ["Plains", "Sunflower Plains"],
+      "rods": {
+        "Iron": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Honey Bottle": 20.0,
+          "Honeycomb": 20.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Scrape Pottery Sherd": 6.666666666666667,
+          "Sheaf Pottery Sherd": 6.666666666666667,
+          "Shelter Pottery Sherd": 6.666666666666667,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Steel": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Honey Bottle": 20.0,
+          "Honeycomb": 20.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Scrape Pottery Sherd": 6.666666666666667,
+          "Sheaf Pottery Sherd": 6.666666666666667,
+          "Shelter Pottery Sherd": 6.666666666666667,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Abyssalite": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Honey Bottle": 20.0,
+          "Honeycomb": 20.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Rotten Flesh": 6.25,
+          "Scrape Pottery Sherd": 6.666666666666667,
+          "Sheaf Pottery Sherd": 6.666666666666667,
+          "Shelter Pottery Sherd": 6.666666666666667,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        }
+      }
+    },
+    {
+      "biomes": ["Desert", "Savanna Plateau", "Windswept Savanna", "Badlands", "Wooded Badlands", "Eroded Badlands"],
+      "rods": {
+        "Iron": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Red Sand": 20.0,
+          "Rotten Flesh": 6.25,
+          "Sand": 20.0,
+          "Skull Pottery Sherd": 10.0,
+          "Snort Pottery Sherd": 10.0,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Steel": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Red Sand": 20.0,
+          "Rotten Flesh": 6.25,
+          "Sand": 20.0,
+          "Skull Pottery Sherd": 10.0,
+          "Snort Pottery Sherd": 10.0,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        },
+        "Abyssalite": {
+          "Bone": 6.25,
+          "Diamond Fragment": 5.0,
+          "Raw Gold Fragment": 5.0,
+          "Raw Iron Fragment": 5.0,
+          "Red Sand": 20.0,
+          "Rotten Flesh": 6.25,
+          "Sand": 20.0,
+          "Skull Pottery Sherd": 10.0,
+          "Snort Pottery Sherd": 10.0,
+          "Spider Eye": 6.25,
+          "String": 6.25
+        }
+      }
+    }
+  ]
+}

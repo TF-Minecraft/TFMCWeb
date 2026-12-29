@@ -77,7 +77,7 @@ describe("material acquisition", () => {
     }
   });
 
-  it("lists Ignitium sources without any drop chances", () => {
+  it("keeps drop chances out of the source texts, which rewards.ts owns", () => {
     const sources = getMaterialBySlug("ignitium")!.acquisition!;
     expect(sources.some((s) => s.method.includes("Lucky Miner I"))).toBe(true);
     expect(sources.some((s) => s.method.includes("Tree Gatherer IV"))).toBe(true);

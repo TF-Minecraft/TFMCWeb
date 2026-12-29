@@ -4,8 +4,8 @@ import type { Recipe, WikiCommandSet, WikiSection } from "./types";
 // ---------- Arcane Trace Detector (GeigerCounters v2.5.0 on Main) ----------
 //
 // Main runs one buried cache per character (`mode: player`). Distance thresholds,
-// click rates and reward chances stay off the page: the hunt is read by feel, and the
-// rewards belong to the Act System. The page only names what a cache can hold.
+// and click rates stay off the page: the hunt is read by feel. Reward chances come from
+// `rewards.ts`.
 
 /**
  * Recipes from the authoritative server `engineer-station.yml`, via

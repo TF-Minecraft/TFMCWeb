@@ -2,14 +2,18 @@ import Link from "next/link";
 import { Callout, StationLink, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { detectorRecipes } from "../data/detector";
+import { getRewardActivity, rewardLinks } from "../data/rewards";
+import RewardGuide from "../drops/RewardGuide";
 
 const body = "text-sm text-[var(--tfmc-mist)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
 
+const rewards = getRewardActivity("Arcane Trace Detector");
+
 export default function ArcaneTraceDetectorPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Arcane Trace Detector"
       width="lg"
       intro="An Arcane Trace Detector leads you to an Arcane Cache buried somewhere far away. Each character has their own cache, and nobody else can see or open it."
@@ -67,16 +71,15 @@ export default function ArcaneTraceDetectorPage() {
         detector turns back into an Unpowered Trace Detector, ready for another fuel. Your next cache is buried the next
         time you hold a powered detector.
       </p>
-      <p className={`mt-3 ${body}`}>
-        Every cache holds <WikiItemLink name="Ignitium" /> and Iron Ingots. It also holds one of these: repair kits,{" "}
-        <WikiItemLink name="Tin" />, <WikiItemLink name="Abyssalite Fragment">Abyssalite Fragments</WikiItemLink>,{" "}
-        <Link href="/wiki/gem-infusion" className={link}>
-          gemstone pouches
-        </Link>{" "}
-        or <WikiItemLink name="Enchanted Dust" /> with <WikiItemLink name="Niter" /> and{" "}
-        <WikiItemLink name="Arcane Crystal">Arcane Crystals</WikiItemLink>. The dust comes with a few gemstone pouches
-        as well.
-      </p>
+
+      <WikiSectionHeading id="rewards">What a cache can hold</WikiSectionHeading>
+      <p className={body}>Here is what you can find when you open an Arcane Cache.</p>
+      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
+        <p>
+          This is your chance each time you open an Arcane Cache. The items in a cache come together as a bundle, so the
+          percentages don’t add up to 100.
+        </p>
+      </RewardGuide>
       <p className={`mt-3 ${body}`}>
         Now and then a cache holds an <strong>Unknown Key</strong>. Keep it, because it opens the way into the{" "}
         <Link href="/wiki/trial-rooms" className={link}>

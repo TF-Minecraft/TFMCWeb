@@ -13,15 +13,19 @@ import {
   wikiBodyText as body,
 } from "@/app/components/wiki";
 import { animalHusbandryCommands } from "../data/animal-husbandry";
+import { getRewardActivity, rewardLinks } from "../data/rewards";
+import RewardGuide from "../drops/RewardGuide";
 
 const code = "text-[var(--tfmc-accent)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
+
+const rewards = getRewardActivity("Animal Husbandry");
 
 export default function AnimalHusbandryPage() {
   return (
     <WikiPage
       title="Animal Husbandry"
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       intro="Claim farm animals, keep them fed and clean, and breed them for better meat, milk, eggs and materials."
     >
       <WikiSectionHeading id="tools">What you need</WikiSectionHeading>
@@ -218,6 +222,15 @@ export default function AnimalHusbandryPage() {
         Better genetics raise food quality, and high care makes that quality more consistent. Genetics alone unlocks
         rarer material drops at 3, 4 and 5 stars.
       </p>
+
+      <WikiSectionHeading id="rewards">Your chances</WikiSectionHeading>
+      <p className={`mt-4 ${body}`}>Pick an animal and its genetics to see what it can give you.</p>
+      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
+        <p>
+          These chances are for grown, claimed animals with full care (200). Lower care gives you less. Eggs and
+          shedding need a happy animal, and shedding is checked every 4 hours while someone is nearby.
+        </p>
+      </RewardGuide>
 
       <WikiSectionHeading id="mounts">Mounts</WikiSectionHeading>
       <p className={`mt-4 ${body}`}>

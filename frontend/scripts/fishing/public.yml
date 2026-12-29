@@ -1,0 +1,166 @@
+biomes:
+  - Badlands
+  - Bamboo Jungle
+  - Beach
+  - Birch Forest
+  - Cherry Grove
+  - Cold Ocean
+  - Dark Forest
+  - Deep Cold Ocean
+  - Deep Frozen Ocean
+  - Deep Lukewarm Ocean
+  - Deep Ocean
+  - Desert
+  - Eroded Badlands
+  - Flower Forest
+  - Forest
+  - Frozen Ocean
+  - Frozen Peaks
+  - Grove
+  - Ice Spikes
+  - Jagged Peaks
+  - Jungle
+  - Lukewarm Ocean
+  - Mangrove Swamp
+  - Meadow
+  - Ocean
+  - Old Growth Birch Forest
+  - Old Growth Pine Taiga
+  - Old Growth Spruce Taiga
+  - Pale Garden
+  - Plains
+  - River
+  - Savanna Plateau
+  - Snowy Plains
+  - Snowy Slopes
+  - Snowy Taiga
+  - Sparse Jungle
+  - Stony Peaks
+  - Sunflower Plains
+  - Swamp
+  - Taiga
+  - Warm Ocean
+  - Windswept Forest
+  - Windswept Gravelly Hills
+  - Windswept Hills
+  - Windswept Savanna
+  - Wooded Badlands
+items:
+  abyssalite_fragment: Abyssalite Fragment
+  abyssalite_fragment_cluster: Abyssalite Fragment
+  angler_pottery_sherd: Angler Pottery Sherd
+  arcane_crystal: Arcane Crystal
+  archer_pottery_sherd: Archer Pottery Sherd
+  arms_up_pottery_sherd: Arms Up Pottery Sherd
+  bark: Bark
+  basic_gemstone_pouch: Pouch of Basic Gemstones
+  birch_log: Birch Log
+  blade_pottery_sherd: Blade Pottery Sherd
+  bone: Bone
+  brewer_pottery_sherd: Brewer Pottery Sherd
+  burn_pottery_sherd: Burn Pottery Sherd
+  cherry_log: Cherry Log
+  coal: Coal
+  cod: Cod
+  danger_pottery_sherd: Danger Pottery Sherd
+  dark_oak_log: Dark Oak Log
+  diamond_fragment: Diamond Fragment
+  disc_fragment: Music Disc Fragment
+  enchanted_dust: Enchanted Dust
+  epic_feather: Great Quality Feather
+  epic_leather: Great Quality Leather
+  epic_wool: Great Quality Wool
+  explorer_pottery_sherd: Explorer Pottery Sherd
+  feather: Feather
+  flow_pottery_sherd: Flow Pottery Sherd
+  flower_core: Flower Core
+  friend_pottery_sherd: Friend Pottery Sherd
+  gold_coin: Gold Denar
+  guster_pottery_sherd: Guster Pottery Sherd
+  handful_of_coins: Handful of Gold Denars
+  heart_pottery_sherd: Heart Pottery Sherd
+  heartbreak_pottery_sherd: Heartbreak Pottery Sherd
+  honey_bottle: Honey Bottle
+  honeycomb: Honeycomb
+  howl_pottery_sherd: Howl Pottery Sherd
+  ice: Ice
+  ignitium: Ignitium
+  ignitium_cluster: Ignitium
+  ignitium_hoard: Ignitium
+  jungle_log: Jungle Log
+  leather: Leather
+  lily_pad: Lily Pad
+  mangrove_log: Mangrove Log
+  miner_pottery_sherd: Miner Pottery Sherd
+  mourner_pottery_sherd: Mourner Pottery Sherd
+  music_disc_11: Music Disc 11
+  music_disc_13: Music Disc 13
+  music_disc_5: Music Disc 5
+  music_disc_blocks: Music Disc Blocks
+  music_disc_cat: Music Disc Cat
+  music_disc_chirp: Music Disc Chirp
+  music_disc_creator: Music Disc Creator
+  music_disc_creator_music_box: Music Disc Creator (Music Box)
+  music_disc_far: Music Disc Far
+  music_disc_lava_chicken: Music Disc Lava Chicken
+  music_disc_mall: Music Disc Mall
+  music_disc_mellohi: Music Disc Mellohi
+  music_disc_otherside: Music Disc Otherside
+  music_disc_pigstep: Music Disc Pigstep
+  music_disc_precipice: Music Disc Precipice
+  music_disc_relic: Music Disc Relic
+  music_disc_stal: Music Disc Stal
+  music_disc_strad: Music Disc Strad
+  music_disc_tears: Music Disc Tears
+  music_disc_wait: Music Disc Wait
+  music_disc_ward: Music Disc Ward
+  mythical_gemstone_pouch: Pouch of Mythical Gemstones
+  niter: Niter
+  oak_log: Oak Log
+  plenty_pottery_sherd: Plenty Pottery Sherd
+  polished_gemstone_pouch: Pouch of Polished Gemstones
+  pouch_of_coins: Pouch of Gold Denars
+  prize_pottery_sherd: Prize Pottery Sherd
+  pufferfish: Pufferfish
+  radiant_gemstone_pouch: Pouch of Radiant Gemstones
+  rare_feather: Good Quality Feather
+  rare_leather: Good Quality Leather
+  rare_wool: Good Quality Wool
+  raw_tin: Tin
+  raw_tin_cluster: Tin
+  rawgiron_fragment: Raw Iron Fragment
+  rawgold_fragment: Raw Gold Fragment
+  redsand: Red Sand
+  rotten_flesh: Rotten Flesh
+  salmon: Salmon
+  sand: Sand
+  scrape_pottery_sherd: Scrape Pottery Sherd
+  sheaf_pottery_sherd: Sheaf Pottery Sherd
+  shelter_pottery_sherd: Shelter Pottery Sherd
+  skull_pottery_sherd: Skull Pottery Sherd
+  snort_pottery_sherd: Snort Pottery Sherd
+  snow: Snowball
+  spider_eye: Spider Eye
+  spruce_log: Spruce Log
+  stack_of_coins: Stack of Gold Denars
+  stone_core: Stone Core
+  string: String
+  tfmc_blue_jellyfish: Blue Jellyfish
+  tfmc_carp_fish: Carp
+  tfmc_cat_fish: Catfish
+  tfmc_gold_fish: Goldfish
+  tfmc_mullet_fish: Mullet
+  tfmc_octopus: Octopus
+  tfmc_perch_fish: Perch
+  tfmc_pike_fish: Pike
+  tfmc_pink_jellyfish: Pink Jellyfish
+  tfmc_red_snapper_fish: Red Snapper
+  tfmc_salmon_void_fish: Void Salmon
+  tfmc_sardine_fish: Sardine
+  tfmc_sturgeon_fish: Sturgeon
+  tfmc_sunfish: Sunfish
+  tfmc_tuna_fish: Tuna
+  tfmc_woodskip_fish: Woodskip
+  tropical_fish: Tropical Fish
+  wood_core: Wood Core
+  wool: White Wool

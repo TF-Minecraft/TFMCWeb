@@ -72,7 +72,7 @@ describe("WikiItemLink", () => {
   it("links real guide tables and prose without nesting anchors", () => {
     const html = `${renderToStaticMarkup(<GamesPage />)}${renderToStaticMarkup(<FishingPage />)}`;
     expect(html).toContain('href="/wiki/items/deck-of-cards"');
-    expect(html).toContain('href="/wiki/items/mythril-hook"');
+    expect(html).toContain('href="/wiki/items/abyssalite-hook"');
     expect(html).not.toMatch(/<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<a\b/);
   });
 

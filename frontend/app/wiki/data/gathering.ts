@@ -2,12 +2,10 @@ import type { WikiCommandSet, WikiSection } from "./types";
 
 // ---------- Gathering (Gathering v0.3.0 on Main) ----------
 //
-// Checked against Main on 2026-11-19: `Gathering/config.yml` (Mental Point cost,
+// Checked against Main on 2026-12-29: `Gathering/config.yml` (Mental Point cost,
 // spot lifetime), `Gathering/spot-types.yml` and `Gathering/categories.yml`
-// (biomes, seeds, gemstones, treasure). Spawn chances, weights and drop counts stay
-// off the page.
-// Desert spot types need grass, so they never appear there and the page leaves the
-// Desert out. `/gathering` is staff-only.
+// (biomes, seeds, gemstones, treasure). Find chances come from `rewards.ts`. How often
+// spots appear and the raw weights stay off the page. `/gathering` is staff-only.
 
 export const gatheringCommands: WikiCommandSet = {
   system: "Gathering",

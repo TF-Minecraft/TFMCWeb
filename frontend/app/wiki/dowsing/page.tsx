@@ -4,14 +4,18 @@ import { DataTable, SeeAlso, WikiPage, WikiSectionHeading } from "@/app/componen
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import StationModelViewer from "@/app/components/wiki/StationModelViewer";
 import { generalNodeModel, generalNodeRecipe, nodeLevels, nodeTypes } from "../data/dowsing";
+import { getRewardActivity, rewardLinks } from "../data/rewards";
+import RewardGuide from "../drops/RewardGuide";
 
 const body = "text-sm text-[var(--tfmc-mist)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
 
+const rewards = getRewardActivity("Resource Nodes");
+
 export default function DowsingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Resource Nodes"
       intro="A node is a guild's mine, farm, forestry or quarry. Your guild stocks it with tools and other fittings, and it keeps producing resources for as long as it stays active."
       width="lg"
@@ -86,6 +90,15 @@ export default function DowsingPage() {
         </li>
         <li>Arcane irrigation needs diamond hoes on a farm or plantation, and diamond axes in a forestry.</li>
       </ul>
+
+      <WikiSectionHeading id="output">What a node produces</WikiSectionHeading>
+      <p className={body}>Pick a production focus and your tools to see what the node can give your guild.</p>
+      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
+        <p>
+          This is the chance for each item the node produces in a cycle. Stone and iron tools sometimes produce nothing.
+          Diamond, steel and abyssalite tools always produce something, and steel and abyssalite also produce more.
+        </p>
+      </RewardGuide>
 
       <WikiSectionHeading id="efficiency">Efficiency</WikiSectionHeading>
       <p className={body}>
