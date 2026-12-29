@@ -42,18 +42,18 @@ export function PerkTable({ names }: { names: readonly string[] }) {
       className="mt-4"
       columns={[
         { header: "Perk" },
+        { header: "What it does" },
         { header: "Points", align: "center" },
         { header: "Needs first" },
-        { header: "What it does" },
       ]}
       rows={names.map((name) => {
         const perk = getPerk(name);
         const before = totalCost(perk) - perk.cost;
         return [
           <PerkLink key={name} name={name} />,
+          perk.does,
           perk.cost,
           perk.needs ? `${perk.needs} (${before} ${before === 1 ? "point" : "points"})` : "None",
-          perk.does,
         ];
       })}
     />

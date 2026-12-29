@@ -274,35 +274,40 @@ export default function ClassesPage() {
       <p className={body}>
         Your starting attributes are set while creating your character. An <WikiItemLink name="Attribute Tome" /> gives
         you more points to spend in <code className={code}>/attributes</code>. Each attribute takes up to 20 points.
-        Some of them also help outside combat, and all 6 count when you{" "}
+      </p>
+      <div className="mt-4">
+        <DataTable
+          columns={[{ header: "Attribute", nowrap: true }, { header: "In combat" }]}
+          rows={attributes.map(({ name, inCombat }) => [name, inCombat])}
+        />
+      </div>
+      <h3 id="attributes-outside-combat" className={h3}>
+        Outside combat
+      </h3>
+      <dl className={`mt-3 space-y-3 ${body}`}>
+        {attributes
+          .filter(({ outside }) => outside.length)
+          .map(({ name, outside }) => (
+            <div key={name}>
+              <dt className="font-semibold text-[var(--tfmc-cream)]">{name}</dt>
+              {outside.map(({ text, href, label }) => (
+                <dd key={text} className="mt-1">
+                  {text}{" "}
+                  <Link href={href} className={link}>
+                    {label}
+                  </Link>
+                </dd>
+              ))}
+            </div>
+          ))}
+      </dl>
+      <p className={`mt-3 ${body}`}>
+        All 6 also count when you{" "}
         <Link href="/wiki/characters#rolling" className={link}>
           roll dice
         </Link>{" "}
         for them.
       </p>
-      <div className="mt-4">
-        <DataTable
-          columns={[{ header: "Attribute", nowrap: true }, { header: "In combat" }, { header: "Outside combat" }]}
-          rows={attributes.map(({ name, inCombat, outside }) => [
-            name,
-            inCombat,
-            outside.length ? (
-              <ul key={name} className="space-y-1">
-                {outside.map(({ text, href, label }) => (
-                  <li key={text}>
-                    {text}{" "}
-                    <Link href={href} className={link}>
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              "Dice rolls"
-            ),
-          ])}
-        />
-      </div>
 
       <WikiSectionHeading id="professions">Professions</WikiSectionHeading>
       <p className={body}>
