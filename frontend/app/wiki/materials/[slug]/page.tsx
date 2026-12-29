@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import CraftingGrid from "../../../components/wiki/CraftingGrid";
 import { WikiItemText, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import { getMaterialBySlug, materialCatalog } from "../../data";
+import { rewardHref, rewardItems } from "../../data/rewards";
 
 /** Sources that have their own guide page. The heading links there instead of to an item. */
 const sourcePages: Record<string, string> = {
@@ -22,7 +23,7 @@ export default async function MaterialDetailPage({ params }: { params: Promise<{
 
   return (
     <WikiPage
-      lastModified="2026-11-12"
+      lastModified={rewardItems.includes(material.name) ? "2026-12-29" : "2026-11-12"}
       title={material.name}
       beforeTitle={
         <Link href="/wiki/materials" className="text-xs text-[var(--tfmc-mist)] hover:text-[var(--tfmc-cream)]">
@@ -62,6 +63,15 @@ export default async function MaterialDetailPage({ params }: { params: Promise<{
             </li>
           ))}
         </ul>
+      ) : null}
+      {rewardItems.includes(material.name) ? (
+        <p className="mt-4 text-sm text-[var(--tfmc-mist)]">
+          See your chances of getting {material.name} in{" "}
+          <Link href={rewardHref(material.name)} className="text-[var(--tfmc-accent)] hover:underline">
+            Drops &amp; Rewards
+          </Link>
+          .
+        </p>
       ) : null}
       {material.recipes.length ? (
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">

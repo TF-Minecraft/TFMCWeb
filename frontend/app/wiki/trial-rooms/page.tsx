@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { Callout, SeeAlso, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { getRewardActivity, rewardLinks } from "../data/rewards";
+import RewardGuide from "../drops/RewardGuide";
 
 const link = "text-[var(--tfmc-accent)] hover:underline";
 const body = "text-sm text-[var(--tfmc-mist)]";
 
+const rewards = getRewardActivity("Trial Rooms");
+
 export default function TrialRoomsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Trial Rooms"
       intro="Trial Rooms are a series of guarded rooms. Use an Unknown Key to get in, fight the monsters that guard each room and open chests with the keys they leave behind."
     >
@@ -68,6 +72,16 @@ export default function TrialRoomsPage() {
         chest vanishes and its loot pops out onto the ground. Any key opens any chest. Each key has a rarity, and its
         description lists what it can give.
       </p>
+
+      <WikiSectionHeading id="rewards">Keys and loot</WikiSectionHeading>
+      <p className={body}>Pick a spawner level to see its keys, or a chest to see what it can hold.</p>
+      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
+        <p>
+          The chance of a monster dropping a key depends on the spawner’s level. The spawner drops its own key every
+          time you clear it. All keys drop on the ground, where anyone can take them.
+        </p>
+        <p>Chest loot depends on the key you use, and a rarer key gives more.</p>
+      </RewardGuide>
 
       <WikiSectionHeading id="leaving">Leaving</WikiSectionHeading>
       <p className={body}>Walk into the red ring of particles at the exit to return to the entrance.</p>

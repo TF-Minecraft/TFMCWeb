@@ -1,83 +1,20 @@
 import Link from "next/link";
 
-import { CommandTable, DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { CommandTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import { gatheringCommands } from "../data/gathering";
+import { getRewardActivity, rewardLinks } from "../data/rewards";
+import RewardGuide from "../drops/RewardGuide";
 
 const body = "text-sm text-[var(--tfmc-mist)]";
 const code = "text-[var(--tfmc-accent)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
 
-/** [biome, seeds, common gemstone, rarer gemstone] from Main's gathering spot settings. Crop names as on the Farming page. */
-const biomes = [
-  [
-    "Plains",
-    "Apple, Cherry, Corn, Cucumber, Garlic, Grape, Lettuce, Onion, Peach, Plum, Strawberry, Tomato",
-    "Pearl",
-    "Peridot",
-  ],
-  [
-    "Forest",
-    "Apple, Basil, Cherry, Cucumber, Garlic, Grape, Lettuce, Olive, Onion, Peach, Pistachio, Plum, Rhubarb, Spice Leaf, Strawberry, Tomato",
-    "Pearl",
-    "Peridot",
-  ],
-  [
-    "Dark Forest",
-    "Apple, Cherry, Garlic, Grape, Lettuce, Olive, Onion, Plum, Rhubarb, Spice Leaf, Strawberry",
-    "Onyx",
-    "Labradorite",
-  ],
-  [
-    "Meadow, Cherry Grove",
-    "Apple, Basil, Cherry, Garlic, Grape, Lettuce, Onion, Peach, Plum, Rhubarb, Strawberry, Tomato",
-    "Rhodonite",
-    "Carnelian",
-  ],
-  [
-    "Taiga, Old Growth Pine Taiga",
-    "Apple, Cherry, Garlic, Lettuce, Onion, Plum, Rhubarb, Strawberry",
-    "Agate",
-    "Turquoise",
-  ],
-  [
-    "Windswept Hills",
-    "Apple, Cherry, Garlic, Grape, Lettuce, Olive, Onion, Pistachio, Plum, Rhubarb, Strawberry",
-    "Tourmaline",
-    "Sardonyx",
-  ],
-  [
-    "Windswept Gravelly Hills",
-    "Garlic, Grape, Olive, Onion, Pistachio, Spice Leaf, Strawberry",
-    "Tourmaline",
-    "Sardonyx",
-  ],
-  ["Swamp", "Garlic, Lettuce, Onion, Rhubarb, Strawberry", "Larimar", "Variscite"],
-  [
-    "Jungle, Bamboo Jungle",
-    "Banana, Black Pepper, Cinnamon, Cucumber, Grape, Lemon, Lime, Nutmeg, Orange, Pineapple, Spice Leaf, Tomato, Vanilla",
-    "Chrysoprase",
-    "Apatite",
-  ],
-  [
-    "Savanna",
-    "Corn, Garlic, Grape, Lemon, Lime, Olive, Onion, Orange, Peach, Pistachio, Spice Leaf, Tomato",
-    "Coral",
-    "Malachite",
-  ],
-  ["Stony Peaks", "Garlic, Grape, Olive, Onion, Pistachio, Spice Leaf", "Vesuvianite", "Zircon"],
-  ["Jagged Peaks", "Rhubarb, dead bush", "Vesuvianite", "Zircon"],
-  [
-    "Pale Garden",
-    "No seeds. Bones, rotten flesh, sculk and dead bushes, and now and then an Unknown Key",
-    "Onyx",
-    "Labradorite",
-  ],
-] as const;
+const rewards = getRewardActivity("Gathering");
 
 export default function GatheringPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Gathering"
       width="lg"
       intro="In gathering mode, spots turn up on the ground around you. Harvest them for crop seeds and blank gemstones, and now and then for treasure."
@@ -113,8 +50,8 @@ export default function GatheringPage() {
       </p>
       <p className={`mt-3 ${body}`}>
         Spots only appear in the main world, on the surface and in the hills. Caves deep down have none. A spot needs
-        open ground with room above it. Most spots sit on grass. Gemstone spots in the peaks sit on stone, and so do
-        seed spots in the Jagged Peaks. Seed spots in the Windswept Gravelly Hills sit on moss.
+        open ground with room above it. In most biomes, look on grass and moss. In the peaks, look on stone. Spots can
+        also be on sand in the Desert and Savanna, on mud and clay in the Swamp, and on podzol and gravel in the Taigas.
       </p>
       <p className={`mt-3 ${body}`}>
         Higher{" "}
@@ -139,8 +76,7 @@ export default function GatheringPage() {
       </p>
 
       <WikiSectionHeading id="finds">What you find</WikiSectionHeading>
-      <p className={body}>What a spot gives depends on the biome it is in.</p>
-      <p className={`mt-3 ${body}`}>
+      <p className={body}>
         <strong>Seed spots</strong> are the common kind. They give seeds for{" "}
         <Link href="/wiki/farming#custom-crops" className={link}>
           custom crops
@@ -154,17 +90,13 @@ export default function GatheringPage() {
         </Link>
         . Each biome has a common gemstone and a rarer one.
       </p>
-      <DataTable
-        className="mt-4"
-        minWidth="46rem"
-        columns={[
-          { header: "Biome" },
-          { header: "Seeds" },
-          { header: "Common gemstone", nowrap: true },
-          { header: "Rarer gemstone", nowrap: true },
-        ]}
-        rows={biomes.map((row) => [...row])}
-      />
+      <p className={`mt-3 ${body}`}>Pick a biome to see what its spots can give you.</p>
+      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
+        <p>
+          This is your chance each time you harvest an ordinary spot in that biome. The few rarer spots aren’t counted.
+          A seed spot or treasure can give 2 finds.
+        </p>
+      </RewardGuide>
       <p className={`mt-4 ${body}`}>
         A few rarer spots turn up as well. They can give gold ingots, raw gold blocks or gold blocks, Enchanted Dust or
         a Lost Knowledge Fragment.

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { DataTable, SeeAlso, StationLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { recyclingStationRecipe } from "../data/recycler";
+import { getRewardActivity, rewardLinks } from "../data/rewards";
+import RewardGuide from "../drops/RewardGuide";
 
 const link = "text-[var(--tfmc-accent)] hover:underline";
 const body = "text-sm text-[var(--tfmc-mist)]";
@@ -47,16 +49,21 @@ const returns = [
   ["Armour runes", "4, 8, 12 or 16 Enchanted Dust (Minor to Ascendant)."],
   ["Artifacts", "Enchanted Dust by rarity: 4, 8, 12, 16 or 28 (Common to Legendary). Any stored aura is lost."],
   ["Spent husks", "Half an artifact's dust: 2, 4, 6, 8 or 14."],
-  [
-    "Unusable Scrap",
-    "Each material in it has a chance to come back, and the scrap's tooltip shows the odds. The scrap is used up either way.",
-  ],
+  ["Unusable Scrap", "Each material in it has a chance to come back. The scrap is used up either way."],
 ];
+
+const recycling = getRewardActivity("Recycling");
+// The table above already lists the fixed Enchanted Dust returns.
+const rewards = {
+  ...recycling,
+  places: recycling.places.slice(0, 1),
+  rows: recycling.rows.filter((row) => row.places.includes(0)),
+};
 
 export default function RecyclerPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Recycling"
       intro={
         <>
@@ -88,6 +95,15 @@ export default function RecyclerPage() {
       <WikiSectionHeading id="what-recycles">What you get back</WikiSectionHeading>
       <DataTable columns={[{ header: "Item" }, { header: "Returns" }]} rows={returns} />
       <p className={`mt-3 ${body}`}>Ordinary Minecraft items can&apos;t be recycled.</p>
+
+      <WikiSectionHeading id="scrap">Chances from scrap</WikiSectionHeading>
+      <p className={body}>Here is what can come back from Unusable Scrap.</p>
+      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
+        <p>
+          Each material recorded in the scrap gets its own try, and gemstones of a higher grade have a better chance.
+          Ingredients other than base metal, wood and gemstones don’t come back.
+        </p>
+      </RewardGuide>
 
       <WikiSectionHeading id="building">Building the station</WikiSectionHeading>
       <p className={body}>Craft it at a crafting table and place it on the floor.</p>

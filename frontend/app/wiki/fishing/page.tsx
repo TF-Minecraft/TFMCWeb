@@ -2,12 +2,12 @@ import Link from "next/link";
 import { SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { rodRecipes } from "../data/fishing";
-import fishing from "../data/generated/fishing.json";
-import { resolveWikiItemHref } from "../data/items";
-import CatchGuide from "./CatchGuide";
+import { getRewardActivity, rewardLinks } from "../data/rewards";
+import RewardGuide from "../drops/RewardGuide";
 
 const body = "text-sm text-[var(--tfmc-mist)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
+const rewards = getRewardActivity("Fishing");
 const gear = [
   { tier: "Iron", game: "Easy", stars: "1–2", durability: "500", uses: "250", wait: "×1.2" },
   { tier: "Steel", game: "Normal", stars: "2–3", durability: "1,000", uses: "500", wait: "×0.5" },
@@ -15,14 +15,9 @@ const gear = [
 ];
 
 export default function FishingPage() {
-  const links: Record<string, string> = {};
-  for (const name of Object.keys(fishing.rewards)) {
-    const href = resolveWikiItemHref(name);
-    if (href) links[name] = href;
-  }
   return (
     <WikiPage
-      lastModified={fishing.verified}
+      lastModified="2026-12-29"
       title="Fishing"
       width="lg"
       intro="Your rod and the biome you fish in decide what you can catch."
@@ -45,7 +40,15 @@ export default function FishingPage() {
         </Link>{" "}
         links below to see where else to find them.
       </p>
-      <CatchGuide links={links} />
+      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
+        <p>
+          This is your chance each time you get a bite. For catches marked <strong>Game</strong>, you still have to win
+          the game.
+        </p>
+        <p>
+          A plain Minecraft fishing rod counts as an Iron Rod. A hook shortens the wait without changing what bites.
+        </p>
+      </RewardGuide>
       <WikiSectionHeading id="minigames">Fishing games</WikiSectionHeading>
       <ul className={`list-disc space-y-2 pl-5 ${body}`}>
         <li>

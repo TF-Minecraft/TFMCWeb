@@ -12,7 +12,7 @@ const guns = { href: "/wiki/guns", label: "Guns & Gunsmithing" };
 // detector list in `geiger_counter/config.yml`, `TrialRooms/loot-tables.yml`,
 // `CustomFishing` loot, `Gathering/categories.yml` (gathering treasure),
 // `Cooking/husbandry.yml` and the MMOItems station configs; referral rewards
-// from `activity/referral.yml` (2026-10-24). Drop chances stay off the wiki.
+// from `activity/referral.yml` (2026-10-24). Drop chances live in `rewards.ts`, not here.
 //
 // Recipes are not written here: every station recipe comes from
 // `generated/stationRecipes.ts`, and `catalog.ts` attaches the ones that make
