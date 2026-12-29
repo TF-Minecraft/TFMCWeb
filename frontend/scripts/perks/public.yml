@@ -1,0 +1,346 @@
+# Reviewed public wording for the perk list. Names, costs and requirements come from Main.
+# `read_by` names every Main config that checks the perk. The generator stops when that changes,
+# so a perk whose effect moved or disappeared gets a new look before it is published again.
+
+topics:
+  tools: Tools
+  forging: Weapons, armour and guns
+  mining: Mining finds
+  jewellery: Jewellery and furniture
+  vehicles: Vehicles
+  crops: Crops
+  animals: Animals and pets
+  fishing: Fishing
+  trees: Trees
+  alchemy: Potions and medicine
+
+# Vehicles and crops as the guide calls them. Anything on Main that is not here is reported, never published.
+blueprints:
+  horse_cart: Horse Cart
+  simple_locomotive: Simple Locomotive
+  coal_car: Coal Car
+  passenger_car: Passenger Car
+  flat_car: Flat Car
+  aa_turret: Anti-Air Turret
+  anti_air: Anti-Air
+  field_artillery: Field Artillery
+  fixed_artillery: Fixed Artillery
+  gunboat: Gunboat
+  sloop: Sloop
+  torpedoboat: Torpedoboat
+  ironclad: Ironclad
+  cruiser: Cruiser
+  monoplane: Monoplane
+  biplane: Biplane
+  bomber: Bomber
+  cloudskimmer: Cloudskimmer
+  gyrobomber: Gyrobomber
+  behemoth: Behemoth
+crops:
+  apple: Apple
+  banana: Banana
+  basil: Basil
+  blackpepper: Black Pepper
+  cherry: Cherry
+  cinnamon: Cinnamon
+  corn: Corn
+  cucumber: Cucumber
+  garlic: Garlic
+  grape: Grape
+  lemon: Lemon
+  lettuce: Lettuce
+  lime: Lime
+  nutmeg: Nutmeg
+  olive: Olive
+  onion: Onion
+  orange: Orange
+  peach: Peach
+  pineapple: Pineapple
+  pistachio: Pistachio
+  plum: Plum
+  rhubarb: Rhubarb
+  spiceleaf: Spice Leaf
+  strawberry: Strawberry
+  tomato: Tomato
+  vanilla: Vanilla
+  yeast: Yeast
+
+perks:
+  pickaxe_maker_1:
+    topic: tools
+    does: You can make Steel Pickaxes.
+    page: /wiki/mining#pickaxes
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  pickaxe_maker_2:
+    topic: tools
+    does: You can make Abyssalite Pickaxes.
+    page: /wiki/mining#pickaxes
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  pickaxe_maker_3:
+    topic: tools
+    does: You can make Mythril Pickaxes.
+    page: /wiki/mining#pickaxes
+    later: true
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  shovel_maker_1:
+    topic: tools
+    does: You can make Steel Shovels.
+    page: /wiki/stations/tool-station
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  shovel_maker_2:
+    topic: tools
+    does: You can make Abyssalite Shovels.
+    page: /wiki/stations/tool-station
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  shovel_maker_3:
+    topic: tools
+    does: You can make Mythril Shovels.
+    page: /wiki/stations/tool-station
+    later: true
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  iron_smith:
+    topic: forging
+    does: You can forge weapons, armour and gun parts from iron and barkwood.
+    page: /wiki/advanced-crafting#before-you-start
+    read_by: &smith [AdvancedCrafting/ingredients.yml, GunsAndGadgets/metals.yml, GunsAndGadgets/retired-parts.yml]
+  steel_smith:
+    topic: forging
+    does: Adds steel and maplewood.
+    page: /wiki/advanced-crafting#before-you-start
+    read_by: *smith
+  abyssalite_smith:
+    topic: forging
+    does: Adds abyssalite, bronze and elderwood. Guns can't be made of bronze.
+    page: /wiki/advanced-crafting#before-you-start
+    read_by: *smith
+  mythril_smith:
+    topic: forging
+    does: Adds mythril and demonwood.
+    page: /wiki/advanced-crafting#before-you-start
+    later: true
+    read_by: *smith
+  goldsmith:
+    topic: jewellery
+    does: You can make jewellery and the goldsmith tools you need for it.
+    page: /wiki/gem-infusion#goldsmithing
+    read_by: [GemInfusion/goldsmithing.yml, MMOItems/crafting-stations/tool-station.yml]
+  goldsmith_drop:
+    topic: jewellery
+    does: Gold ore drops goldsmithing gold far more often.
+    page: /wiki/mining#finds
+    read_by: [TFMCCore/drops.yml]
+  lucky_miner:
+    topic: mining
+    does: Every overworld ore except coal can drop rare materials.
+    page: /wiki/mining#finds
+    read_by: [TFMCCore/drops.yml]
+  gemstone_miner_1:
+    topic: mining
+    does: Every overworld ore can drop basic gemstones.
+    page: /wiki/mining#finds
+    read_by: [TFMCCore/drops.yml]
+  gemstone_miner_2:
+    topic: mining
+    does: Adds polished gemstones.
+    page: /wiki/mining#finds
+    read_by: [TFMCCore/drops.yml]
+  gemstone_miner_3:
+    topic: mining
+    does: Adds radiant gemstones.
+    page: /wiki/mining#finds
+    read_by: [TFMCCore/drops.yml]
+  gemstone_miner_4:
+    topic: mining
+    does: Adds mythical gemstones.
+    page: /wiki/mining#finds
+    read_by: [TFMCCore/drops.yml]
+  engineer_1:
+    topic: vehicles
+    does: You can build the Horse Cart, trains and fixed guns.
+    page: /wiki/vehicles#construction
+    read_by: [VFBuilders/blueprints/carts.yml, VFBuilders/blueprints/fixed.yml, VFBuilders/blueprints/train.yml]
+  engineer_2:
+    topic: vehicles
+    does: You can build ships. The Karve needs no perk.
+    page: /wiki/vehicles#construction
+    read_by: [VFBuilders/blueprints/iron_ships.yml, VFBuilders/blueprints/wooden_ships.yml]
+  engineer_3:
+    topic: vehicles
+    does: You can build planes and airships. The Scout and Windrider need no perk.
+    page: /wiki/vehicles#construction
+    read_by: [VFBuilders/blueprints/airships.yml, VFBuilders/blueprints/planes.yml]
+  vehicle_mechanic:
+    topic: vehicles
+    does: You can make Vehicle Repair. With Gilded rank or higher you can also make Vehicle Paint.
+    page: /wiki/stations/engineer-station
+    read_by: [MMOItems/crafting-stations/engineer-station.yml]
+
+  hoe_maker_1:
+    topic: tools
+    does: You can make Steel Hoes.
+    page: /wiki/farming
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  hoe_maker_2:
+    topic: tools
+    does: You can make Abyssalite Hoes.
+    page: /wiki/farming
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  hoe_maker_3:
+    topic: tools
+    does: You can make Mythril Hoes.
+    page: /wiki/farming
+    later: true
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  fisher:
+    topic: fishing
+    does: You can make every hook, and rods better than the Iron Rod.
+    page: /wiki/fishing
+    read_by: [MMOItems/crafting-stations/fishing-station.yml]
+  breeder_1:
+    topic: animals
+    does: You can make the eggs of some wild animals.
+    page: /wiki/stations/animal-station
+    read_by: [MMOItems/crafting-stations/animal-station.yml]
+  breeder_2:
+    topic: animals
+    does: You can make the eggs of horses, donkeys, camels and llamas.
+    page: /wiki/stations/animal-station
+    read_by: [MMOItems/crafting-stations/animal-station.yml]
+  breeder_3:
+    topic: animals
+    does: You can make the eggs of farm animals.
+    page: /wiki/stations/animal-station
+    read_by: [MMOItems/crafting-stations/animal-station.yml]
+  breeder_4:
+    topic: animals
+    does: You can breed animals. Without it, none of the animals below will breed for you.
+    page: /wiki/animal-husbandry#breeding
+    read_by: []
+  vegetables:
+    topic: crops
+    does: You can plant and harvest these crops, and ripe field crops can drop their seeds.
+    page: /wiki/farming#custom-crops
+    read_by: [CustomCrops, TFMCCore/drops.yml]
+  fruits:
+    topic: crops
+    does: You can plant and harvest these crops, and ripe field crops can drop their seeds.
+    page: /wiki/farming#custom-crops
+    read_by: [CustomCrops, TFMCCore/drops.yml]
+  spices:
+    topic: crops
+    does: You can plant and harvest these crops, and ripe field crops can drop their seeds.
+    page: /wiki/farming#custom-crops
+    read_by: [CustomCrops, TFMCCore/drops.yml]
+  pet_master_1:
+    topic: animals
+    does: You can make and hatch 10 kinds of companion egg. The other companions need a supporter rank instead.
+    page: /wiki/companion-pets
+    read_by: [CompanionPets/config.yml, MMOItems/crafting-stations/animal-station.yml]
+  recycler_1:
+    topic: fishing
+    does: You can turn 4 Raw Gold Fragments from fishing into 1 Raw Gold.
+    page: /wiki/stations/fishing-station
+    read_by: [MMOItems/crafting-stations/fishing-station.yml]
+  recycler_2:
+    topic: fishing
+    does: You can turn 4 Raw Iron Fragments from fishing into 1 Raw Iron.
+    page: /wiki/stations/fishing-station
+    read_by: [MMOItems/crafting-stations/fishing-station.yml]
+  recycler_3:
+    topic: fishing
+    does: You can turn 4 Diamond Fragments from fishing into 1 Diamond.
+    page: /wiki/stations/fishing-station
+    read_by: [MMOItems/crafting-stations/fishing-station.yml]
+  disc_maker_1:
+    topic: fishing
+    does: You can turn 5 Music Disc Fragments from fishing into a Broken Music Disc, and that into any 1 of 15 music discs you pick.
+    page: /wiki/stations/fishing-station
+    read_by: [MMOItems/crafting-stations/fishing-station.yml]
+
+  axe_maker_1:
+    topic: tools
+    does: You can make Steel Hatchets.
+    page: /wiki/woodcutting#hatchets
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  axe_maker_2:
+    topic: tools
+    does: You can make Abyssalite Hatchets.
+    page: /wiki/woodcutting#hatchets
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  axe_maker_3:
+    topic: tools
+    does: You can make Mythril Hatchets.
+    page: /wiki/woodcutting#hatchets
+    later: true
+    read_by: [MMOItems/crafting-stations/tool-station.yml]
+  alchemy_collector_maker_1:
+    topic: tools
+    does: You can make the Steel Alchemist Collector, which finds herbs more often than the iron one.
+    page: /wiki/stations/alchemy-station
+    read_by: [MMOItems/crafting-stations/alchemy-station.yml]
+  alchemy_collector_maker_2:
+    topic: tools
+    does: You can make the Abyssalite Alchemist Collector, which finds herbs more often still.
+    page: /wiki/stations/alchemy-station
+    read_by: [MMOItems/crafting-stations/alchemy-station.yml]
+  alchemy_collector_maker_3:
+    topic: tools
+    does: You can make the Mythril Alchemist Collector.
+    page: /wiki/stations/alchemy-station
+    later: true
+    read_by: [MMOItems/crafting-stations/alchemy-station.yml]
+  transmutation_1:
+    topic: alchemy
+    does: You can make Alchemy Powder and turn herbs into other materials with it. Two of these recipes, Raw Gold and Fertilizer, also need Transmutation Powder.
+    page: /wiki/stations/alchemy-station
+    read_by: [MMOItems/crafting-stations/alchemy-station.yml]
+  transmutation_2:
+    topic: alchemy
+    does: You can make Transmutation Powder and Gunpowder.
+    page: /wiki/stations/alchemy-station
+    read_by: [MMOItems/crafting-stations/alchemy-station.yml]
+  potion_brewer_1:
+    topic: alchemy
+    does: You can make Focus Potions and the two weaker strengths of health and mana potion.
+    page: /wiki/stations/alchemy-station
+    read_by: [MMOItems/crafting-stations/alchemy-station.yml]
+  potion_brewer_2:
+    topic: alchemy
+    does: Adds the two stronger strengths of health and mana potion. The Greater ones need mythril, which comes in a later act.
+    page: /wiki/stations/alchemy-station
+    read_by: [MMOItems/crafting-stations/alchemy-station.yml]
+  physician:
+    topic: alchemy
+    does: You can operate on injured characters, make everything at the Medicine Station and wear the Plague Doctor outfit.
+    page: /wiki/medicine
+    read_by: [MMOItems/crafting-stations/medicine-station.yml, MMOItems/item/armors.yml, surgery/config.yml]
+  tree_gatherer_1:
+    topic: trees
+    does: Trees can drop Wood Cores and basic gemstones.
+    page: /wiki/woodcutting#finds
+    read_by: [TFMCCore/drops.yml]
+  tree_gatherer_2:
+    topic: trees
+    does: Adds Flower Cores and polished gemstones.
+    page: /wiki/woodcutting#finds
+    read_by: [TFMCCore/drops.yml]
+  tree_gatherer_3:
+    topic: trees
+    does: Adds rare carving woods, Silk and radiant gemstones.
+    page: /wiki/woodcutting#finds
+    read_by: [TFMCCore/drops.yml]
+  tree_gatherer_4:
+    topic: trees
+    does: Adds rare materials, mythical gemstones and more Bark.
+    page: /wiki/woodcutting#finds
+    read_by: [TFMCCore/drops.yml]
+  tree_crafter:
+    topic: trees
+    does: You can turn Wood Cores and Flower Cores into stacks of logs, plants, dyes and wool.
+    page: /wiki/stations/forester-station
+    read_by: [MMOItems/crafting-stations/forester-station.yml]
+  artisan:
+    topic: jewellery
+    does: You can carve furniture at a Woodworking Station and make the tools for it.
+    page: /wiki/woodworking
+    read_by: [MMOItems/crafting-stations/tool-station.yml, Woodworking/config.yml]

@@ -8,15 +8,19 @@ const link = "text-[var(--tfmc-accent)] hover:underline";
 const sources: Array<[string, string, string]> = [
   [
     "Profession perks",
-    "/wiki/classes#professions",
+    "/wiki/professions#perks",
     "Crafter and Herborist perks make mining and logging drop extra materials.",
   ],
   ["Resource nodes", "/wiki/dowsing", "A node set to the right focus produces a material for its owners."],
-  ["Crafting stations", "/wiki/stations", "Many materials are made from others, such as ingots and alchemy powders."],
+  [
+    "Crafting stations",
+    "/wiki/stations",
+    "Many materials are made from others, such as ingots, alchemy powders and Slime Balls.",
+  ],
   [
     "Fishing",
     "/wiki/fishing",
-    "Any rod brings up Raw Iron, Raw Gold and Diamond Fragments. A Steel Rod also brings up Good Quality leather, wool and feathers, and an Abyssalite Rod brings up Great Quality ones.",
+    "Any rod brings up Raw Iron, Raw Gold and Diamond Fragments. A Steel Rod also brings up Good Quality leather, wool and feathers, and an Abyssalite Rod brings up Great Quality ones. Away from the sea and rivers you can also catch String and Spider Eyes.",
   ],
   [
     "Animals",
@@ -30,7 +34,7 @@ export default function MaterialsPage() {
 
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Materials"
       width="lg"
       intro="The server's own materials you craft with. Open one to see where to find it and everything it makes."

@@ -20,7 +20,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function CharactersPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Characters"
       intro={
         <>
@@ -41,7 +41,7 @@ export default function CharactersPage() {
         use the arrows to look through them, then click <strong>Play</strong> to enter the world where that character
         left off. Each character keeps its own inventory, ender chest, position, health and experience levels.
         Profession levels are shared between them (see{" "}
-        <Link href="/wiki/classes#professions" className={link}>
+        <Link href="/wiki/professions" className={link}>
           Professions
         </Link>
         ). You must link your Discord account before you can play (see{" "}
@@ -222,7 +222,7 @@ export default function CharactersPage() {
           Class, age, background traits and attributes lock after 5 days. After that you can still change class for a
           fee (see{" "}
           <Link href="/wiki/classes" className={link}>
-            Classes &amp; Professions
+            Classes
           </Link>
           ).
         </li>
@@ -320,6 +320,10 @@ export default function CharactersPage() {
         A <strong>healing injury</strong> goes away after 72 hours, or 48 hours for Half Blind. The time is counted in
         real time even while you are offline, and the penalties ease as the injury heals. A{" "}
         <strong>permanent injury</strong> stays for good.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        <code className={code}>/injuries</code> lists the injuries of the character you are playing: which ones are
+        healing and how long they still need, and which ones are permanent.
       </p>
       <p className={`mt-3 ${body}`}>Your character can get an injury in these ways:</p>
       <ul className={`mt-2 list-disc space-y-1 pl-5 ${body}`}>
@@ -458,7 +462,8 @@ export default function CharactersPage() {
         yours with <code className={code}>/rpcharacter strikes</code>.
       </p>
       <p className={`mt-3 ${body}`}>
-        An <strong>evil RP session</strong> is the 30 minutes after your latest lockpick, theft or robbery (see{" "}
+        An <strong>evil RP session</strong> is the 30 minutes after your latest lockpick, theft, robbery or looting of
+        someone else&apos;s locked grave (see{" "}
         <Link href="/wiki/thievery" className={link}>
           Thievery
         </Link>

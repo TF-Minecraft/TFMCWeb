@@ -36,25 +36,22 @@ export const generalNodeRecipe: Recipe = {
   note: "A General Node can run any of the 6 node types.",
 };
 
-export type NodeType = { name: string; cycle: string; focuses: string[]; fittings: string[] };
+export type NodeType = { name: string; focuses: string[]; fittings: string[] };
 
-/** Cycle length at level 10, before fittings and efficiency (types.yml `timer`, in minutes). */
+/** Cycle times are in the generated rewards (types.yml, slots.yml). */
 export const nodeTypes: NodeType[] = [
   {
     name: "Ore Mine",
-    cycle: "4 hours",
     focuses: ["Iron Ore Mine", "Copper Ore Mine", "Rare Ore Mine", "Gemstone Mine"],
     fittings: ["Tools", "Refinery", "Light", "Explosives"],
   },
   {
     name: "Magical Mine",
-    cycle: "4 hours",
     focuses: ["Dust Mine", "Artifact Mine"],
     fittings: ["Tools", "Refinery", "Light", "Explosives"],
   },
   {
     name: "Farm",
-    cycle: "2 hours",
     focuses: [
       "Vegetable Farm",
       "Onion Farm",
@@ -67,19 +64,16 @@ export const nodeTypes: NodeType[] = [
   },
   {
     name: "Plantation",
-    cycle: "2 hours",
     focuses: ["Material Plantation", "Spice Plantation", "Sweet Spice Plantation"],
     fittings: ["Hoes", "Fertilizer", "Irrigation"],
   },
   {
     name: "Forestry",
-    cycle: "1 hour",
     focuses: ["Log Forestry", "Bark Forestry", "Rare Wood Forestry"],
     fittings: ["Axes", "Refinery", "Irrigation"],
   },
   {
     name: "Quarry",
-    cycle: "1 hour",
     focuses: ["Stone Quarry", "Salt Quarry", "Gold Quarry"],
     fittings: ["Shovels", "Refinery", "Light", "Explosives"],
   },

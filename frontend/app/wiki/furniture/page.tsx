@@ -9,7 +9,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function FurniturePage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Interactive Furniture"
       intro={
         <>
@@ -59,6 +59,15 @@ export default function FurniturePage() {
       <WikiSectionHeading id="catalogue">Furniture pieces</WikiSectionHeading>
       <FurnitureGallery pieces={furniture} />
 
+      <WikiSectionHeading id="candles">Candles</WikiSectionHeading>
+      <p className={`mt-3 ${body}`}>
+        Craft a candle from 1 String and 1 Honeycomb at a crafting table, then dye it if you like, as in normal
+        Minecraft. You can{" "}
+        <Link href="/wiki/fishing#where" className={link}>
+          fish up Honeycomb
+        </Link>{" "}
+        in Plains and Sunflower Plains.
+      </p>
       <WikiSectionHeading id="crafting">Recipes</WikiSectionHeading>
       <DataTable
         columns={[{ header: "Pieces" }, { header: "Station" }, { header: "Cost" }, { header: "Time" }]}

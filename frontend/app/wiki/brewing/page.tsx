@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import {
+  Callout,
   CommandTable,
   DataTable,
   RankName,
@@ -17,7 +18,7 @@ const link = "text-[var(--tfmc-accent)] hover:underline";
 export default function BrewingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-01"
+      lastModified="2026-12-29"
       title="Brewing"
       width="lg"
       intro={
@@ -127,8 +128,9 @@ export default function BrewingPage() {
         </li>
         <li>
           Fill in the recipe: ingredients from a fixed list, cooking time, distilling, barrel wood and age, difficulty
-          and alcohol. Then the look: name, description (the form calls it Lore), potion effects, a shimmer and either a
-          colour or a bottle texture. Higher ranks can also add a drink message, a line shown to whoever drinks it.
+          and alcohol. Alcohol goes from -100 to 100, and a drink below 0 sobers up whoever drinks it. Then the look:
+          name, description (the form calls it Lore), potion effects, a shimmer and either a colour or a bottle texture.
+          Higher ranks can also add a drink message, a line shown to whoever drinks it.
         </li>
         <li>Submit it. Staff review every drink, and you hear back on Discord.</li>
         <li>
@@ -161,6 +163,21 @@ export default function BrewingPage() {
         Skins and drinks share one wait, which starts when you submit. Opening a new drink or taking a code costs
         nothing, and if staff turn the drink down, you get the wait back.
       </p>
+      <h3 id="editing-a-drink" className="mt-6 text-sm font-semibold uppercase tracking-wide text-[var(--tfmc-mist)]">
+        Changing a drink that is already in game
+      </h3>
+      <p className={`mt-1 ${body}`}>
+        Open your drink in the Drinks tab of your profile and choose Edit drink. You can change its recipe, effects,
+        description, drink message, shimmer and bottle colour. The name and the bottle texture stay as they are.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        Staff review every edit, and until they approve it the drink stays the same. After an approved edit you have to
+        wait 3 days before you can edit that drink again. An edit doesn&apos;t touch the wait for a new skin or drink.
+      </p>
+      <Callout variant="warning" className="mt-4">
+        Bottles that are finished take on the new effects and strength, but sealed ones keep their alcohol. A brew that
+        is still ageing or distilling is judged by the new recipe, so an edit can ruin it.
+      </Callout>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>
       <CommandTable commands={brewingCommands.commands} />

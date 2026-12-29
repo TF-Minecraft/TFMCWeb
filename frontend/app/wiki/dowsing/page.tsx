@@ -61,17 +61,17 @@ export default function DowsingPage() {
       <WikiSectionHeading id="types">Node types</WikiSectionHeading>
       <p className={body}>
         A cycle is the time the node takes to produce one batch. Its menu shows the time until the next output. The node
-        takes materials from the barrel on a separate 24-hour timer.
+        takes materials from the barrel on a separate 24-hour timer. How long a cycle takes depends on your fittings and
+        is listed under{" "}
+        <a href="#output" className={link}>
+          What a node produces
+        </a>
+        .
       </p>
       <DataTable
         className="mt-4"
-        columns={[
-          { header: "Type" },
-          { header: "Production focus" },
-          { header: "Fittings" },
-          { header: "Cycle at level 10", align: "right", nowrap: true },
-        ]}
-        rows={nodeTypes.map((type) => [type.name, type.focuses.join(", "), type.fittings.join(", "), type.cycle])}
+        columns={[{ header: "Type" }, { header: "Production focus" }, { header: "Fittings" }]}
+        rows={nodeTypes.map((type) => [type.name, type.focuses.join(", "), type.fittings.join(", ")])}
       />
       <p className={`mt-3 ${body}`}>
         The focus decides what the node produces. Fittings mostly change how long a cycle takes, and better fittings are
@@ -88,16 +88,32 @@ export default function DowsingPage() {
           Steam-powered irrigation needs iron hoes or better on a farm or plantation, and iron axes or better in a
           forestry.
         </li>
-        <li>Arcane irrigation needs diamond hoes on a farm or plantation, and diamond axes in a forestry.</li>
+        <li>
+          Arcane irrigation needs diamond hoes or better on a farm or plantation, and diamond axes or better in a
+          forestry.
+        </li>
       </ul>
 
       <WikiSectionHeading id="output">What a node produces</WikiSectionHeading>
-      <p className={body}>Pick a production focus and your tools to see what the node can give your guild.</p>
+      <p className={body}>
+        Each cycle produces a fixed number of items, and each of those items is picked separately. Pick a production
+        focus and your tools to see how many you get and what they can be. The node&apos;s menu shows the same for your
+        own node, as <strong>Yield</strong> and <strong>Time</strong>.
+      </p>
       <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
         <p>
-          This is the chance for each item the node produces in a cycle. Stone and iron tools sometimes produce nothing.
-          Diamond, steel and abyssalite tools always produce something, and steel and abyssalite also produce more.
+          The cycle times are for a node at 100%{" "}
+          <Link href="#efficiency" className={link}>
+            efficiency
+          </Link>
+          . At 50%, where every new node starts, a cycle takes 2.5 times as long. Levels and fittings make it shorter,
+          but in Act 1 only steel and abyssalite tools make more items.
         </p>
+        <p>
+          The percentage is the chance for each single item in a cycle. With stone and iron tools some of the items come
+          out as nothing, and the averages below already count that.
+        </p>
+        <p>An Artifact Mine always makes 1 artifact per cycle, whichever tools you use.</p>
       </RewardGuide>
 
       <WikiSectionHeading id="efficiency">Efficiency</WikiSectionHeading>

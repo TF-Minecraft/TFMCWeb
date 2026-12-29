@@ -21,6 +21,7 @@ export * from "./bird-mail";
 export * from "./brewing";
 export * from "./characters";
 export * from "./classes";
+export * from "./professions";
 export * from "./codex";
 export * from "./companion-pets";
 export * from "./cooking";

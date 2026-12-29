@@ -31,8 +31,9 @@ export const gettingStartedCommands: WikiCommandSet = {
       description: "Lists the sites where you can vote for the server.",
     },
     {
-      command: "/guide [topic]",
-      description: "Lists this guide's topics in chat as links you can click, or sends you the link to one topic.",
+      command: "/guide [topic or words]",
+      description:
+        "Lists this guide's topics in chat as links you can click, or sends you the link to one topic. Any other words search the guide.",
     },
     {
       command: "/helpop <message>",

@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Callout, StationLink, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { detectorRecipes } from "../data/detector";
-import { getRewardActivity, rewardLinks } from "../data/rewards";
-import RewardGuide from "../drops/RewardGuide";
+import { cacheSizes, getRewardActivity, rewardLinks } from "../data/rewards";
+import CacheRewards from "../drops/CacheRewards";
 
 const body = "text-sm text-[var(--tfmc-mist)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
@@ -73,15 +73,16 @@ export default function ArcaneTraceDetectorPage() {
       </p>
 
       <WikiSectionHeading id="rewards">What a cache can hold</WikiSectionHeading>
-      <p className={body}>Here is what you can find when you open an Arcane Cache.</p>
-      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
-        <p>
-          This is your chance each time you open an Arcane Cache. The items in a cache come together as a bundle, so the
-          percentages don’t add up to 100.
-        </p>
-      </RewardGuide>
+      <p className={body}>
+        A cache comes in one of four sizes. Every size always holds Ignitium and iron ingots, and one more set of items
+        on top. You can open one cache every 23 hours 30 minutes.
+      </p>
       <p className={`mt-3 ${body}`}>
-        Now and then a cache holds an <strong>Unknown Key</strong>. Keep it, because it opens the way into the{" "}
+        Every gemstone pouch opens into 1 random gemstone of its grade: Basic, Polished, Radiant or Mythical.
+      </p>
+      <CacheRewards sizes={cacheSizes} links={rewardLinks(rewards)} verified={rewards.verified} />
+      <p className={`mt-3 ${body}`}>
+        Now and then a cache also holds an <strong>Unknown Key</strong>. Keep it, because it opens the way into the{" "}
         <Link href="/wiki/trial-rooms" className={link}>
           Trial Rooms
         </Link>

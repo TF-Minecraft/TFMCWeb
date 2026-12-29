@@ -538,10 +538,7 @@
     "Woodcutting": {
       "places": [
         {
-          "name": "Any tree but pale oak"
-        },
-        {
-          "name": "Pale oak"
+          "name": "Any tree"
         }
       ],
       "options": ["No Fortune", "Fortune I", "Fortune II"],
@@ -553,7 +550,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.0066, 0.013199564, 0.019798693],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Agate",
@@ -562,7 +559,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0204, 0.040795838, 0.061187516],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Alexandrite",
@@ -571,7 +568,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00255, 0.005099935, 0.007649805],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Amberpine",
@@ -580,7 +577,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.4, 0.7984, 1.1952064],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Apatite",
@@ -589,7 +586,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.00766, 0.015319413, 0.02297824],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Aquamarine",
@@ -598,7 +595,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00383, 0.007659853, 0.01148956],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Arcane Crystal",
@@ -607,7 +604,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.0066, 0.013199564, 0.019798693],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Bark",
@@ -616,16 +613,16 @@
           "without": "Tree Gatherer IV",
           "chance": [1.6, 3.1744, 4.7236096],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Bark",
-          "group": "Treasure",
+          "group": "Materials",
           "per": "block",
           "needs": "Tree Gatherer IV",
           "chance": [6.3232, 12.246571418, 17.795396214],
           "amount": "1–2",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Carnelian",
@@ -634,7 +631,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.0051, 0.01019974, 0.01529922],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Chrysoprase",
@@ -643,7 +640,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0136, 0.02719815, 0.040794451],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Citrine",
@@ -652,7 +649,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00191, 0.003819964, 0.005729891],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Cloudstone",
@@ -661,7 +658,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00255, 0.005099935, 0.007649805],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Coral",
@@ -670,7 +667,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0136, 0.02719815, 0.040794451],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Crystallite",
@@ -679,7 +676,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00128, 0.002559984, 0.003839951],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Denars",
@@ -696,7 +693,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.0066, 0.013199564, 0.019798693],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Firestone",
@@ -705,7 +702,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00255, 0.005099935, 0.007649805],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Flower Core",
@@ -714,7 +711,7 @@
           "needs": "Tree Gatherer II",
           "chance": [4.0, 7.84, 11.5264],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Garnet",
@@ -723,7 +720,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00383, 0.007659853, 0.01148956],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Goldmaple",
@@ -732,7 +729,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.4, 0.7984, 1.1952064],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Ignitium",
@@ -741,7 +738,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.265, 0.52929775, 0.792895111],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Jasper",
@@ -750,7 +747,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0204, 0.040795838, 0.061187516],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Labradorite",
@@ -759,7 +756,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.0051, 0.01019974, 0.01529922],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Larimar",
@@ -768,7 +765,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0136, 0.02719815, 0.040794451],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Malachite",
@@ -777,7 +774,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.00766, 0.015319413, 0.02297824],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Moonstone",
@@ -786,7 +783,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00383, 0.007659853, 0.01148956],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Morganite",
@@ -795,7 +792,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00191, 0.003819964, 0.005729891],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Musgravite",
@@ -804,7 +801,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00128, 0.002559984, 0.003839951],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Niter",
@@ -813,7 +810,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.0066, 0.013199564, 0.019798693],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Onyx",
@@ -822,7 +819,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0204, 0.040795838, 0.061187516],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Opal",
@@ -831,7 +828,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00383, 0.007659853, 0.01148956],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Pearl",
@@ -840,7 +837,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0204, 0.040795838, 0.061187516],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Peridot",
@@ -849,7 +846,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.00766, 0.015319413, 0.02297824],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Rhodonite",
@@ -858,7 +855,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0136, 0.02719815, 0.040794451],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Ruby",
@@ -867,7 +864,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00191, 0.003819964, 0.005729891],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Runebark",
@@ -876,7 +873,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.4, 0.7984, 1.1952064],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Sapphire",
@@ -885,7 +882,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00191, 0.003819964, 0.005729891],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Sardonyx",
@@ -894,7 +891,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.0051, 0.01019974, 0.01529922],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Serpent's Eye",
@@ -903,7 +900,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00128, 0.002559984, 0.003839951],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Silk",
@@ -912,7 +909,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.4, 0.7984, 1.1952064],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Spinel",
@@ -921,7 +918,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00255, 0.005099935, 0.007649805],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Sunstone",
@@ -930,7 +927,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00255, 0.005099935, 0.007649805],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Taaffeite",
@@ -939,7 +936,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00128, 0.002559984, 0.003839951],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Tanzanite",
@@ -948,7 +945,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.00383, 0.007659853, 0.01148956],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Tiger's Eye",
@@ -957,7 +954,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00128, 0.002559984, 0.003839951],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Tin",
@@ -966,7 +963,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.0066, 0.013199564, 0.019798693],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Topaz",
@@ -975,7 +972,7 @@
           "needs": "Tree Gatherer IV",
           "chance": [0.00191, 0.003819964, 0.005729891],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Tourmaline",
@@ -984,7 +981,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0204, 0.040795838, 0.061187516],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Turquoise",
@@ -993,7 +990,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.00766, 0.015319413, 0.02297824],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Valewood",
@@ -1002,7 +999,7 @@
           "needs": "Tree Gatherer III",
           "chance": [0.4, 0.7984, 1.1952064],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Variscite",
@@ -1011,7 +1008,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.0051, 0.01019974, 0.01529922],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Vesuvianite",
@@ -1020,7 +1017,7 @@
           "needs": "Tree Gatherer I",
           "chance": [0.0136, 0.02719815, 0.040794451],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Wood Core",
@@ -1029,7 +1026,7 @@
           "needs": "Tree Gatherer I",
           "chance": [4.0, 7.84, 11.5264],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Wulfenite",
@@ -1038,7 +1035,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.0051, 0.01019974, 0.01529922],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         },
         {
           "item": "Zircon",
@@ -1047,7 +1044,7 @@
           "needs": "Tree Gatherer II",
           "chance": [0.00766, 0.015319413, 0.02297824],
           "amount": "1",
-          "places": [0, 1]
+          "places": [0]
         }
       ]
     },
@@ -1085,7 +1082,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Spice Lover",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.02167, 0.043335304, 0.064995913],
           "amount": "1",
           "places": [0]
         },
@@ -1094,7 +1091,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Spice Lover",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.02167, 0.043335304, 0.064995913],
           "amount": "1",
           "places": [0]
         },
@@ -1112,7 +1109,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Spice Lover",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.02167, 0.043335304, 0.064995913],
           "amount": "1",
           "places": [0]
         },
@@ -1121,7 +1118,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Vegetable Enjoyer",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.01625, 0.032497359, 0.048742079],
           "amount": "1",
           "places": [0]
         },
@@ -1130,7 +1127,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Vegetable Enjoyer",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.01625, 0.032497359, 0.048742079],
           "amount": "1",
           "places": [0]
         },
@@ -1147,7 +1144,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Vegetable Enjoyer",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.01625, 0.032497359, 0.048742079],
           "amount": "1",
           "places": [0]
         },
@@ -1174,7 +1171,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Vegetable Enjoyer",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.01625, 0.032497359, 0.048742079],
           "amount": "1",
           "places": [0]
         },
@@ -1192,7 +1189,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Spice Lover",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.02167, 0.043335304, 0.064995913],
           "amount": "1",
           "places": [0]
         },
@@ -1201,7 +1198,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Vegetable Enjoyer",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.01625, 0.032497359, 0.048742079],
           "amount": "1",
           "places": [0]
         },
@@ -1210,7 +1207,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Vegetable Enjoyer",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.01625, 0.032497359, 0.048742079],
           "amount": "1",
           "places": [0]
         },
@@ -1264,7 +1261,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Vegetable Enjoyer",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.01625, 0.032497359, 0.048742079],
           "amount": "1",
           "places": [0]
         },
@@ -1273,7 +1270,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Spice Lover",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.02167, 0.043335304, 0.064995913],
           "amount": "1",
           "places": [0]
         },
@@ -1308,7 +1305,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Spice Lover",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.02167, 0.043335304, 0.064995913],
           "amount": "1",
           "places": [0]
         },
@@ -1317,7 +1314,7 @@
           "group": "Seeds",
           "per": "crop",
           "needs": "Vegetable Enjoyer",
-          "chance": [0.01, 0.019999, 0.029997],
+          "chance": [0.01625, 0.032497359, 0.048742079],
           "amount": "1",
           "places": [0]
         }
@@ -1326,55 +1323,344 @@
     "Gathering": {
       "places": [
         {
-          "name": "Bamboo Jungle"
+          "name": "Bamboo Jungle",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 73.529411765,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 14.705882353,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Cherry Grove"
+          "name": "Cherry Grove",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 73.529411765,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 14.705882353,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Dark Forest"
+          "name": "Dark Forest",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 73.529411765,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 14.705882353,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Desert"
+          "name": "Desert",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 70.588235294,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 17.647058824,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Forest"
+          "name": "Forest",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 73.529411765,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 14.705882353,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Jagged Peaks"
+          "name": "Jagged Peaks",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 70.588235294,
+              "finds": 1
+            },
+            {
+              "group": "Treasure",
+              "chance": 17.647058824,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Jungle"
+          "name": "Jungle",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 73.529411765,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 14.705882353,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Meadow"
+          "name": "Meadow",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 73.529411765,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 14.705882353,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Old Growth Pine Taiga"
+          "name": "Old Growth Pine Taiga",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 73.529411765,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 14.705882353,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Pale Garden"
+          "name": "Pale Garden",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 80.213903743,
+              "finds": 1
+            },
+            {
+              "group": "Treasure",
+              "chance": 8.021390374,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Plains"
+          "name": "Plains",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 73.529411765,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 14.705882353,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Savanna"
+          "name": "Savanna",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 70.588235294,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 17.647058824,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Stony Peaks"
+          "name": "Stony Peaks",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 70.588235294,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 17.647058824,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Swamp"
+          "name": "Swamp",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 70.588235294,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 17.647058824,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Taiga"
+          "name": "Taiga",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 73.529411765,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 14.705882353,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Windswept Gravelly Hills"
+          "name": "Windswept Gravelly Hills",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 70.588235294,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 17.647058824,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         },
         {
-          "name": "Windswept Hills"
+          "name": "Windswept Hills",
+          "split": [
+            {
+              "group": "Local finds",
+              "chance": 70.588235294,
+              "finds": 2
+            },
+            {
+              "group": "Treasure",
+              "chance": 17.647058824,
+              "finds": 2
+            },
+            {
+              "group": "Gemstones",
+              "chance": 11.764705882,
+              "finds": 1
+            }
+          ]
         }
       ],
       "options": [],
@@ -1458,14 +1744,6 @@
           "chance": 14.665145837,
           "amount": "1–2",
           "places": [0, 6]
-        },
-        {
-          "item": "Bone",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 28.422249358,
-          "amount": "1–3",
-          "places": [9]
         },
         {
           "item": "Carnelian",
@@ -1588,14 +1866,6 @@
           "places": [5]
         },
         {
-          "item": "Dead Bush",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 21.316687018,
-          "amount": "1",
-          "places": [9]
-        },
-        {
           "item": "Enchanted Dust",
           "group": "Treasure",
           "per": "harvest",
@@ -1615,8 +1885,16 @@
           "item": "Enchanted Dust",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 0.535889273,
+          "chance": 0.064042781,
           "amount": "1–2",
+          "places": [9]
+        },
+        {
+          "item": "Enchanted Dust",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 0.471846493,
+          "amount": "1",
           "places": [9]
         },
         {
@@ -1788,30 +2066,6 @@
           "places": [16]
         },
         {
-          "item": "Handful of Gold Denars",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 9.358691176,
-          "amount": "1–2",
-          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
-        },
-        {
-          "item": "Handful of Gold Denars",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 11.230429412,
-          "amount": "1–2",
-          "places": [3, 5, 11, 12, 13, 15, 16]
-        },
-        {
-          "item": "Handful of Gold Denars",
-          "group": "Treasure",
-          "per": "harvest",
-          "chance": 5.104740642,
-          "amount": "1–2",
-          "places": [9]
-        },
-        {
           "item": "Jasper",
           "group": "Gemstones",
           "per": "harvest",
@@ -1943,8 +2197,16 @@
           "item": "Lost Knowledge Fragment",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 3.060305757,
+          "chance": 1.172919786,
           "amount": "1–2",
+          "places": [9]
+        },
+        {
+          "item": "Lost Knowledge Fragment",
+          "group": "Local finds",
+          "per": "harvest",
+          "chance": 1.88738597,
+          "amount": "1",
           "places": [9]
         },
         {
@@ -2364,28 +2626,12 @@
           "places": [16]
         },
         {
-          "item": "Rotten Flesh",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 14.211124679,
-          "amount": "1–2",
-          "places": [9]
-        },
-        {
           "item": "Sardonyx",
           "group": "Gemstones",
           "per": "harvest",
           "chance": 1.470588235,
           "amount": "1",
           "places": [15, 16]
-        },
-        {
-          "item": "Sculk",
-          "group": "Local finds",
-          "per": "harvest",
-          "chance": 7.105562339,
-          "amount": "1",
-          "places": [9]
         },
         {
           "item": "Spice Leaf Seeds",
@@ -2618,7 +2864,13 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 14.285714286,
-          "amount": "1, 2, 4",
+          "sizes": {
+            "Common": "1",
+            "Rare": "1",
+            "Epic": "2",
+            "Legendary": "4"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2626,7 +2878,13 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 14.285714286,
-          "amount": "1, 2, 6",
+          "sizes": {
+            "Common": "1",
+            "Rare": "2",
+            "Epic": "2",
+            "Legendary": "6"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2634,23 +2892,41 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 14.285714286,
-          "amount": "1, 2, 6",
+          "sizes": {
+            "Common": "1",
+            "Rare": "2",
+            "Epic": "2",
+            "Legendary": "6"
+          },
+          "amount": "",
           "places": [0]
         },
         {
           "item": "Ignitium",
           "group": "Materials",
           "per": "cache",
-          "chance": 100,
-          "amount": "4, 8, 12, 32",
+          "chance": 100.0,
+          "sizes": {
+            "Common": "4",
+            "Rare": "8",
+            "Epic": "12",
+            "Legendary": "32"
+          },
+          "amount": "",
           "places": [0]
         },
         {
           "item": "Iron Ingot",
           "group": "Materials",
           "per": "cache",
-          "chance": 100,
-          "amount": "5, 9, 14, 36",
+          "chance": 100.0,
+          "sizes": {
+            "Common": "5",
+            "Rare": "9",
+            "Epic": "14",
+            "Legendary": "36"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2658,7 +2934,11 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 1.428571429,
-          "amount": "1, 2",
+          "sizes": {
+            "Epic": "1",
+            "Legendary": "2"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2666,7 +2946,10 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 3.571428571,
-          "amount": "1",
+          "sizes": {
+            "Rare": "1"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2674,7 +2957,13 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 14.285714286,
-          "amount": "1, 2, 6",
+          "sizes": {
+            "Common": "1",
+            "Rare": "2",
+            "Epic": "2",
+            "Legendary": "6"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2682,7 +2971,13 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 42.857142857,
-          "amount": "5, 9, 12, 14, 17, 20, 50, 52",
+          "sizes": {
+            "Common": "5 or 9",
+            "Rare": "12 or 14",
+            "Epic": "17 or 20",
+            "Legendary": "50 or 52"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2690,7 +2985,13 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 29.0,
-          "amount": "1, 2, 3, 4, 5",
+          "sizes": {
+            "Common": "1",
+            "Rare": "2",
+            "Epic": "2 or 3",
+            "Legendary": "4 or 5"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2698,7 +2999,13 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 46.428571429,
-          "amount": "2, 3, 4, 7, 19, 20",
+          "sizes": {
+            "Common": "2 or 3",
+            "Rare": "3 or 4",
+            "Epic": "7",
+            "Legendary": "19 or 20"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2706,7 +3013,13 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 34.571428571,
-          "amount": "1, 2, 3, 4, 9, 10",
+          "sizes": {
+            "Common": "1 or 2",
+            "Rare": "2 or 3",
+            "Epic": "1, 3 or 4",
+            "Legendary": "9 or 10"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2714,7 +3027,11 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 1.428571429,
-          "amount": "1, 2",
+          "sizes": {
+            "Epic": "1",
+            "Legendary": "2"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2722,7 +3039,13 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 14.285714286,
-          "amount": "1, 2, 4",
+          "sizes": {
+            "Common": "1",
+            "Rare": "1",
+            "Epic": "2",
+            "Legendary": "4"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2730,7 +3053,12 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 13.857142857,
-          "amount": "1, 2, 4",
+          "sizes": {
+            "Common": "1",
+            "Rare": "2",
+            "Epic": "4"
+          },
+          "amount": "",
           "places": [0]
         },
         {
@@ -2738,8 +3066,184 @@
           "group": "Treasure",
           "per": "cache",
           "chance": 9.285714286,
-          "amount": "1",
+          "sizes": {
+            "Common": "1"
+          },
+          "amount": "",
           "places": [0]
+        }
+      ],
+      "caches": [
+        {
+          "name": "Common",
+          "chance": 65.0,
+          "always": {
+            "Ignitium": "4",
+            "Iron Ingot": "5"
+          },
+          "sets": [
+            {
+              "Pouch of Basic Gemstones": "9",
+              "Pouch of Polished Gemstones": "2"
+            },
+            {
+              "Pouch of Basic Gemstones": "5",
+              "Pouch of Radiant Gemstones": "1"
+            },
+            {
+              "Pouch of Basic Gemstones": "5",
+              "Pouch of Polished Gemstones": "3",
+              "Pouch of Mythical Gemstones": "1"
+            },
+            {
+              "Enchanted Dust": "1",
+              "Niter": "1",
+              "Arcane Crystal": "1",
+              "Pouch of Polished Gemstones": "2",
+              "Pouch of Radiant Gemstones": "2",
+              "Pouch of Mythical Gemstones": "1"
+            },
+            {
+              "Tool Repair Kit": "1",
+              "Weak Repair Kit": "1"
+            },
+            {
+              "Tin": "1"
+            },
+            {
+              "Abyssalite Fragment": "1"
+            }
+          ]
+        },
+        {
+          "name": "Rare",
+          "chance": 25.0,
+          "always": {
+            "Ignitium": "8",
+            "Iron Ingot": "9"
+          },
+          "sets": [
+            {
+              "Pouch of Basic Gemstones": "14",
+              "Pouch of Polished Gemstones": "3"
+            },
+            {
+              "Pouch of Basic Gemstones": "12",
+              "Pouch of Polished Gemstones": "4",
+              "Pouch of Radiant Gemstones": "2"
+            },
+            {
+              "Pouch of Basic Gemstones": "12",
+              "Pouch of Polished Gemstones": "4",
+              "Pouch of Radiant Gemstones": "3",
+              "Pouch of Mythical Gemstones": "2"
+            },
+            {
+              "Enchanted Dust": "2",
+              "Niter": "2",
+              "Arcane Crystal": "2",
+              "Pouch of Polished Gemstones": "3",
+              "Pouch of Radiant Gemstones": "2",
+              "Pouch of Mythical Gemstones": "2"
+            },
+            {
+              "Medium Repair Kit": "1",
+              "Tool Repair Kit": "2"
+            },
+            {
+              "Tin": "1"
+            },
+            {
+              "Abyssalite Fragment": "1"
+            }
+          ]
+        },
+        {
+          "name": "Epic",
+          "chance": 7.0,
+          "always": {
+            "Ignitium": "12",
+            "Iron Ingot": "14"
+          },
+          "sets": [
+            {
+              "Pouch of Basic Gemstones": "20",
+              "Pouch of Polished Gemstones": "7",
+              "Pouch of Radiant Gemstones": "3"
+            },
+            {
+              "Pouch of Basic Gemstones": "20",
+              "Pouch of Polished Gemstones": "7",
+              "Pouch of Radiant Gemstones": "4",
+              "Pouch of Mythical Gemstones": "2"
+            },
+            {
+              "Pouch of Basic Gemstones": "17",
+              "Pouch of Polished Gemstones": "7",
+              "Pouch of Radiant Gemstones": "3",
+              "Pouch of Mythical Gemstones": "3"
+            },
+            {
+              "Enchanted Dust": "2",
+              "Niter": "2",
+              "Arcane Crystal": "2",
+              "Pouch of Radiant Gemstones": "1"
+            },
+            {
+              "Magical Repair Kit": "1",
+              "Strong Repair Kit": "1",
+              "Tool Repair Kit": "4"
+            },
+            {
+              "Tin": "2"
+            },
+            {
+              "Abyssalite Fragment": "2"
+            }
+          ]
+        },
+        {
+          "name": "Legendary",
+          "chance": 3.0,
+          "always": {
+            "Ignitium": "32",
+            "Iron Ingot": "36"
+          },
+          "sets": [
+            {
+              "Pouch of Basic Gemstones": "50",
+              "Pouch of Polished Gemstones": "19",
+              "Pouch of Radiant Gemstones": "9"
+            },
+            {
+              "Pouch of Basic Gemstones": "52",
+              "Pouch of Polished Gemstones": "19",
+              "Pouch of Radiant Gemstones": "10",
+              "Pouch of Mythical Gemstones": "5"
+            },
+            {
+              "Pouch of Basic Gemstones": "52",
+              "Pouch of Polished Gemstones": "20",
+              "Pouch of Radiant Gemstones": "10",
+              "Pouch of Mythical Gemstones": "5"
+            },
+            {
+              "Enchanted Dust": "6",
+              "Niter": "6",
+              "Arcane Crystal": "6",
+              "Pouch of Mythical Gemstones": "4"
+            },
+            {
+              "Magical Repair Kit": "2",
+              "Strong Repair Kit": "2"
+            },
+            {
+              "Tin": "4"
+            },
+            {
+              "Abyssalite Fragment": "4"
+            }
+          ]
         }
       ]
     },
@@ -2747,529 +3251,628 @@
       "places": [
         {
           "name": "Iron Ore Mine",
+          "items": [33, 33, 33, 46, 59],
+          "fastest": [348, 300, 252, 204, 156],
+          "slowest": [816, 768, 720, 672, 624],
           "type": "Ore Mine"
         },
         {
           "name": "Copper Ore Mine",
+          "items": [162, 162, 162, 227, 292],
+          "fastest": [348, 300, 252, 204, 156],
+          "slowest": [816, 768, 720, 672, 624],
           "type": "Ore Mine"
         },
         {
           "name": "Rare Ore Mine",
+          "items": [8, 8, 8, 11, 14],
+          "fastest": [348, 300, 252, 204, 156],
+          "slowest": [816, 768, 720, 672, 624],
           "type": "Ore Mine"
         },
         {
           "name": "Gemstone Mine",
+          "items": [null, null, 3, 4, 5],
+          "fastest": [null, null, 612, 564, 516],
+          "slowest": [null, null, 1080, 1032, 984],
           "type": "Ore Mine"
         },
         {
           "name": "Dust Mine",
+          "items": [6, 6, 6, 8, 11],
+          "fastest": [444, 396, 348, 300, 252],
+          "slowest": [912, 864, 816, 768, 720],
+          "type": "Magical Mine"
+        },
+        {
+          "name": "Artifact Mine",
+          "items": [null, null, 1, 1, 1],
+          "fastest": [null, null, 492, 444, 396],
+          "slowest": [null, null, 960, 912, 864],
           "type": "Magical Mine"
         },
         {
           "name": "Vegetable Farm",
+          "items": [8, 8, 8, 11, 14],
+          "fastest": [264, 186, 144, 120, 96],
+          "slowest": [354, 330, 306, 282, 258],
           "type": "Farm"
         },
         {
           "name": "Onion Farm",
+          "items": [8, 8, 8, 11, 14],
+          "fastest": [264, 186, 144, 120, 96],
+          "slowest": [354, 330, 306, 282, 258],
           "type": "Farm"
         },
         {
           "name": "Exotic Farm",
+          "items": [8, 8, 8, 11, 14],
+          "fastest": [264, 186, 144, 120, 96],
+          "slowest": [354, 330, 306, 282, 258],
           "type": "Farm"
         },
         {
           "name": "Yeast Production",
+          "items": [8, 8, 8, 11, 14],
+          "fastest": [264, 186, 144, 120, 96],
+          "slowest": [354, 330, 306, 282, 258],
           "type": "Farm"
         },
         {
           "name": "Fruit Orchard",
+          "items": [8, 8, 8, 11, 14],
+          "fastest": [264, 186, 144, 120, 96],
+          "slowest": [336, 312, 288, 264, 240],
           "type": "Farm"
         },
         {
           "name": "Exotic Fruit Orchard",
+          "items": [8, 8, 8, 11, 14],
+          "fastest": [264, 186, 144, 120, 96],
+          "slowest": [336, 312, 288, 264, 240],
           "type": "Farm"
         },
         {
           "name": "Material Plantation",
+          "items": [21, 21, 21, 29, 38],
+          "fastest": [264, 186, 144, 120, 96],
+          "slowest": [354, 330, 306, 282, 258],
           "type": "Plantation"
         },
         {
           "name": "Spice Plantation",
+          "items": [7, 7, 7, 10, 13],
+          "fastest": [264, 186, 144, 120, 96],
+          "slowest": [336, 312, 288, 264, 240],
           "type": "Plantation"
         },
         {
           "name": "Sweet Spice Plantation",
+          "items": [7, 7, 7, 10, 13],
+          "fastest": [264, 186, 144, 120, 96],
+          "slowest": [336, 312, 288, 264, 240],
           "type": "Plantation"
         },
         {
           "name": "Log Forestry",
+          "items": [3, 3, 3, 4, 5],
+          "fastest": [129, 108, 87, 75, 63],
+          "slowest": [201, 189, 177, 165, 153],
           "type": "Forestry"
         },
         {
           "name": "Bark Forestry",
+          "items": [14, 14, 14, 20, 25],
+          "fastest": [114, 93, 72, 60, 48],
+          "slowest": [186, 174, 162, 150, 138],
           "type": "Forestry"
         },
         {
           "name": "Rare Wood Forestry",
+          "items": [null, null, 2, 3, 4],
+          "fastest": [null, null, 72, 60, 48],
+          "slowest": [null, null, 162, 150, 138],
           "type": "Forestry"
         },
         {
           "name": "Stone Quarry",
+          "items": [3, 3, 3, 4, 5],
+          "fastest": [87, 75, 63, 51, 39],
+          "slowest": [204, 192, 180, 168, 156],
           "type": "Quarry"
         },
         {
           "name": "Salt Quarry",
+          "items": [2, 2, 2, 3, 4],
+          "fastest": [87, 75, 63, 51, 39],
+          "slowest": [204, 192, 180, 168, 156],
           "type": "Quarry"
         },
         {
           "name": "Gold Quarry",
+          "items": [2, 2, 2, 3, 4],
+          "fastest": [147, 135, 123, 111, 99],
+          "slowest": [264, 252, 240, 228, 216],
           "type": "Quarry"
         }
       ],
-      "options": ["Stone", "Iron", "Diamond or better"],
+      "options": ["Stone", "Iron", "Diamond", "Steel", "Abyssalite"],
       "rows": [
         {
           "item": "Amberpine",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [null, null, 20.0],
-          "amount": "1",
-          "places": [16]
+          "per": "item",
+          "chance": [null, null, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [17]
         },
         {
           "item": "Apple Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [11.333333333, 13.6, 17.0],
-          "amount": "1",
-          "places": [9]
+          "chance": [11.333333333, 13.6, 17.0, 17.0, 17.0],
+          "amount": "",
+          "places": [10]
         },
         {
           "item": "Arcane Crystal",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [33.333333333, 40.0, 50.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [33.333333333, 40.0, 50.0, 50.0, 50.0],
+          "amount": "",
           "places": [2]
         },
         {
           "item": "Banana Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [10.666666667, 12.8, 16.0],
-          "amount": "1",
-          "places": [10]
+          "chance": [10.666666667, 12.8, 16.0, 16.0, 16.0],
+          "amount": "",
+          "places": [11]
         },
         {
           "item": "Bark",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [66.666666667, 80.0, 100.0],
-          "amount": "1",
-          "places": [15]
+          "per": "item",
+          "chance": [66.666666667, 80.0, 100.0, 100.0, 100.0],
+          "amount": "",
+          "places": [16]
         },
         {
           "item": "Basil Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [13.333333333, 16.0, 20.0],
-          "amount": "1",
-          "places": [12]
+          "chance": [13.333333333, 16.0, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [13]
         },
         {
           "item": "Black Pepper Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [13.333333333, 16.0, 20.0],
-          "amount": "1",
-          "places": [12]
+          "chance": [13.333333333, 16.0, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [13]
         },
         {
           "item": "Cherry Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [11.333333333, 13.6, 17.0],
-          "amount": "1",
-          "places": [10]
+          "chance": [11.333333333, 13.6, 17.0, 17.0, 17.0],
+          "amount": "",
+          "places": [11]
         },
         {
           "item": "Cinnamon Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [13.333333333, 16.0, 20.0],
-          "amount": "1",
-          "places": [13]
+          "chance": [13.333333333, 16.0, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [14]
+        },
+        {
+          "item": "Common artifact",
+          "group": "Produces",
+          "per": "item",
+          "chance": [null, null, 65.0, 65.0, 65.0],
+          "amount": "",
+          "places": [5]
         },
         {
           "item": "Corn Seeds",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [16.666666667, 20.0, 25.0],
-          "amount": "1",
-          "places": [5]
+          "per": "item",
+          "chance": [16.666666667, 20.0, 25.0, 25.0, 25.0],
+          "amount": "",
+          "places": [6]
         },
         {
           "item": "Cucumber Seeds",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [16.666666667, 20.0, 25.0],
-          "amount": "1",
-          "places": [5]
+          "per": "item",
+          "chance": [16.666666667, 20.0, 25.0, 25.0, 25.0],
+          "amount": "",
+          "places": [6]
         },
         {
           "item": "Diamond",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [6.666666667, 8.0, 10.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [6.666666667, 8.0, 10.0, 10.0, 10.0],
+          "amount": "",
           "places": [0]
         },
         {
           "item": "Enchanted Dust",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [66.666666667, 80.0, 100.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [66.666666667, 80.0, 100.0, 100.0, 100.0],
+          "amount": "",
           "places": [4]
         },
         {
           "item": "Garlic Seeds",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [33.333333333, 40.0, 50.0],
-          "amount": "1",
-          "places": [6]
+          "per": "item",
+          "chance": [33.333333333, 40.0, 50.0, 50.0, 50.0],
+          "amount": "",
+          "places": [7]
         },
         {
           "item": "Goldmaple",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [null, null, 20.0],
-          "amount": "1",
-          "places": [16]
+          "per": "item",
+          "chance": [null, null, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [17]
         },
         {
           "item": "Grape Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [11.333333333, 13.6, 17.0],
-          "amount": "1",
-          "places": [9]
+          "chance": [11.333333333, 13.6, 17.0, 17.0, 17.0],
+          "amount": "",
+          "places": [10]
+        },
+        {
+          "item": "Legendary artifact",
+          "group": "Produces",
+          "per": "item",
+          "chance": [null, null, 3.0, 3.0, 3.0],
+          "amount": "",
+          "places": [5]
         },
         {
           "item": "Lemon Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [11.333333333, 13.6, 17.0],
-          "amount": "1",
-          "places": [10]
+          "chance": [11.333333333, 13.6, 17.0, 17.0, 17.0],
+          "amount": "",
+          "places": [11]
         },
         {
           "item": "Lettuce Seeds",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [16.666666667, 20.0, 25.0],
-          "amount": "1",
-          "places": [5]
+          "per": "item",
+          "chance": [16.666666667, 20.0, 25.0, 25.0, 25.0],
+          "amount": "",
+          "places": [6]
         },
         {
           "item": "Lime Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [11.333333333, 13.6, 17.0],
-          "amount": "1",
-          "places": [10]
+          "chance": [11.333333333, 13.6, 17.0, 17.0, 17.0],
+          "amount": "",
+          "places": [11]
         },
         {
           "item": "Moldable Gold",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [20.0, 24.0, 30.0],
-          "amount": "1",
-          "places": [19]
+          "per": "item",
+          "chance": [20.0, 24.0, 30.0, 30.0, 30.0],
+          "amount": "",
+          "places": [20]
         },
         {
           "item": "Niter",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [33.333333333, 40.0, 50.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [33.333333333, 40.0, 50.0, 50.0, 50.0],
+          "amount": "",
           "places": [2]
         },
         {
           "item": "Nutmeg Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [13.333333333, 16.0, 20.0],
-          "amount": "1",
-          "places": [13]
+          "chance": [13.333333333, 16.0, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [14]
         },
         {
           "item": "Olive Seeds",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [33.333333333, 40.0, 50.0],
-          "amount": "1",
-          "places": [7]
+          "per": "item",
+          "chance": [33.333333333, 40.0, 50.0, 50.0, 50.0],
+          "amount": "",
+          "places": [8]
         },
         {
           "item": "Onion Seeds",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [33.333333333, 40.0, 50.0],
-          "amount": "1",
-          "places": [6]
+          "per": "item",
+          "chance": [33.333333333, 40.0, 50.0, 50.0, 50.0],
+          "amount": "",
+          "places": [7]
         },
         {
           "item": "Orange Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [11.333333333, 13.6, 17.0],
-          "amount": "1",
-          "places": [10]
+          "chance": [11.333333333, 13.6, 17.0, 17.0, 17.0],
+          "amount": "",
+          "places": [11]
         },
         {
           "item": "Peach Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [10.666666667, 12.8, 16.0],
-          "amount": "1",
-          "places": [9]
+          "chance": [10.666666667, 12.8, 16.0, 16.0, 16.0],
+          "amount": "",
+          "places": [10]
         },
         {
           "item": "Pineapple Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [10.666666667, 12.8, 16.0],
-          "amount": "1",
-          "places": [10]
+          "chance": [10.666666667, 12.8, 16.0, 16.0, 16.0],
+          "amount": "",
+          "places": [11]
         },
         {
           "item": "Pistachio Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [10.666666667, 12.8, 16.0],
-          "amount": "1",
-          "places": [9]
+          "chance": [10.666666667, 12.8, 16.0, 16.0, 16.0],
+          "amount": "",
+          "places": [10]
         },
         {
           "item": "Plum Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [11.333333333, 13.6, 17.0],
-          "amount": "1",
-          "places": [9]
+          "chance": [11.333333333, 13.6, 17.0, 17.0, 17.0],
+          "amount": "",
+          "places": [10]
         },
         {
           "item": "Pouch of Basic Gemstones",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [null, null, 65.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [null, null, 65.0, 65.0, 65.0],
+          "amount": "",
           "places": [3]
         },
         {
           "item": "Pouch of Mythical Gemstones",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [null, null, 3.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [null, null, 3.0, 3.0, 3.0],
+          "amount": "",
           "places": [3]
         },
         {
           "item": "Pouch of Polished Gemstones",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [null, null, 25.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [null, null, 25.0, 25.0, 25.0],
+          "amount": "",
           "places": [3]
         },
         {
           "item": "Pouch of Radiant Gemstones",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [null, null, 7.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [null, null, 7.0, 7.0, 7.0],
+          "amount": "",
           "places": [3]
+        },
+        {
+          "item": "Rare artifact",
+          "group": "Produces",
+          "per": "item",
+          "chance": [null, null, 7.0, 7.0, 7.0],
+          "amount": "",
+          "places": [5]
         },
         {
           "item": "Raw Copper",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [66.666666667, 80.0, 100.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [66.666666667, 80.0, 100.0, 100.0, 100.0],
+          "amount": "",
           "places": [1]
         },
         {
           "item": "Raw Gold",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [6.666666667, 8.0, 10.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [6.666666667, 8.0, 10.0, 10.0, 10.0],
+          "amount": "",
           "places": [0]
         },
         {
           "item": "Raw Iron",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [53.333333333, 64.0, 80.0],
-          "amount": "1",
+          "per": "item",
+          "chance": [53.333333333, 64.0, 80.0, 80.0, 80.0],
+          "amount": "",
           "places": [0]
         },
         {
           "item": "Rhubarb Seeds",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [16.666666667, 20.0, 25.0],
-          "amount": "1",
-          "places": [5]
+          "per": "item",
+          "chance": [16.666666667, 20.0, 25.0, 25.0, 25.0],
+          "amount": "",
+          "places": [6]
         },
         {
           "item": "Rough Gold",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [33.333333333, 40.0, 50.0],
-          "amount": "1",
-          "places": [19]
+          "per": "item",
+          "chance": [33.333333333, 40.0, 50.0, 50.0, 50.0],
+          "amount": "",
+          "places": [20]
         },
         {
           "item": "Runebark",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [null, null, 20.0],
-          "amount": "1",
-          "places": [16]
+          "per": "item",
+          "chance": [null, null, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [17]
         },
         {
           "item": "Salt",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [66.666666667, 80.0, 100.0],
-          "amount": "1",
-          "places": [18]
+          "per": "item",
+          "chance": [66.666666667, 80.0, 100.0, 100.0, 100.0],
+          "amount": "",
+          "places": [19]
         },
         {
           "item": "Shiny Gold",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [13.333333333, 16.0, 20.0],
-          "amount": "1",
-          "places": [19]
+          "per": "item",
+          "chance": [13.333333333, 16.0, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [20]
         },
         {
           "item": "Silk",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [null, null, 20.0],
-          "amount": "1",
-          "places": [16]
+          "per": "item",
+          "chance": [null, null, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [17]
         },
         {
           "item": "Spice Leaf Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [13.333333333, 16.0, 20.0],
-          "amount": "1",
-          "places": [12]
+          "chance": [13.333333333, 16.0, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [13]
         },
         {
           "item": "Stone Core",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [66.666666667, 80.0, 100.0],
-          "amount": "1",
-          "places": [17]
+          "per": "item",
+          "chance": [66.666666667, 80.0, 100.0, 100.0, 100.0],
+          "amount": "",
+          "places": [18]
         },
         {
           "item": "Strawberry Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [11.333333333, 13.6, 17.0],
-          "amount": "1",
-          "places": [9]
+          "chance": [11.333333333, 13.6, 17.0, 17.0, 17.0],
+          "amount": "",
+          "places": [10]
         },
         {
           "item": "Sugar",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [13.333333333, 16.0, 20.0],
-          "amount": "1",
-          "places": [11]
+          "per": "item",
+          "chance": [13.333333333, 16.0, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [12]
         },
         {
           "item": "Sugar",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [26.666666667, 32.0, 40.0],
-          "amount": "1",
-          "places": [12, 13]
+          "chance": [26.666666667, 32.0, 40.0, 40.0, 40.0],
+          "amount": "",
+          "places": [13, 14]
         },
         {
           "item": "Tobacco",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [53.333333333, 64.0, 80.0],
-          "amount": "1",
-          "places": [11]
+          "per": "item",
+          "chance": [53.333333333, 64.0, 80.0, 80.0, 80.0],
+          "amount": "",
+          "places": [12]
         },
         {
           "item": "Tomato Seeds",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [33.333333333, 40.0, 50.0],
-          "amount": "1",
-          "places": [7]
+          "per": "item",
+          "chance": [33.333333333, 40.0, 50.0, 50.0, 50.0],
+          "amount": "",
+          "places": [8]
+        },
+        {
+          "item": "Uncommon artifact",
+          "group": "Produces",
+          "per": "item",
+          "chance": [null, null, 25.0, 25.0, 25.0],
+          "amount": "",
+          "places": [5]
         },
         {
           "item": "Valewood",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [null, null, 20.0],
-          "amount": "1",
-          "places": [16]
+          "per": "item",
+          "chance": [null, null, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [17]
         },
         {
           "item": "Vanilla Seeds",
           "group": "Produces",
-          "per": "item produced",
+          "per": "item",
           "needs": "basic irrigation or better",
-          "chance": [13.333333333, 16.0, 20.0],
-          "amount": "1",
-          "places": [13]
+          "chance": [13.333333333, 16.0, 20.0, 20.0, 20.0],
+          "amount": "",
+          "places": [14]
         },
         {
           "item": "Wood Core",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [66.666666667, 80.0, 100.0],
-          "amount": "1",
-          "places": [14]
+          "per": "item",
+          "chance": [66.666666667, 80.0, 100.0, 100.0, 100.0],
+          "amount": "",
+          "places": [15]
         },
         {
           "item": "Yeast Seeds",
           "group": "Produces",
-          "per": "item produced",
-          "chance": [66.666666667, 80.0, 100.0],
-          "amount": "1",
-          "places": [8]
+          "per": "item",
+          "chance": [66.666666667, 80.0, 100.0, 100.0, 100.0],
+          "amount": "",
+          "places": [9]
         }
       ]
     },
@@ -3633,38 +4236,6 @@
       "options": [],
       "rows": [
         {
-          "item": "Agate",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Alexandrite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Apatite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Aquamarine",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
           "item": "Base metal or wood",
           "group": "Materials",
           "per": "material in it",
@@ -3673,50 +4244,22 @@
           "places": [0]
         },
         {
-          "item": "Carnelian",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Chrysoprase",
+          "item": "Basic gemstone",
           "group": "Gemstones",
           "per": "material in it",
           "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Citrine",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Cloudstone",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Coral",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Crystallite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
+          "covers": [
+            "Agate",
+            "Chrysoprase",
+            "Coral",
+            "Jasper",
+            "Larimar",
+            "Onyx",
+            "Pearl",
+            "Rhodonite",
+            "Tourmaline",
+            "Vesuvianite"
+          ],
           "amount": "1",
           "places": [0]
         },
@@ -3849,242 +4392,62 @@
           "places": [18]
         },
         {
-          "item": "Firestone",
+          "item": "Mythical gemstone",
+          "group": "Gemstones",
+          "per": "material in it",
+          "chance": 75.0,
+          "covers": [
+            "Citrine",
+            "Crystallite",
+            "Morganite",
+            "Musgravite",
+            "Ruby",
+            "Sapphire",
+            "Serpent's Eye",
+            "Taaffeite",
+            "Tiger's Eye",
+            "Topaz"
+          ],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Polished gemstone",
+          "group": "Gemstones",
+          "per": "material in it",
+          "chance": 25.0,
+          "covers": [
+            "Apatite",
+            "Carnelian",
+            "Labradorite",
+            "Malachite",
+            "Peridot",
+            "Sardonyx",
+            "Turquoise",
+            "Variscite",
+            "Wulfenite",
+            "Zircon"
+          ],
+          "amount": "1",
+          "places": [0]
+        },
+        {
+          "item": "Radiant gemstone",
           "group": "Gemstones",
           "per": "material in it",
           "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Garnet",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Jasper",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Labradorite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Larimar",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Malachite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Moonstone",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Morganite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Musgravite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Onyx",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Opal",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Pearl",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Peridot",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Rhodonite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Ruby",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Sapphire",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Sardonyx",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Serpent's Eye",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Spinel",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Sunstone",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Taaffeite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Tanzanite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 50.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Tiger's Eye",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Topaz",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 75.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Tourmaline",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Turquoise",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Variscite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Vesuvianite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 1.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Wulfenite",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
-          "amount": "1",
-          "places": [0]
-        },
-        {
-          "item": "Zircon",
-          "group": "Gemstones",
-          "per": "material in it",
-          "chance": 25.0,
+          "covers": [
+            "Alexandrite",
+            "Aquamarine",
+            "Cloudstone",
+            "Firestone",
+            "Garnet",
+            "Moonstone",
+            "Opal",
+            "Spinel",
+            "Sunstone",
+            "Tanzanite"
+          ],
           "amount": "1",
           "places": [0]
         }
@@ -4093,34 +4456,66 @@
     "Animal Husbandry": {
       "places": [
         {
-          "name": "Cow"
+          "name": "Cow",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+            "Shedding": [1, 1, 2, 2, 2, 2, 3, 3, 3, 4]
+          }
         },
         {
-          "name": "Pig"
+          "name": "Pig",
+          "bundles": {}
         },
         {
-          "name": "Sheep"
+          "name": "Sheep",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+            "Shearing": [1, 1, 2, 2, 2, 2, 3, 3, 3, 4]
+          }
         },
         {
-          "name": "Chicken"
+          "name": "Chicken",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+            "Shedding": [1, 1, 2, 2, 2, 2, 3, 3, 3, 4]
+          }
         },
         {
-          "name": "Goat"
+          "name": "Goat",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3],
+            "Shearing": [1, 1, 2, 2, 2, 2, 3, 3, 3, 4]
+          }
         },
         {
-          "name": "Horse"
+          "name": "Horse",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         },
         {
-          "name": "Donkey"
+          "name": "Donkey",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         },
         {
-          "name": "Mule"
+          "name": "Mule",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         },
         {
-          "name": "Camel"
+          "name": "Camel",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         },
         {
-          "name": "Llama"
+          "name": "Llama",
+          "bundles": {
+            "Slaughter": [1, 1, 1, 1, 2, 2, 2, 3, 3, 3]
+          }
         }
       ],
       "options": [

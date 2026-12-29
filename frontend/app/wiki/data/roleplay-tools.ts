@@ -46,6 +46,11 @@ export const roleplayToolsCommands: WikiCommandSet = {
       description: "Gives you the Armor Statues book.",
     },
     {
+      command: "/trigger if_invisible",
+      description: "Hides the item frame right in front of your eyes. It must hold an item.",
+      notes: "Take the item out to see the frame again.",
+    },
+    {
       command: "/tfmc masks",
       description: "Gives you a random mask.",
       notes: "Once every 10 seconds.",

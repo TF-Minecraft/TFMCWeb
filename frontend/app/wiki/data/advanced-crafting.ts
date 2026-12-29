@@ -94,9 +94,10 @@ export const advancedCraftingCommands: WikiCommandSet = {
   href: "/wiki/advanced-crafting",
   commands: [
     {
-      command: "/alloy name <NewName>",
+      command: "/alloy name [#rrggbb]<name>",
       description: "Names a new alloy you just forged. You have 60 seconds after forging it.",
-      notes: "Letters and underscores only. Underscores show as spaces. The name must not already be taken.",
+      notes:
+        "Up to 32 letters, underscores and apostrophes. Underscores show as spaces. The name must not already be taken. Put a hex colour right in front of the name to colour it.",
     },
     {
       command: "/alloy recipes",

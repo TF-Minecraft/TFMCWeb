@@ -16,6 +16,7 @@ import { stationRecipe } from "../data/station-recipes";
 const code = "text-[var(--tfmc-accent)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
 const body = "text-sm text-[var(--tfmc-mist)]";
+const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var(--tfmc-mist)]";
 
 const stoneRecipes = [stationRecipe("gen-tool-station-lorestone"), stationRecipe("gen-tool-station-namestone")];
 const blindfoldRecipe = stationRecipe("gen-tool-station-blindfold");
@@ -23,7 +24,7 @@ const blindfoldRecipe = stationRecipe("gen-tool-station-blindfold");
 export default function RoleplayToolsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Roleplay Tools"
       intro="Small tools for setting a scene: sit down, lie down or crawl, pose armour stands, put on a mask or a blindfold, hang pictures, edit books and give your items their own names and descriptions. Every player can use them."
     >
@@ -69,6 +70,14 @@ export default function RoleplayToolsPage() {
         Locking a stand stops accidental edits and equipment clicks, but it does not protect the stand from other
         players.
       </p>
+      <h3 id="invisible-item-frames" className={subheading}>
+        Invisible item frames
+      </h3>
+      <p className={`mt-1 ${body}`}>
+        The same book can hide an item frame so only the item shows. Put an item in the frame, look straight at it from
+        about 1 block away, then click <strong>Invisible item frame</strong> on the book&apos;s Item Frames page. Typing{" "}
+        <code className={code}>/trigger if_invisible</code> does the same. Take the item out and the frame shows again.
+      </p>
 
       <WikiSectionHeading id="masks">Masks and banner patterns</WikiSectionHeading>
       <p className={body}>
@@ -77,9 +86,17 @@ export default function RoleplayToolsPage() {
         <Link href="/wiki/characters#looking-at-someone" className={link}>
           Reading a character card
         </Link>
-        ). <code className={code}>/tfmc patterns</code> gives you all 10 banner patterns for the loom: Flower, Guster,
-        Field Masoned, Skull, Thing, Globe, Snout, Flow, Creeper and Bordure Indented. You can use each command once
-        every 10 seconds.
+        ). A mask only hides your name. To look different as well, add a <strong>Masked</strong> outfit to your
+        character&apos;s{" "}
+        <Link href="/wiki/characters#skins" className={link}>
+          wardrobe
+        </Link>{" "}
+        on the website.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        <code className={code}>/tfmc patterns</code> gives you all 10 banner patterns for the loom: Flower, Guster,
+        Field Masoned, Skull, Thing, Globe, Snout, Flow, Creeper and Bordure Indented. You can use each of these
+        commands once every 10 seconds.
       </p>
       <p className={`mt-3 ${body}`}>
         A <WikiItemLink name="Blindfold" />, made at the <StationLink name="Tool Station" /> from 2 Leather, blinds
@@ -118,7 +135,8 @@ export default function RoleplayToolsPage() {
       </p>
       <Callout variant="warning" className="mt-4">
         Typing <code className={code}>clear</code> into a Lorestone removes every description line on the item,
-        including the lines that describe its stats and what it does. They do not come back.
+        including the ones about its stats and what it does. The stat lines return the next time a gem or rune goes in
+        or out. Lines you added are gone for good.
       </Callout>
       <p className={`mt-3 ${body}`}>
         A line can be up to 100 characters, colour codes included, and you can add up to 10 lines to one item. The lines

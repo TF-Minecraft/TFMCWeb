@@ -2,8 +2,8 @@ import Link from "next/link";
 import { DataTable, SeeAlso, StationLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { recyclingStationRecipe } from "../data/recycler";
-import { getRewardActivity, rewardLinks } from "../data/rewards";
-import RewardGuide from "../drops/RewardGuide";
+import { getRewardActivity, itemsOf } from "../data/rewards";
+import { chanceText } from "../drops/rewardUi";
 
 const link = "text-[var(--tfmc-accent)] hover:underline";
 const body = "text-sm text-[var(--tfmc-mist)]";
@@ -52,13 +52,10 @@ const returns = [
   ["Unusable Scrap", "Each material in it has a chance to come back. The scrap is used up either way."],
 ];
 
-const recycling = getRewardActivity("Recycling");
 // The table above already lists the fixed Enchanted Dust returns.
-const rewards = {
-  ...recycling,
-  places: recycling.places.slice(0, 1),
-  rows: recycling.rows.filter((row) => row.places.includes(0)),
-};
+const scrap = getRewardActivity("Recycling")
+  .rows.filter((row) => row.places.includes(0))
+  .sort((a, b) => Number(a.chance) - Number(b.chance));
 
 export default function RecyclerPage() {
   return (
@@ -97,13 +94,22 @@ export default function RecyclerPage() {
       <p className={`mt-3 ${body}`}>Ordinary Minecraft items can&apos;t be recycled.</p>
 
       <WikiSectionHeading id="scrap">Chances from scrap</WikiSectionHeading>
-      <p className={body}>Here is what can come back from Unusable Scrap.</p>
-      <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
-        <p>
-          Each material recorded in the scrap gets its own try, and gemstones of a higher grade have a better chance.
-          Ingredients other than base metal, wood and gemstones don’t come back.
-        </p>
-      </RewardGuide>
+      <p className={body}>
+        Each material in Unusable Scrap gets its own try to come back. The higher the grade of a gemstone, the better
+        its chance. Ingredients other than base metal, wood and gemstones don&apos;t come back.
+      </p>
+      <DataTable
+        className="mt-4"
+        minWidth="0"
+        columns={[{ header: "Material in the scrap" }, { header: "Chance to come back", align: "right" }]}
+        rows={scrap.map((row) => [
+          <span key={row.item}>
+            {row.item}
+            {row.covers && <span className="block text-xs text-[var(--tfmc-mist)]">{itemsOf(row).join(", ")}</span>}
+          </span>,
+          chanceText(Number(row.chance)),
+        ])}
+      />
 
       <WikiSectionHeading id="building">Building the station</WikiSectionHeading>
       <p className={body}>Craft it at a crafting table and place it on the floor.</p>

@@ -4,6 +4,7 @@ import {
   Callout,
   CommandTable,
   DataTable,
+  PerkLink,
   SeeAlso,
   StationLink,
   WikiItemLink,
@@ -67,8 +68,8 @@ export default function AnimalHusbandryPage() {
       <ol className={`mt-4 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Rename an Ownership Token at an anvil to the name you want for the animal.</li>
         <li>
-          Right-click the animal with the token. Horses and other animals that need taming must be tamed first. The
-          token is used up.
+          Right-click the animal with the token. It can be any age, tamed or not, as long as no other player is riding
+          it. The token is used up.
         </li>
         <li>Sneak and right-click the animal with an empty hand to see its owners, care, genetics and growth.</li>
       </ol>
@@ -77,12 +78,20 @@ export default function AnimalHusbandryPage() {
         the character who claimed them, but the limit of 15 counts the animals of every character on your account.
         Animals others share with you don&apos;t count. Bees are not part of husbandry.
       </p>
+      <p className={`mt-3 ${body}`}>
+        Claiming an animal does not tame it. Once a horse, donkey, mule or llama is grown, it still has to be broken in
+        by riding. You, a co-owner or anyone in your guild can do that.
+      </p>
       <Callout title="Unclaimed animals vanish" variant="warning" className="mt-4">
         Livestock nobody owns is gone the next time someone comes back to the area, and it drops nothing if killed.
-        Newborn cows, pigs, sheep, goats, chickens and llamas count as unowned even when both parents are yours, so
-        claim them before you leave the pen. Wolves, cats and ocelots, tamed or not, are removed the same way and cannot
-        be claimed. Owning an animal does not protect it from players, mobs or fire. Anyone can also put a lead on it,
-        unless it is already led or tied to a fence.
+        Newborn cows, pigs, sheep, goats and chickens count as unowned even when both parents are yours, so claim them
+        before you leave the pen. Foals and young llamas stay, but they have no owner either until someone claims them.
+        Ocelots, and wolves and cats that didn&apos;t hatch as a{" "}
+        <Link href="/wiki/companion-pets#hatching" className={link}>
+          companion pet
+        </Link>
+        , are removed the same way, tamed or not, and cannot be claimed. Owning an animal does not protect it from
+        players, mobs or fire. Anyone can also put a lead on it, unless it is already led or tied to a fence.
       </Callout>
 
       <WikiSectionHeading id="sharing">Sharing and renaming</WikiSectionHeading>
@@ -155,10 +164,14 @@ export default function AnimalHusbandryPage() {
 
       <WikiSectionHeading id="breeding">Breeding and growth</WikiSectionHeading>
       <p className={`mt-4 ${body}`}>
-        Breeding most animals needs the Forager perk Breeder IV, bought in <code className={code}>/profession</code>.
-        Breeding gives Forager EXP. Breed animals with their normal Minecraft breeding food. Both parents must be grown,
-        fed, clean and not neutered. If a parent is owned, it must be yours, shared with you or your guild&apos;s. Wild
-        animals start with 0 to 20 genetics and 0 care.
+        Breeding most animals needs the Forager perk <PerkLink name="Breeder IV" />, bought in{" "}
+        <code className={code}>/profession</code>. Breeding gives Forager EXP. Breed animals with their normal Minecraft
+        breeding food. Wild livestock can&apos;t breed until you{" "}
+        <a href="#claiming" className={link}>
+          claim
+        </a>{" "}
+        it, so claim both parents first. Both must be grown, fed, clean and not neutered, and each must be yours, shared
+        with you or your guild&apos;s. Wild animals start with 0 to 20 genetics and 0 care.
       </p>
       <p className={`mt-3 ${body}`}>
         Babies inherit genetics from their parents, with a boost that improves when the parents are well cared for.
@@ -179,13 +192,16 @@ export default function AnimalHusbandryPage() {
         columns={[{ header: "Animal" }, { header: "While alive" }, { header: "When killed" }]}
         rows={[
           ["Cow", "Milk with a bucket every 20 minutes. Sheds leather now and then.", "Beef roast and leather"],
-          ["Goat", "Milk with a bucket every 20 minutes. Shear for wool.", "Goat roast and wool"],
-          ["Sheep", "Shear for wool, with extra wool from well-bred sheep.", "Mutton roast and wool"],
+          ["Goat", "Milk with a bucket every 20 minutes. Shear for wool every 4 hours.", "Goat roast and wool"],
+          ["Sheep", "Shear for its normal wool, plus extra wool once every 4 hours.", "Mutton roast and wool"],
           ["Chicken", "Lays 1 egg an hour. Sheds feathers now and then.", "Chicken roast and feathers"],
           [
             "Pig",
             <WikiItemText key="pig" text="With 3 stars or more of genetics, now and then sheds Enchanted Dust." />,
-            <WikiItemText key="pig-death" text="Pork roast, sometimes Enchanted Dust" />,
+            <WikiItemText
+              key="pig-death"
+              text="Pork roast. With 3 stars or more of genetics, sometimes Enchanted Dust."
+            />,
           ],
           ["Horse, donkey, mule, camel", "Nothing", "A roast of that animal and leather"],
           ["Llama", "Nothing", "Llama roast and feathers"],
@@ -228,7 +244,11 @@ export default function AnimalHusbandryPage() {
       <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
         <p>
           These chances are for grown, claimed animals with full care (200). Lower care gives you less. Eggs and
-          shedding need a happy animal, and shedding is checked every 4 hours while someone is nearby.
+          shedding need a happy animal, and shedding is checked every 4 hours while someone is nearby. For sheep,
+          Shearing shows the extra wool that comes on top of the normal wool.
+        </p>
+        <p>
+          Some items come in fixed steps. An amount of 4–24 in steps of 4 means you get 4, 8, 12 and so on, never 5.
         </p>
       </RewardGuide>
 
@@ -244,6 +264,13 @@ export default function AnimalHusbandryPage() {
       <p className={`mt-4 ${body}`}>
         For the commands that change who owns an animal, look at it while you type. Then confirm within 15 seconds with
         the command chat shows you.
+      </p>
+      <p className={`mt-4 ${body}`}>
+        If someone who isn&apos;t allowed to use your animal leads it away, <code className={code}>/animals</code> stops
+        showing where it is and only counts it as no longer where you left it. A piece of lead stays behind at that spot
+        for a while, and later chat tells you which way the rope marks go. The animal is still yours. It is back on the
+        list as soon as you, a co-owner or a guild member leads it or right-clicks it. An animal that wanders off by
+        itself keeps its place on the list.
       </p>
       <p className="mt-4 text-sm text-[var(--tfmc-mist)]">
         Right-click an <StationLink name="Animal Station" /> to craft a <WikiItemLink name="Mount Whistle" />. Blow it

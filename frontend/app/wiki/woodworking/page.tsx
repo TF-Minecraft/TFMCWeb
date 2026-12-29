@@ -1,6 +1,7 @@
 import {
   Callout,
   DataTable,
+  PerkLink,
   SeeAlso,
   StationLink,
   WikiItemLink,
@@ -15,6 +16,7 @@ import {
   woodworkingMaterials,
   woodworkingProjects,
 } from "../data/woodworking";
+import { perkPoints } from "../data/perks";
 
 const link = "text-[var(--tfmc-accent)] hover:underline";
 const body = "text-sm text-[var(--tfmc-mist)]";
@@ -22,27 +24,27 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function WoodworkingPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Woodworking"
       intro={`Woodworkers carve decorative furniture at a Woodworking Station: ${woodworkingProjects.length} pieces in ${woodworkingCategories.length} styles.`}
       width="lg"
     >
       <Callout title="Artisan perk">
-        You need the Herborist perk <strong>Artisan</strong> (4 points) to use a Woodworking Station. Without it you get
-        &quot;You are not skilled enough to work wood.&quot; The perk also unlocks the woodworking tools at the{" "}
-        <StationLink name="Tool Station" />.
+        You need the Herborist perk <PerkLink name="Artisan" /> ({perkPoints("Artisan")}) to use a Woodworking Station.
+        Without it you get &quot;You are not skilled enough to work wood.&quot; The perk also unlocks the woodworking
+        tools at the <StationLink name="Tool Station" />.
       </Callout>
 
       <WikiSectionHeading id="making">Making a piece</WikiSectionHeading>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Right-click an idle Woodworking Station, choose a style, then a piece.</li>
         <li>
-          Right-click the station with materials to add them one at a time. Each time, text flashes in the middle of
-          your screen with how many materials of that type are in and how many the piece needs, but not which ones. The
-          menu where you choose a piece also lists how many materials and hits of each group it needs.
+          Right-click the station with materials to add them one at a time. Each time, a line above your hotbar shows
+          how many materials of that type are in and how many the piece needs, but not which ones. The menu where you
+          choose a piece also lists how many materials and hits of each group it needs.
         </li>
         <li>
-          Once all the materials are in, left-click the station with the tools. Each hit flashes the same kind of text
+          Once all the materials are in, left-click the station with the tools. Each hit shows the same kind of line
           with the hits done and needed for that tool&apos;s group (see the table below), so full counts don&apos;t mean
           you used the right tools. You can&apos;t finish until every group&apos;s count is full. Only then is the work
           checked.
@@ -70,8 +72,9 @@ export default function WoodworkingPage() {
         .
       </p>
       <p className={`mt-3 ${body}`}>
-        With the Herborist perk Tree Gatherer III, chopping an oak, spruce, birch, jungle, acacia, dark oak, mangrove,
-        cherry or pale oak log or wood block can drop them. Stripped logs and nether stems don&apos;t count. A{" "}
+        With the Herborist perk <PerkLink name="Tree Gatherer III" />, chopping an oak, spruce, birch, jungle, acacia,
+        dark oak, mangrove, cherry or pale oak log or wood block can drop them. Stripped logs, nether stems and logs a
+        player placed don&apos;t count. A{" "}
         <Link href="/wiki/dowsing" className={link}>
           Forestry node
         </Link>{" "}

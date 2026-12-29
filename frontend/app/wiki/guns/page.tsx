@@ -1,5 +1,13 @@
 import Link from "next/link";
-import { DataTable, SeeAlso, StationLink, WikiPage, WikiSectionHeading, wikiPixelIcon } from "@/app/components/wiki";
+import {
+  DataTable,
+  PerkLink,
+  SeeAlso,
+  StationLink,
+  WikiPage,
+  WikiSectionHeading,
+  wikiPixelIcon,
+} from "@/app/components/wiki";
 import type { Recipe } from "@/app/wiki/data";
 import { ammoMetals, gunAmmoKinds, gunAmmoRecipe, gunPartTexture, gunParts } from "../data/guns";
 
@@ -97,7 +105,7 @@ function AmmoYield({ recipe }: { recipe: Recipe }) {
 export default function GunsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Guns & Gunsmithing"
       intro={
         <>
@@ -163,7 +171,7 @@ export default function GunsPage() {
         minWidth="40rem"
         columns={[{ header: "Perk", nowrap: true }, { header: "Metal parts" }, { header: "Stocks and grips" }]}
         rows={smithMaterials.map((row) => [
-          row.perk,
+          <PerkLink key="perk" name={row.perk} />,
           <Material key="metal" name={row.metal} note={row.metalNote} />,
           <Material key="wood" name={row.wood} note={row.woodNote} />,
         ])}

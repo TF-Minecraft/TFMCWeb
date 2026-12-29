@@ -1,8 +1,9 @@
 import Link from "next/link";
 
-import { DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { DataTable, PerkLink, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CropGallery from "@/app/components/wiki/CropGallery";
 import { cropPlantModels } from "../data/crop-plant-models";
+import { perkPoints } from "../data/perks";
 import { getRewardActivity, rewardLinks } from "../data/rewards";
 import RewardGuide from "../drops/RewardGuide";
 
@@ -130,8 +131,8 @@ export default function FarmingPage() {
       />
       <p className={`mt-3 ${body}`}>
         Steel, abyssalite and mythril hoes sometimes add a star to what they harvest, more often the better the hoe.
-        Each crop harvested costs the hoe 1 durability. Crafting the steel, abyssalite and mythril hoes needs the Hoe
-        Maker perks from the Forager profession.
+        Each crop harvested costs the hoe 1 durability. Crafting the steel, abyssalite and mythril hoes needs the{" "}
+        <PerkLink name="Hoe Maker I">Hoe Maker</PerkLink> perks from the Forager profession.
       </p>
       <p className={`mt-3 ${body}`}>
         Jumping on farmland with a field crop on it does not turn it back to dirt, but the crop drops back to a
@@ -141,10 +142,10 @@ export default function FarmingPage() {
 
       <WikiSectionHeading id="custom-crops">Custom crops</WikiSectionHeading>
       <p className={body}>
-        Each custom crop needs a perk from the Forager profession: <strong>{FRUIT}</strong>,{" "}
-        <strong>{VEGETABLE}</strong> or <strong>{SPICE}</strong>. Each costs 2 Forager points in{" "}
-        <code className={code}>/profession</code> and needs no other perk first. Without the right perk you cannot
-        plant, harvest or break that crop.
+        Each custom crop needs a perk from the Forager profession: <PerkLink name={FRUIT} /> ({perkPoints(FRUIT)}),{" "}
+        <PerkLink name={VEGETABLE} /> ({perkPoints(VEGETABLE)}) or <PerkLink name={SPICE} /> ({perkPoints(SPICE)}). Buy
+        it in <code className={code}>/profession</code>. Without the right perk you cannot plant, harvest or break that
+        crop.
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Plant the seed on farmland.</li>
@@ -212,12 +213,14 @@ export default function FarmingPage() {
       <WikiSectionHeading id="drops">Extra finds</WikiSectionHeading>
       <p className={body}>
         Wheat, carrots, potatoes and beetroots can drop something extra when you harvest them ripe, with a hoe or by
-        hand. The perk that lets you grow a custom crop also lets you find its seed this way, very rarely.
+        hand, and sugar cane can drop Sugar. Sugar cane only counts once it has grown by itself: a piece that a player
+        placed gives nothing extra. The perk that lets you grow a custom crop also lets you find its seed this way. With
+        each of those perks and no Fortune, about 1 in 770 ripe crops drops one of its seeds.
       </p>
       <RewardGuide activity={rewards} links={rewardLinks(rewards)}>
         <p>
-          Each crop in the hoe’s area has its own chance. Fortune raises your chances, and Fortune II is the highest you
-          can get for now.
+          Each crop in the hoe’s area has its own chance. Fortune raises your chances: steel hoes have Fortune I and
+          abyssalite hoes Fortune II, the highest you can get for now.
         </p>
       </RewardGuide>
 

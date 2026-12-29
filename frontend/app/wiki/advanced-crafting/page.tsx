@@ -3,6 +3,7 @@ import {
   CommandTable,
   DataTable,
   ItemChip,
+  PerkLink,
   SeeAlso,
   StationLink,
   WikiPage,
@@ -24,6 +25,7 @@ import {
 } from "../data/advanced-crafting";
 import type { StationRecipeTemplate, TemplateIngredient } from "../data/advanced-crafting";
 import { T, V } from "../data/helpers";
+import { getPerk } from "../data/perks";
 
 const code = "text-[var(--tfmc-accent)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
@@ -40,13 +42,8 @@ const qualityTiers = [
   ["100%", "Masterwork", "Mythical"],
 ];
 
-/** Crafter perks that unlock metals and woods (`RPCharacters/professions/crafter.yml`, AC `ingredients.yml`). */
-const smithPerks: [string, string, string[]][] = [
-  ["Iron Smith", "1", ["Iron Ingot", "Refined Barkwood"]],
-  ["Steel Smith", "2", ["Steel Ingot", "Refined Maplewood"]],
-  ["Abyssalite Smith", "3", ["Abyssalite Ingot", "Bronze Ingot", "Refined Elderwood"]],
-  ["Mythril Smith", "4", ["Mythril Ingot", "Refined Demonwood"]],
-];
+/** The Crafter perks that unlock metals and woods. */
+const smithPerks = ["Iron Smith", "Steel Smith", "Abyssalite Smith", "Mythril Smith"].map(getPerk);
 
 const gemstones = [
   "Agate",
@@ -196,7 +193,7 @@ const recipeCount = armorRecipeTemplates.length + weaponRecipeTemplates.length +
 export default function AdvancedCraftingPage() {
   return (
     <WikiPage
-      lastModified="2026-11-23"
+      lastModified="2026-12-29"
       title="Advanced Crafting"
       intro={
         <>
@@ -211,17 +208,17 @@ export default function AdvancedCraftingPage() {
       <p className={body}>
         Every metal and wood needs a perk from the <strong>Crafter</strong> profession. You earn points by levelling
         Crafter and spend them in <code className={code}>/profession</code>. Each perk needs the one before it. Without
-        the perk, the station refuses the material with &quot;You are not skilled enough&quot;. Crystals, leather,
+        the perk, the station refuses the material and chat names the skill you are missing. Crystals, leather,
         feathers, wool and Enchanted Dust need no perk.
       </p>
       <DataTable
         className="mt-4"
         columns={[{ header: "Crafter perk" }, { header: "Points", align: "right" }, { header: "Unlocks" }]}
-        rows={smithPerks.map(([perk, cost, materials]) => [
-          perk,
+        rows={smithPerks.map(({ name: perk, cost, unlocks }) => [
+          <PerkLink key="perk" name={perk} />,
           cost,
-          <span key={perk} className="inline-flex flex-wrap gap-x-3 gap-y-1">
-            {materials.map((name) => (
+          <span key="unlocks" className="inline-flex flex-wrap gap-x-3 gap-y-1">
+            {unlocks.map((name) => (
               <ItemChip key={name} name={name} texture={name === "Iron Ingot" ? V("iron_ingot.png") : undefined} />
             ))}
           </span>,
@@ -249,8 +246,8 @@ export default function AdvancedCraftingPage() {
         </li>
         <li>
           Once everything is loaded, left-click the station with the forging tools. Each material needs its own amount
-          of work from each tool, and the recipe menu doesn&apos;t tell you how much. Each hit flashes a count on your
-          screen: the hits you have made with that group of tools and the total the group needs. The groups are metal
+          of work from each tool, and the recipe menu doesn&apos;t tell you how much. Each hit shows a count above your
+          hotbar: the hits you have made with that group of tools and the total the group needs. The groups are metal
           work (Hit and Small Hit) and refining (Etch, Whittle, Engrave and Sew). The count doesn&apos;t show how the
           work splits between the tools in a group.
         </li>
@@ -440,8 +437,14 @@ export default function AdvancedCraftingPage() {
       </p>
       <p className={`mt-3 ${body}`}>
         When a new alloy works, it&apos;s saved for the whole server with a random name. You have 60 seconds to rename
-        it with <code className={code}>/alloy name Silver_Ash</code>, for example. Underscores become spaces. Names must
-        be unique and use only letters and underscores. After that, anyone can load it at a Forging Station.
+        it with <code className={code}>/alloy name Silver_Ash</code>, for example. Underscores become spaces. A name can
+        have up to 32 letters, underscores and apostrophes, and nobody else can have used it. &quot;Keplers&quot; and
+        &quot;Kepler&apos;s&quot; count as the same name. After that, anyone can load it at a Forging Station.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        To pick the colour of the name, put a hex colour right in front of it, without a space:{" "}
+        <code className={code}>/alloy name #C9A24FSilver_Ash</code>. Without one, the alloy keeps the colour it was
+        forged with.
       </p>
       <p className={`mt-3 ${body}`}>
         To look up an alloy you have forged before, run <code className={code}>/alloy recipes</code> and click its name,

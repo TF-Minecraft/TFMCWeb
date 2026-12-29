@@ -30,6 +30,7 @@ import { instrumentsSection } from "./instruments";
 import { magicSection } from "./magic";
 import { medicineSection } from "./medicine";
 import { materialsSection } from "./materials";
+import { professionsSection } from "./professions";
 import { recyclerSection } from "./recycler";
 import { researchSection } from "./research";
 import { mageWeaponsSection } from "./mage-weapons";
@@ -58,6 +59,7 @@ export const wikiSections: readonly WikiSection[] = [
   birdMailSection,
   roleplayToolsSection,
   medicineSection,
+  professionsSection,
   advancedCraftingSection,
   gemInfusionSection,
   woodworkingSection,

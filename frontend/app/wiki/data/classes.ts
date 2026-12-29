@@ -1,6 +1,6 @@
-﻿import type { WikiCommandSet, WikiSection } from "./types";
+import type { WikiCommandSet, WikiSection } from "./types";
 
-// ---------- MMOCore classes, RPCharacters class picks, professions ----------
+// ---------- MMOCore classes and RPCharacters class picks ----------
 
 export type PathType = "Martial" | "Semi-caster" | "Full caster";
 
@@ -650,117 +650,67 @@ export const slotRows: [PathType, string, string, string, string][] = [
   ["Full caster", "Spell", "Slot II: spell", "Slot III: spell", "Slot IV: spell"],
 ];
 
-export type AttributeInfo = { name: string; perPoint: string };
-
-/** The six attributes you spend points on, each capped at 20 points (`MMOCore/attributes/attributes.yml` on Main). */
-export const attributes: AttributeInfo[] = [
-  { name: "Strength", perPoint: "More physical damage, the kind weapon hits deal." },
-  { name: "Dexterity", perPoint: "More damage with bows and crossbows." },
-  { name: "Constitution", perPoint: "More maximum health." },
-  { name: "Intelligence", perPoint: "More maximum mana, and your mana comes back faster." },
-  { name: "Wisdom", perPoint: "Shorter skill cooldowns." },
-  {
-    name: "Charisma",
-    perPoint:
-      "Guns aim tighter and reload faster. More magic damage, the kind class spells deal, and a higher critical strike chance. The extra magic damage also makes your spell heals and shields stronger.",
-  },
-];
-
-export type ProfessionActivityGroup = { label: string; items: string[] };
-
-export type ProfessionInfo = {
-  id: string;
-  displayName: string;
-  howItLevels: string;
-  /** What counts towards the profession, from `plugins/MMOCore/professions/<id>.yml`. */
-  activities: ProfessionActivityGroup[];
+export type AttributeInfo = {
+  name: string;
+  inCombat: string;
+  /** What it helps with outside a fight, and the page about it. */
+  outside: { text: string; href: string; label: string }[];
 };
 
-/** Three professions, shared by all of an account's characters (`MMOCore/professions/<id>.yml` on Main). */
-export const professions: ProfessionInfo[] = [
+/**
+ * The six attributes you spend points on, each capped at 20 points (`MMOCore/attributes/attributes.yml` on Main).
+ * `outside` gathers what other systems do with them: `lockpicking` in Thievery, `attributes` in Research, Gathering's
+ * spawn chance, GemInfusion's rolls, and RPCharacters' focus, clue-discovery and smart-messages.
+ */
+export const attributes: AttributeInfo[] = [
+  { name: "Strength", inCombat: "More physical damage, the kind weapon hits deal.", outside: [] },
   {
-    id: "crafter",
-    displayName: "Crafter",
-    howItLevels: "Smelt stone, metals, glass and other materials; mine ores and stone; repair tools.",
-    activities: [
+    name: "Dexterity",
+    inCombat: "More damage with bows and crossbows.",
+    outside: [
       {
-        label: "Smelting",
-        items: [
-          "Stone",
-          "Deepslate",
-          "Smooth Stone",
-          "Charcoal",
-          "Terracotta",
-          "Smooth Sandstone",
-          "Smooth Red Sandstone",
-          "Smooth Basalt",
-          "Smooth Quartz",
-          "Sponge",
-          "Brick",
-          "Nether Brick",
-          "Glass",
-          "Copper Ingot",
-          "Iron Ingot",
-          "Gold Ingot",
-        ],
+        text: "Picking locks is easier, and you are less likely to leave a clue with your name.",
+        href: "/wiki/thievery#lockpicks",
+        label: "Thievery",
       },
       {
-        label: "Mining",
-        items: [
-          "Stone",
-          "Andesite",
-          "Granite",
-          "Diorite",
-          "Deepslate",
-          "Coal Ore",
-          "Iron Ore",
-          "Copper Ore",
-          "Redstone Ore",
-          "Gold Ore",
-          "Lapis Ore",
-          "Diamond Ore",
-          "Emerald Ore",
-        ],
+        text: "Jewellery you make keeps more of its gem's stat.",
+        href: "/wiki/gem-infusion#goldsmithing",
+        label: "Goldsmithing",
       },
-      { label: "Repairing", items: ["Swords", "Pickaxes"] },
+    ],
+  },
+  { name: "Constitution", inCombat: "More maximum health.", outside: [] },
+  {
+    name: "Intelligence",
+    inCombat: "More maximum mana, and your mana comes back faster.",
+    outside: [
+      {
+        text: "Gems you infuse tend to get a better stat.",
+        href: "/wiki/gem-infusion#infusion",
+        label: "Gem Infusion",
+      },
+      { text: "Research aspects show up and confirm sooner.", href: "/wiki/research#experiments", label: "Research" },
+      { text: "Mental Points come back faster.", href: "/wiki/magic#mental-points", label: "Mental Points" },
+      { text: "Gathering spots appear more often.", href: "/wiki/gathering#spots", label: "Gathering" },
+      { text: "You notice clues more easily.", href: "/wiki/characters#clues", label: "Clues" },
     ],
   },
   {
-    id: "forager",
-    displayName: "Forager",
-    howItLevels:
-      "Kill farm animals, harvest crops that you grow, and breed animals (breeding most animals needs the Breeder IV perk).",
-    activities: [
-      { label: "Animals", items: ["Cow", "Chicken", "Pig", "Sheep", "Rabbit"] },
-      {
-        label: "Crops",
-        items: ["Wheat", "Beetroots", "Carrots", "Potatoes", "Cocoa", "Melon", "Pumpkin", "Sugar Cane", "Cactus"],
-      },
-      { label: "Mushrooms", items: ["Red Mushroom", "Brown Mushroom"] },
-      { label: "Breeding", items: ["Any animal you breed"] },
+    name: "Wisdom",
+    inCombat: "Shorter skill cooldowns.",
+    outside: [
+      { text: "Mental Points come back faster.", href: "/wiki/magic#mental-points", label: "Mental Points" },
+      { text: "Gathering spots appear more often.", href: "/wiki/gathering#spots", label: "Gathering" },
+      { text: "You notice clues more easily.", href: "/wiki/characters#clues", label: "Clues" },
     ],
   },
   {
-    id: "herborist",
-    displayName: "Herborist",
-    howItLevels: "Gather Nether fungi and chop logs, wood and mangrove roots.",
-    activities: [
-      { label: "Nether plants", items: ["Nether Wart", "Crimson Fungus", "Warped Fungus"] },
-      {
-        label: "Logs and wood",
-        items: [
-          "Oak",
-          "Spruce",
-          "Birch",
-          "Jungle",
-          "Acacia",
-          "Dark Oak",
-          "Cherry",
-          "Mangrove",
-          "Pale Oak",
-          "Mangrove Roots",
-        ],
-      },
+    name: "Charisma",
+    inCombat:
+      "Guns aim tighter and reload faster. More magic damage, the kind class spells deal, and a higher critical strike chance. The extra magic damage also makes your spell heals and shields stronger.",
+    outside: [
+      { text: "You make out more of what a muffled voice says.", href: "/wiki/characters#chat", label: "Chat" },
     ],
   },
 ];
@@ -797,19 +747,6 @@ export const classesCommands: WikiCommandSet = {
       notes: "Upgrading a skill costs 1 skill point.",
     },
     {
-      command: "/profession",
-      description: "Opens the profession menu (Crafter, Forager, Herborist).",
-    },
-    {
-      command: "/profession top <profession>",
-      description: "Shows the leaderboard for one profession.",
-    },
-    {
-      command: "/profession confirm",
-      description: "Confirms removing the perk you just clicked in the profession menu.",
-      notes: "Within 60 seconds. The points are not refunded.",
-    },
-    {
       command: "/party",
       description: "Opens the party menu, where you create a party, invite players and see your members.",
       notes: "Up to 8 players. Class EXP is split within 48 blocks. Start a message with @ for party chat.",
@@ -820,9 +757,9 @@ export const classesCommands: WikiCommandSet = {
 export const classesSection: WikiSection = {
   nav: {
     href: "/wiki/classes",
-    label: "Classes & Professions",
+    label: "Classes",
     category: "character",
-    blurb: "Pick a class and a subclass, slot your skills, spend attribute points and level three professions.",
+    blurb: "Pick a class and a subclass, slot your skills and spend attribute points.",
   },
   commands: classesCommands,
 };

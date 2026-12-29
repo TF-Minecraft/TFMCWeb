@@ -1,6 +1,7 @@
 import fishing from "./generated/fishing.json";
 import generated from "./generated/rewards.json";
 import { resolveWikiItemHref } from "./items";
+import { perkHref } from "./perks";
 
 // ---------- Drops & Rewards ----------
 //
@@ -17,10 +18,36 @@ export type RewardRow = {
   /** Percent. A list follows the activity's `options`; `null` means that option can't give it. */
   chance?: number | (number | null)[];
   amount: string | (string | null)[];
+  /** Amount in each cache size, for the Arcane Trace Detector. */
+  sizes?: Record<string, string>;
+  /** The items this row stands for when they all share its chance. */
+  covers?: string[];
   needs?: string;
   /** Perk that replaces this row with a better one. */
   without?: string;
   game?: boolean;
+};
+
+/** A place, with what one action gives there when that isn't a single roll. Lists follow `options`. */
+export type RewardPlace = {
+  name: string;
+  type?: string;
+  /** What one Gathering spot can turn out to be, and how many finds it then gives. */
+  split?: { group: string; chance: number; finds: number }[];
+  /** Items per Resource Node cycle, and the shortest and longest cycle in minutes at full efficiency. */
+  items?: (number | null)[];
+  fastest?: (number | null)[];
+  slowest?: (number | null)[];
+  /** How many random entries of a group one Animal Husbandry action gives, by genetics. */
+  bundles?: Partial<Record<string, number[]>>;
+};
+
+export type CacheSize = {
+  name: string;
+  chance: number;
+  always: Record<string, string>;
+  /** One of these comes on top, all equally likely. */
+  sets: Record<string, string>[];
 };
 
 export type RewardActivity = {
@@ -32,7 +59,7 @@ export type RewardActivity = {
   /** The place selected first, when it isn't the first one listed. */
   start?: string;
   verified: string;
-  places: { name: string; type?: string }[];
+  places: RewardPlace[];
   options: string[];
   rows: RewardRow[];
 };
@@ -115,7 +142,9 @@ export const rewardActivities: readonly RewardActivity[] = [
 function generatedActivity(name: keyof typeof details): RewardActivity {
   const [href, placeLabel, optionLabel, groups] = details[name];
   return {
-    ...(generated.activities[name] as Pick<RewardActivity, "places" | "options" | "rows">),
+    places: generated.activities[name].places as RewardPlace[],
+    options: generated.activities[name].options,
+    rows: generated.activities[name].rows as unknown as RewardRow[],
     name,
     href,
     placeLabel,
@@ -126,25 +155,49 @@ function generatedActivity(name: keyof typeof details): RewardActivity {
   };
 }
 
+export const cacheSizes = generated.activities["Arcane Trace Detector"].caches as unknown as CacheSize[];
+
 export function getRewardActivity(name: RewardActivityName): RewardActivity {
   return rewardActivities.find((activity) => activity.name === name)!;
 }
 
 export const rewardItems: readonly string[] = [
-  ...new Set(rewardActivities.flatMap((activity) => activity.rows.map((row) => row.item))),
+  ...new Set(rewardActivities.flatMap((activity) => activity.rows.flatMap(itemsOf))),
 ].sort((a, b) => a.localeCompare(b, "en"));
+
+/** The real items a row gives. */
+export function itemsOf(row: RewardRow): string[] {
+  return row.covers ?? [row.item];
+}
 
 export function rewardHref(item: string): string {
   return `/wiki/drops?item=${encodeURIComponent(item)}`;
 }
 
+/** Where to read about the perks that change these drops. */
+export function perkLinks(activities: readonly RewardActivity[]): Record<string, string> {
+  const links: Record<string, string> = {};
+  for (const name of activities.flatMap(({ rows }) => rows.flatMap((row) => [row.needs, row.without]))) {
+    const href = name && perkHref(name);
+    if (href) links[name] = href;
+  }
+  return links;
+}
+
+/** The page about an item. Artifacts are listed by rarity, so they share one section. */
+export function itemPage(item: string): string | undefined {
+  return item.endsWith(" artifact") ? "/wiki/magic#artifacts" : (resolveWikiItemHref(item) ?? undefined);
+}
+
 /** An item's own guide page, or its other sources when it has no page and more than one activity gives it. */
 export function rewardLinks(activity: RewardActivity): Record<string, string> {
   const links: Record<string, string> = {};
-  for (const { item } of activity.rows) {
-    const elsewhere = rewardActivities.some((other) => other !== activity && other.rows.some((r) => r.item === item));
-    const href = resolveWikiItemHref(item) ?? (elsewhere ? rewardHref(item) : undefined);
+  for (const item of activity.rows.flatMap(itemsOf)) {
+    const elsewhere = rewardActivities.some(
+      (other) => other !== activity && other.rows.some((row) => itemsOf(row).includes(item)),
+    );
+    const href = itemPage(item) ?? (elsewhere ? rewardHref(item) : undefined);
     if (href) links[item] = href;
   }
-  return links;
+  return { ...links, ...perkLinks([activity]) };
 }

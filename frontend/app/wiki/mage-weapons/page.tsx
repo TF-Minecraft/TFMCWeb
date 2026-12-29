@@ -26,7 +26,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function MageWeaponsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Mage Weapons"
       width="lg"
       intro={
@@ -250,7 +250,8 @@ export default function MageWeaponsPage() {
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
           Drag a rune onto the weapon or armour in your inventory to set it. An <WikiItemLink name="Unsocket Tool" />,
-          made at the <StationLink name="Tool Station" />, takes runes back out.
+          made at the <StationLink name="Tool Station" />, takes one back out. If there is more than one rune in it, the
+          tool picks one at random.
         </li>
         <li>Every spell comes from a rune, so a weapon with no runes casts nothing.</li>
         <li>

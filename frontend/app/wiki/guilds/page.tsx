@@ -10,7 +10,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function GuildsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Guilds & Trade"
       intro={
         <>
@@ -93,7 +93,7 @@ export default function GuildsPage() {
       />
       <p className={`mt-3 ${body}`}>
         A guild&apos;s branch levels are all its levels added together. The{" "}
-        <Link href="/wiki/factions#government" className={link}>
+        <Link href="/wiki/factions#stability" className={link}>
           Weak State
         </Link>{" "}
         penalty uses this number.

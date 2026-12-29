@@ -8,7 +8,7 @@ export const miningSection: WikiSection = {
     href: "/wiki/mining",
     label: "Mining",
     category: "gathering",
-    blurb: "See what extra drops you can get while mining.",
+    blurb: "Pick a pickaxe, level up Crafter and see what extra drops you can find.",
   },
 };
 
@@ -17,7 +17,7 @@ export const woodcuttingSection: WikiSection = {
     href: "/wiki/woodcutting",
     label: "Woodcutting",
     category: "gathering",
-    blurb: "See what extra drops you can get while chopping trees.",
+    blurb: "Pick a hatchet, level up Herborist and see what extra drops trees give.",
   },
 };
 

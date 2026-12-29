@@ -3,6 +3,8 @@ import {
   Callout,
   CommandTable,
   DataTable,
+  PerkLink,
+  PerkTable,
   RankName,
   SeeAlso,
   StationLink,
@@ -14,6 +16,7 @@ import {
 import { vehicleAmmunition, vehicleCommands, vehicleTrackItems, vehicles, vehicleWeapons } from "../data/vehicles";
 import VehicleGallery from "./VehicleGallery";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
+import { getPerk, perkPoints, pointsText, totalCost } from "../data/perks";
 import { constructionStations } from "../data/vehicle-construction";
 
 const linkClass = "text-[var(--tfmc-accent)] underline";
@@ -42,7 +45,7 @@ const ammunitionName = (name: string) => {
 export default function VehiclesPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-29"
       title="Vehicles & Construction"
       width="lg"
       intro="Build a cart, crew a ship or fly an airship. Choose a vehicle below for its materials, build time, fuel and 3D preview."
@@ -51,7 +54,7 @@ export default function VehiclesPage() {
         stats={[
           { label: "Vehicles", value: vehicles.length },
           { label: "Construction", value: "5 minutes to 3 days" },
-          { label: "Armed aircraft unlock", value: "6 Crafter points total" },
+          { label: "Armed aircraft unlock", value: `${pointsText(totalCost(getPerk("Engineer III")))} in Crafter` },
         ]}
       />
       <WikiSectionHeading id="catalogue">Choose a vehicle</WikiSectionHeading>
@@ -61,22 +64,11 @@ export default function VehiclesPage() {
         <li>
           Open <code className="text-[var(--tfmc-accent)]">/profession</code> and buy the Engineer perk your vehicle
           needs in the{" "}
-          <Link href="/wiki/classes#professions" className={linkClass}>
+          <Link href="/wiki/professions" className={linkClass}>
             Crafter profession
           </Link>
           . The Small Car, Wooden Cart, Scout, Windrider and Karve need no perk, so skip this step for those 5.
-          <ul className="mt-2 list-disc space-y-2 pl-5">
-            <li>
-              Engineer I costs 1 point. It unlocks land vehicles, trains and fixed guns: the Horse Cart, Simple
-              Locomotive, Coal Car, Flat Car, Passenger Car, Anti-Air Turret, Anti-Air, Field Artillery and Fixed
-              Artillery.
-            </li>
-            <li>Engineer II needs Engineer I and costs 2 more points. It unlocks ships.</li>
-            <li>
-              Engineer III needs Engineer II and costs 3 more points. It unlocks planes and airships. That is 6 points
-              in all.
-            </li>
-          </ul>
+          <PerkTable names={["Engineer I", "Engineer II", "Engineer III"]} />
         </li>
         <li>
           Craft and place a station with one of the recipes below. A <StationLink name="Dockyard" /> builds ships, under
@@ -129,7 +121,10 @@ export default function VehiclesPage() {
         seats, so riders stand on its deck. While aboard, sneak to open the seat menu again. In a plane or airship,
         sneak and left-click instead. Sneak alone makes a flying airship go down, and in a plane you hold sneak to steer
         and set the throttle. To leave a plane or airship in flight, click Dismount twice within 2 seconds. If the
-        captain of an airship disconnects in flight, it stops and hovers.
+        captain of an airship disconnects in flight, it stops and hovers. If you lose your connection in flight, or the
+        server restarts, you get your seat back when you return. After 5 minutes away, that only works if the aircraft
+        is still near where you left. If someone has taken your seat, your first fall does no damage. If the aircraft
+        was destroyed, you get neither.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         <strong>Drive:</strong> run <code className="text-[var(--tfmc-accent)]">/vf keybinds</code> in your seat to see
@@ -203,6 +198,11 @@ export default function VehiclesPage() {
           upkeep-only
         </Link>
         , the list is emptied and the groups are switched off, but the whitelist stays on or off as it was.
+      </p>
+      <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
+        Right-clicking a vehicle that nobody owns makes it yours, and chat tells you so. That goes for fixed guns too.
+        From then on you pay its upkeep. If you don&apos;t want it, use Remove Ownership or the Delete button in{" "}
+        <code className="text-[var(--tfmc-accent)]">/vf findvehicles</code>.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">The owner opens Ownership Settings from the seat menu.</p>
       <DataTable
@@ -287,7 +287,7 @@ export default function VehiclesPage() {
           personal bank
         </Link>{" "}
         when the new day starts. Bigger and armed vehicles cost more, and each vehicle&apos;s page lists its upkeep. If
-        your bank is short, you get a warning before the charge.
+        your bank is short, you get a warning before the charge with each vehicle and what it costs a day.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         Each hour that upkeep stays unpaid, every part of the vehicle loses more of its condition. Parts never wear away
@@ -421,13 +421,15 @@ export default function VehiclesPage() {
       </p>
       <WikiSectionHeading id="repair">Repair and repaint</WikiSectionHeading>
       <p className="text-sm text-[var(--tfmc-mist)]">
-        Hold Vehicle Repair and right-click a vehicle that is stopped and not flying. A ship sitting still on the water
-        counts. Aboard, repair from a mechanic seat instead. In the menu, the Repair Tool fixes parts and the Water
-        Bucket puts out fires. Keep the menu open and stay near the vehicle until the repair finishes.
+        Vehicles are repaired with Vehicle Repair, the wrench you make at an <StationLink name="Engineer Station" />.
+        Hold it and right-click a vehicle that is stopped and not flying. A ship sitting still on the water counts.
+        Aboard, repair from a mechanic seat instead. In the menu, the Repair Tool fixes parts and the Water Bucket puts
+        out fires. Keep the menu open and stay near the vehicle until the repair finishes.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         Hold <WikiItemLink name="Vehicle Paint" /> and right-click a vehicle to open Select Skin. The paint is not used
-        up. To rename a vehicle, right-click it with a Name Tag and type the name in chat.
+        up. To rename a vehicle, right-click it with a Name Tag and type the name in chat, or type cancel to keep the
+        old one.
       </p>
       <DataTable
         className="mt-4"
@@ -458,7 +460,7 @@ export default function VehiclesPage() {
         ]}
       />
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
-        Vehicle Mechanic is a Crafter perk. It costs 2 points and needs no other perk first.
+        <PerkLink name="Vehicle Mechanic" /> is a Crafter perk. It costs {perkPoints("Vehicle Mechanic")}.
       </p>
       <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
         Keep a ship&apos;s pumps repaired to hold back flooding. Repair engines and wings to get performance back. A

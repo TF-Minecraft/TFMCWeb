@@ -5,6 +5,7 @@ import {
   Callout,
   DataTable,
   ItemChip,
+  PerkLink,
   SeeAlso,
   StationLink,
   WikiItemLink,
@@ -37,7 +38,7 @@ function MedicineStation() {
 export default function CompanionPetsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2026-12-29"
       title="Companion Pets"
       intro="A companion pet follows you around. You hatch it from an egg, name it, feed and brush it, play fetch with it and teach it tricks."
     >
@@ -51,11 +52,8 @@ export default function CompanionPetsPage() {
       </p>
       <CompanionPetGallery station={<AnimalStation />} />
       <p className={`mt-3 ${body}`}>
-        Craft the eggs at the <AnimalStation />. Half of them (10) need the Forager perk{" "}
-        <Link href="/wiki/classes#professions" className={link}>
-          Pet Master
-        </Link>
-        . The other 10 need a{" "}
+        Craft the eggs at the <AnimalStation />. Half of them (10) need the Forager perk <PerkLink name="Pet Master" />.
+        The other 10 need a{" "}
         <Link href="/wiki/characters#rank-benefits" className={link}>
           supporter rank
         </Link>{" "}
@@ -82,12 +80,18 @@ export default function CompanionPetsPage() {
         <RankName rank="Gilded" />, <RankName rank="Ascended" />, then <RankName rank="Legacy" />.
       </p>
       <p className={`mt-3 ${body}`}>
-        Ordinary wolves and cats can be companions too. Craft a Wolf Spawn Egg or Cat Spawn Egg at the Animal Station,
-        which needs the Forager perk Breeder I.
+        Ordinary wolves and cats can be companions too, if you hatch them. Craft a Wolf Spawn Egg or Cat Spawn Egg at
+        the Animal Station, which needs the Forager perk <PerkLink name="Breeder I" />. A wolf or cat you tame in the
+        wild is not a companion, and it{" "}
+        <Link href="/wiki/animal-husbandry#claiming" className={link}>
+          vanishes
+        </Link>{" "}
+        like any other unclaimed animal.
       </p>
       <p className={`mt-3 ${body}`}>
-        You must be playing a character to hatch an egg. You also need the same perk or rank that its recipe asks for.
-        Without it the game tells you &quot;You don&apos;t know how to hatch this egg&quot;.
+        You must be playing a character to hatch an egg. For the companion eggs in the table you also need the perk or
+        rank shown there. Without it the game tells you &quot;You don&apos;t know how to hatch this egg&quot;. Anyone
+        can hatch an ordinary Wolf or Cat Spawn Egg.
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Hold the egg in your main hand and right-click a block or the air.</li>
