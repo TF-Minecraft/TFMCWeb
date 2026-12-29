@@ -28,6 +28,8 @@ type Props = {
   onStart: () => Promise<void>;
   /** The compact form for a /token create code. */
   codeForm: ReactNode;
+  /** Optional extra action shown beside "Use a code" in the wardrobe header. */
+  extraAction?: ReactNode;
   /** Opens one of the items inside the tab. */
   onOpen: (id: string) => void;
 };
@@ -120,7 +122,7 @@ export function WardrobeCard({ item, onOpen }: { item: WardrobeItem; onOpen: (id
   );
 }
 
-export default function Wardrobe({ noun, items, allowance, onStart, codeForm, onOpen }: Props) {
+export default function Wardrobe({ noun, items, allowance, onStart, codeForm, extraAction, onOpen }: Props) {
   const codeId = useId();
   const [showCode, setShowCode] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -204,17 +206,20 @@ export default function Wardrobe({ noun, items, allowance, onStart, codeForm, on
 
   return (
     <div>
-      <div className="mb-3 flex items-baseline justify-between gap-4 text-sm text-[var(--tfmc-mist)]">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-4 text-sm text-[var(--tfmc-mist)]">
         <span>{items.length === 1 ? `1 ${noun}` : `${items.length} ${noun}s`}</span>
-        <button
-          type="button"
-          onClick={() => setShowCode((v) => !v)}
-          aria-expanded={showCode}
-          aria-controls={codeId}
-          className={quietButtonClass}
-        >
-          Use a code
-        </button>
+        <div className="flex flex-wrap items-baseline gap-4">
+          {extraAction}
+          <button
+            type="button"
+            onClick={() => setShowCode((v) => !v)}
+            aria-expanded={showCode}
+            aria-controls={codeId}
+            className={quietButtonClass}
+          >
+            Use a code
+          </button>
+        </div>
       </div>
       <div id={codeId} hidden={!showCode} className="mb-4">
         <p className="mb-2 text-sm text-[var(--tfmc-mist)]">

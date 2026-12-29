@@ -3,6 +3,15 @@ import { MODEL_WORKSPACE_ORIGIN } from "./javaModel";
 
 const ALPHA_CUTOFF = 16; // ~ItemModelGenerator threshold (out of 255)
 const DEPTH = 1; // model units (1/16 block)
+export const MAX_EXTRUDE_DIM = 256; // cap per-pixel voxel extrusion so huge PNGs cannot freeze the tab
+export const MAX_EXTRUDE_TOTAL_PIXELS = MAX_EXTRUDE_DIM * MAX_EXTRUDE_DIM;
+
+export class ExtrudeDimensionError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ExtrudeDimensionError";
+  }
+}
 
 type Quad = {
   positions: number[];
@@ -37,6 +46,11 @@ export function buildExtrudedItemGroup(
   const th = imageData.height;
   if (tw < 1 || th < 1) {
     throw new Error("Texture has no pixels");
+  }
+  if (tw > MAX_EXTRUDE_DIM || th > MAX_EXTRUDE_DIM) {
+    throw new ExtrudeDimensionError(
+      `Flat item preview supports textures up to ${MAX_EXTRUDE_DIM}×${MAX_EXTRUDE_DIM} (got ${tw}×${th})`,
+    );
   }
 
   const data = imageData.data;

@@ -11,7 +11,13 @@ import {
   handTabName,
   type DisplayKind,
 } from "../../../lib/skins/displayTransform";
-import { buildExtrudedItemGroup, loadImageDataFromFile } from "../../../lib/skins/extrudeItem";
+import {
+  buildExtrudedItemGroup,
+  ExtrudeDimensionError,
+  loadImageDataFromFile,
+  MAX_EXTRUDE_DIM,
+  MAX_EXTRUDE_TOTAL_PIXELS,
+} from "../../../lib/skins/extrudeItem";
 import { resolveFlatDisplayTab, type FlatDisplayKind } from "../../../lib/skins/flatItemDisplay";
 import { resolveHandDisplayTab } from "../../../lib/skins/handDisplay";
 import { resolveShieldBlockingTab } from "../../../lib/skins/shieldBlockingDisplay";
@@ -76,6 +82,8 @@ type Props = {
   onPreviewError?: (message: string | null) => void;
   /** Fills its parent on a transparent background, without the editor's label and skin controls. */
   stage?: boolean;
+  /** Height class for the 3D canvas frame when not in stage mode. Defaults to h-[240px]. */
+  canvasClassName?: string;
   className?: string;
 };
 
@@ -416,6 +424,7 @@ export default function ModelPreview3d({
   potionTintColor = null,
   onPreviewError,
   stage = false,
+  canvasClassName = "h-[240px]",
   className = "",
 }: Props) {
   const stageRef = useRef(stage);
@@ -476,12 +485,21 @@ export default function ModelPreview3d({
 
   const contentSignature = useMemo(() => {
     const placement = meshOnMannequin ? "m" : "f";
-    if (potionTintMode) return "potion:generated";
+    if (potionTintMode) return `${pipelineKey}:potion:generated`;
     if (flat) {
-      return `flat:${fileIdentity(activeFlatTexture)}:${fileIdentity(activeMcmeta)}:${placement}`;
+      return `${pipelineKey}:flat:${fileIdentity(activeFlatTexture)}:${fileIdentity(activeMcmeta)}:${placement}`;
     }
-    return `3d:${fileIdentity(activeModelFile)}:${fileIdentity(textureFile)}:${fileIdentity(activeMcmeta)}:${placement}`;
-  }, [potionTintMode, flat, activeFlatTexture, activeModelFile, textureFile, activeMcmeta, meshOnMannequin]);
+    return `${pipelineKey}:3d:${fileIdentity(activeModelFile)}:${fileIdentity(textureFile)}:${fileIdentity(activeMcmeta)}:${placement}`;
+  }, [
+    pipelineKey,
+    potionTintMode,
+    flat,
+    activeFlatTexture,
+    activeModelFile,
+    textureFile,
+    activeMcmeta,
+    meshOnMannequin,
+  ]);
 
   const layoutSignature = `${slot}:${frame}:${shieldMode}:${fileIdentity(playerSkinFile)}`;
 
@@ -549,7 +567,16 @@ export default function ModelPreview3d({
         }
         if (activeMcmeta) {
           // The outline can change per frame, so each frame gets its own mesh.
-          const animated = await loadAnimatedFrames(activeFlatTexture, activeMcmeta);
+          const animated = await loadAnimatedFrames(activeFlatTexture, activeMcmeta, {
+            maxFrameDim: MAX_EXTRUDE_DIM,
+            maxTotalPixels: MAX_EXTRUDE_TOTAL_PIXELS,
+          });
+          const totalPixels = animated.frames.reduce((sum, c) => sum + c.width * c.height, 0);
+          if (totalPixels > MAX_EXTRUDE_TOTAL_PIXELS) {
+            throw new ExtrudeDimensionError(
+              `Animated flat item preview exceeds the ${MAX_EXTRUDE_TOTAL_PIXELS.toLocaleString()}-pixel limit (${totalPixels.toLocaleString()} px across ${animated.frames.length} frames)`,
+            );
+          }
           const root = new THREE.Group();
           root.name = "animatedItem";
           const textures = animated.frames.map(textureFromCanvas);
@@ -559,7 +586,8 @@ export default function ModelPreview3d({
               frameRoot = buildExtrudedItemGroup(canvasImageData(canvas), textures[i]!, {
                 center: !onMannequin,
               });
-            } catch {
+            } catch (err) {
+              if (err instanceof ExtrudeDimensionError) throw err;
               // A blank frame is valid (blinks, flashes): the item disappears for it.
               frameRoot = new THREE.Group();
             }
@@ -808,7 +836,7 @@ export default function ModelPreview3d({
     scene.add(new THREE.AmbientLight(0xffffff, 1.1));
 
     const widthPx = host.clientWidth || 320;
-    const heightPx = (transparent && host.clientHeight) || 240;
+    const heightPx = host.clientHeight || 240;
     const renderer = new THREE.WebGLRenderer({
       antialias: false,
       alpha: transparent,
@@ -828,7 +856,7 @@ export default function ModelPreview3d({
     const onResize = () => {
       if (!host) return;
       const w = host.clientWidth || 320;
-      const h = (transparent && host.clientHeight) || 240;
+      const h = host.clientHeight || 240;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
@@ -914,6 +942,10 @@ export default function ModelPreview3d({
         reportError(null);
       } catch (err) {
         if (gen !== syncGenRef.current) return;
+        disposeContent(contentRef.current, runtime.scene);
+        contentRef.current = EMPTY_CONTENT();
+        heldItemRef.current = null;
+        steveLiveRef.current = null;
         const message = err instanceof Error ? err.message : "Could not build preview";
         reportError(message);
         setStatus("error");
@@ -1095,7 +1127,7 @@ export default function ModelPreview3d({
         className={
           stage
             ? "relative min-h-0 flex-1"
-            : "relative h-[240px] overflow-hidden rounded-sm border border-[color-mix(in_srgb,var(--tfmc-cream)_18%,transparent)] bg-[var(--tfmc-forest-deep)]"
+            : `relative ${canvasClassName} overflow-hidden rounded-sm border border-[color-mix(in_srgb,var(--tfmc-cream)_18%,transparent)] bg-[var(--tfmc-forest-deep)]`
         }
       >
         <div ref={hostRef} className="absolute inset-0" />

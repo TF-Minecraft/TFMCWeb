@@ -4,6 +4,7 @@ import LoadingSkeleton from "@/app/components/shared/LoadingSkeleton";
 
 import { useCallback, useEffect, useState, type MouseEvent, type ReactNode } from "react";
 import UploadForm from "../skins/UploadForm";
+import SkinPreviewSandbox from "../skins/SkinPreviewSandbox";
 import BrewForm from "../drinks/BrewForm";
 import DrinkShowcase from "./DrinkShowcase";
 import SkinShowcase from "./SkinShowcase";
@@ -281,8 +282,18 @@ function DrinkView({ id, onBack, onLeave }: Omit<Props, "onShow">) {
   );
 }
 
+function PreviewSkin({ onBack }: { onBack: () => void }) {
+  return (
+    <ItemFrame tab="skins" title="Preview a skin" onBack={onBack}>
+      <SkinPreviewSandbox />
+    </ItemFrame>
+  );
+}
+
 export function SkinItem({ id, ...nav }: Props) {
-  return id === "new" ? <NewSkin {...nav} /> : <SkinView key={id} id={id} {...nav} />;
+  if (id === "new") return <NewSkin {...nav} />;
+  if (id === "preview") return <PreviewSkin onBack={nav.onBack} />;
+  return <SkinView key={id} id={id} {...nav} />;
 }
 
 export function DrinkItem({ id, ...nav }: Props) {
