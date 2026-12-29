@@ -87,6 +87,26 @@ Place referenced assets under `frontend/public/wiki`. Ingredient and station lin
 
 Source artwork that the site does not serve stays outside `public/`. The ammunition sprite source is `frontend/assets/wiki/ammo_sheet.png`; the wiki serves the cut 16×16 icons from `frontend/public/wiki/textures/ammunition/`. The grindstone station page renders `models/vanilla/grindstone.json` with the vanilla `grindstone_*` textures under `textures/vanilla/`. The `models/stations/grindstone.json` model and `textures/stations/grindstone/` textures are kept in the repository but are not referenced by the wiki data.
 
+## Refresh the Fishing guide
+
+The Fishing page may publish effective per-bite chances by rod for established public catches. Give new content at least two weeks of discovery and confirm it is public and obtainable in the current Act before adding it. All other secrecy rules still apply. Keep private inputs, internal weights and unapproved entries out of the repository, fixtures, logs and client data.
+
+After a Main balance change, confirm the loaded versions and review the current Act, station recipes, profession perks, game conditions, equipment, commands and Cooking conversions. Check the loaded plugin logic for group division, amount ranges and any modifiers. A bite precedes a game. Winning affects what players keep. Do not infer a player's win rate. Check the gear cards and Act label separately.
+
+1. Outside the checkout, take a private read-only snapshot of Main's plugins directory containing CustomFishing's config.yml, loot-conditions.yml, game-conditions.yml and contents, Cooking/custom-fishing.yml and MMOItems/item/{currency,loot,materials,music}.yml. Keep the directory layout. Never place the snapshot under the web root.
+2. In `frontend/scripts/fishing/public.yml`, review the approved item names and biomes. Check the eligible rods in `generate.py`. Never derive the approved list automatically. The generator splits group totals equally, counts all eligible outcomes in the denominator, then combines published amounts of the same item. Stop and adapt it if conditions, award semantics or chance modifiers change.
+3. From `frontend/`, using Python 3.11+ with PyYAML, run the following with the private snapshot path and verification date. Use the existing date with `--check` alone to detect drift before refreshing.
+
+```sh
+python -I -X utf8 scripts/fishing/generate.py "$PLUGINS" --verified "$DATE"
+npm run format -- --write app/wiki/data/generated/fishing.json
+python -I -X utf8 scripts/fishing/generate.py "$PLUGINS" --verified "$DATE" --check
+python -I -X utf8 scripts/fishing/test_generate.py
+npm test -- app/wiki/fishing
+```
+
+Compare the diff with Main for each rod and biome. Check amounts, game markers and links, then run the checks below. Update the public regression expectations only after confirming the change.
+
 ## Validation
 
 From `frontend/`, run `npm run lint`, `npm run format:check`, `npm test` and `npx tsc --noEmit --pretty false`, then the guarded production build with `PS_PRODUCTION=1 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 npm run build`. Check every `SeeAlso` target, every top-level wiki route, dynamic detail routes, referenced assets, visible command filtering, and a rendered-output scan for prohibited player-facing copy. Verify the desktop sidebar has its own bounded vertical scroll and that smaller layouts retain normal page flow.

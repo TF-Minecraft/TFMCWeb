@@ -1,185 +1,116 @@
 import Link from "next/link";
-
-import { DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { rodRecipes } from "../data/fishing";
+import fishing from "../data/generated/fishing.json";
+import { resolveWikiItemHref } from "../data/items";
+import CatchGuide from "./CatchGuide";
 
 const body = "text-sm text-[var(--tfmc-mist)]";
-const code = "text-[var(--tfmc-accent)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
-
-/** Ocean, river and beach catches on Main's Iron, Steel and Abyssalite Rods (`CustomFishing/loot-conditions.yml`). */
-const waterMaterials: [string, string][] = [
-  ["Stone Core", "Stone Cores"],
-  ["Bark", "Bark"],
-  ["Wood Core", "Wood Cores"],
-  ["Flower Core", "Flower Cores"],
+const gear = [
+  { tier: "Iron", game: "Easy", stars: "1–2", durability: "500", uses: "250", wait: "×1.2" },
+  { tier: "Steel", game: "Normal", stars: "2–3", durability: "1,000", uses: "500", wait: "×0.5" },
+  { tier: "Abyssalite", game: "Hard", stars: "3–4", durability: "2,000", uses: "1,000", wait: "×0.25" },
 ];
-const waterTreasure: [string, string][] = [
-  ["Ignitium", "Ignitium"],
-  ["Tin", "Tin"],
-  ["Abyssalite Fragment", "Abyssalite Fragments"],
-  ["Enchanted Dust", "Enchanted Dust"],
-  ["Niter", "Niter"],
-  ["Arcane Crystal", "Arcane Crystals"],
-];
-
-/** Item links separated by commas, for use inside a longer list. */
-function itemList(items: [string, string][]) {
-  return items.map(([name, label], index) => (
-    <span key={name}>
-      {index > 0 && ", "}
-      <WikiItemLink name={name}>{label}</WikiItemLink>
-    </span>
-  ));
-}
 
 export default function FishingPage() {
+  const links: Record<string, string> = {};
+  for (const name of Object.keys(fishing.rewards)) {
+    const href = resolveWikiItemHref(name);
+    if (href) links[name] = href;
+  }
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified={fishing.verified}
       title="Fishing"
       width="lg"
-      intro="Cast into water and wait for a bite. What you can catch depends on the biome and on your rod, and the more valuable catches make you win a short minigame first."
+      intro="Your rod and the biome you fish in decide what you can catch."
     >
       <WikiSectionHeading id="catching">Catching something</WikiSectionHeading>
       <p className={body}>
-        Fish, ore fragments, disc fragments and music discs go straight into your inventory. Treasure, animal materials,
-        coal, Bark, pottery sherds and the Stone, Wood and Flower Cores start a minigame when they bite. Win it to land
-        the catch. If you lose, it gets away. The minigame is harder with a better rod: Easy on an Iron Rod, then
-        Normal, Hard and Very hard on a Mythril Rod.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        Fishing levels the{" "}
+        Right-click with your rod to cast into water, then right-click again when you get a bite. Some catches start a
+        short game. Win it to keep the catch. If you lose, it gets away. Fishing earns XP for the{" "}
         <Link href="/wiki/classes#professions" className={link}>
           Forager
         </Link>{" "}
-        profession. Time of day and weather make no difference.
+        profession.
       </p>
-
-      <WikiSectionHeading id="minigames">Playing the fishing games</WikiSectionHeading>
-      <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
-        <li>
-          Timed reeling is the most common game. Right-click with the rod to reel in when the pointer reaches the target
-          area.
-        </li>
-        <li>
-          In the pointer game, hold Sneak to push the pointer up and let go to let it fall. Keep it inside the target
-          area.
-        </li>
-        <li>
-          In the tension game, hold Sneak to pull the fish in. Let go when it struggles so the line does not reach
-          maximum tension.
-        </li>
-        <li>
-          In the dance game, follow the prompts in order. Left arrow means left-click, right arrow means right-click, up
-          means Jump and down means Sneak.
-        </li>
-      </ul>
-
       <WikiSectionHeading id="where">What you can catch</WikiSectionHeading>
       <p className={body}>
-        In oceans, rivers and beaches, an Iron, Steel or Abyssalite Rod can bring up everything in this table.
+        Each type of ocean has its own fish and music discs. Rivers and beaches share the same catches. In inland ponds
+        you can get local blocks, mob drops, ore fragments and pottery sherds. Follow the{" "}
+        <Link href="/wiki/materials" className={link}>
+          material
+        </Link>{" "}
+        links below to see where else to find them.
       </p>
-      <DataTable
-        className="mt-4"
-        columns={[{ header: "Catch", nowrap: true }, { header: "What comes up" }]}
-        rows={[
-          ["Fish", "Ordinary Minecraft fish, and 4 of the server's own fish for each kind of water"],
-          [
-            "Materials",
-            <>
-              Raw Iron, Raw Gold and Diamond Fragments, coal, {itemList(waterMaterials)}, disc fragments and music discs
-            </>,
-          ],
-          [
-            "Animal materials",
-            "Leather, wool and feathers: plain on an Iron Rod, Good Quality on a Steel Rod and Great Quality on an Abyssalite Rod.",
-          ],
-          ["Treasure", <>{itemList(waterTreasure)}, coins and gemstone pouches of all 4 kinds</>],
-        ]}
-      />
-      <p className={`mt-3 ${body}`}>
-        The Iron, Steel and Abyssalite Rods catch the same treasure. Ignitium, Tin and Abyssalite Fragments sometimes
-        come up several at once, and an Abyssalite Rod brings up bigger piles of coins. Right-click a gemstone pouch to
-        get 1 random gemstone of its kind.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        <strong>Water in land biomes</strong>, such as a forest pond or a swamp, gives that biome&apos;s blocks, mob
-        drops, fragments and pottery sherds. These are the same for every rod.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        The server&apos;s own fish come out as{" "}
+      <CatchGuide links={links} />
+      <WikiSectionHeading id="minigames">Fishing games</WikiSectionHeading>
+      <ul className={`list-disc space-y-2 pl-5 ${body}`}>
+        <li>
+          <strong>Timed reeling.</strong> Right-click when the pointer reaches the target.
+        </li>
+        <li>
+          <strong>Pointer.</strong> Hold Sneak to move the pointer up. Let go to let it fall. Keep it inside the target.
+        </li>
+        <li>
+          <strong>Tension.</strong> Hold Sneak to pull the fish in. Let go when it struggles, before the tension bar
+          fills.
+        </li>
+        <li>
+          <strong>Dance.</strong> Follow the arrows in order. Left means left-click and right means right-click. Jump
+          for up and Sneak for down.
+        </li>
+      </ul>
+      <WikiSectionHeading id="tiers">Rods and hooks</WikiSectionHeading>
+      <p className={body}>
+        Better rods make the games harder, but the seafood you catch for{" "}
         <Link href="/wiki/cooking" className={link}>
           Cooking
         </Link>{" "}
-        seafood with a size and a quality set by your rod: 1–2 stars on an Iron Rod, 2–3 on Steel, 3–4 on Abyssalite and
-        4–5 on Mythril. Cut 1 whole seafood item on a Cutting Board to get 1 fillet or serving, whatever its size.
+        starts at a higher quality.
       </p>
-
-      <WikiSectionHeading id="tiers">Rods and hooks</WikiSectionHeading>
-      <p className={body}>
-        A plain Minecraft fishing rod counts as an Iron Rod. The Iron Rod can also be made at the Fishing Station with
-        no perk. The Steel, Abyssalite and Mythril Rods and all 4 hooks are made there too, and need the Fisher perk.
-        Buy it with Forager points in <code className={code}>/profession</code>, the same menu as the farming perks.
-        Rods cannot be repaired, and enchantments do nothing for fishing in water.
+      <details className={`my-3 ${body}`}>
+        <summary className={`cursor-pointer ${link}`}>Which perk do I need?</summary>
+        <p className="mt-2">
+          You can make an Iron Rod at the{" "}
+          <Link href="/wiki/stations/fishing-station" className={link}>
+            Fishing Station
+          </Link>{" "}
+          without a perk. To craft a Steel Rod, an Abyssalite Rod or any hook there, buy Fisher in{" "}
+          <code>/profession</code>. It costs 2 Forager points.
+        </p>
+      </details>
+      <div className={`grid gap-3 md:grid-cols-3 ${body}`}>
+        {gear.map(({ tier, game, stars, durability, uses, wait }) => (
+          <div key={tier} className="rounded-lg border border-[var(--tfmc-border)] p-3">
+            <h3 className="font-semibold">
+              <WikiItemLink name={tier + " Rod"} />
+            </h3>
+            <p>{durability} durability</p>
+            <p>{game} games</p>
+            <p>Seafood base quality {stars} stars</p>
+            <p className="mt-3">
+              <WikiItemLink name={tier + " Hook"} /> · {uses} uses
+            </p>
+            <p>Bite wait with both {wait}</p>
+          </div>
+        ))}
+      </div>
+      <p className={`mt-3 ${body}`}>
+        A bite normally takes 5 to 30 seconds. Multiply that wait by the number shown for a matching rod and hook. The
+        wait never drops below 2 seconds. Rods made at the station can’t be repaired.
       </p>
       <p className={`mt-3 ${body}`}>
-        To fit a hook, pick it up in your inventory and right-click the rod with it. Right-click the rod again to take
-        the hook off. A hook works on any rod, and the rod&apos;s description shows how many uses the hook has left.
-      </p>
-      <DataTable
-        className="mt-4"
-        minWidth="40rem"
-        columns={[
-          { header: "Rod" },
-          { header: "Rod durability", align: "right" },
-          { header: "Hook" },
-          { header: "Hook uses", align: "right" },
-          { header: "Bite wait, rod and hook", align: "right" },
-        ]}
-        rows={[
-          [
-            <WikiItemLink key="iron-rod" name="Iron Rod" />,
-            "500",
-            <WikiItemLink key="iron-hook" name="Iron Hook" />,
-            "250",
-            "×1.2",
-          ],
-          [
-            <WikiItemLink key="steel-rod" name="Steel Rod" />,
-            "1,000",
-            <WikiItemLink key="steel-hook" name="Steel Hook" />,
-            "500",
-            "×0.5",
-          ],
-          [
-            <WikiItemLink key="abyssalite-rod" name="Abyssalite Rod" />,
-            "2,000",
-            <WikiItemLink key="abyssalite-hook" name="Abyssalite Hook" />,
-            "1,000",
-            "×0.25",
-          ],
-          [
-            <WikiItemLink key="mythril-rod" name="Mythril Rod" />,
-            "3,000",
-            <WikiItemLink key="mythril-hook" name="Mythril Hook" />,
-            "1,500",
-            "×0.05",
-          ],
-        ]}
-      />
-      <p className={`mt-3 ${body}`}>
-        A bite normally takes 5 to 30 seconds. Rods and hooks shorten that wait (the Iron Rod alone lengthens it by
-        30%), but it is never under 2 seconds or over 60. With a Mythril Rod and Mythril Hook, every bite comes at 2
-        seconds.
+        Any hook fits any rod. Pick up the hook in your inventory and right-click the rod to fit it. Right-click the rod
+        again to take it off. The rod’s description shows how many uses the hook has left.
       </p>
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
         {rodRecipes.map((recipe) => (
           <CraftingGrid key={recipe.key} recipe={recipe} />
         ))}
       </div>
-
       <SeeAlso hrefs={["/wiki/cooking", "/wiki/materials", "/wiki/stations"]} />
     </WikiPage>
   );
