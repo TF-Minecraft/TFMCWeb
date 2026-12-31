@@ -76,7 +76,11 @@ export default function InjuryAndDeathPage() {
       </p>
       <p className={`mt-3 ${body}`}>
         What counts is the mode of the player who lands the killing blow, not the victim&apos;s. Lava, mobs and other
-        damage are always lethal.
+        damage are always lethal, and so is every killing blow in a{" "}
+        <Link href="/wiki/war#battles" className={link}>
+          war battle
+        </Link>
+        .
       </p>
 
       <WikiSectionHeading id="outside-a-fight">Outside a started fight</WikiSectionHeading>
@@ -367,7 +371,7 @@ export default function InjuryAndDeathPage() {
         <Link href="/wiki/economy#coins" className={link}>
           coins
         </Link>{" "}
-        where you died.
+        where you died. In a war battle you keep it.
       </p>
       <p className={`mt-3 ${body}`}>
         Only you can open your grave, unless you run <code className={code}>/grave unlock</code>, which lets anyone loot
