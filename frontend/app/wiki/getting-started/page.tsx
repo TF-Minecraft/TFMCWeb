@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DataTable, RankName, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { DataTable, RankName, SeeAlso, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import JoinServer from "@/app/components/site/JoinServer";
 import { SITE_DISCORD_URL } from "@/lib/site/config";
 import { gettingStartedSection } from "../data/getting-started";
@@ -25,7 +25,7 @@ const nextGuides = [
 export default function GettingStartedPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2026-12-31"
       title={gettingStartedSection.nav.label}
       intro="How to get from the server address to your first day as a character. Each step links to the page with the details."
     >
@@ -123,6 +123,14 @@ export default function GettingStartedPage() {
         </li>
       </ul>
 
+      <p className={`mt-3 ${body}`}>
+        Once you are playing, <code className={code}>/activity</code> gives you daily tasks that earn weekly rewards. If
+        someone invited you to the server, name them in your first week and you both get rewards.{" "}
+        <Link href="/wiki/activity" className={link}>
+          Activity &amp; Rewards
+        </Link>
+      </p>
+
       <WikiSectionHeading id="world-border">The world border</WikiSectionHeading>
       <p className={body}>
         When you come close to the edge of the world, chat warns you to turn back. In a vehicle the warning comes
@@ -134,92 +142,6 @@ export default function GettingStartedPage() {
         damage holds off for a short while. If you stay out, it gets worse the longer you are there, and much farther
         out you die at once.
       </p>
-      <WikiSectionHeading id="activity">Daily tasks</WikiSectionHeading>
-      <p className={body}>
-        <code className={code}>/activity</code> opens your activity menu. Each day you get a set of tasks, such as
-        cooking dishes or spending time playing, and some follow your character&apos;s professions. Tasks track
-        themselves from the moment you get them, so you don&apos;t have to open the menu first. Idle time does not count
-        as playing.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        Finished tasks give points, and points fill your weekly bar. The bar holds 50 points and gives a reward at 10,
-        20, 30, 40 and 50. Claim each reward in the same menu. The bar starts again every Monday.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        At most 10 points a day count towards the weekly bar. The <strong>Daily Activity</strong> bar shows the points
-        you have earned today, and the menu tells you once you have reached today&apos;s 10.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        Voting is the one task you have to click. Vote on the sites that <code className={code}>/vote</code> lists, then
-        click the Voting card in <code className={code}>/activity</code> to be paid for that day&apos;s votes.
-      </p>
-
-      <p className={`mt-3 ${body}`}>
-        The first rewards each week give metals of the current act (
-        <WikiItemLink name="Ignitium" />, <WikiItemLink name="Tin" /> or{" "}
-        <WikiItemLink name="Abyssalite Fragment">Abyssalite Fragments</WikiItemLink>) along with other resources. The
-        later ones give{" "}
-        <Link href="/wiki/armour-shop#scrolls" className={link}>
-          Skin Scrolls
-        </Link>{" "}
-        for changing how your gear looks. Hover the weekly bar to see every reward you could get, later milestones
-        included.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        <RankName rank="Noble" /> rank and above also get a daily Skin Scroll once they have clicked that day&apos;s
-        Voting card. <RankName rank="Ascended" /> rank and above can reroll their daily tasks once a day, as long as no
-        task other than Voting and playtime has earned them points yet. A reroll only swaps the tasks they haven&apos;t
-        started, and they keep their points.
-      </p>
-
-      <WikiSectionHeading id="return-week">Coming back after a break</WikiSectionHeading>
-      <p className={body}>
-        If you were away for 28 days or more, you get a <strong>Return Week</strong>: 7 days to catch up. Accounts that
-        first joined since 25 October 2026 also need 10 hours of play from before they left. Start it in{" "}
-        <code className={code}>/activity</code>, or let it start by itself after 30 minutes of active play. You can have
-        one every 90 days.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        During that week, progress on daily tasks counts double, except for Voting and Time Played. The normal daily and
-        weekly limits stay the same. There are also 5 goals with their own rewards:
-      </p>
-      <DataTable
-        className="mt-4"
-        columns={[{ header: "Goal" }, { header: "Reward" }]}
-        rows={[
-          ["Play for 60 minutes", "50 denars"],
-          ["Finish 3 different daily tasks", "Metals of the current act and other resources"],
-          ["Play on 3 days, at least 20 minutes each", "Metals of the current act and other resources"],
-          ["Earn 20 activity points", "1 Skin Scroll"],
-          ["Reach all 4 goals above", "Metals of the current act and other resources, twice"],
-        ]}
-      />
-      <p className={`mt-3 ${body}`}>
-        Idle time does not count, and neither do Voting and Time Played for the 3 tasks. You can still claim the rewards
-        for 7 days after the week ends.
-      </p>
-      <WikiSectionHeading id="referrals">Referrals</WikiSectionHeading>
-      <p className={body}>
-        If someone invited you to the server, name them as your inviter and you both get rewards as you play. Open{" "}
-        <code className={code}>/referral</code>, or click the <strong>Referrals</strong> head in{" "}
-        <code className={code}>/activity</code>, then click <strong>Who invited you?</strong> and pick the player. You
-        can also type <code className={code}>/referral invitedby &lt;name&gt;</code>. Either way you confirm the choice
-        before it is saved. You can only name one inviter, and you cannot change them later.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        Referrals run in seasons. During the first 14 days of a season, any player can name an inviter. After that, only
-        accounts in their first week on the server can. Your playtime this season counts even before you name anyone.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        Rewards unlock at 1, 4, 12 and 24 hours of the invited player&apos;s playtime, and both of you claim them in the
-        same menu. Idle time does not count. The invited player&apos;s first reward is steel tools, rations and denars,
-        and the later ones add metals of the current act and other resources. The inviter gets denars, act metals and
-        other resources for each player they invited. Inviters also have a <strong>rare track</strong> that pays Tin and
-        Abyssalite Fragments. Its first step opens once 2 of the players you invited have reached 24 hours, and the
-        later steps at 4, 6, 8 and 10 players. Claim each reward while playing a character, because it goes to the
-        character you are playing.
-      </p>
-
       <WikiSectionHeading id="choose-path">Where to go next</WikiSectionHeading>
       <DataTable
         columns={[{ header: "If you want to…" }, { header: "Read" }]}

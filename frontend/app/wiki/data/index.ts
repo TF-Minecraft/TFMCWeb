@@ -38,6 +38,7 @@ export * from "./furniture";
 export * from "./games";
 export * from "./gem-infusion";
 export * from "./getting-started";
+export * from "./activity";
 export * from "./guns";
 export * from "./infestations";
 export * from "./injury-and-death";

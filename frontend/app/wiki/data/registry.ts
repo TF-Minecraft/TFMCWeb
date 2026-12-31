@@ -24,6 +24,7 @@ import { gamesSection } from "./games";
 import { dowsingSection } from "./dowsing";
 import { dropsSection, miningSection, woodcuttingSection } from "./drops";
 import { gemInfusionSection } from "./gem-infusion";
+import { activitySection } from "./activity";
 import { gettingStartedSection } from "./getting-started";
 import { gunsSection } from "./guns";
 import { infestationsSection } from "./infestations";
@@ -55,6 +56,7 @@ import type { DuplicateCommand, Recipe, RegisteredCommand, WikiCommandSet, WikiS
  */
 export const wikiSections: readonly WikiSection[] = [
   gettingStartedSection,
+  activitySection,
   charactersSection,
   injuryAndDeathSection,
   classesSection,

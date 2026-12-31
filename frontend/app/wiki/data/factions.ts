@@ -197,7 +197,7 @@ export const guildsCommands: WikiCommandSet = {
     {
       command: "/guild leave",
       description: "Leaves your guild and puts you back in your faction's main guild.",
-      notes: "A guild leader must delete the guild first. To leave the faction, use /faction leave.",
+      notes: "A guild leader must hand over or delete the guild first. To leave the faction, use /faction leave.",
     },
     {
       command: "/guild decline <guild>",

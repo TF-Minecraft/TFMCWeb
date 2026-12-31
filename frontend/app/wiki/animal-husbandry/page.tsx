@@ -26,7 +26,7 @@ export default function AnimalHusbandryPage() {
   return (
     <WikiPage
       title="Animal Husbandry"
-      lastModified="2026-12-29"
+      lastModified="2026-12-31"
       intro="Claim farm animals, keep them fed and clean, and breed them for better meat, milk, eggs and materials."
     >
       <WikiSectionHeading id="tools">What you need</WikiSectionHeading>
@@ -139,7 +139,7 @@ export default function AnimalHusbandryPage() {
         Feeding and cleaning
       </WikiSectionHeading>
       <p className={`mt-4 ${body}`}>
-        Every 4 to 8 hours that a player is nearby, an animal becomes Hungry or Dirty, shown next to its name. Feed a
+        Every 12 to 24 hours that a player is nearby, an animal becomes Hungry or Dirty, shown next to its name. Feed a
         hungry animal 1 Universal Feed and clean a dirty one with the Glove. Each time you do, you get a little Forager
         EXP.
       </p>
@@ -150,7 +150,7 @@ export default function AnimalHusbandryPage() {
           ["Gaining care", "A happy animal gains 1 care per minute while a player is nearby, up to 200."],
           [
             "While you are away",
-            "With nobody nearby, a happy animal can still gain up to 8 hours' worth of care. If nobody comes near for more than 8 hours, it is Hungry or Dirty when someone does.",
+            "With nobody nearby, a happy animal can still gain up to 8 hours' worth of care. If nobody comes near for more than 24 hours, it is Hungry or Dirty when someone does.",
           ],
           [
             "Losing care",

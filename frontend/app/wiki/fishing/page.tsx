@@ -18,7 +18,7 @@ const gear = [
 export default function FishingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2026-12-31"
       title="Fishing"
       width="lg"
       intro="Your rod and the biome you fish in decide what you can catch."

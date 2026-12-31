@@ -35,7 +35,7 @@ export default function GuildsPage() {
       <p className={`mt-3 ${body}`}>
         A guild has its own leader, banner, capital and bank. Any member of the main guild except the faction leader can
         found one, and it is free. If you are in another guild, leave it first with{" "}
-        <code className={code}>/guild leave</code> (a guild&apos;s leader has to delete it instead). To found one:
+        <code className={code}>/guild leave</code> (its leader has to hand it over or delete it first). To found one:
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>
@@ -111,6 +111,10 @@ export default function GuildsPage() {
       <p className={`mt-3 ${body}`}>
         Branch prices start at 100 d and each level costs more than the last. Removing a level gives back part of its
         price. Check the price in the menu before you buy or remove one.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        <strong>Expansions</strong> in a guild&apos;s wealth is the total price of its current branch levels. It is
+        added to the money in the bank, but you can&apos;t spend it.
       </p>
       <p className={`mt-3 ${body}`}>
         Every guild has 1{" "}

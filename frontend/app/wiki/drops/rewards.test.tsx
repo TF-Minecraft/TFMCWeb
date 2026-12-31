@@ -43,11 +43,11 @@ it("keeps the search while the rod, the biome and the comparison change", () => 
   expect(screen.getByRole("link").getAttribute("href")).toBe("/wiki/materials/ignitium");
   expect(screen.getByText("Amount 1, 4, 16")).toBeTruthy();
   expect(screen.getByText("Game")).toBeTruthy();
-  expect(screen.getByText("About 1 in 24.4")).toBeTruthy();
+  expect(screen.getByText("About 1 in 19.6")).toBeTruthy();
   choose("Rod", "Steel");
-  expect(screen.queryByText("4.1%")).toBeNull();
+  expect(screen.queryByText("5.09%")).toBeNull();
   fireEvent.click(screen.getByText("Compare rods"));
-  for (const chance of ["4.1%", "4.75%", "7.1%"]) expect(screen.getByText(chance)).toBeTruthy();
+  for (const chance of ["5.09%", "4.82%", "4.8%"]) expect(screen.getByText(chance)).toBeTruthy();
   choose("Biome", "Forest");
   expect(screen.getByText(/Nothing here fits/)).toBeTruthy();
 });
@@ -129,14 +129,16 @@ it("lists the four cache sizes with their items", () => {
     "Epic cache",
     "Legendary cache",
   ]);
-  expect(screen.getAllByText("Plus one of these 7 sets, all equally likely:")).toHaveLength(4);
+  expect(screen.getAllByText("Plus one of these 7 sets, all equally likely:")).toHaveLength(3);
+  expect(screen.getAllByText(/1 in 7 ·/)).toHaveLength(5);
+  expect(screen.getAllByText(/2 in 7 ·/)).toHaveLength(1);
   const common = screen.getByRole("heading", { name: "Common cache" }).closest("section")!;
   expect([...common.querySelectorAll("li")].map((el) => el.textContent)).toEqual([
-    "Gemstone pouches: 9× Basic, 2× Polished",
-    "Gemstone pouches: 5× Basic, 1× Radiant",
-    "Gemstone pouches: 5× Basic, 3× Polished, 1× Mythical",
-    "1× Enchanted Dust, 1× Niter, 1× Arcane Crystal, gemstone pouches: 2× Polished, 2× Radiant, 1× Mythical",
-    "1× Tool Repair Kit, 1× Weak Repair Kit",
+    "Gemstone pouches: 12× Basic, 4× Polished",
+    "Gemstone pouches: 8× Basic, 2× Radiant",
+    "Gemstone pouches: 8× Basic, 4× Polished, 1× Mythical",
+    "2× Enchanted Dust, 1× Niter, 1× Arcane Crystal, gemstone pouches: 4× Polished, 2× Radiant, 1× Mythical",
+    "2× Tool Repair Kit, 1× Weak Repair Kit",
     "1× Tin",
     "1× Abyssalite Fragment",
   ]);
@@ -172,10 +174,10 @@ it("finds a gemstone under its grade and shows cache amounts by size", () => {
   expect(screen.getByText("As a basic gemstone, chance per material in it")).toBeTruthy();
   cleanup();
   search("Ignitium");
-  expect(screen.getByText("Common cache: 4 · Rare cache: 8 · Epic cache: 12 · Legendary cache: 32")).toBeTruthy();
+  expect(screen.getByText("Common cache: 6 · Rare cache: 12 · Epic cache: 18 · Legendary cache: 48")).toBeTruthy();
   cleanup();
   search("Pouch of Basic Gemstones");
-  expect(screen.getByText(/^Common cache: 5 or 9 · /)).toBeTruthy();
+  expect(screen.getByText(/^Common cache: 8 or 12 · /)).toBeTruthy();
 });
 
 it("says how many random bundles an animal gives", () => {

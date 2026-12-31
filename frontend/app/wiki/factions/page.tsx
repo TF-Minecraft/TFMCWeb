@@ -9,7 +9,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function FactionsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-31"
       title="Factions"
       intro={
         <>
@@ -149,6 +149,12 @@ export default function FactionsPage() {
           guilds
         </Link>
         . You start in the main guild, which the faction leader runs. The main guild holds up to 64 members.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        To leave, type <code className={code}>/faction leave</code>. If you are in another guild than the main one,
+        leave that first with <code className={code}>/guild leave</code>. A leader has to hand over or delete the guild
+        or faction before leaving. <code className={code}>/guild setleader &lt;player&gt;</code> hands over a guild, and{" "}
+        <code className={code}>/faction setleader &lt;player&gt;</code> a faction.
       </p>
 
       <WikiSectionHeading id="founding" intro="You become the leader of a faction of one.">
@@ -522,8 +528,8 @@ export default function FactionsPage() {
         <li>A faction left with no members closes. A faction at war closes once the war is over.</li>
         <li>
           When a guild&apos;s leader is removed, the next member of the guild takes over. When a faction&apos;s leader
-          is removed, the next member of the faction takes over, or an election is held if the faction elects its
-          leader.
+          is removed, the next member of the faction takes over. If only guild leaders are left, one of them takes over
+          and gives up leading their guild. A faction that elects its leader holds an election instead.
         </li>
       </ul>
       <p className={`mt-3 ${body}`}>

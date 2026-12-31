@@ -823,6 +823,10 @@ export function build({
         continue;
       }
       if (isHiddenOutput(r.fields.output)) continue;
+      if (
+        asList(r.fields.conditions).some((condition) => String(condition).includes("professions.potion_brewer_2_act_2"))
+      )
+        continue;
       const ingredients = [];
       for (const raw of asList(r.fields.ingredients)) {
         const ref = parseRef(raw);

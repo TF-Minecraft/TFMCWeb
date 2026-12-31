@@ -21,7 +21,7 @@ const piece = (name: string) => (
 export default function CookingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2026-12-31"
       title="Cooking"
       width="lg"
       intro="You cook on furniture placed in the world, not in a menu. Food keeps track of how fresh it is, how it was cooked and how it was seasoned, and has a quality from 1 to 5 stars."
@@ -115,7 +115,7 @@ export default function CookingPage() {
             piece("Saucepan"),
             <WikiItemText
               key="saucepan"
-              text="Fill with a cup of water or milk, add ingredients, then ladle the sauce onto food on a Plate."
+              text="Fill with a cup of water or milk, add ingredients, then ladle the sauce onto food on a Plate. Flour makes a Thick sauce, and without it the sauce is Thin."
             />,
           ],
           [
@@ -214,8 +214,9 @@ export default function CookingPage() {
         Each character has its own hunger, and a full stomach does not heal you the way it does in normal Minecraft. As
         you play, your hunger drains. Filling your hunger bar and keeping a good diet are separate goals. Fresher food
         and more stars improve your diet, but eating at full hunger does not. Your diet is rated from Terrible to
-        Fantastic. A better diet gives you more damage, health, mana and critical chance, and shorter cooldowns. Eating
-        the same few ingredients over and over lowers your rating, so vary your meals.
+        Fantastic. A better diet gives you more damage, health, mana and critical chance, and shorter cooldowns. It also
+        slowly restores your health, in and out of combat. Eating the same few ingredients over and over lowers your
+        rating, so vary your meals.
       </p>
       <p className={`mt-3 ${body}`}>
         A dish&apos;s stars come from the average of its main ingredients. A seasoning with fewer stars than that can

@@ -15,7 +15,7 @@ const rewards = getRewardActivity("Resource Nodes");
 export default function DowsingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2026-12-31"
       title="Resource Nodes"
       intro="A node is a guild's mine, farm, forestry or quarry. Your guild stocks it with tools and other fittings, and it keeps producing resources for as long as it stays active."
       width="lg"

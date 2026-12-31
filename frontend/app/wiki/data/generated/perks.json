@@ -1,5 +1,5 @@
 {
-  "verified": "2026-12-29",
+  "verified": "2026-12-31",
   "maxPoints": 40,
   "topics": {
     "tools": "Tools",
@@ -630,9 +630,9 @@
           "cost": 2,
           "needs": "Potion Brewer I",
           "topic": "alchemy",
-          "does": "Adds the two stronger strengths of health and mana potion. The Greater ones need mythril, which comes in a later act.",
+          "does": "Adds the two stronger strengths of health and mana potion. None of them can be made until Act 2.",
           "page": "/wiki/stations/alchemy-station",
-          "unlocks": ["Major Health Potion", "Major Mana Potion", "Greater Health Potion", "Greater Mana Potion"]
+          "unlocks": []
         },
         {
           "id": "physician",
