@@ -13,6 +13,7 @@ import { animalHusbandrySection } from "./animal-husbandry";
 import { detectorSection } from "./detector";
 import { economySection } from "./economy";
 import { equipmentSlotsSection } from "./equipment-slots";
+import { factionVehiclesSection } from "./faction-vehicles";
 import { factionsSection, guildsSection, warSection } from "./factions";
 import { farmingSection } from "./farming";
 import { fishingSection } from "./fishing";
@@ -39,6 +40,7 @@ import { roleplayToolsSection } from "./roleplay-tools";
 import { stationsSection } from "./stations";
 import { thieverySection } from "./thievery";
 import { locksSection } from "./locks";
+import { trainsSection } from "./trains";
 import { trialRoomsSection } from "./trial-rooms";
 import { vehiclesSection } from "./vehicles";
 import type { DuplicateCommand, Recipe, RegisteredCommand, WikiCommandSet, WikiSection } from "./types";
@@ -85,6 +87,8 @@ export const wikiSections: readonly WikiSection[] = [
   thieverySection,
   trialRoomsSection,
   vehiclesSection,
+  trainsSection,
+  factionVehiclesSection,
   economySection,
   factionsSection,
   guildsSection,

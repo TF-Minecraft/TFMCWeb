@@ -29,7 +29,7 @@ export default async function VehicleDetail({ params }: { params: Promise<{ slug
         <p className="mt-3 text-sm text-[var(--tfmc-mist)]">
           The Flat Car has no seats, so riders stand on its deck. Right-click the car and click the chest in its menu to
           open its hold. A train on a recorded route can load and unload it at{" "}
-          <Link href="/wiki/vehicles#cargo-docks" className="underline">
+          <Link href="/wiki/trains#cargo-docks" className="underline">
             cargo docks
           </Link>
           .
@@ -125,7 +125,7 @@ export default async function VehicleDetail({ params }: { params: Promise<{ slug
       {vehicle.category === "train" ? (
         <Callout variant="warning">
           Build this on <WikiItemLink name="Train Track" />. See{" "}
-          <Link href="/wiki/vehicles#tracks" className="underline">
+          <Link href="/wiki/trains#tracks" className="underline">
             Train tracks
           </Link>
           .
@@ -184,7 +184,7 @@ export default async function VehicleDetail({ params }: { params: Promise<{ slug
           <>
             {" "}
             A train on a recorded route with fuel and nobody aboard keeps running instead (see{" "}
-            <Link href="/wiki/vehicles#routes" className="underline">
+            <Link href="/wiki/trains#routes" className="underline">
               Teach a train a route
             </Link>
             ).

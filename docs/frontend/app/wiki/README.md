@@ -52,6 +52,10 @@ Use the public barrel at `@/app/components/wiki` for `Callout`, `CommandTable`, 
 
 Always show supporter ranks (Noble, Gilded, Ascended and Legacy) in their own colours. Write `<RankName rank="Noble" />` in page text and `<RankText text={...} />` for a plain string. `CommandTable`, `WikiItemText` and recipe cards already do it.
 
+## Move a section to another page
+
+Links to `/wiki/page#section` are saved in chats, in game and in search engines, and a redirect in `next.config.ts` never sees the part after `#`. When a section moves, add its old and new address to `app/wiki/data/moved-sections.ts`. `WikiMovedSections` then forwards visitors in the browser. Leave no empty heading behind, keep the ids of the sections that stay, and change every link to the new address. `app/wiki/wikiAnchors.test.tsx` fails when a link or a moved section points to an id that no page renders. Use `next.config.ts` when a whole page goes away.
+
 ## Commands
 
 Store command rows in the section data and pass the same rows to `CommandTable`. The command index derives its rows from the registry. `CommandTable` displays only rows whose `access` is omitted or is `player`; permission-gated rows remain internal data and never render.

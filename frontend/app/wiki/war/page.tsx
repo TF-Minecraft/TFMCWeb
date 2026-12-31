@@ -146,7 +146,7 @@ export default function WarPage() {
         </li>
         <li>
           No vehicle can be added to the faction pool or{" "}
-          <Link href="/wiki/vehicles#faction-vehicles" className={link}>
+          <Link href="/wiki/faction-vehicles#faction-vehicles" className={link}>
             berthed
           </Link>{" "}
           (parked at one of your faction&apos;s installations).
