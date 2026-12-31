@@ -10,7 +10,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function ArchaeologyPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2026-12-31"
       title="Archaeology"
       width="lg"
       intro="Find a ruin nobody has claimed, set up a camp beside it, dig by listening for sound cues, then clean and register what you find so you can display it."
@@ -246,7 +246,7 @@ export default function ArchaeologyPage() {
       </p>
       <p className={`mt-3 ${body}`}>
         <strong>Clean.</strong> Right-click the cabinet with the find in your main hand. With anything else you get
-        &quot;Bring an artifact.&quot; The cleaning screen shows dirty panes. Each pane names its stain and says which
+        &quot;Nothing to study&quot;. The cleaning screen shows dirty panes. Each pane names its stain and says which
         tool to wipe it with. The 3 tools are in the screen, so you need none of your own. Pick a tool and click every
         pane that asks for it. The wrong tool only plays a low note.
       </p>

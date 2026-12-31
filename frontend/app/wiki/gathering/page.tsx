@@ -116,9 +116,9 @@ export default function GatheringPage() {
         </li>
         <li>A Weak Repair Kit.</li>
         <li>
-          An Unknown Key, which opens the{" "}
-          <Link href="/wiki/trial-rooms" className={link}>
-            Trial Rooms
+          An Unknown Key, which opens a gate to a{" "}
+          <Link href="/wiki/dungeons" className={link}>
+            dungeon
           </Link>
           .
         </li>

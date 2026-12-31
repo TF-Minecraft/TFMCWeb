@@ -71,7 +71,6 @@ const details = {
   Gathering: ["/wiki/gathering#finds", "Biome", "", ["Local finds", "Gemstones", "Treasure"]],
   "Arcane Trace Detector": ["/wiki/arcane-trace-detector#rewards", "Cache", "", ["Materials", "Treasure"]],
   "Resource Nodes": ["/wiki/dowsing#output", "Production focus", "Tools", ["Produces"]],
-  "Trial Rooms": ["/wiki/trial-rooms#rewards", "Source", "", ["Keys", "Chest loot"]],
   "Animal Husbandry": [
     "/wiki/animal-husbandry#rewards",
     "Animal",
@@ -134,9 +133,9 @@ function fishingActivity(): RewardActivity {
 export const rewardActivities: readonly RewardActivity[] = [
   ...(["Mining", "Woodcutting", "Farming"] as const).map(generatedActivity),
   fishingActivity(),
-  ...(
-    ["Gathering", "Arcane Trace Detector", "Resource Nodes", "Trial Rooms", "Animal Husbandry", "Recycling"] as const
-  ).map(generatedActivity),
+  ...(["Gathering", "Arcane Trace Detector", "Resource Nodes", "Animal Husbandry", "Recycling"] as const).map(
+    generatedActivity,
+  ),
 ];
 
 function generatedActivity(name: keyof typeof details): RewardActivity {

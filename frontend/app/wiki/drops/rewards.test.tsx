@@ -145,14 +145,6 @@ it("lists the four cache sizes with their items", () => {
   expect(screen.getByText("29 December 2026")).toBeTruthy();
 });
 
-it("lists chest loot without odds", () => {
-  guide("Trial Rooms");
-  expect(screen.getByText("2.15%")).toBeTruthy();
-  choose("Source", "Chest opened with a monster key");
-  expect(screen.queryByText(/%/, { selector: "strong" })).toBeNull();
-  expect(screen.getAllByText("Varies").length).toBeGreaterThan(5);
-});
-
 const search = (item?: string) =>
   render(<RewardSearch activities={rewardActivities} items={rewardItems} links={{}} item={item} />);
 

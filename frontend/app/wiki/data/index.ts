@@ -56,7 +56,7 @@ export * from "./station-recipes";
 export * from "./stations";
 export * from "./thievery";
 export * from "./trains";
-export * from "./trial-rooms";
+export * from "./dungeons";
 export * from "./vehicles";
 export * from "./dowsing";
 export * from "./drops";

@@ -44,14 +44,37 @@ export default function ActivityPage() {
         earned today, and the menu tells you once you have reached today&apos;s 20.
       </p>
       <p className={`mt-3 ${body}`}>
-        The weekly bar holds 50 points and gives a reward at 10, 20, 30, 40 and 50. Click it to claim them. The bar
-        starts again every Monday, but rewards you haven&apos;t claimed are kept, and you can still collect them by
+        The weekly bar holds 50 points and gives a reward at 5, 10, 15, 20, 30, 40 and 50. Click it to claim them. The
+        bar starts again every Monday, but rewards you haven&apos;t claimed are kept, and you can still collect them by
         clicking the bar.
       </p>
       <p className={`mt-3 ${body}`}>
-        The first rewards each week give metals of the current act (<WikiItemLink name="Ignitium" />,{" "}
-        <WikiItemLink name="Tin" /> or <WikiItemLink name="Abyssalite Fragment">Abyssalite Fragments</WikiItemLink>)
-        along with other resources. The later ones give{" "}
+        The first four rewards, up to 20 points, are materials. Each one gives you <WikiItemLink name="Ignitium" />,
+        iron and coal for making steel, along with some copper, <WikiItemLink name="Tin" /> and{" "}
+        <WikiItemLink name="Abyssalite Fragment">Abyssalite Fragments</WikiItemLink>. On top of that you get one of
+        these:
+      </p>
+      <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
+        <li>More Ignitium, iron and coal.</li>
+        <li>
+          <Link href="/wiki/gem-infusion" className={link}>
+            Gemstone pouches
+          </Link>
+          .
+        </li>
+        <li>
+          <WikiItemLink name="Enchanted Dust" />, <WikiItemLink name="Niter" /> and{" "}
+          <WikiItemLink name="Arcane Crystal">Arcane Crystals</WikiItemLink>.
+        </li>
+        <li>
+          <Link href="/wiki/advanced-crafting#repair" className={link}>
+            Repair kits
+          </Link>{" "}
+          for your gear and tools.
+        </li>
+      </ul>
+      <p className={`mt-3 ${body}`}>
+        The rewards at 30, 40 and 50 points are{" "}
         <Link href="/wiki/armour-shop#scrolls" className={link}>
           Skin Scrolls
         </Link>{" "}

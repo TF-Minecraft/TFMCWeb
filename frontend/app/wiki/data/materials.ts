@@ -9,7 +9,7 @@ const guns = { href: "/wiki/guns", label: "Guns & Gunsmithing" };
 //
 // Sources, checked against Main on 2026-11-19: `TFMCCore/drops.yml` (profession
 // perk drops), `Dowsing/production_methods.yml` (node focuses), the active
-// detector list in `geiger_counter/config.yml`, `TrialRooms/loot-tables.yml`,
+// detector list in `geiger_counter/config.yml`, `TrialRooms/dungeons/loot.yml`,
 // `CustomFishing` loot, `Gathering/categories.yml` (gathering treasure),
 // `Cooking/husbandry.yml` and the MMOItems station configs; referral rewards
 // from `activity/referral.yml` (2026-10-24). Drop chances live in `rewards.ts`, not here.
@@ -45,9 +45,9 @@ const gathering: MaterialAcquisition = {
   method: "Gathering",
   detail: "Part of the treasure in the gathering spots you find with /gather.",
 };
-const trialRooms: MaterialAcquisition = {
-  method: "Trial Rooms",
-  detail: "Part of the loot in Trial Room chests.",
+const dungeons: MaterialAcquisition = {
+  method: "Dungeons",
+  detail: "Part of the spoils you bring home for the fights you cleared.",
 };
 const gradedAnimalProduct = (kind: string, animals: string): MaterialAcquisition[] => [
   {
@@ -262,7 +262,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       treeGatherer("IV"),
       detector,
       fishing,
-      trialRooms,
+      dungeons,
       activity,
       referrals,
       infestationMonsters,
@@ -281,6 +281,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       treeGatherer("IV"),
       detector,
       actFishing,
+      dungeons,
       activity,
       referrals,
       infestationMonsters,
@@ -298,6 +299,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       treeGatherer("IV"),
       detector,
       actFishing,
+      dungeons,
       activity,
       referrals,
       infestationMonsters,
@@ -446,7 +448,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
     group: "Alchemy and explosives",
     texture: T("materials/niter.png"),
     lore: "A mineral that burns hot. The base of Dynamite and vehicle munitions.",
-    acquisition: [luckyMiner, treeGatherer("IV"), node("Rare Ore Mine", "Ore Mine"), detector, fishing],
+    acquisition: [luckyMiner, treeGatherer("IV"), node("Rare Ore Mine", "Ore Mine"), detector, fishing, activity],
   },
   {
     name: "Enchanted Dust",
@@ -461,6 +463,8 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       fishing,
       gathering,
       infestationMonsters,
+      dungeons,
+      activity,
       {
         method: "Recycling",
         detail: "Runes, artifacts and mage weapons give some Enchanted Dust back at a Recycling Station.",
@@ -476,7 +480,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
     group: "Magic",
     texture: T("materials/arcane_crystal.png"),
     lore: "Found deep below the earth, and not of this Plane.",
-    acquisition: [luckyMiner, treeGatherer("IV"), node("Rare Ore Mine", "Ore Mine"), detector, fishing, trialRooms],
+    acquisition: [luckyMiner, treeGatherer("IV"), node("Rare Ore Mine", "Ore Mine"), detector, fishing, activity],
     usedFor:
       "Building planes and airships, making Arcane Fuel and the Unpowered Trace Detector at the Engineer Station, and upgrading resource nodes.",
   },

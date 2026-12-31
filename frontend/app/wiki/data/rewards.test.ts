@@ -49,7 +49,7 @@ it("gives every row a valid place, group, chance and amount", () => {
         expect(chance, label).toBeGreaterThan(0);
         expect(chance, label).toBeLessThanOrEqual(100);
       }
-      if (row.chance === undefined) expect([name, row.group], label).toEqual(["Trial Rooms", "Chest loot"]);
+      expect(row.chance, label).toBeDefined();
     }
   }
 });
