@@ -31,7 +31,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function InfestationsPage() {
   return (
     <WikiPage
-      lastModified="2027-01-04"
+      lastModified="2026-12-31"
       title="Infestations"
       intro={
         <>

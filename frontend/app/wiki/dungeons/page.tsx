@@ -10,7 +10,7 @@ const list = `mt-3 list-disc space-y-2 pl-5 ${body}`;
 export default function DungeonsPage() {
   return (
     <WikiPage
-      lastModified="2027-01-04"
+      lastModified="2026-12-31"
       title="Dungeons"
       intro="A dungeon is a chain of rooms full of enemies, with a boss at the end. Beat the boss and step into the vault behind it to win the run."
     >

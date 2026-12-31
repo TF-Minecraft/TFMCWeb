@@ -16,7 +16,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function ActivityPage() {
   return (
     <WikiPage
-      lastModified="2027-01-04"
+      lastModified="2026-12-31"
       title={activitySection.nav.label}
       intro={
         "Your daily tasks earn points towards weekly rewards. There are also rewards for coming back after a long break and for bringing new players to the server."

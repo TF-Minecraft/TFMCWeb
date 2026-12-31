@@ -14,7 +14,7 @@ const rewards = getRewardActivity("Gathering");
 export default function GatheringPage() {
   return (
     <WikiPage
-      lastModified="2027-01-04"
+      lastModified="2026-12-31"
       title="Gathering"
       width="lg"
       intro="In gathering mode, spots turn up on the ground around you. Harvest them for crop seeds and blank gemstones, and now and then for treasure."

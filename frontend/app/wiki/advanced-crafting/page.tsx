@@ -193,7 +193,7 @@ const recipeCount = armorRecipeTemplates.length + weaponRecipeTemplates.length +
 export default function AdvancedCraftingPage() {
   return (
     <WikiPage
-      lastModified="2027-01-04"
+      lastModified="2026-12-31"
       title="Advanced Crafting"
       intro={
         <>

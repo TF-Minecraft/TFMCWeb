@@ -10,7 +10,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function ArchaeologyPage() {
   return (
     <WikiPage
-      lastModified="2027-01-04"
+      lastModified="2026-12-31"
       title="Archaeology"
       width="lg"
       intro="Find a ruin nobody has claimed, set up a camp beside it, dig by listening for sound cues, then clean and register what you find so you can display it."
