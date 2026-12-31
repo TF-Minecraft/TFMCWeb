@@ -12,7 +12,7 @@ export default function DungeonsPage() {
     <WikiPage
       lastModified="2027-01-04"
       title="Dungeons"
-      intro="A dungeon is a chain of rooms full of enemies, with a boss at the end. Beat the boss to win the run and reach the vault behind it."
+      intro="A dungeon is a chain of rooms full of enemies, with a boss at the end. Beat the boss and step into the vault behind it to win the run."
     >
       <WikiSectionHeading id="key">The Unknown Key</WikiSectionHeading>
       <p className={body}>
@@ -153,19 +153,21 @@ export default function DungeonsPage() {
         At zero health you are down, not dead. A dungeon can&apos;t kill your character or injure it.
       </p>
       <p className={`mt-3 ${body}`}>
-        A party member can get you up by crouching beside you for 3 seconds. If nobody can reach you, crouch for 5
-        seconds to get up yourself, once per fight.
+        A party member can get you up by crouching beside you for 3 seconds. If you are the last one left, with every
+        other party member out or offline, crouch for 5 seconds to get up yourself. That works once per fight.
       </p>
       <p className={`mt-3 ${body}`}>
-        After 30 seconds down you bleed out. This uses a shared life and puts you back in the fight, or in the last safe
-        room if the fight is over. With no lives left, you are out and can only watch. The run fails when no lives are
-        left and nobody can get up any more.
+        After 30 seconds down you bleed out, or after 10 if you are the last one left and have already got up by
+        yourself in that fight. This uses a shared life and puts you back in the fight, or in the last safe room if the
+        fight is over. With no lives left, you are out and can only watch. The run fails when no lives are left and
+        nobody can get up any more.
       </p>
 
       <WikiSectionHeading id="finds">Keeping what you find</WikiSectionHeading>
       <p className={body}>
         What you find is carried at first. If you bleed out, or the run fails, you lose what you carry. Banked finds are
-        safe when you bleed out. If you win, everything comes home.
+        safe when you bleed out. Once someone in the party steps into the vault, everything you still carry or have
+        banked comes home.
       </p>
       <ul className={list}>
         <li>
@@ -173,8 +175,8 @@ export default function DungeonsPage() {
           rest room. If the run fails, you keep all that was banked.
         </li>
         <li>
-          <strong>Hard</strong>: finds are banked only in treasure rooms and at the rest room. If the run fails, you
-          keep part of that.
+          <strong>Hard</strong>: finds are banked only in treasure rooms and at the rest room. If the run fails, you can
+          lose some or all of that.
         </li>
         <li>
           <strong>Nightmare</strong>: nothing is ever banked.
@@ -199,8 +201,9 @@ export default function DungeonsPage() {
         <strong>Mark shop</strong>. There is a weekly limit on marks.
       </p>
       <p className={`mt-3 ${body}`}>
-        <strong>Spoils</strong> are for your normal life outside. Every fight you clear pays some, and you get them once
-        you are out. They are <WikiItemLink name="Ignitium" />, iron, denars and{" "}
+        <strong>Spoils</strong> are for your normal life outside. You can find some after each fight you clear. They are
+        carried and banked like your other finds, and you get them once you are out. They are{" "}
+        <WikiItemLink name="Ignitium" />, iron, denars and{" "}
         <Link href="/wiki/gem-infusion" className={link}>
           gemstone pouches
         </Link>
@@ -223,13 +226,14 @@ export default function DungeonsPage() {
 
       <WikiSectionHeading id="leaving">Leaving</WikiSectionHeading>
       <p className={body}>
-        You can leave at any time with <code className={code}>/tr dungeon leave</code>. Before the boss is dead, that
-        counts as a failed run for you. On Mythic, leaving while you are down or in the middle of a fight also destroys
-        the dungeon gear you wear.
+        You can leave at any time with <code className={code}>/tr dungeon leave</code>. Until someone steps into the
+        vault, that counts as a failed run for you, even if the boss is already dead. On Mythic, leaving while you are
+        down or in the middle of a fight also destroys the dungeon gear you wear.
       </p>
       <p className={`mt-3 ${body}`}>
         If you log out or lose connection, your place is held for 5 minutes. If it happens in the middle of a fight or
-        while you are down, it costs you the same as bleeding out.
+        while you are down, you lose what you carry, and on Mythic the dungeon gear you wear. While you are down it also
+        uses a shared life.
       </p>
       <p className={`mt-3 ${body}`}>If the server restarts during a run, you get the key back.</p>
 
