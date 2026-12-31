@@ -166,8 +166,8 @@ export default function DungeonsPage() {
       <WikiSectionHeading id="finds">Keeping what you find</WikiSectionHeading>
       <p className={body}>
         What you find is carried at first. If you bleed out, or the run fails, you lose what you carry. Banked finds are
-        safe when you bleed out. Once someone in the party steps into the vault, everything you still carry or have
-        banked comes home.
+        safe when you bleed out. If you are online when someone in the party steps into the vault, everything you still
+        carry or have banked comes home. If you are offline, only your banked finds do.
       </p>
       <ul className={list}>
         <li>
