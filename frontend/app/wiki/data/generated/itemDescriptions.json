@@ -20,7 +20,6 @@
     "Drag & Click onto an item to take out one",
     "random upgrade item, Gemstone, or Rune."
   ],
-  "mmoitem:CONSUMABLES:LESSER_HEALTH_POTION": ["Heals 6 health."],
   "mmoitem:CURRENCY:GOLD_COIN": ["Currency of a fallen empire.", "Worth: 1d"],
   "mmoitem:CURRENCY:HANDFUL_OF_COINS": ["Currency of a fallen empire.", "Worth: 5d"],
   "mmoitem:CURRENCY:STACK_OF_COINS": ["Currency of a fallen empire.", "Worth: 10d"],

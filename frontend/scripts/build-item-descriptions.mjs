@@ -34,13 +34,6 @@ export function parseItemDescriptions(text, type, used) {
       inLore = true;
       continue;
     }
-    if (identity === "mmoitem:CONSUMABLES:LESSER_HEALTH_POTION" && used.has(identity)) {
-      const health = line.match(/^ {4}restore-health:\s*([\d.]+)\s*$/);
-      if (health) {
-        const amount = Number(health[1]);
-        (descriptions[identity] ??= []).push(`Heals ${amount} health.`);
-      }
-    }
     if (!inLore) continue;
     const entry = line.match(/^ {4}-\s*(.*)$/);
     if (!entry) {
