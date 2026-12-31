@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { cleanup, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { movedSections, movedSectionTarget } from "@/app/wiki/data/moved-sections";
@@ -53,6 +53,30 @@ describe("WikiMovedSections", () => {
     view.rerender(<WikiMovedSections />);
     window.dispatchEvent(new HashChangeEvent("hashchange"));
     expect(navigation.router.replace).toHaveBeenCalledTimes(1);
+  });
+
+  it("sends a click on an old link straight to the new address, also on the same page", () => {
+    visit("/wiki/vehicles");
+    const followed = vi.fn((event: React.MouseEvent) => event.preventDefault());
+    const { getByText } = render(
+      <>
+        <WikiMovedSections />
+        <a href="/wiki/vehicles#routes" onClick={(event) => !event.defaultPrevented && followed(event)}>
+          moved
+        </a>
+        <a href="/wiki/vehicles#limits" onClick={followed}>
+          stayed
+        </a>
+      </>,
+    );
+    fireEvent.click(getByText("moved"));
+    expect(navigation.router.push.mock.calls).toEqual([["/wiki/trains#routes"]]);
+    expect(followed).not.toHaveBeenCalled();
+    expect(navigation.router.replace).not.toHaveBeenCalled();
+
+    fireEvent.click(getByText("moved"), { ctrlKey: true });
+    fireEvent.click(getByText("stayed"));
+    expect(navigation.router.push).toHaveBeenCalledTimes(1);
   });
 
   it("stops listening when it is removed", () => {

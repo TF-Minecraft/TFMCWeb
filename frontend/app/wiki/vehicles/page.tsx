@@ -269,8 +269,12 @@ export default function VehiclesPage() {
       />
       <p className={`mt-3 ${body}`}>
         A ticket never expires and you can&apos;t take it back. If you switch Tickets off, the old tickets work again
-        when you switch it back on. On the Wooden Cart, the storage is opened from a passenger seat, so anyone with a
-        ticket can open it.
+        when you switch it back on. On a{" "}
+        <Link href="/wiki/trains#coupling" className={link}>
+          coupled train
+        </Link>
+        , only the Locomotive&apos;s tickets count. On the Wooden Cart, the storage is opened from a passenger seat, so
+        anyone with a ticket can open it.
       </p>
       <p className={`mt-3 ${body}`}>
         To throw a passenger out, the owner clicks their seat in the seat menu. Occupied seats are yellow. That

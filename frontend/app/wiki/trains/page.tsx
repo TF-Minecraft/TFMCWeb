@@ -106,7 +106,7 @@ export default function TrainsPage() {
         <Link href="/wiki/vehicles#ownership" className={link}>
           whitelist
         </Link>
-        .
+        . Once coupled, each car keeps its own whitelist, but the Locomotive&apos;s tickets count for the whole train.
       </p>
       <p className={`mt-3 ${body}`}>
         Couple a Coal Car behind the Simple Locomotive and fill its Coal Bunker with Coal Blocks. It then feeds the

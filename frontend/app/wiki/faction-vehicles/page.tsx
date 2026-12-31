@@ -41,7 +41,7 @@ export default function FactionVehiclesPage() {
                 personal bank
               </Link>
             </>,
-            "Civilian vehicles can be ridden, others can't",
+            "No. You can ride civilian vehicles until the battle starts",
           ],
           ["Berthed", "Faction leader", "Main guild bank", "Yes, if its installation is committed to the battle"],
           ["Faction pool", "Faction leader", "Main guild bank", "Yes"],
