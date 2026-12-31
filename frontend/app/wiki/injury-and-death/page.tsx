@@ -214,12 +214,12 @@ export default function InjuryAndDeathPage() {
           rows={[
             [
               "Broken Arm",
-              "Less Strength and Constitution, Weakness, no off hand or two-handed items",
+              "−4 Strength, −2 Constitution, Weakness, no off hand or two-handed items",
               "One-Handed",
-              "The same, a bit lighter than a fresh Broken Arm",
+              "−3 Strength, −1 Constitution, Weakness, no off hand or two-handed items",
             ],
-            ["Broken Leg", "Less Dexterity, Slowness", "One-Legged", "The same, a bit lighter than a fresh Broken Leg"],
-            ["Half Blind", "Slightly less Dexterity", "Blind", "Much less Dexterity, less Wisdom, Blindness"],
+            ["Broken Leg", "−4 Dexterity, Slowness", "One-Legged", "−3 Dexterity, Slowness"],
+            ["Half Blind", "−1 Dexterity", "Blind", "−4 Dexterity, −2 Wisdom, Blindness"],
           ]}
         />
       </div>
@@ -331,24 +331,12 @@ export default function InjuryAndDeathPage() {
         <DataTable
           columns={[{ header: "Item", nowrap: true }, { header: "Becomes", nowrap: true }, { header: "Effects" }]}
           rows={[
-            [
-              "Wood Claw Arm",
-              "Wooden Claw Arm",
-              "Less Strength, slightly less Constitution, no off hand or two-handed items",
-            ],
-            ["Iron Claw Arm", "Basic Prosthetic Arm", "Less Strength"],
-            [
-              "Arcane Claw Arm",
-              "Arcane Prosthetic Arm",
-              "Slightly less Strength. Depowered: much less Strength, slightly less Constitution",
-            ],
-            ["Wood Claw Leg", "Pegleg", "Less Dexterity, Slowness"],
-            ["Iron Claw Leg", "Basic Prosthetic Leg", "Less Dexterity"],
-            [
-              "Arcane Claw Leg",
-              "Arcane Prosthetic Leg",
-              "Slightly less Dexterity. Depowered: much less Dexterity, Slowness",
-            ],
+            ["Wood Claw Arm", "Wooden Claw Arm", "−2 Strength, −1 Constitution, no off hand or two-handed items"],
+            ["Iron Claw Arm", "Basic Prosthetic Arm", "−2 Strength"],
+            ["Arcane Claw Arm", "Arcane Prosthetic Arm", "−1 Strength. Depowered: −3 Strength, −1 Constitution"],
+            ["Wood Claw Leg", "Pegleg", "−2 Dexterity, Slowness"],
+            ["Iron Claw Leg", "Basic Prosthetic Leg", "−2 Dexterity"],
+            ["Arcane Claw Leg", "Arcane Prosthetic Leg", "−1 Dexterity. Depowered: −3 Dexterity, Slowness"],
           ]}
         />
       </div>
