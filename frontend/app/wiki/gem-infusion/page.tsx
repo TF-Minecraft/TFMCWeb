@@ -50,10 +50,10 @@ export default function GemInfusionPage() {
           infestation
         </Link>{" "}
         monsters,{" "}
-        <Link href="/wiki/trial-rooms" className={link}>
-          Trial Room
-        </Link>{" "}
-        chests,{" "}
+        <Link href="/wiki/dungeons" className={link}>
+          dungeons
+        </Link>
+        ,{" "}
         <Link href="/wiki/arcane-trace-detector" className={link}>
           Arcane Caches
         </Link>

@@ -19,7 +19,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function ArmourShopPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2027-01-04"
       title="Armour Shop"
       intro={
         <>The Armour Shop changes how your armour, weapons and tools look. A skin never changes an item&apos;s stats.</>
@@ -67,11 +67,11 @@ export default function ArmourShopPage() {
       </WikiSectionHeading>
       <ItemGallery centeredSelectors selectorColumns={2} widePreview items={skinScrolls} />
       <p className={`mt-4 ${body}`}>
-        You earn scrolls from the higher weekly activity rewards and from{" "}
-        <Link href="/wiki/trial-rooms" className={link}>
-          Trial Room
-        </Link>{" "}
-        loot. <RankName rank="Noble" /> rank and above also get one a day for clicking that day&apos;s Voting card in{" "}
+        You earn scrolls from the higher weekly{" "}
+        <Link href="/wiki/activity" className={link}>
+          activity rewards
+        </Link>
+        . <RankName rank="Noble" /> rank and above also get one a day for clicking that day&apos;s Voting card in{" "}
         <code className={code}>/activity</code>. A higher tier never stands in for a lower one.
       </p>
 

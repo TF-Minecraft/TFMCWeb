@@ -13,7 +13,7 @@ const rewards = getRewardActivity("Arcane Trace Detector");
 export default function ArcaneTraceDetectorPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-04"
       title="Arcane Trace Detector"
       width="lg"
       intro="An Arcane Trace Detector leads you to an Arcane Cache buried somewhere far away. Each character has their own cache, and nobody else can see or open it."
@@ -82,9 +82,9 @@ export default function ArcaneTraceDetectorPage() {
       </p>
       <CacheRewards sizes={cacheSizes} links={rewardLinks(rewards)} verified={rewards.verified} />
       <p className={`mt-3 ${body}`}>
-        Now and then a cache also holds an <strong>Unknown Key</strong>. Keep it, because it opens the way into the{" "}
-        <Link href="/wiki/trial-rooms" className={link}>
-          Trial Rooms
+        Now and then a cache also holds an <strong>Unknown Key</strong>. Keep it, because it opens a gate to a{" "}
+        <Link href="/wiki/dungeons" className={link}>
+          dungeon
         </Link>
         .
       </p>

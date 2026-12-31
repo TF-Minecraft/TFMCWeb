@@ -43,7 +43,7 @@ import { stationsSection } from "./stations";
 import { thieverySection } from "./thievery";
 import { locksSection } from "./locks";
 import { trainsSection } from "./trains";
-import { trialRoomsSection } from "./trial-rooms";
+import { dungeonsSection } from "./dungeons";
 import { vehiclesSection } from "./vehicles";
 import type { DuplicateCommand, Recipe, RegisteredCommand, WikiCommandSet, WikiSection } from "./types";
 
@@ -89,7 +89,7 @@ export const wikiSections: readonly WikiSection[] = [
   infestationsSection,
   locksSection,
   thieverySection,
-  trialRoomsSection,
+  dungeonsSection,
   vehiclesSection,
   trainsSection,
   factionVehiclesSection,

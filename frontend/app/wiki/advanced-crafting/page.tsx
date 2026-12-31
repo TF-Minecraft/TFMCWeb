@@ -193,7 +193,7 @@ const recipeCount = armorRecipeTemplates.length + weaponRecipeTemplates.length +
 export default function AdvancedCraftingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-04"
       title="Advanced Crafting"
       intro={
         <>
@@ -439,7 +439,8 @@ export default function AdvancedCraftingPage() {
         When a new alloy works, it&apos;s saved for the whole server with a random name. You have 60 seconds to rename
         it with <code className={code}>/alloy name Silver_Ash</code>, for example. Underscores become spaces. A name can
         have up to 32 letters, underscores and apostrophes, and nobody else can have used it. &quot;Keplers&quot; and
-        &quot;Kepler&apos;s&quot; count as the same name. After that, anyone can load it at a Forging Station.
+        &quot;Kepler&apos;s&quot; count as the same name. After that, anyone with the Smith perk for its base metal or
+        wood can load it at a Forging Station.
       </p>
       <p className={`mt-3 ${body}`}>
         To pick the colour of the name, put a hex colour right in front of it, without a space:{" "}

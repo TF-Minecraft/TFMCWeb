@@ -14,7 +14,7 @@ const rewards = getRewardActivity("Gathering");
 export default function GatheringPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-04"
       title="Gathering"
       width="lg"
       intro="In gathering mode, spots turn up on the ground around you. Harvest them for crop seeds and blank gemstones, and now and then for treasure."
@@ -116,9 +116,9 @@ export default function GatheringPage() {
         </li>
         <li>A Weak Repair Kit.</li>
         <li>
-          An Unknown Key, which opens the{" "}
-          <Link href="/wiki/trial-rooms" className={link}>
-            Trial Rooms
+          An Unknown Key, which opens a gate to a{" "}
+          <Link href="/wiki/dungeons" className={link}>
+            dungeon
           </Link>
           .
         </li>

@@ -31,7 +31,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function InfestationsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2027-01-04"
       title="Infestations"
       intro={
         <>
@@ -95,9 +95,9 @@ export default function InfestationsPage() {
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        Right-click a gemstone pouch to get one random gemstone of its kind. An Unknown Key gets you into the{" "}
-        <Link href="/wiki/trial-rooms" className={link}>
-          Trial Rooms
+        Right-click a gemstone pouch to get one random gemstone of its kind. An Unknown Key opens a gate to a{" "}
+        <Link href="/wiki/dungeons" className={link}>
+          dungeon
         </Link>
         .
       </p>

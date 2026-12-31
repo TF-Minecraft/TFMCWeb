@@ -7,7 +7,7 @@ import { rewardHref, rewardItems } from "../../data/rewards";
 
 /** Sources that have their own guide page. The heading links there instead of to an item. */
 const sourcePages: Record<string, string> = {
-  "Trial Rooms": "/wiki/trial-rooms",
+  Dungeons: "/wiki/dungeons",
   Infestations: "/wiki/infestations",
 };
 
