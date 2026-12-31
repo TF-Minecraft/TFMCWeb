@@ -362,7 +362,7 @@ export default function VehiclesPage() {
         when the new day starts. Bigger and armed vehicles cost more, and each vehicle&apos;s page lists its upkeep. If
         your bank is short, you get a warning before the charge with each vehicle and what it costs a day. After an
         owner dies, no upkeep is charged while their{" "}
-        <Link href="/wiki/characters#wills" className={link}>
+        <Link href="/wiki/injury-and-death#wills" className={link}>
           estate
         </Link>{" "}
         is pending.

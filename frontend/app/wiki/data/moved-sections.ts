@@ -14,6 +14,16 @@ export const movedSections: Readonly<Record<string, string>> = {
   "/wiki/vehicles#faction-vehicles": "/wiki/faction-vehicles#faction-vehicles",
   "/wiki/vehicles#upkeep-only": "/wiki/faction-vehicles#upkeep-only",
   "/wiki/guilds#vehicles": "/wiki/faction-vehicles#ownership-and-upkeep",
+  "/wiki/characters#injuries": "/wiki/injury-and-death#injuries",
+  "/wiki/characters#blind": "/wiki/injury-and-death#blind",
+  "/wiki/characters#prosthetics": "/wiki/injury-and-death#prosthetics",
+  "/wiki/characters#injuries-graves": "/wiki/injury-and-death#injuries-graves",
+  "/wiki/characters#outside-a-fight": "/wiki/injury-and-death#outside-a-fight",
+  "/wiki/characters#permadeath-zones": "/wiki/injury-and-death#permadeath-zones",
+  "/wiki/characters#losing-a-fight": "/wiki/injury-and-death#losing-a-fight",
+  "/wiki/characters#duels": "/wiki/injury-and-death#duels",
+  "/wiki/characters#graves": "/wiki/injury-and-death#graves",
+  "/wiki/characters#wills": "/wiki/injury-and-death#wills",
 };
 
 /** The new address of a moved section, or `undefined` when nothing moved. */

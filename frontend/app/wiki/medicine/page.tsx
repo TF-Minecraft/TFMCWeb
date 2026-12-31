@@ -43,7 +43,7 @@ export default function MedicinePage() {
         <li>
           Surgery treats the patient&apos;s healing injury with the most healing time left. Permanent injuries cannot be
           operated on (see{" "}
-          <Link href="/wiki/characters#injuries" className={link}>
+          <Link href="/wiki/injury-and-death#injuries" className={link}>
             Injuries
           </Link>
           ).
@@ -127,8 +127,8 @@ export default function MedicinePage() {
       <p className={body}>
         Physicians also craft wooden, iron and arcane arms and legs at the <StationLink name="Medicine Station" />. How
         a character puts one on, and how arcane limbs are refuelled, is on the{" "}
-        <Link href="/wiki/characters#prosthetics" className={link}>
-          Characters
+        <Link href="/wiki/injury-and-death#prosthetics" className={link}>
+          Injury &amp; Death
         </Link>{" "}
         page.
       </p>
@@ -136,7 +136,7 @@ export default function MedicinePage() {
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>
       <CommandTable commands={medicineCommands.commands} />
 
-      <SeeAlso hrefs={["/wiki/characters", "/wiki/classes", "/wiki/stations"]} />
+      <SeeAlso hrefs={["/wiki/injury-and-death", "/wiki/classes", "/wiki/stations"]} />
     </WikiPage>
   );
 }

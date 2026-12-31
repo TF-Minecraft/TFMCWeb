@@ -27,6 +27,7 @@ import { gemInfusionSection } from "./gem-infusion";
 import { gettingStartedSection } from "./getting-started";
 import { gunsSection } from "./guns";
 import { infestationsSection } from "./infestations";
+import { injuryAndDeathSection } from "./injury-and-death";
 import { instrumentsSection } from "./instruments";
 import { magicSection } from "./magic";
 import { medicineSection } from "./medicine";
@@ -55,6 +56,7 @@ import type { DuplicateCommand, Recipe, RegisteredCommand, WikiCommandSet, WikiS
 export const wikiSections: readonly WikiSection[] = [
   gettingStartedSection,
   charactersSection,
+  injuryAndDeathSection,
   classesSection,
   equipmentSlotsSection,
   serverFeaturesSection,

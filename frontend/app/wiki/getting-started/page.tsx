@@ -99,8 +99,8 @@ export default function GettingStartedPage() {
         <li>
           Some regions are permadeath zones, and you are warned when you enter one. Read how death works before you
           travel far.{" "}
-          <Link href="/wiki/characters#injuries-graves" className={link}>
-            Death and permadeath
+          <Link href="/wiki/injury-and-death#permadeath-zones" className={link}>
+            Permadeath zones
           </Link>
         </li>
         <li>
@@ -231,7 +231,7 @@ export default function GettingStartedPage() {
         ])}
       />
 
-      <SeeAlso hrefs={["/wiki/characters", "/wiki/server-features", "/wiki/classes"]} />
+      <SeeAlso hrefs={["/wiki/characters", "/wiki/injury-and-death", "/wiki/server-features", "/wiki/classes"]} />
     </WikiPage>
   );
 }

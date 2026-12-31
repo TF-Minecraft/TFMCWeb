@@ -40,6 +40,7 @@ export * from "./gem-infusion";
 export * from "./getting-started";
 export * from "./guns";
 export * from "./infestations";
+export * from "./injury-and-death";
 export * from "./locks";
 export * from "./instruments";
 export * from "./magic";

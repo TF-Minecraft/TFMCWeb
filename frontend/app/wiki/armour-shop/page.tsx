@@ -34,7 +34,7 @@ export default function ArmourShopPage() {
           Items has categories for tools (hatchets, hoes, knives, pickaxes and shovels), instruments and books. Its
           Canes category has free looks for the Walking Cane, and a cane with one of them still works as a Blind
           character&apos;s cane (see{" "}
-          <Link href="/wiki/characters#blind" className={link}>
+          <Link href="/wiki/injury-and-death#blind" className={link}>
             Getting around while Blind
           </Link>
           ).
