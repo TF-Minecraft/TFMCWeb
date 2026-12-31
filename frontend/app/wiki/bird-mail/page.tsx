@@ -85,7 +85,7 @@ export default function BirdMailPage() {
         prison and have a free inventory space. Otherwise it waits, for as long as it takes, and arrives as soon as they
         can take it. If they are offline or playing another character, you are told it is waiting. If the
         recipient&apos;s character dies first, waiting letters go to its heir (see{" "}
-        <Link href="/wiki/characters#wills" className={link}>
+        <Link href="/wiki/injury-and-death#wills" className={link}>
           wills
         </Link>
         ), or back to you if it has none.

@@ -9,7 +9,7 @@ Everything under `/wiki` is a public player manual. Write for someone joining th
 - Do not publish staff or administration commands, bug reports, draft notices, uncertainty reports, or unavailable workflows.
 - Include every ordinary player command supported by the evidence. Omit commands that require an operator or an unconfirmed external grant.
 - Keep real gameplay cautions, costs, command and activity cooldowns, item consumption, death effects, and irreversible choices.
-- Keep balance numbers off the wiki: the damage, healing, mana costs, cooldowns, durations, health thresholds and radii of spells, skills and passives, attribute amounts, and the combat stats of weapons, armour, guns, ammunition and vehicles. Any balance pass would make the page wrong, so describe the effect in words. Prices, costs, timings and limits may stay.
+- Keep balance numbers off the wiki: the damage, healing, mana costs, cooldowns, durations, health thresholds and radii of spells, skills and passives, attribute amounts, and the combat stats of weapons, armour, guns, ammunition and vehicles. Any balance pass would make the page wrong, so describe the effect in words. Prices, costs, timings and limits may stay. The one exception is the injury and prosthetic tables on Injury & Death, which show their exact attribute penalties.
 - Do not use em dash characters or em dash HTML or JavaScript escapes. Use a comma, colon, parentheses, or a full stop. Use `N/A` or `None` for an empty table value.
 - `WikiPage` displays an `Updated` date. Use the optional `lastModified` prop for a page-specific revision; otherwise the maintained `WIKI_LAST_MODIFIED` date is used.
 - Cards and callouts use a uniform neutral border. Do not add a coloured left border.
@@ -51,6 +51,10 @@ export default function BeekeepingPage() {
 Use the public barrel at `@/app/components/wiki` for `Callout`, `CommandTable`, `DataTable`, `ItemChip`, `SeeAlso`, `StatGrid`, `WikiPage`, and `WikiSectionHeading`. Import the client-only 3D viewers and instrument keyboard directly from their files.
 
 Always show supporter ranks (Noble, Gilded, Ascended and Legacy) in their own colours. Write `<RankName rank="Noble" />` in page text and `<RankText text={...} />` for a plain string. `CommandTable`, `WikiItemText` and recipe cards already do it.
+
+## Move a section to another page
+
+Links to `/wiki/page#section` are saved in chats, in game and in search engines, and a redirect in `next.config.ts` never sees the part after `#`. When a section moves, add its old and new address to `app/wiki/data/moved-sections.ts`. `WikiMovedSections` then forwards visitors in the browser. Leave no empty heading behind, keep the ids of the sections that stay, and change every link to the new address. `app/wiki/wikiAnchors.test.tsx` fails when a link or a moved section points to an id that no page renders. Use `next.config.ts` when a whole page goes away.
 
 ## Commands
 

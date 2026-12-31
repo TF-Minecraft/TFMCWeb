@@ -197,7 +197,7 @@ export const guildsCommands: WikiCommandSet = {
     {
       command: "/guild leave",
       description: "Leaves your guild and puts you back in your faction's main guild.",
-      notes: "A guild leader must delete the guild first. To leave the faction, use /faction leave.",
+      notes: "A guild leader must hand over or delete the guild first. To leave the faction, use /faction leave.",
     },
     {
       command: "/guild decline <guild>",
@@ -262,65 +262,6 @@ export const guildsCommands: WikiCommandSet = {
       description: "Demolishes an installation, or cancels one being built.",
       notes: "Faction leader.",
     },
-    {
-      command: "/faction vehicle transfer <installation id|pool>",
-      description: "Berths a vehicle at an installation, or gives it to the faction's vehicle pool.",
-      notes: "Faction leader. The owner must be close by and accept.",
-    },
-    {
-      command: "/faction vehicle transfer upkeep",
-      description:
-        "Run it, then right-click a vehicle owned by a member of the faction to make it an upkeep-only faction vehicle. The faction pays its upkeep, and it can't be used in battles.",
-      notes: "Faction leader. Another owner's vehicle waits for that owner to be close by and accept.",
-    },
-    {
-      command: "/faction vehicle upkeep [request|approve <id>|deny <id>|give <member>]",
-      description:
-        "With nothing after it, lists the faction's upkeep-only vehicles. request asks the leader to take your vehicle in, approve and deny answer a request, and give hands a vehicle to a member.",
-      notes: "Approve, deny and give: faction leader. After request or give, right-click the vehicle.",
-    },
-    {
-      command: "/guild vehicle transfer upkeep",
-      description:
-        "Run it, then right-click a guild member's vehicle to make it an upkeep-only guild vehicle, paid from the guild bank.",
-      notes: "Guild leader. Another owner's vehicle waits for that owner to be close by and accept.",
-    },
-    {
-      command: "/guild vehicle upkeep [request|approve <id>|deny <id>|give <member>]",
-      description: "The same as /faction vehicle upkeep, for your guild's upkeep-only vehicles.",
-      notes: "Approve, deny and give: guild leader. A member accepts a given vehicle with /faction accept.",
-    },
-    {
-      command: "/guild vehicle disable",
-      description: "Cancels a /guild vehicle command that is waiting for you to click a vehicle.",
-    },
-    {
-      command: "/faction vehicle take",
-      aliases: ["/faction vehicle give <player>"],
-      description: "Takes a faction vehicle as your own, or gives it to a player.",
-      notes: "Faction leader.",
-    },
-    {
-      command: "/faction vehicle handover <player>",
-      description: "Offers one of your own vehicles to another player.",
-    },
-    {
-      command: "/faction vehicle maintenance pay [bank]",
-      description: "Run it, then right-click an unpaid vehicle to pay one day of its upkeep.",
-      notes: "Anyone can use bank to pay from their own bank. Without bank, faction leaders pay from their pouch.",
-    },
-    {
-      command: "/faction vehicle disable",
-      aliases: ["/faction vehicle cancel"],
-      description:
-        "Cancels a /faction vehicle command that is waiting for you to click a vehicle (transfer, take, give, handover or maintenance pay).",
-    },
-    {
-      command: "/faction findvehicles <pool|personal|installation id>",
-      description:
-        "Lists vehicles and where they are: pool for the faction pool, personal for your own, or an installation id for the vehicles berthed there.",
-      notes: "Anyone can use personal. Pool and installation ids: faction leader.",
-    },
   ],
 };
 
@@ -329,7 +270,7 @@ export const guildsSection: WikiSection = {
     href: "/wiki/guilds",
     label: "Guilds & Trade",
     category: "social",
-    blurb: "Run a guild inside your faction, bank its money, build installations and pay vehicle upkeep.",
+    blurb: "Run a guild inside your faction, bank its money, trade and build installations.",
   },
   commands: guildsCommands,
 };

@@ -79,7 +79,7 @@ export default function InfestationsPage() {
       <p className={body}>Every infestation monster you kill can drop loot. The worms from a dying bug drop nothing.</p>
       <p className={`mt-3 ${body}`}>
         Where you fight decides how much you get. Inside a{" "}
-        <Link href="/wiki/characters#injuries-graves" className={link}>
+        <Link href="/wiki/injury-and-death#permadeath-zones" className={link}>
           permadeath zone
         </Link>
         , the worse the infestation, the more it pays. Outside one, every level pays the same, and less than Mild does

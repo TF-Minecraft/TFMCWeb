@@ -30,7 +30,7 @@ const perks = [
 export default function MiningPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2026-12-31"
       title="Mining"
       width="lg"
       intro="Stone and ore give more here than in normal Minecraft. They can drop coins, rare materials and gemstones, and mining them levels up your Crafter profession."

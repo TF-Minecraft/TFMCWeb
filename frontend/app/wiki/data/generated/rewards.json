@@ -1,5 +1,5 @@
 {
-  "verified": "2026-12-29",
+  "verified": "2026-12-31",
   "activities": {
     "Mining": {
       "places": [
@@ -29,7 +29,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Lucky Miner I",
-          "chance": [0.05, 0.099975, 0.149925012],
+          "chance": [0.07, 0.139951, 0.209853034],
           "amount": "1",
           "places": [4, 5]
         },
@@ -38,7 +38,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.096, 0.19190784, 0.287723608],
+          "chance": [0.136, 0.27181504, 0.407445372],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -47,7 +47,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.012, 0.02399856, 0.03599568],
+          "chance": [0.017, 0.03399711, 0.05099133],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -56,7 +56,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.036, 0.07198704, 0.107961125],
+          "chance": [0.051, 0.10197399, 0.152921983],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -65,7 +65,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.018, 0.03599676, 0.053990281],
+          "chance": [0.0255, 0.050993497, 0.076480494],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -74,7 +74,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Lucky Miner I",
-          "chance": [0.05, 0.099975, 0.149925012],
+          "chance": [0.07, 0.139951, 0.209853034],
           "amount": "1",
           "places": [4, 5]
         },
@@ -83,7 +83,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.024, 0.04799424, 0.071982721],
+          "chance": [0.034, 0.06798844, 0.101965324],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -92,7 +92,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.064, 0.12795904, 0.191877146],
+          "chance": [0.091, 0.18191719, 0.272751645],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -101,7 +101,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.009, 0.01799919, 0.02699757],
+          "chance": [0.0127, 0.025398387, 0.038095162],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -110,7 +110,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.012, 0.02399856, 0.03599568],
+          "chance": [0.017, 0.03399711, 0.05099133],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -119,7 +119,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.064, 0.12795904, 0.191877146],
+          "chance": [0.091, 0.18191719, 0.272751645],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -128,7 +128,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.006, 0.01199964, 0.01799892],
+          "chance": [0.0085, 0.016999277, 0.025497833],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -153,7 +153,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Lucky Miner I",
-          "chance": [0.05, 0.099975, 0.149925012],
+          "chance": [0.07, 0.139951, 0.209853034],
           "amount": "1",
           "places": [4, 5]
         },
@@ -162,7 +162,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.012, 0.02399856, 0.03599568],
+          "chance": [0.017, 0.03399711, 0.05099133],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -171,7 +171,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.018, 0.03599676, 0.053990281],
+          "chance": [0.0255, 0.050993497, 0.076480494],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -180,7 +180,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Lucky Miner I",
-          "chance": [2.0, 3.96, 5.8808],
+          "chance": [2.8, 5.5216, 8.1669952],
           "amount": "1",
           "places": [4, 5]
         },
@@ -189,7 +189,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.096, 0.19190784, 0.287723608],
+          "chance": [0.136, 0.27181504, 0.407445372],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -198,7 +198,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.024, 0.04799424, 0.071982721],
+          "chance": [0.034, 0.06798844, 0.101965324],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -207,7 +207,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.064, 0.12795904, 0.191877146],
+          "chance": [0.091, 0.18191719, 0.272751645],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -216,7 +216,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.036, 0.07198704, 0.107961125],
+          "chance": [0.051, 0.10197399, 0.152921983],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -243,7 +243,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.018, 0.03599676, 0.053990281],
+          "chance": [0.0255, 0.050993497, 0.076480494],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -252,7 +252,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.009, 0.01799919, 0.02699757],
+          "chance": [0.0127, 0.025398387, 0.038095162],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -261,7 +261,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.006, 0.01199964, 0.01799892],
+          "chance": [0.0085, 0.016999277, 0.025497833],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -270,7 +270,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Lucky Miner I",
-          "chance": [0.05, 0.099975, 0.149925012],
+          "chance": [0.07, 0.139951, 0.209853034],
           "amount": "1",
           "places": [4, 5]
         },
@@ -279,7 +279,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.096, 0.19190784, 0.287723608],
+          "chance": [0.136, 0.27181504, 0.407445372],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -288,7 +288,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.018, 0.03599676, 0.053990281],
+          "chance": [0.0255, 0.050993497, 0.076480494],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -297,7 +297,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.096, 0.19190784, 0.287723608],
+          "chance": [0.136, 0.27181504, 0.407445372],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -306,7 +306,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.036, 0.07198704, 0.107961125],
+          "chance": [0.051, 0.10197399, 0.152921983],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -315,7 +315,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.064, 0.12795904, 0.191877146],
+          "chance": [0.091, 0.18191719, 0.272751645],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -342,7 +342,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.009, 0.01799919, 0.02699757],
+          "chance": [0.0127, 0.025398387, 0.038095162],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -359,7 +359,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.009, 0.01799919, 0.02699757],
+          "chance": [0.0127, 0.025398387, 0.038095162],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -368,7 +368,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.024, 0.04799424, 0.071982721],
+          "chance": [0.034, 0.06798844, 0.101965324],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -377,7 +377,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.006, 0.01199964, 0.01799892],
+          "chance": [0.0085, 0.016999277, 0.025497833],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -404,7 +404,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.012, 0.02399856, 0.03599568],
+          "chance": [0.017, 0.03399711, 0.05099133],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -430,7 +430,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.012, 0.02399856, 0.03599568],
+          "chance": [0.017, 0.03399711, 0.05099133],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -439,7 +439,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.006, 0.01199964, 0.01799892],
+          "chance": [0.0085, 0.016999277, 0.025497833],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -448,7 +448,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner III",
-          "chance": [0.018, 0.03599676, 0.053990281],
+          "chance": [0.0255, 0.050993497, 0.076480494],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -457,7 +457,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.006, 0.01199964, 0.01799892],
+          "chance": [0.0085, 0.016999277, 0.025497833],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -466,7 +466,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Lucky Miner I",
-          "chance": [0.05, 0.099975, 0.149925012],
+          "chance": [0.07, 0.139951, 0.209853034],
           "amount": "1",
           "places": [4, 5]
         },
@@ -475,7 +475,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner IV",
-          "chance": [0.009, 0.01799919, 0.02699757],
+          "chance": [0.0127, 0.025398387, 0.038095162],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -484,7 +484,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.096, 0.19190784, 0.287723608],
+          "chance": [0.136, 0.27181504, 0.407445372],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -493,7 +493,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.036, 0.07198704, 0.107961125],
+          "chance": [0.051, 0.10197399, 0.152921983],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -502,7 +502,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.024, 0.04799424, 0.071982721],
+          "chance": [0.034, 0.06798844, 0.101965324],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -511,7 +511,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner I",
-          "chance": [0.064, 0.12795904, 0.191877146],
+          "chance": [0.091, 0.18191719, 0.272751645],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -520,7 +520,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.024, 0.04799424, 0.071982721],
+          "chance": [0.034, 0.06798844, 0.101965324],
           "amount": "1",
           "places": [3, 4, 5]
         },
@@ -529,7 +529,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Gemstone Miner II",
-          "chance": [0.036, 0.07198704, 0.107961125],
+          "chance": [0.051, 0.10197399, 0.152921983],
           "amount": "1",
           "places": [3, 4, 5]
         }
@@ -548,7 +548,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.0066, 0.013199564, 0.019798693],
+          "chance": [0.0094, 0.018799116, 0.028197349],
           "amount": "1",
           "places": [0]
         },
@@ -557,7 +557,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0204, 0.040795838, 0.061187516],
+          "chance": [0.029, 0.05799159, 0.086974772],
           "amount": "1",
           "places": [0]
         },
@@ -566,7 +566,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00255, 0.005099935, 0.007649805],
+          "chance": [0.00362, 0.007239869, 0.010859607],
           "amount": "1",
           "places": [0]
         },
@@ -584,7 +584,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.00766, 0.015319413, 0.02297824],
+          "chance": [0.01085, 0.021698823, 0.032546468],
           "amount": "1",
           "places": [0]
         },
@@ -593,7 +593,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00383, 0.007659853, 0.01148956],
+          "chance": [0.00543, 0.010859705, 0.016289115],
           "amount": "1",
           "places": [0]
         },
@@ -602,7 +602,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.0066, 0.013199564, 0.019798693],
+          "chance": [0.0094, 0.018799116, 0.028197349],
           "amount": "1",
           "places": [0]
         },
@@ -629,7 +629,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.0051, 0.01019974, 0.01529922],
+          "chance": [0.00725, 0.014499474, 0.021748423],
           "amount": "1",
           "places": [0]
         },
@@ -638,7 +638,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0136, 0.02719815, 0.040794451],
+          "chance": [0.0193, 0.038596275, 0.057888826],
           "amount": "1",
           "places": [0]
         },
@@ -647,7 +647,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00191, 0.003819964, 0.005729891],
+          "chance": [0.00271, 0.005419927, 0.00812978],
           "amount": "1",
           "places": [0]
         },
@@ -656,7 +656,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00255, 0.005099935, 0.007649805],
+          "chance": [0.00362, 0.007239869, 0.010859607],
           "amount": "1",
           "places": [0]
         },
@@ -665,7 +665,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0136, 0.02719815, 0.040794451],
+          "chance": [0.0193, 0.038596275, 0.057888826],
           "amount": "1",
           "places": [0]
         },
@@ -674,7 +674,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00128, 0.002559984, 0.003839951],
+          "chance": [0.00181, 0.003619967, 0.005429902],
           "amount": "1",
           "places": [0]
         },
@@ -691,7 +691,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.0066, 0.013199564, 0.019798693],
+          "chance": [0.0094, 0.018799116, 0.028197349],
           "amount": "1",
           "places": [0]
         },
@@ -700,7 +700,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00255, 0.005099935, 0.007649805],
+          "chance": [0.00362, 0.007239869, 0.010859607],
           "amount": "1",
           "places": [0]
         },
@@ -718,7 +718,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00383, 0.007659853, 0.01148956],
+          "chance": [0.00543, 0.010859705, 0.016289115],
           "amount": "1",
           "places": [0]
         },
@@ -736,7 +736,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.265, 0.52929775, 0.792895111],
+          "chance": [0.375, 0.74859375, 1.120786523],
           "amount": "1",
           "places": [0]
         },
@@ -745,7 +745,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0204, 0.040795838, 0.061187516],
+          "chance": [0.029, 0.05799159, 0.086974772],
           "amount": "1",
           "places": [0]
         },
@@ -754,7 +754,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.0051, 0.01019974, 0.01529922],
+          "chance": [0.00725, 0.014499474, 0.021748423],
           "amount": "1",
           "places": [0]
         },
@@ -763,7 +763,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0136, 0.02719815, 0.040794451],
+          "chance": [0.0193, 0.038596275, 0.057888826],
           "amount": "1",
           "places": [0]
         },
@@ -772,7 +772,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.00766, 0.015319413, 0.02297824],
+          "chance": [0.01085, 0.021698823, 0.032546468],
           "amount": "1",
           "places": [0]
         },
@@ -781,7 +781,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00383, 0.007659853, 0.01148956],
+          "chance": [0.00543, 0.010859705, 0.016289115],
           "amount": "1",
           "places": [0]
         },
@@ -790,7 +790,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00191, 0.003819964, 0.005729891],
+          "chance": [0.00271, 0.005419927, 0.00812978],
           "amount": "1",
           "places": [0]
         },
@@ -799,7 +799,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00128, 0.002559984, 0.003839951],
+          "chance": [0.00181, 0.003619967, 0.005429902],
           "amount": "1",
           "places": [0]
         },
@@ -808,7 +808,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.0066, 0.013199564, 0.019798693],
+          "chance": [0.0094, 0.018799116, 0.028197349],
           "amount": "1",
           "places": [0]
         },
@@ -817,7 +817,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0204, 0.040795838, 0.061187516],
+          "chance": [0.029, 0.05799159, 0.086974772],
           "amount": "1",
           "places": [0]
         },
@@ -826,7 +826,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00383, 0.007659853, 0.01148956],
+          "chance": [0.00543, 0.010859705, 0.016289115],
           "amount": "1",
           "places": [0]
         },
@@ -835,7 +835,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0204, 0.040795838, 0.061187516],
+          "chance": [0.029, 0.05799159, 0.086974772],
           "amount": "1",
           "places": [0]
         },
@@ -844,7 +844,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.00766, 0.015319413, 0.02297824],
+          "chance": [0.01085, 0.021698823, 0.032546468],
           "amount": "1",
           "places": [0]
         },
@@ -853,7 +853,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0136, 0.02719815, 0.040794451],
+          "chance": [0.0193, 0.038596275, 0.057888826],
           "amount": "1",
           "places": [0]
         },
@@ -862,7 +862,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00191, 0.003819964, 0.005729891],
+          "chance": [0.00271, 0.005419927, 0.00812978],
           "amount": "1",
           "places": [0]
         },
@@ -880,7 +880,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00191, 0.003819964, 0.005729891],
+          "chance": [0.00271, 0.005419927, 0.00812978],
           "amount": "1",
           "places": [0]
         },
@@ -889,7 +889,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.0051, 0.01019974, 0.01529922],
+          "chance": [0.00725, 0.014499474, 0.021748423],
           "amount": "1",
           "places": [0]
         },
@@ -898,7 +898,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00128, 0.002559984, 0.003839951],
+          "chance": [0.00181, 0.003619967, 0.005429902],
           "amount": "1",
           "places": [0]
         },
@@ -916,7 +916,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00255, 0.005099935, 0.007649805],
+          "chance": [0.00362, 0.007239869, 0.010859607],
           "amount": "1",
           "places": [0]
         },
@@ -925,7 +925,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00255, 0.005099935, 0.007649805],
+          "chance": [0.00362, 0.007239869, 0.010859607],
           "amount": "1",
           "places": [0]
         },
@@ -934,7 +934,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00128, 0.002559984, 0.003839951],
+          "chance": [0.00181, 0.003619967, 0.005429902],
           "amount": "1",
           "places": [0]
         },
@@ -943,7 +943,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer III",
-          "chance": [0.00383, 0.007659853, 0.01148956],
+          "chance": [0.00543, 0.010859705, 0.016289115],
           "amount": "1",
           "places": [0]
         },
@@ -952,7 +952,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00128, 0.002559984, 0.003839951],
+          "chance": [0.00181, 0.003619967, 0.005429902],
           "amount": "1",
           "places": [0]
         },
@@ -961,7 +961,7 @@
           "group": "Treasure",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.0066, 0.013199564, 0.019798693],
+          "chance": [0.0094, 0.018799116, 0.028197349],
           "amount": "1",
           "places": [0]
         },
@@ -970,7 +970,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer IV",
-          "chance": [0.00191, 0.003819964, 0.005729891],
+          "chance": [0.00271, 0.005419927, 0.00812978],
           "amount": "1",
           "places": [0]
         },
@@ -979,7 +979,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0204, 0.040795838, 0.061187516],
+          "chance": [0.029, 0.05799159, 0.086974772],
           "amount": "1",
           "places": [0]
         },
@@ -988,7 +988,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.00766, 0.015319413, 0.02297824],
+          "chance": [0.01085, 0.021698823, 0.032546468],
           "amount": "1",
           "places": [0]
         },
@@ -1006,7 +1006,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.0051, 0.01019974, 0.01529922],
+          "chance": [0.00725, 0.014499474, 0.021748423],
           "amount": "1",
           "places": [0]
         },
@@ -1015,7 +1015,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer I",
-          "chance": [0.0136, 0.02719815, 0.040794451],
+          "chance": [0.0193, 0.038596275, 0.057888826],
           "amount": "1",
           "places": [0]
         },
@@ -1033,7 +1033,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.0051, 0.01019974, 0.01529922],
+          "chance": [0.00725, 0.014499474, 0.021748423],
           "amount": "1",
           "places": [0]
         },
@@ -1042,7 +1042,7 @@
           "group": "Gemstones",
           "per": "block",
           "needs": "Tree Gatherer II",
-          "chance": [0.00766, 0.015319413, 0.02297824],
+          "chance": [0.01085, 0.021698823, 0.032546468],
           "amount": "1",
           "places": [0]
         }
@@ -1722,6 +1722,30 @@
           "places": [16]
         },
         {
+          "item": "Arcane Crystal",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 0.437867647,
+          "amount": "1–4",
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Arcane Crystal",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 0.525441176,
+          "amount": "1–4",
+          "places": [3, 5, 11, 12, 13, 15, 16]
+        },
+        {
+          "item": "Arcane Crystal",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 0.238836898,
+          "amount": "1–4",
+          "places": [9]
+        },
+        {
           "item": "Banana Seeds",
           "group": "Local finds",
           "per": "harvest",
@@ -1869,24 +1893,24 @@
           "item": "Enchanted Dust",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 0.117411765,
-          "amount": "1–2",
+          "chance": 1.152941176,
+          "amount": "1–4",
           "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
         },
         {
           "item": "Enchanted Dust",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 0.140894118,
-          "amount": "1–2",
+          "chance": 1.383529412,
+          "amount": "1–4",
           "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Enchanted Dust",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 0.064042781,
-          "amount": "1–2",
+          "chance": 0.628877005,
+          "amount": "1–4",
           "places": [9]
         },
         {
@@ -2181,7 +2205,7 @@
           "item": "Lost Knowledge Fragment",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 2.150352941,
+          "chance": 2.366823529,
           "amount": "1–2",
           "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
         },
@@ -2189,7 +2213,7 @@
           "item": "Lost Knowledge Fragment",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 2.580423529,
+          "chance": 2.840188235,
           "amount": "1–2",
           "places": [3, 5, 11, 12, 13, 15, 16]
         },
@@ -2197,7 +2221,7 @@
           "item": "Lost Knowledge Fragment",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 1.172919786,
+          "chance": 1.290994652,
           "amount": "1–2",
           "places": [9]
         },
@@ -2216,6 +2240,30 @@
           "chance": 1.470588235,
           "amount": "1",
           "places": [11]
+        },
+        {
+          "item": "Niter",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 0.437867647,
+          "amount": "1–4",
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Niter",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 0.525441176,
+          "amount": "1–4",
+          "places": [3, 5, 11, 12, 13, 15, 16]
+        },
+        {
+          "item": "Niter",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 0.238836898,
+          "amount": "1–4",
+          "places": [9]
         },
         {
           "item": "Nutmeg Seeds",
@@ -2517,23 +2565,47 @@
           "item": "Pouch of Basic Gemstones",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 7.623,
-          "amount": "1–2",
+          "chance": 7.582117647,
+          "amount": "1–4",
           "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
         },
         {
           "item": "Pouch of Basic Gemstones",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 9.1476,
-          "amount": "1–2",
+          "chance": 9.098541176,
+          "amount": "1–4",
           "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Pouch of Basic Gemstones",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 4.158,
+          "chance": 4.135700535,
+          "amount": "1–4",
+          "places": [9]
+        },
+        {
+          "item": "Pouch of Mythical Gemstones",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 1.711764706,
+          "amount": "1–2",
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Pouch of Mythical Gemstones",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 2.054117647,
+          "amount": "1–2",
+          "places": [3, 5, 11, 12, 13, 15, 16]
+        },
+        {
+          "item": "Pouch of Mythical Gemstones",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 0.93368984,
           "amount": "1–2",
           "places": [9]
         },
@@ -2541,23 +2613,47 @@
           "item": "Pouch of Polished Gemstones",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 3.187867647,
-          "amount": "1–2",
+          "chance": 5.986764706,
+          "amount": "1–4",
           "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
         },
         {
           "item": "Pouch of Polished Gemstones",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 3.825441176,
-          "amount": "1–2",
+          "chance": 7.184117647,
+          "amount": "1–4",
           "places": [3, 5, 11, 12, 13, 15, 16]
         },
         {
           "item": "Pouch of Polished Gemstones",
           "group": "Treasure",
           "per": "harvest",
-          "chance": 1.738836898,
+          "chance": 3.265508021,
+          "amount": "1–4",
+          "places": [9]
+        },
+        {
+          "item": "Pouch of Radiant Gemstones",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 3.057352941,
+          "amount": "1–2",
+          "places": [0, 1, 2, 4, 6, 7, 8, 10, 14]
+        },
+        {
+          "item": "Pouch of Radiant Gemstones",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 3.668823529,
+          "amount": "1–2",
+          "places": [3, 5, 11, 12, 13, 15, 16]
+        },
+        {
+          "item": "Pouch of Radiant Gemstones",
+          "group": "Treasure",
+          "per": "harvest",
+          "chance": 1.667647059,
           "amount": "1–2",
           "places": [9]
         },
@@ -2866,9 +2962,9 @@
           "chance": 14.285714286,
           "sizes": {
             "Common": "1",
-            "Rare": "1",
-            "Epic": "2",
-            "Legendary": "4"
+            "Rare": "2",
+            "Epic": "3",
+            "Legendary": "6"
           },
           "amount": "",
           "places": [0]
@@ -2880,9 +2976,9 @@
           "chance": 14.285714286,
           "sizes": {
             "Common": "1",
-            "Rare": "2",
-            "Epic": "2",
-            "Legendary": "6"
+            "Rare": "3",
+            "Epic": "4",
+            "Legendary": "8"
           },
           "amount": "",
           "places": [0]
@@ -2893,10 +2989,10 @@
           "per": "cache",
           "chance": 14.285714286,
           "sizes": {
-            "Common": "1",
-            "Rare": "2",
-            "Epic": "2",
-            "Legendary": "6"
+            "Common": "2",
+            "Rare": "3",
+            "Epic": "4",
+            "Legendary": "8"
           },
           "amount": "",
           "places": [0]
@@ -2907,10 +3003,10 @@
           "per": "cache",
           "chance": 100.0,
           "sizes": {
-            "Common": "4",
-            "Rare": "8",
-            "Epic": "12",
-            "Legendary": "32"
+            "Common": "6",
+            "Rare": "12",
+            "Epic": "18",
+            "Legendary": "48"
           },
           "amount": "",
           "places": [0]
@@ -2921,10 +3017,10 @@
           "per": "cache",
           "chance": 100.0,
           "sizes": {
-            "Common": "5",
-            "Rare": "9",
-            "Epic": "14",
-            "Legendary": "36"
+            "Common": "7",
+            "Rare": "14",
+            "Epic": "21",
+            "Legendary": "55"
           },
           "amount": "",
           "places": [0]
@@ -2959,9 +3055,9 @@
           "chance": 14.285714286,
           "sizes": {
             "Common": "1",
-            "Rare": "2",
-            "Epic": "2",
-            "Legendary": "6"
+            "Rare": "3",
+            "Epic": "4",
+            "Legendary": "8"
           },
           "amount": "",
           "places": [0]
@@ -2972,10 +3068,10 @@
           "per": "cache",
           "chance": 42.857142857,
           "sizes": {
-            "Common": "5 or 9",
-            "Rare": "12 or 14",
-            "Epic": "17 or 20",
-            "Legendary": "50 or 52"
+            "Common": "8 or 12",
+            "Rare": "16 or 20",
+            "Epic": "24 or 28",
+            "Legendary": "64"
           },
           "amount": "",
           "places": [0]
@@ -2987,9 +3083,9 @@
           "chance": 29.0,
           "sizes": {
             "Common": "1",
-            "Rare": "2",
-            "Epic": "2 or 3",
-            "Legendary": "4 or 5"
+            "Rare": "2 or 3",
+            "Epic": "3 or 4",
+            "Legendary": "6 or 7"
           },
           "amount": "",
           "places": [0]
@@ -3000,10 +3096,10 @@
           "per": "cache",
           "chance": 46.428571429,
           "sizes": {
-            "Common": "2 or 3",
-            "Rare": "3 or 4",
-            "Epic": "7",
-            "Legendary": "19 or 20"
+            "Common": "4",
+            "Rare": "4, 6 or 8",
+            "Epic": "10",
+            "Legendary": "32"
           },
           "amount": "",
           "places": [0]
@@ -3014,10 +3110,10 @@
           "per": "cache",
           "chance": 34.571428571,
           "sizes": {
-            "Common": "1 or 2",
-            "Rare": "2 or 3",
-            "Epic": "1, 3 or 4",
-            "Legendary": "9 or 10"
+            "Common": "2",
+            "Rare": "2 or 4",
+            "Epic": "2, 4 or 6",
+            "Legendary": "12 or 14"
           },
           "amount": "",
           "places": [0]
@@ -3041,9 +3137,9 @@
           "chance": 14.285714286,
           "sizes": {
             "Common": "1",
-            "Rare": "1",
-            "Epic": "2",
-            "Legendary": "4"
+            "Rare": "2",
+            "Epic": "3",
+            "Legendary": "6"
           },
           "amount": "",
           "places": [0]
@@ -3054,8 +3150,8 @@
           "per": "cache",
           "chance": 13.857142857,
           "sizes": {
-            "Common": "1",
-            "Rare": "2",
+            "Common": "2",
+            "Rare": "4",
             "Epic": "4"
           },
           "amount": "",
@@ -3078,33 +3174,33 @@
           "name": "Common",
           "chance": 65.0,
           "always": {
-            "Ignitium": "4",
-            "Iron Ingot": "5"
+            "Ignitium": "6",
+            "Iron Ingot": "7"
           },
           "sets": [
             {
-              "Pouch of Basic Gemstones": "9",
-              "Pouch of Polished Gemstones": "2"
+              "Pouch of Basic Gemstones": "12",
+              "Pouch of Polished Gemstones": "4"
             },
             {
-              "Pouch of Basic Gemstones": "5",
-              "Pouch of Radiant Gemstones": "1"
+              "Pouch of Basic Gemstones": "8",
+              "Pouch of Radiant Gemstones": "2"
             },
             {
-              "Pouch of Basic Gemstones": "5",
-              "Pouch of Polished Gemstones": "3",
+              "Pouch of Basic Gemstones": "8",
+              "Pouch of Polished Gemstones": "4",
               "Pouch of Mythical Gemstones": "1"
             },
             {
-              "Enchanted Dust": "1",
+              "Enchanted Dust": "2",
               "Niter": "1",
               "Arcane Crystal": "1",
-              "Pouch of Polished Gemstones": "2",
+              "Pouch of Polished Gemstones": "4",
               "Pouch of Radiant Gemstones": "2",
               "Pouch of Mythical Gemstones": "1"
             },
             {
-              "Tool Repair Kit": "1",
+              "Tool Repair Kit": "2",
               "Weak Repair Kit": "1"
             },
             {
@@ -3119,79 +3215,35 @@
           "name": "Rare",
           "chance": 25.0,
           "always": {
-            "Ignitium": "8",
-            "Iron Ingot": "9"
-          },
-          "sets": [
-            {
-              "Pouch of Basic Gemstones": "14",
-              "Pouch of Polished Gemstones": "3"
-            },
-            {
-              "Pouch of Basic Gemstones": "12",
-              "Pouch of Polished Gemstones": "4",
-              "Pouch of Radiant Gemstones": "2"
-            },
-            {
-              "Pouch of Basic Gemstones": "12",
-              "Pouch of Polished Gemstones": "4",
-              "Pouch of Radiant Gemstones": "3",
-              "Pouch of Mythical Gemstones": "2"
-            },
-            {
-              "Enchanted Dust": "2",
-              "Niter": "2",
-              "Arcane Crystal": "2",
-              "Pouch of Polished Gemstones": "3",
-              "Pouch of Radiant Gemstones": "2",
-              "Pouch of Mythical Gemstones": "2"
-            },
-            {
-              "Medium Repair Kit": "1",
-              "Tool Repair Kit": "2"
-            },
-            {
-              "Tin": "1"
-            },
-            {
-              "Abyssalite Fragment": "1"
-            }
-          ]
-        },
-        {
-          "name": "Epic",
-          "chance": 7.0,
-          "always": {
             "Ignitium": "12",
             "Iron Ingot": "14"
           },
           "sets": [
             {
               "Pouch of Basic Gemstones": "20",
-              "Pouch of Polished Gemstones": "7",
-              "Pouch of Radiant Gemstones": "3"
+              "Pouch of Polished Gemstones": "6"
             },
             {
-              "Pouch of Basic Gemstones": "20",
-              "Pouch of Polished Gemstones": "7",
+              "Pouch of Basic Gemstones": "16",
+              "Pouch of Polished Gemstones": "8",
+              "Pouch of Radiant Gemstones": "2"
+            },
+            {
+              "Pouch of Basic Gemstones": "16",
+              "Pouch of Polished Gemstones": "6",
+              "Pouch of Radiant Gemstones": "4",
+              "Pouch of Mythical Gemstones": "3"
+            },
+            {
+              "Enchanted Dust": "3",
+              "Niter": "3",
+              "Arcane Crystal": "3",
+              "Pouch of Polished Gemstones": "4",
               "Pouch of Radiant Gemstones": "4",
               "Pouch of Mythical Gemstones": "2"
             },
             {
-              "Pouch of Basic Gemstones": "17",
-              "Pouch of Polished Gemstones": "7",
-              "Pouch of Radiant Gemstones": "3",
-              "Pouch of Mythical Gemstones": "3"
-            },
-            {
-              "Enchanted Dust": "2",
-              "Niter": "2",
-              "Arcane Crystal": "2",
-              "Pouch of Radiant Gemstones": "1"
-            },
-            {
-              "Magical Repair Kit": "1",
-              "Strong Repair Kit": "1",
+              "Medium Repair Kit": "1",
               "Tool Repair Kit": "4"
             },
             {
@@ -3203,45 +3255,89 @@
           ]
         },
         {
-          "name": "Legendary",
-          "chance": 3.0,
+          "name": "Epic",
+          "chance": 7.0,
           "always": {
-            "Ignitium": "32",
-            "Iron Ingot": "36"
+            "Ignitium": "18",
+            "Iron Ingot": "21"
           },
           "sets": [
             {
-              "Pouch of Basic Gemstones": "50",
-              "Pouch of Polished Gemstones": "19",
-              "Pouch of Radiant Gemstones": "9"
+              "Pouch of Basic Gemstones": "28",
+              "Pouch of Polished Gemstones": "10",
+              "Pouch of Radiant Gemstones": "4"
             },
             {
-              "Pouch of Basic Gemstones": "52",
-              "Pouch of Polished Gemstones": "19",
-              "Pouch of Radiant Gemstones": "10",
-              "Pouch of Mythical Gemstones": "5"
+              "Pouch of Basic Gemstones": "28",
+              "Pouch of Polished Gemstones": "10",
+              "Pouch of Radiant Gemstones": "6",
+              "Pouch of Mythical Gemstones": "3"
             },
             {
-              "Pouch of Basic Gemstones": "52",
-              "Pouch of Polished Gemstones": "20",
-              "Pouch of Radiant Gemstones": "10",
-              "Pouch of Mythical Gemstones": "5"
-            },
-            {
-              "Enchanted Dust": "6",
-              "Niter": "6",
-              "Arcane Crystal": "6",
+              "Pouch of Basic Gemstones": "24",
+              "Pouch of Polished Gemstones": "10",
+              "Pouch of Radiant Gemstones": "4",
               "Pouch of Mythical Gemstones": "4"
+            },
+            {
+              "Enchanted Dust": "4",
+              "Niter": "4",
+              "Arcane Crystal": "4",
+              "Pouch of Radiant Gemstones": "2"
+            },
+            {
+              "Magical Repair Kit": "1",
+              "Strong Repair Kit": "1",
+              "Tool Repair Kit": "4"
+            },
+            {
+              "Tin": "3"
+            },
+            {
+              "Abyssalite Fragment": "3"
+            }
+          ]
+        },
+        {
+          "name": "Legendary",
+          "chance": 3.0,
+          "always": {
+            "Ignitium": "48",
+            "Iron Ingot": "55"
+          },
+          "sets": [
+            {
+              "Pouch of Basic Gemstones": "64",
+              "Pouch of Polished Gemstones": "32",
+              "Pouch of Radiant Gemstones": "12"
+            },
+            {
+              "Pouch of Basic Gemstones": "64",
+              "Pouch of Polished Gemstones": "32",
+              "Pouch of Radiant Gemstones": "14",
+              "Pouch of Mythical Gemstones": "7"
+            },
+            {
+              "Pouch of Basic Gemstones": "64",
+              "Pouch of Polished Gemstones": "32",
+              "Pouch of Radiant Gemstones": "14",
+              "Pouch of Mythical Gemstones": "7"
+            },
+            {
+              "Enchanted Dust": "8",
+              "Niter": "8",
+              "Arcane Crystal": "8",
+              "Pouch of Mythical Gemstones": "6"
             },
             {
               "Magical Repair Kit": "2",
               "Strong Repair Kit": "2"
             },
             {
-              "Tin": "4"
+              "Tin": "6"
             },
             {
-              "Abyssalite Fragment": "4"
+              "Abyssalite Fragment": "6"
             }
           ]
         }
@@ -3272,9 +3368,9 @@
         },
         {
           "name": "Gemstone Mine",
-          "items": [null, null, 3, 4, 5],
-          "fastest": [null, null, 612, 564, 516],
-          "slowest": [null, null, 1080, 1032, 984],
+          "items": [null, null, 6, 8, 11],
+          "fastest": [null, null, 348, 300, 252],
+          "slowest": [null, null, 816, 768, 720],
           "type": "Ore Mine"
         },
         {

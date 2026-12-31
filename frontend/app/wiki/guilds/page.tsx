@@ -10,7 +10,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function GuildsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2026-12-31"
       title="Guilds & Trade"
       intro={
         <>
@@ -35,7 +35,7 @@ export default function GuildsPage() {
       <p className={`mt-3 ${body}`}>
         A guild has its own leader, banner, capital and bank. Any member of the main guild except the faction leader can
         found one, and it is free. If you are in another guild, leave it first with{" "}
-        <code className={code}>/guild leave</code> (a guild&apos;s leader has to delete it instead). To found one:
+        <code className={code}>/guild leave</code> (its leader has to hand it over or delete it first). To found one:
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>
@@ -111,6 +111,10 @@ export default function GuildsPage() {
       <p className={`mt-3 ${body}`}>
         Branch prices start at 100 d and each level costs more than the last. Removing a level gives back part of its
         price. Check the price in the menu before you buy or remove one.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        <strong>Expansions</strong> in a guild&apos;s wealth is the total price of its current branch levels. It is
+        added to the money in the bank, but you can&apos;t spend it.
       </p>
       <p className={`mt-3 ${body}`}>
         Every guild has 1{" "}
@@ -232,15 +236,20 @@ export default function GuildsPage() {
           3 costs 100 d a day, takes 5 days and holds 4.
         </li>
         <li>
-          Trains can&apos;t be berthed (parked at an installation as a faction vehicle), because no installation has a
-          train slot. Put a train in the faction pool with <code className={code}>/faction vehicle transfer pool</code>{" "}
-          (see{" "}
-          <Link href="/wiki/vehicles#faction-vehicles" className={link}>
-            faction vehicles
-          </Link>
-          ).
+          Installations have no train slot. Trains go in the{" "}
+          <Link href="/wiki/faction-vehicles#faction-vehicles" className={link}>
+            faction pool
+          </Link>{" "}
+          instead.
         </li>
       </ul>
+      <p className={`mt-3 ${body}`}>
+        A guild can also{" "}
+        <Link href="/wiki/faction-vehicles#upkeep-only" className={link}>
+          pay the upkeep of its members&apos; vehicles
+        </Link>
+        .
+      </p>
 
       <WikiSectionHeading id="trade-income" intro="Where a guild's trade income comes from, and how to get more of it.">
         Trade income
@@ -484,50 +493,10 @@ export default function GuildsPage() {
         Free Trade and Decentralized allow none.
       </p>
 
-      <WikiSectionHeading id="vehicles" intro="Vehicles cost upkeep every day.">
-        Vehicles and upkeep
-      </WikiSectionHeading>
-      <p className={body}>
-        A personal vehicle&apos;s upkeep comes from its owner&apos;s{" "}
-        <Link href="/wiki/economy#accounts" className={link}>
-          personal bank
-        </Link>
-        . You get a warning beforehand if the bank is short.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        You can own 3 personal vehicles per account, counted across all your characters. Train parts don&apos;t count,
-        and small civilian vehicles have 3 places of their own on each character. The full limits are on{" "}
-        <Link href="/wiki/vehicles#limits" className={link}>
-          Vehicles
-        </Link>
-        .
-      </p>
-      <p className={`mt-3 ${body}`}>
-        An unpaid vehicle loses condition every hour until it is nearly wrecked, and it can&apos;t be repaired until the
-        upkeep is paid. Anyone can pay 1 day of an unpaid vehicle&apos;s upkeep from their own bank: run{" "}
-        <code className={code}>/faction vehicle maintenance pay bank</code>, then right-click the vehicle. Faction
-        leaders can leave out <code className={code}>bank</code> to pay from their pouch.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        A faction can pay a member&apos;s vehicle upkeep from the main guild bank, and a guild can pay it from its own
-        bank. That makes it an{" "}
-        <Link href="/wiki/vehicles#upkeep-only" className={link}>
-          upkeep-only
-        </Link>{" "}
-        vehicle, which can&apos;t be used in battles.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        Ownership, the faction pool and berthing are under{" "}
-        <Link href="/wiki/vehicles#faction-vehicles" className={link}>
-          faction vehicles
-        </Link>
-        .
-      </p>
-
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>
       <CommandTable commands={guildsCommands.commands} />
 
-      <SeeAlso hrefs={["/wiki/factions", "/wiki/war", "/wiki/dowsing", "/wiki/vehicles", "/wiki/commands"]} />
+      <SeeAlso hrefs={["/wiki/factions", "/wiki/war", "/wiki/dowsing", "/wiki/faction-vehicles", "/wiki/commands"]} />
     </WikiPage>
   );
 }

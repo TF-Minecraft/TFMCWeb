@@ -124,8 +124,6 @@ describe("vehicle page rendering", () => {
       expect(html).toContain(`>${vehicle.name}</button>`);
     }
     for (const skin of vehicles[0].skins) expect(html).toContain(skin.name);
-    expect(html).toContain('id="routes"');
-    expect(html).toContain('id="cargo-docks"');
   });
 
   it("words seat, captain and mechanic instructions from each vehicle's seats", async () => {
@@ -136,11 +134,11 @@ describe("vehicle page rendering", () => {
 
     const flatCar = await detail("flat-car");
     expect(flatCar).toContain("riders stand on its deck");
-    expect(flatCar).toContain('href="/wiki/vehicles#cargo-docks"');
+    expect(flatCar).toContain('href="/wiki/trains#cargo-docks"');
     expect(flatCar).toContain(
       "While it is on, characters on the list and members of the switched-on groups can open the hold too",
     );
-    expect(flatCar).toContain('href="/wiki/vehicles#routes"');
+    expect(flatCar).toContain('href="/wiki/trains#routes"');
     expect(flatCar).not.toContain("only you and the characters and groups you allow can board");
     expect(flatCar).not.toContain("pick a seat");
     expect(flatCar).not.toContain("mechanic seat");
@@ -151,13 +149,13 @@ describe("vehicle page rendering", () => {
     expect(coalCar).not.toContain("Only the captain steers");
     expect(coalCar).not.toContain("mechanic seat");
 
-    expect(await detail("simple-locomotive")).toContain('href="/wiki/vehicles#routes"');
+    expect(await detail("simple-locomotive")).toContain('href="/wiki/trains#routes"');
 
     const ironclad = await detail("ironclad");
     expect(ironclad).toContain("Only the captain steers");
     expect(ironclad).toContain("or from a mechanic seat");
     expect(ironclad).toContain("only you and the characters and groups you allow can board");
-    expect(ironclad).not.toContain('href="/wiki/vehicles#routes"');
+    expect(ironclad).not.toContain('href="/wiki/trains#routes"');
 
     // Civilian vehicles: no rank, no upkeep, no weapons; the Karve sails and the balloon burns Arcane Fuel.
     const karve = await detail("karve");

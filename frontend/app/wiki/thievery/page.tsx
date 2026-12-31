@@ -44,8 +44,8 @@ export default function ThieveryPage() {
         Lockpicking, pickpocketing, robbing and grave looting each start a 30-minute evil RP session, and doing any of
         them again starts it over. During a session, any strike you take in a started PvP fight kills your character
         outright (see{" "}
-        <Link href="/wiki/characters#injuries-graves" className={link}>
-          death and graves
+        <Link href="/wiki/injury-and-death#losing-a-fight" className={link}>
+          started fights and strikes
         </Link>
         ).
       </Callout>
@@ -170,7 +170,7 @@ export default function ThieveryPage() {
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>
       <CommandTable commands={thieveryCommandSet.commands} showAliases={false} showNotes={false} />
 
-      <SeeAlso hrefs={["/wiki/locks", "/wiki/characters", "/wiki/stations"]} />
+      <SeeAlso hrefs={["/wiki/locks", "/wiki/characters", "/wiki/injury-and-death", "/wiki/stations"]} />
     </WikiPage>
   );
 }

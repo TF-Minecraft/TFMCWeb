@@ -306,7 +306,7 @@ perks:
     read_by: [MMOItems/crafting-stations/alchemy-station.yml]
   potion_brewer_2:
     topic: alchemy
-    does: Adds the two stronger strengths of health and mana potion. The Greater ones need mythril, which comes in a later act.
+    does: Adds the two stronger strengths of health and mana potion. None of them can be made until Act 2.
     page: /wiki/stations/alchemy-station
     read_by: [MMOItems/crafting-stations/alchemy-station.yml]
   physician:

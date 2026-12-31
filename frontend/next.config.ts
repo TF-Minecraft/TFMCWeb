@@ -43,6 +43,12 @@ const nextConfig: NextConfig = {
         destination: "/wiki/materials",
         permanent: false,
       },
+      // Potions whose recipes are hidden for now, so they have no item page.
+      {
+        source: "/wiki/items/:potion((?:major|greater)-(?:health|mana)-potion)",
+        destination: "/wiki/stations/alchemy-station#recipes",
+        permanent: false,
+      },
       // Staff tools that moved into the staff panel.
       { source: "/precedent", destination: "/admin/precedent", permanent: false },
       { source: "/inspect", destination: "/admin/codes", permanent: false },

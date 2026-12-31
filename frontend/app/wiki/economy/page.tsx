@@ -50,7 +50,7 @@ export default function EconomyPage() {
 
       <p className={`mt-3 ${body}`}>
         When a character dies permanently, their pouch and bank pass to their heir. Set this up in your{" "}
-        <Link href="/wiki/characters#wills" className={link}>
+        <Link href="/wiki/injury-and-death#wills" className={link}>
           will
         </Link>
         .

@@ -13,6 +13,7 @@ import { animalHusbandrySection } from "./animal-husbandry";
 import { detectorSection } from "./detector";
 import { economySection } from "./economy";
 import { equipmentSlotsSection } from "./equipment-slots";
+import { factionVehiclesSection } from "./faction-vehicles";
 import { factionsSection, guildsSection, warSection } from "./factions";
 import { farmingSection } from "./farming";
 import { fishingSection } from "./fishing";
@@ -23,9 +24,11 @@ import { gamesSection } from "./games";
 import { dowsingSection } from "./dowsing";
 import { dropsSection, miningSection, woodcuttingSection } from "./drops";
 import { gemInfusionSection } from "./gem-infusion";
+import { activitySection } from "./activity";
 import { gettingStartedSection } from "./getting-started";
 import { gunsSection } from "./guns";
 import { infestationsSection } from "./infestations";
+import { injuryAndDeathSection } from "./injury-and-death";
 import { instrumentsSection } from "./instruments";
 import { magicSection } from "./magic";
 import { medicineSection } from "./medicine";
@@ -39,6 +42,7 @@ import { roleplayToolsSection } from "./roleplay-tools";
 import { stationsSection } from "./stations";
 import { thieverySection } from "./thievery";
 import { locksSection } from "./locks";
+import { trainsSection } from "./trains";
 import { trialRoomsSection } from "./trial-rooms";
 import { vehiclesSection } from "./vehicles";
 import type { DuplicateCommand, Recipe, RegisteredCommand, WikiCommandSet, WikiSection } from "./types";
@@ -52,7 +56,9 @@ import type { DuplicateCommand, Recipe, RegisteredCommand, WikiCommandSet, WikiS
  */
 export const wikiSections: readonly WikiSection[] = [
   gettingStartedSection,
+  activitySection,
   charactersSection,
+  injuryAndDeathSection,
   classesSection,
   equipmentSlotsSection,
   serverFeaturesSection,
@@ -85,6 +91,8 @@ export const wikiSections: readonly WikiSection[] = [
   thieverySection,
   trialRoomsSection,
   vehiclesSection,
+  trainsSection,
+  factionVehiclesSection,
   economySection,
   factionsSection,
   guildsSection,

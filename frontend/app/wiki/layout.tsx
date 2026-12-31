@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import WikiMovedSections from "@/app/components/wiki/WikiMovedSections";
 import WikiSearch from "@/app/components/wiki/WikiSearch";
 import WikiNavigation from "@/app/components/wiki/WikiNavigation";
 import { navItemsForCategory, overviewNavItem, populatedCategories } from "./data";
@@ -9,6 +10,7 @@ export default function WikiLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-var(--tfmc-header-h))] max-w-6xl flex-col gap-6 px-4 py-5 sm:px-6 lg:flex-row lg:py-10">
+      <WikiMovedSections />
       <WikiNavigation>
         <p className="font-[family-name:var(--font-fraunces)] text-sm uppercase tracking-widest text-[var(--tfmc-mist)]">
           Gameplay Guide

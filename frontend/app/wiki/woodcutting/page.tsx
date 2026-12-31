@@ -29,7 +29,7 @@ const perks = [
 export default function WoodcuttingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2026-12-31"
       title="Woodcutting"
       width="lg"
       intro="Trees give more than logs here. They can drop Bark, coins, rare wood and even gemstones, and chopping them levels up your Herborist profession."

@@ -119,7 +119,7 @@ export default function CompanionPetsPage() {
         </li>
         <li>
           A{" "}
-          <Link href="/wiki/characters#wills" className={link}>
+          <Link href="/wiki/injury-and-death#wills" className={link}>
             will
           </Link>{" "}
           passes them to your heir.

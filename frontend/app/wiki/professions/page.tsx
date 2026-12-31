@@ -40,7 +40,7 @@ function total(name: string): string {
 export default function ProfessionsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2026-12-31"
       title="Professions & Perks"
       width="lg"
       intro="Crafter, Forager and Herborist level up while you mine, farm and chop. Every level you gain gives you a point to spend on perks, and perks decide what you can make, grow and find."

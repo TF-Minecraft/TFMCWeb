@@ -100,7 +100,9 @@ class Main:
             for node in nodes:
                 names = []
                 if reader.startswith("MMOItems/crafting-stations/"):
-                    names = [self.output(entry["output"])]
+                    # Keep the perk reader, but leave out recipes gated by the next act.
+                    if "professions.potion_brewer_2_act_2" not in nodes:
+                        names = [self.output(entry["output"])]
                 elif reader.startswith("VFBuilders/"):
                     names = [self.named("blueprints", key)]
                 elif reader == "TFMCCore/drops.yml":

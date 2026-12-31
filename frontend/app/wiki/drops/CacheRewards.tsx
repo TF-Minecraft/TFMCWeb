@@ -48,29 +48,53 @@ export default function CacheRewards({
         </span>
       </p>
       <div className="mt-2 grid gap-3 sm:grid-cols-2">
-        {sizes.map(({ name, chance, always, sets }) => (
-          <section key={name} className="rounded-lg border border-[var(--tfmc-border)] p-3 sm:p-4">
-            <div className="flex items-baseline justify-between gap-2">
-              <h3 className="text-base font-semibold text-[var(--tfmc-accent)]">{name} cache</h3>
-              <span className="tabular-nums">
-                <strong className="text-[var(--tfmc-cream)]">{chanceText(chance)}</strong> of caches
-              </span>
-            </div>
-            <p className="mt-2">
-              <strong className="text-[var(--tfmc-cream)]">Always:</strong> <Items items={always} links={links} />
-            </p>
-            <p className="mt-2 font-semibold text-[var(--tfmc-cream)]">
-              Plus one of these {sets.length} sets, all equally likely:
-            </p>
-            <ul className="mt-1 divide-y divide-[var(--tfmc-border)]">
-              {sets.map((set) => (
-                <li key={JSON.stringify(set)} className="py-1.5">
-                  <Items items={set} links={links} />
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        {sizes.map(({ name, chance, always, sets: draws }) => {
+          const total = draws.length;
+          const entries = new Map<string, { set: Record<string, string>; count: number }>();
+          for (const set of draws) {
+            const key = JSON.stringify(set);
+            const entry = entries.get(key);
+            if (entry) entry.count++;
+            else entries.set(key, { set, count: 1 });
+          }
+          const sets = [...entries.values()];
+          const weighted = sets.length !== total;
+          return (
+            <section key={name} className="rounded-lg border border-[var(--tfmc-border)] p-3 sm:p-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <h3 className="text-base font-semibold text-[var(--tfmc-accent)]">{name} cache</h3>
+                <span className="tabular-nums">
+                  <strong className="text-[var(--tfmc-cream)]">{chanceText(chance)}</strong> of caches
+                </span>
+              </div>
+              <p className="mt-2">
+                <strong className="text-[var(--tfmc-cream)]">Always:</strong> <Items items={always} links={links} />
+              </p>
+              <p className="mt-2 font-semibold text-[var(--tfmc-cream)]">
+                {weighted ? (
+                  <>Plus one of these {sets.length} sets, each with its own chance:</>
+                ) : (
+                  <>Plus one of these {sets.length} sets, all equally likely:</>
+                )}
+              </p>
+              <ul className="mt-1 divide-y divide-[var(--tfmc-border)]">
+                {sets.map(({ set, count }) => {
+                  return (
+                    <li key={JSON.stringify(set)} className="py-1.5">
+                      {weighted && (
+                        <strong>
+                          {count} in {total}
+                          {" · "}
+                        </strong>
+                      )}
+                      <Items items={set} links={links} />
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })}
       </div>
     </div>
   );

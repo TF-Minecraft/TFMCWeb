@@ -23,6 +23,7 @@ describe("perk list", () => {
   it("agrees with the recipe cards on which perk makes what", () => {
     // The Broken Disc Maker recipes call their perk "Broken Disc Maker I".
     const recipes = generatedStationRecipes.filter(({ requirement }) => requirement && splitPerkNames(requirement)[1]);
+    expect(getPerk("Potion Brewer II").unlocks).toEqual([]);
     expect(recipes.length).toBeGreaterThan(200);
     for (const { requirement, output, title } of recipes) {
       const perk = getPerk(splitPerkNames(requirement!)[1]);
@@ -42,7 +43,9 @@ describe("perk list", () => {
 
   it("marks exactly the perks that only make mythril things", () => {
     expect(perks.filter(({ later }) => later).map(({ id }) => id)).toEqual(
-      perks.filter(({ unlocks }) => unlocks.every((name) => /^Mythril|Demonwood/.test(name))).map(({ id }) => id),
+      perks
+        .filter(({ unlocks }) => unlocks.length > 0 && unlocks.every((name) => /^Mythril|Demonwood/.test(name)))
+        .map(({ id }) => id),
     );
   });
 

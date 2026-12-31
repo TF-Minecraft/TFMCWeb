@@ -78,16 +78,16 @@ it("shows a cache as one size with one set on top", () => {
     expect(sets.slice(5).map((set) => Object.keys(set))).toEqual([["Tin"], ["Abyssalite Fragment"]]);
   }
   expect(cacheSizes[0].sets.slice(0, 3)).toEqual([
-    { "Pouch of Basic Gemstones": "9", "Pouch of Polished Gemstones": "2" },
-    { "Pouch of Basic Gemstones": "5", "Pouch of Radiant Gemstones": "1" },
-    { "Pouch of Basic Gemstones": "5", "Pouch of Polished Gemstones": "3", "Pouch of Mythical Gemstones": "1" },
+    { "Pouch of Basic Gemstones": "12", "Pouch of Polished Gemstones": "4" },
+    { "Pouch of Basic Gemstones": "8", "Pouch of Radiant Gemstones": "2" },
+    { "Pouch of Basic Gemstones": "8", "Pouch of Polished Gemstones": "4", "Pouch of Mythical Gemstones": "1" },
   ]);
   const rows = getRewardActivity("Arcane Trace Detector").rows;
   expect(rows.find(({ item }) => item === "Ignitium")?.sizes).toEqual({
-    Common: "4",
-    Rare: "8",
-    Epic: "12",
-    Legendary: "32",
+    Common: "6",
+    Rare: "12",
+    Epic: "18",
+    Legendary: "48",
   });
   // Each row's chance and amounts are what the listed sets add up to.
   for (const { item, group, chance, sizes } of rows) {
