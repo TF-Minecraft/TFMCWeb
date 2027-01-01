@@ -307,7 +307,7 @@ class PostRoutesTest(unittest.TestCase):
         report = {"writer": "claude:claude-opus-5-5", "checks": 2, "unconfirmed": [["- Bash 9 --> 7 s", "9 --> 7"]]}
         url = "/patchnotes/staff/jobs/22222222-2222-2222-2222-222222222222/result"
         # A rewrite after feedback keeps the messages as staff asked for them.
-        for feedback, stored in ((None, ["# Update 5.3\n\n- Bash 9 --> 7 s"]), ("Split it", messages)):
+        for feedback, stored in ((None, ["# Update 5.3\n- Bash 9 --> 7 s"]), ("Split it", messages)):
             with mock.patch(f"{_ROUTES}.get_job", return_value=_job(status="running", feedback=feedback)), mock.patch(
                 f"{_ROUTES}.save_post"
             ) as save, mock.patch(f"{_ROUTES}.finish_job", return_value=_job(status="done")):
