@@ -15,13 +15,16 @@ export const TEXT_MAX = 4000;
 export const PLACE_MAX = 200;
 export const STEPS_MAX = 2000;
 
+/** `id` stands for this name on this account; it changes when either does. */
+export type StaffPick = { id: string; name: string };
+
 export type FeedbackDraft = {
   kind: FeedbackKind;
   text: string;
   place: string;
   steps: string;
-  /** Every staff member, or only these names from the staff list. */
-  to: "all" | string[];
+  /** Every staff member, or only these from the staff list. */
+  to: "all" | StaffPick[];
   sender: FeedbackSender;
   /** For a typed name only. */
   name: string;
@@ -89,18 +92,36 @@ async function call<T>(action: string, body: object = {}, asAccount = false): Pr
     const code = detailMessage(data, "");
     throw new FeedbackApiError(code, ERRORS[code] ?? "That didn’t work. Please try again.");
   }
+  if (!data) throw new FeedbackApiError("", "That didn’t work. Please try again.");
   return data as T;
 }
 
-export async function getFeedbackStaff(): Promise<string[]> {
-  return (await call<{ staff: string[] }>("staff")).staff;
+const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+/** A reply code. Made here, so a lost answer from the server can't lose it. */
+export function newReplyCode(): string {
+  let plain = "";
+  while (plain.length < 20) {
+    for (const byte of crypto.getRandomValues(new Uint8Array(32))) {
+      // 248 is the last multiple of 31, so every character is equally likely.
+      if (byte < 248 && plain.length < 20) plain += CODE_ALPHABET[byte % 31];
+    }
+  }
+  return plain.match(/.{5}/g)!.join("-");
 }
 
-export function sendFeedback(draft: FeedbackDraft): Promise<{ code: string; delayed: boolean }> {
-  const { kind, text, to, sender } = draft;
-  return call(
+export async function getFeedbackStaff(): Promise<StaffPick[]> {
+  return (await call<{ staff: StaffPick[] }>("staff")).staff;
+}
+
+/** Sending the same draft again with the same code is safe: the server keeps the first. */
+export async function sendFeedback(draft: FeedbackDraft, code: string): Promise<void> {
+  const { kind, text, sender } = draft;
+  const to = draft.to === "all" ? "all" : draft.to.map((pick) => pick.id);
+  await call(
     "send",
     {
+      code,
       kind,
       text,
       to,

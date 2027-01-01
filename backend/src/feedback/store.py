@@ -9,6 +9,7 @@ who weren't picked can read that log, and a row would tell them a message exists
 from __future__ import annotations
 
 import hashlib
+import hmac
 import secrets
 import unicodedata
 from datetime import date, datetime, timedelta, timezone
@@ -26,13 +27,16 @@ MAX_ANSWERS = 50
 DELAY = timedelta(hours=9)
 CLOSED_DAYS = 90
 IDLE_MONTHS = 6
-LIST_LIMIT = 200
+LIST_LIMIT = 1000
 
 # No 0/O, 1/I/L: the code is often written down. 20 of these are about 99 bits.
 _ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 CODE_LENGTH = 20
 # Invisible marks that reorder text on screen.
 _REORDER = dict.fromkeys([*range(0x202A, 0x202F), *range(0x2066, 0x206A), 0x200E, 0x200F])
+
+# Names a staff account to the form without showing its id; new at every start.
+_pick_key = secrets.token_bytes(32)
 
 STAFF_ROLES = [role for role in roles.ROLES if roles.is_staff(role)]
 
@@ -117,9 +121,14 @@ def _staff(conn) -> dict[str, int]:
     return {row["name"]: row["id"] for row in rows if row["id"] not in excluded}
 
 
-def staff_names() -> list[str]:
+def _pick_id(name: str, user_id: int) -> str:
+    """Stands for this name on this account, so a name that moves to another account is refused."""
+    return hmac.new(_pick_key, f"{user_id}|{name}".encode(), hashlib.sha256).hexdigest()[:24]
+
+
+def staff_list() -> list[dict]:
     with database.connect() as conn:
-        return list(_staff(conn))
+        return [{"id": _pick_id(name, user_id), "name": name} for name, user_id in _staff(conn).items()]
 
 
 def _readers(conn, picked: list[str] | None) -> list[int]:
@@ -129,18 +138,26 @@ def _readers(conn, picked: list[str] | None) -> list[int]:
             raise FeedbackError("no_staff", 503)
         return list(staff.values())
     # Someone who left the list since the page loaded is refused, never swapped for others.
-    if not picked or any(not isinstance(name, str) or name not in staff for name in picked):
+    by_id = {_pick_id(name, user_id): user_id for name, user_id in staff.items()}
+    if not picked or any(not isinstance(pick, str) or pick not in by_id for pick in picked):
         raise FeedbackError("staff_changed", 409)
-    return list({staff[name] for name in picked})
+    return list({by_id[pick] for pick in picked})
 
 
 # --------------------
 # The sender's side
 # --------------------
 
-def send(*, kind: str, text, place=None, steps=None, picked: list[str] | None,
-         sender_kind: str = "anonymous", sender_name: str | None = None) -> str:
-    """Store one message and return its reply code. `picked` None means all staff."""
+def send(*, code, kind: str, text, place=None, steps=None, picked: list[str] | None,
+         sender_kind: str = "anonymous", sender_name: str | None = None) -> None:
+    """Store one message. `picked` None means all staff.
+
+    The sender's browser makes the reply code, so it still has it when the answer to this
+    request gets lost, and sending the same message again with the same code stores nothing new.
+    """
+    plain = normalise_code(code)
+    if plain is None:
+        raise FeedbackError("bad_request")
     if kind not in KINDS or sender_kind not in SENDERS:
         raise FeedbackError("bad_request")
     if (sender_kind == "anonymous") != (sender_name is None):
@@ -148,9 +165,16 @@ def send(*, kind: str, text, place=None, steps=None, picked: list[str] | None,
     text = clean(text, TEXT_MAX)
     place = clean(place, PLACE_MAX, required=False) if kind == "bug" else None
     steps = clean(steps, STEPS_MAX, required=False) if kind == "bug" else None
-    code = "".join(secrets.choice(_ALPHABET) for _ in range(CODE_LENGTH))
     message_id, today = secrets.token_hex(8), _today()
     with database.connect() as conn:
+        database.advisory_lock(conn, f"feedback:code:{_hash(plain)}")
+        earlier = conn.execute(
+            "SELECT m.kind, e.body FROM feedback_messages m JOIN feedback_entries e ON e.message_id = m.id AND e.seq = 1 "
+            "WHERE m.code_hash = %s", (_hash(plain),)).fetchone()
+        if earlier is not None:
+            if (earlier["kind"], earlier["body"]) != (kind, text):
+                raise FeedbackError("bad_request")
+            return
         readers = _readers(conn, picked)
         conn.execute(
             """
@@ -159,12 +183,11 @@ def send(*, kind: str, text, place=None, steps=None, picked: list[str] | None,
             VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             """,
             (message_id, kind, "all" if picked is None else "picked", sender_kind, sender_name, place, steps,
-             _hash(code), today, today),
+             _hash(plain), today, today),
         )
         _add_entry(conn, message_id, "sender", text)
         conn.execute("INSERT INTO feedback_readers (message_id, user_id) SELECT %s, unnest(%s::bigint[])",
                      (message_id, readers))
-    return "-".join(code[i:i + 5] for i in range(0, CODE_LENGTH, 5))
 
 
 def _add_entry(conn, message_id: str, author: str, body: str, staff_user_id: int | None = None) -> None:
@@ -230,6 +253,10 @@ def answer(code, text) -> dict:
                             (message["id"],)).fetchone()["n"]
         if sent > MAX_ANSWERS:
             raise FeedbackError("too_many_answers", 409)
+        last = conn.execute("SELECT author, body FROM feedback_entries WHERE message_id = %s ORDER BY seq DESC LIMIT 1",
+                            (message["id"],)).fetchone()
+        if (last["author"], last["body"]) == ("sender", text):  # sent again after a lost reply
+            return _sender_view(conn, message)
         _add_entry(conn, message["id"], "sender", text)
         conn.execute("UPDATE feedback_messages SET last_activity_on = %s WHERE id = %s", (_today(), message["id"]))
         return _sender_view(conn, message)
@@ -254,7 +281,8 @@ _MINE = f"""
     JOIN users u ON u.id = r.user_id AND u.role = ANY(%(staff)s)
     WHERE EXISTS (SELECT 1 FROM ({_VISIBLE}) v WHERE v.message_id = m.id AND v.seq = 1)
 """
-# An answer that was still held back when staff closed the message opens it again once it is out.
+# An answer that was still held back when staff closed the message opens it again once it is out;
+# reopen_waiting() then stores that.
 _OPEN = "(closed_on IS NULL OR (NOT spam AND waiting))"
 
 
@@ -394,9 +422,19 @@ def notice_sent(target: str) -> None:
 # Deletion
 # --------------------
 
+def reopen_waiting() -> int:
+    """Open closed messages whose held-back answer is out now, so the sender can go on and the
+    90 days don't run while staff still have something to read."""
+    with database.connect() as conn:
+        return conn.execute(
+            f"UPDATE feedback_messages SET closed_on = NULL, closed_by = NULL WHERE id IN "
+            f"(SELECT id FROM ({_MINE}) mine WHERE closed_on IS NOT NULL AND NOT spam AND waiting)", _params()).rowcount
+
+
 def delete_expired() -> int:
     """Delete messages 90 days after they were closed, or after 6 months without activity,
     with their text, replies and reader list."""
+    reopen_waiting()
     today = _today()
     with database.connect() as conn:
         return conn.execute(

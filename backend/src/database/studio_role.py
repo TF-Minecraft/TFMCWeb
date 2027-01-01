@@ -5,7 +5,7 @@ Run with DATABASE_URL and DATABASE_STUDIO_PASSWORD in the environment:
 
 The login owns no persistent objects and belongs to no other roles. It can
 read public relations and edit ordinary tables, except admin_audit,
-schema_migrations and their descendants. User-defined views stay read-only.
+schema_migrations, the sign-in tables (READ_ONLY_TABLES) and their descendants. User-defined views stay read-only.
 It gets nothing on feedback_*: players choose which staff read those messages.
 Re-run after migrations to grant access to new tables. This changes no rows.
 Initial admin setup must explicitly restrict PUBLIC large-object constructor access.
@@ -20,7 +20,9 @@ from psycopg import sql
 
 from .connection import database_url
 
-READ_ONLY_TABLES = {"admin_audit", "schema_migrations"}
+# Sign-in rows too: a made-up session would open another staff member's feedback messages.
+READ_ONLY_TABLES = {"admin_audit", "schema_migrations", "user_sessions", "discord_oauth_states",
+                    "preview_sign_in_tickets"}
 HIDDEN_TABLES = "feedback\\_%"  # a LIKE pattern
 LARGE_OBJECT_CONSTRUCTORS = ("lo_create", "lo_creat", "lo_from_bytea", "lo_import")
 

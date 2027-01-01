@@ -14,11 +14,13 @@ import {
   formatDay,
   getFeedbackStaff,
   lookUpFeedback,
+  newReplyCode,
   sendFeedback,
   type Conversation,
   type FeedbackDraft,
   type FeedbackKind,
   type FeedbackSender,
+  type StaffPick,
 } from "@/lib/feedback/api";
 import { SITE_DISCORD_URL } from "@/lib/site/config";
 
@@ -123,10 +125,12 @@ function WriteForm({
   onSent: (sent: { code: string; delayed: boolean }) => void;
 }) {
   const id = useId();
-  const [staff, setStaff] = useState<string[] | null>(null);
+  const [staff, setStaff] = useState<StaffPick[] | null>(null);
   const [staffProblem, setStaffProblem] = useState<FeedbackApiError | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // The code of the last try. The same draft is sent again under it, in case the first try arrived.
+  const attempt = useRef<{ draft: FeedbackDraft; code: string } | null>(null);
   const set = (change: Partial<FeedbackDraft>) => onDraft({ ...draft, ...change });
 
   const loadStaff = useCallback(async () => {
@@ -149,7 +153,9 @@ function WriteForm({
     setBusy(true);
     setError(null);
     try {
-      onSent(await sendFeedback(draft));
+      if (attempt.current?.draft !== draft) attempt.current = { draft, code: newReplyCode() };
+      await sendFeedback(draft, attempt.current.code);
+      onSent({ code: attempt.current.code, delayed: draft.sender === "anonymous" });
     } catch (err) {
       setError(problem(err));
       if (err instanceof FeedbackApiError && err.code === "staff_changed") void loadStaff();
@@ -161,8 +167,10 @@ function WriteForm({
   if (staffProblem?.code === "feedback_closed") return <p className={mutedClass}>{staffProblem.message}</p>;
 
   const picked = draft.to === "all" ? null : draft.to;
-  // Names that have since left the list stay visible, so they can be unticked.
-  const names = staff ? [...staff, ...(picked ?? []).filter((name) => !staff.includes(name))] : [];
+  // Names that have since left the list stay visible, so they can be unticked. That includes
+  // someone whose account behind the name changed, who is then listed again as a new entry.
+  const listed = (pick: StaffPick) => Boolean(staff?.some((other) => other.id === pick.id));
+  const shown = staff ? [...staff, ...(picked ?? []).filter((pick) => !listed(pick))] : [];
   const ready = Boolean(staff && draft.text.trim() && (!picked || picked.length));
 
   return (
@@ -289,22 +297,24 @@ function WriteForm({
         ) : picked ? (
           <div className="mt-2 rounded-sm border border-[color-mix(in_srgb,var(--tfmc-cream)_14%,transparent)] p-3">
             <div className="grid gap-x-4 sm:grid-cols-2">
-              {names.map((name) => (
+              {shown.map((pick) => (
                 <label
-                  key={name}
+                  key={pick.id}
                   className="flex min-h-9 cursor-pointer items-center gap-2.5 text-sm text-[var(--tfmc-cream)]"
                 >
                   <input
                     type="checkbox"
-                    checked={picked.includes(name)}
+                    checked={picked.some((other) => other.id === pick.id)}
                     onChange={(event) =>
-                      set({ to: event.target.checked ? [...picked, name] : picked.filter((other) => other !== name) })
+                      set({
+                        to: event.target.checked ? [...picked, pick] : picked.filter((other) => other.id !== pick.id),
+                      })
                     }
                     className="h-4 w-4 shrink-0 accent-[var(--tfmc-accent)]"
                   />
                   <span className="min-w-0 break-words">
-                    {name}
-                    {staff.includes(name) ? "" : " (no longer staff)"}
+                    {pick.name}
+                    {listed(pick) ? "" : " (changed, untick)"}
                   </span>
                 </label>
               ))}
@@ -319,7 +329,7 @@ function WriteForm({
             </div>
           </div>
         ) : (
-          <p className={`mt-1 break-words ${mutedClass}`}>{staff.join(", ")}</p>
+          <p className={`mt-1 break-words ${mutedClass}`}>{staff.map((pick) => pick.name).join(", ")}</p>
         )}
       </fieldset>
 

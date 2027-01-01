@@ -715,6 +715,8 @@ def test_postgres_comment_ends_at_a_carriage_return():
 
 def test_studio_cannot_see_the_feedback_tables(app, env):  # noqa: F811
     c = client(app, account(env, "rory", "root")[1])
+    # A made-up session would read them as someone else.
+    assert query(c, "UPDATE user_sessions SET user_id = user_id", write=True).status_code == 403
     for table in ("feedback_messages", "feedback_entries", "feedback_readers", "feedback_notices"):
         assert query(c, f"SELECT count(*) FROM {table}").status_code == 403
         assert query(c, f"DELETE FROM {table}", write=True).status_code == 403

@@ -74,13 +74,13 @@ def _send(body: dict, request: Request) -> dict:
     if to != "all" and not (isinstance(to, list) and len(to) <= 100):
         raise HTTPException(400, detail="bad_request")
     sender = _sender(body, request)
-    code = store.send(kind=body.get("kind"), text=body.get("text"), place=body.get("place"), steps=body.get("steps"),
-                      picked=None if to == "all" else to, **sender)
-    return {"code": code, "delayed": sender["sender_kind"] == "anonymous"}
+    store.send(code=body.get("code"), kind=body.get("kind"), text=body.get("text"), place=body.get("place"),
+               steps=body.get("steps"), picked=None if to == "all" else to, **sender)
+    return {"ok": True}
 
 
 _ACTIONS = {
-    "staff": lambda body, request: {"staff": store.staff_names()},
+    "staff": lambda body, request: {"staff": store.staff_list()},
     "send": _send,
     "answer": lambda body, request: store.answer(body.get("code"), body.get("text")),
     "lookup": lambda body, request: store.look_up(body.get("code")),

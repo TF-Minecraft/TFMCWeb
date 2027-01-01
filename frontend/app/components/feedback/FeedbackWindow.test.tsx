@@ -16,6 +16,8 @@ vi.mock("@/lib/feedback/api", async (original) => ({
   ...api,
 }));
 
+const ASH = { id: "a", name: "Ash" };
+const BIRCH = { id: "b", name: "Birch" };
 const FOUND: Conversation = {
   kind: "complaint",
   sent_on: "2026-05-04",
@@ -35,7 +37,7 @@ beforeEach(() => {
   HTMLDialogElement.prototype.showModal = function () {
     this.open = true;
   };
-  api.getFeedbackStaff.mockResolvedValue(["Ash", "Birch"]);
+  api.getFeedbackStaff.mockResolvedValue([ASH, BIRCH]);
   window.history.replaceState(null, "", "/#feedback");
 });
 afterEach(() => {
@@ -57,7 +59,7 @@ it("stays out of the page until its address is opened", () => {
 });
 
 it("is anonymous and for all staff unless changed, with the agreed privacy text", async () => {
-  api.sendFeedback.mockResolvedValue({ code: "ABCDE-FGHJK", delayed: true });
+  api.sendFeedback.mockRejectedValueOnce(new FeedbackApiError("offline", "No answer.")).mockResolvedValue(undefined);
   render(<FeedbackWindow />);
   await screen.findByText("Ash, Birch");
   expect(
@@ -68,18 +70,22 @@ it("is anonymous and for all staff unless changed, with the agreed privacy text"
   expect(screen.getByText("How private is this?")).toBeTruthy();
   type("What went wrong?", "it broke");
   fireEvent.click(screen.getByRole("button", { name: "Send" }));
-  expect(await screen.findByText("ABCDE-FGHJK")).toBeTruthy();
+  // The first try may have arrived, so the second goes out under the same code.
+  await screen.findByText("No answer.");
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  const shown = await screen.findByText(/^([A-Z2-9]{5}-){3}[A-Z2-9]{5}$/);
+  expect(api.sendFeedback.mock.calls.map((call) => call[1])).toEqual([shown.textContent, shown.textContent]);
   expect(api.sendFeedback.mock.calls[0][0]).toMatchObject({ sender: "anonymous", to: "all", text: "it broke" });
   // Escape must not lose a code that is shown once.
   fireEvent(screen.getByRole("dialog"), new Event("cancel", { cancelable: true }));
-  expect(screen.getByText("ABCDE-FGHJK")).toBeTruthy();
+  expect(screen.getByText(shown.textContent!)).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: /saved it/ }));
   expect(screen.queryByRole("dialog")).toBeNull();
   expect(window.location.hash).toBe("");
 });
 
 it("sends to the picked staff only, and never to nobody", async () => {
-  api.sendFeedback.mockResolvedValue({ code: "X", delayed: true });
+  api.sendFeedback.mockResolvedValue(undefined);
   render(<FeedbackWindow />);
   await screen.findByText("Ash, Birch");
   type("What went wrong?", "it broke");
@@ -89,8 +95,8 @@ it("sends to the picked staff only, and never to nobody", async () => {
   expect((screen.getByRole("button", { name: "Send" }) as HTMLButtonElement).disabled).toBe(true);
   fireEvent.click(screen.getByLabelText("Birch"));
   fireEvent.click(screen.getByRole("button", { name: "Send" }));
-  await screen.findByText("X");
-  expect(api.sendFeedback.mock.calls[0][0].to).toEqual(["Birch"]);
+  await screen.findByText("Save your code");
+  expect(api.sendFeedback.mock.calls[0][0].to).toEqual([BIRCH]);
 });
 
 it("keeps the picks and shows who left when the staff list has changed", async () => {
@@ -99,9 +105,9 @@ it("keeps the picks and shows who left when the staff list has changed", async (
   type("What went wrong?", "it broke");
   fireEvent.click(screen.getByLabelText("Only the staff I pick"));
   api.sendFeedback.mockRejectedValue(new FeedbackApiError("staff_changed", "The staff list has changed."));
-  api.getFeedbackStaff.mockResolvedValue(["Birch"]);
+  api.getFeedbackStaff.mockResolvedValue([BIRCH]);
   fireEvent.click(screen.getByRole("button", { name: "Send" }));
-  expect(((await screen.findByLabelText("Ash (no longer staff)")) as HTMLInputElement).checked).toBe(true);
+  expect(((await screen.findByLabelText("Ash (changed, untick)")) as HTMLInputElement).checked).toBe(true);
   expect(screen.getByRole("alert").textContent).toBe("The staff list has changed.");
 });
 

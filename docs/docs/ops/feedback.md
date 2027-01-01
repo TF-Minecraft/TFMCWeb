@@ -21,7 +21,8 @@ cookie for one. The browser doesn't send the cookie either (`credentials: "omit"
 - **Linked account**: the Minecraft name comes from the session, on the server. Later answers sent with only the
   code are never shown as verified.
 - **Typed name**: shown to staff as not verified.
-- **Reply code**: 20 characters (about 99 bits), shown once, stored as a SHA-256 hash.
+- **Reply code**: 20 characters (about 99 bits), shown once, stored as a SHA-256 hash. The browser makes it, so a
+  lost answer can't lose it, and sending the same message again under it stores nothing new.
 
 ## Who can read a message
 
@@ -30,12 +31,13 @@ An account on the message's reader list that is still staff. The rule is one que
 
 - "All staff" is the list the form shows: accounts with a website staff role and a linked Minecraft name, minus
   `FEEDBACK_EXCLUDED_ACCOUNTS`. Staff with no linked name can't be listed, so they don't get messages.
-- Picks that are empty or no longer on the list are refused, never replaced by other staff.
+- Picks that are empty or no longer on the list are refused, never replaced by other staff. The form picks by an
+  opaque id for that name on that account, so a name that moves to another account is refused too.
 - New staff don't get older messages. When nobody on the list is staff any more, the code page says so and offers
   to send the message again.
 - Staff who can't read a message get the same answer as for one that doesn't exist. Staff actions write no audit
   row, because staff who weren't picked can read the audit log.
-- Database Studio's login has no rights on `feedback_*`, and branch previews never copy these tables. Postgres
+- Database Studio's login has no rights on `feedback_*` and can't edit sign-in sessions, and branch previews never copy these tables. Postgres
   itself still shows that login rough table sizes and row counts, never content. Whoever runs the server can
   reach the data, as the privacy text says.
 
@@ -43,7 +45,7 @@ An account on the message's reader list that is still staff. The rule is one que
 
 Anonymous messages and answers appear at 09:00 UTC on the day after they were sent, in the inbox, the notices and
 the agent command alike. Named ones appear at once, and staff replies reach the sender at once. If staff reply or
-close while an answer is held back, the message needs a reply again once the answer is out. Looking up a code
+close while an answer is held back, the message opens again once the answer is out. Looking up a code
 writes nothing, so staff can't tell whether a sender looked.
 
 ## Deletion
