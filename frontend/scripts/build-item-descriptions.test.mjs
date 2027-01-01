@@ -1,5 +1,4 @@
-import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, expect, it } from "vitest";
 
 import { parseItemDescriptions, supersededLore } from "./build-item-descriptions.mjs";
 
@@ -29,7 +28,7 @@ OTHER_ITEM: # another valid top-level block
       "mmoitem:ITEMS:OTHER_ITEM",
     ]);
 
-    assert.deepEqual(parseItemDescriptions(source, "items", used), {
+    expect(parseItemDescriptions(source, "items", used)).toEqual({
       "mmoitem:ITEMS:CLUSTERBOMB": ["Clusterbomb's blast radius", "Second line"],
       "mmoitem:ITEMS:HERB_MIXTURE": ["Herb mixture's soothing effect"],
       "mmoitem:ITEMS:OTHER_ITEM": ["Other item only"],
@@ -56,9 +55,9 @@ OTHER_ITEM:
       "mmoitem:ITEMS:OTHER_ITEM",
     ]);
 
-    assert.equal(supersededLore.has("MINOR_FOCUS_POTION"), true);
-    assert.equal(supersededLore.has("FORGING_HAMMER"), true);
-    assert.deepEqual(parseItemDescriptions(source, "items", used), {
+    expect(supersededLore.has("MINOR_FOCUS_POTION")).toBe(true);
+    expect(supersededLore.has("FORGING_HAMMER")).toBe(true);
+    expect(parseItemDescriptions(source, "items", used)).toEqual({
       "mmoitem:ITEMS:OTHER_ITEM": ["Plain tooltip"],
     });
   });
