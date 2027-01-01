@@ -1,20 +1,4 @@
 {
-  "mmoitem:ARMORS:DOCTORS_MASK": [
-    "Offers protection against Diseases.",
-    "WARNING: Usage outside of medical RP is strictly forbidden!"
-  ],
-  "mmoitem:ARMORS:DOCTORS_COAT": [
-    "Offers protection against Diseases.",
-    "WARNING: Usage outside of medical RP is strictly forbidden!"
-  ],
-  "mmoitem:ARMORS:DOCTORS_LEGGINGS": [
-    "Offers protection against Diseases.",
-    "WARNING: Usage outside of medical RP is strictly forbidden!"
-  ],
-  "mmoitem:ARMORS:DOCTORS_BOOTS": [
-    "Offers protection against Diseases.",
-    "WARNING: Usage outside of medical RP is strictly forbidden!"
-  ],
   "mmoitem:BOOKS:SKILL_REALLOCATION_BOOK": ["Right Click to gain a Skill Reallocation Point."],
   "mmoitem:CONSUMABLES:UNSOCKET_TOOL": [
     "Drag & Click onto an item to take out one",
@@ -52,12 +36,6 @@
     "and displays.",
     "Only one lockpick from the stack",
     "breaks at a time."
-  ],
-  "mmoitem:LOOT:INFUSION_TOKEN": [
-    "Can be used to Infuse up to 10",
-    "Gemstones in an Enchanting Table.",
-    "HINT: The more Gemstones you infuse at a time,",
-    "the lower the average Success Chance of each."
   ],
   "mmoitem:LOOT:MINOR_RUNESTONE": ["Research this Rune to unlock its Spell!"],
   "mmoitem:LOOT:LESSER_RUNESTONE": ["Research this Rune to unlock its Spell!"],
@@ -100,11 +78,6 @@
   "mmoitem:MATERIALS:RAWIRON_FRAGMENT": ["Crafted into Iron Ingots", "in a Fishing Station."],
   "mmoitem:MATERIALS:RAWGOLD_FRAGMENT": ["Crafted into Gold Ingots", "in a Fishing Station."],
   "mmoitem:MATERIALS:DIAMOND_FRAGMENT": ["Crafted into Diamonds", "in a Fishing Station."],
-  "mmoitem:MATERIALS:ENCHANTED_CHARGE_1": ["Use on a magic weapon to imbue resonance"],
-  "mmoitem:MATERIALS:ENCHANTED_CHARGE_2": ["Use on a magic weapon to imbue resonance"],
-  "mmoitem:MATERIALS:ENCHANTED_CHARGE_3": ["Use on a magic weapon to imbue resonance"],
-  "mmoitem:MATERIALS:ENCHANTED_CHARGE_4": ["Use on a magic weapon to imbue resonance"],
-  "mmoitem:MEDICINES:MINOR_FOCUS_POTION": ["Restores 50 Mental Points."],
   "mmoitem:MEDICINES:HERB_MIXTURE": ["A mixture of various herbs."],
   "mmoitem:MEDICINES:VIRAL_SERUM": ["A potent but effective serum."],
   "mmoitem:MEDICINES:ROOT_MIXTURE": ["A mixture of various roots."],
@@ -147,8 +120,6 @@
   "mmoitem:PETS:ANIMAL_WHISTLE": ["Used to find mounts.", "Right Click to locate nearby mounts."],
   "mmoitem:PETS:CARING_ITEM": ["Used daily to pet your animals.", "Right Click an animal to", "boost its happiness."],
   "mmoitem:PETS:NEUTERING_ITEM": ["Right Click to neuter", "an animal."],
-  "mmoitem:PETS:MEAT_TREAT": ["A meat meal for any companion pet.", "Right-click a companion to restore 45 hunger."],
-  "mmoitem:PETS:FISH_TREAT": ["A fish meal for any companion pet.", "Right-click a companion to restore 45 hunger."],
   "mmoitem:PETS:PET_BEAGLE_EGG": ["Right-click to hatch your companion.", "Choose its name in chat."],
   "mmoitem:PETS:PET_CHIHUAHUA_EGG": ["Right-click to hatch your companion.", "Choose its name in chat."],
   "mmoitem:PETS:PET_CORGI_EGG": ["Right-click to hatch your companion.", "Choose its name in chat."],
@@ -199,22 +170,6 @@
   ],
   "mmoitem:PETS:PET_SPHYNX_EGG": ["Right-click to hatch your companion.", "Choose its name in chat."],
   "mmoitem:PROPS:WALKING_CANE": ["A cane to feel the way ahead"],
-  "mmoitem:RESEARCH:SCRIBE_PAPER": [
-    "Used to create various Research",
-    "Papers in a Cartography Table.",
-    "HINT: Check the Research category of /codex",
-    "to get hints on which items are Researchable."
-  ],
-  "mmoitem:RESEARCH:LOST_KNOWLEDGE_SCRAP": [
-    "A rare scrap of esoteric knowledge.",
-    "Perhaps it can be used in Research...",
-    "HINT: Check the Cartography Table for recipes."
-  ],
-  "mmoitem:RESEARCH:RARE_RESEARCH_PAPER": [
-    "Study: @@@@@@@ @@@@@@@@",
-    "Research this paper in a Lectern",
-    "to unlock its secrets and gain EXP!"
-  ],
   "mmoitem:RESEARCH:R_IGNITIUM": [
     "Study: Ignitium",
     "Research this paper in a Lectern",
@@ -312,31 +267,12 @@
   "mmoitem:SURGERY:SPLINT": ["Wooden boards and linen strips", "to set a broken bone."],
   "mmoitem:SURGERY:SPONGE": ["Mops up blood so you can see", "what you are doing, steadying", "your next move."],
   "mmoitem:TOOLS:IRON_HUNTING_KNIFE": ["Concealable during an RP search."],
-  "mmoitem:TOOLS:STEEL_HOE": ["Harvest I"],
-  "mmoitem:TOOLS:ABYSSALITE_HOE": ["Harvest II"],
-  "mmoitem:TOOLS:MYTHRIL_HOE": ["Harvest III"],
-  "mmoitem:TOOLS:IRON_ALCHEMY_COLLECTOR": ["Can harvest Alchemy Materials from certain things..."],
-  "mmoitem:TOOLS:STEEL_ALCHEMY_COLLECTOR": ["Can harvest Alchemy Materials from certain things..."],
-  "mmoitem:TOOLS:ABYSSALITE_ALCHEMY_COLLECTOR": ["Can harvest Alchemy Materials from certain things..."],
-  "mmoitem:TOOLS:MYTHRIL_ALCHEMY_COLLECTOR": ["Can harvest Alchemy Materials from certain things..."],
   "mmoitem:TOOLS:GOLDSMITH_BRANDING_TOOL": [
     "A tool used in Goldsmithing at a Smithing Table.",
     "Right Click to start a project.",
     "Left Click to finish a project.",
     "Shift-Right Click to check a project progress.",
     "Shift-Left Click to cancel and refund a project."
-  ],
-  "mmoitem:TOOLS:GOLDSMITH_HAMMER": [
-    "A tool used in Goldsmithing at a Smithing Table.",
-    "Left Click to peform a regular smithing hit."
-  ],
-  "mmoitem:TOOLS:SMALL_GOLDSMITH_HAMMER": [
-    "A tool used in Goldsmithing at a Smithing Table.",
-    "Left Click to peform a small smithing hit."
-  ],
-  "mmoitem:TOOLS:GOLDSMITH_TINKER_TOOL": [
-    "A tool used in Goldsmithing at a Smithing Table.",
-    "Left Click to peform a tinkering smithing hit."
   ],
   "mmoitem:TOOLS:FORGING_BRANDING_TOOL": [
     "A tool used in Forging at a Forging Station.",
@@ -345,78 +281,12 @@
     "Shift-Right Click to check a project progress.",
     "Shift-Left Click to cancel and refund a project."
   ],
-  "mmoitem:TOOLS:FORGING_HAMMER": [
-    "A tool used in Forging at a Forging Station.",
-    "Left Click to peform a regular hammer hit."
-  ],
-  "mmoitem:TOOLS:FORGING_SMALL_HAMMER": [
-    "A tool used in Forging at a Forging Station.",
-    "Left Click to peform a small hammer hit."
-  ],
-  "mmoitem:TOOLS:FORGING_ENGRAVING_TOOL": [
-    "A tool used in Forging at a Forging Station.",
-    "Left Click to peform a regular engrave hit."
-  ],
-  "mmoitem:TOOLS:FORGING_WHITTLING_TOOL": [
-    "A tool used in Forging at a Forging Station.",
-    "Left Click to peform a regular whittle hit."
-  ],
-  "mmoitem:TOOLS:FORGING_ETCHING_TOOL": [
-    "A tool used in Forging at a Forging Station.",
-    "Left Click to peform a regular etching hit."
-  ],
-  "mmoitem:TOOLS:FORGING_SEWING_NEEDLE": [
-    "A tool used in Forging at a Forging Station.",
-    "Left Click to peform a regular sewing hit."
-  ],
-  "mmoitem:TOOLS:SKIN_BRANDING_TOOL": [
-    "A tool used in Artisanship at a Woodworking Table",
-    "Right Click to start a project.",
-    "Left Click to finish a project.",
-    "Shift-Right Click to check a project progress.",
-    "Shift-Left Click to cancel and refund a project."
-  ],
-  "mmoitem:TOOLS:HAMMER_TOOL": [
-    "A tool used in Artisanship at a Woodworking Table",
-    "Left Click to peform a regular hammer hit."
-  ],
-  "mmoitem:TOOLS:SMALL_HAMMER_TOOL": [
-    "A tool used in Artisanship at a Woodworking Table",
-    "Left Click to peform a small hammer hit."
-  ],
-  "mmoitem:TOOLS:ENGRAVING_TOOL": [
-    "A tool used in Artisanship at a Woodworking Table",
-    "Left Click to peform a regular engrave hit."
-  ],
-  "mmoitem:TOOLS:WHITTLING_TOOL": [
-    "A tool used in Artisanship at a Woodworking Table",
-    "Left Click to peform a regular whittle hit."
-  ],
-  "mmoitem:TOOLS:ETCHING_TOOL": [
-    "A tool used in Artisanship at a Woodworking Table",
-    "Left Click to peform a regular etching hit."
-  ],
-  "mmoitem:TOOLS:SEWING_NEEDLE": [
-    "A tool used in Artisanship at a Woodworking Table",
-    "Left Click to peform a regular sewing hit."
-  ],
   "mmoitem:TOOLS:GEIGER_COUNTER": ["A device that detects traces of Arcanum"],
   "mmoitem:TOOLS:DEAD_GEIGER_COUNTER": ["A device that detects traces of Arcanum"],
-  "mmoitem:TOOLS:ARCHEOLOGY_KNIFE": ["Hold Left Click fill to cut.", "Most delicate. Late release stays tight."],
-  "mmoitem:TOOLS:ARCHEOLOGY_SPOON": ["Hold Left Click fill to cut.", "Most delicate. Late release stays tight."],
-  "mmoitem:TOOLS:ARCHEOLOGY_HANDPICK": ["Hold Left Click fill to cut.", "Working cut. Late opens a wider face."],
-  "mmoitem:TOOLS:ARCHEOLOGY_TROWEL": ["Hold Left Click fill to cut.", "Working cut. Late opens a wider face."],
-  "mmoitem:TOOLS:ARCHEOLOGY_PICK": ["Hold Left Click fill to cut.", "Most powerful. Late strips a lot of fill."],
-  "mmoitem:TOOLS:ARCHEOLOGY_SHOVEL": ["Hold Left Click fill to cut.", "Most powerful. Late strips a lot of fill."],
   "mmoitem:UTILS:THERMOMETER": [
     "Right Click to check someone's body temperature.",
     "Shift-Right Click to check your own temperature."
   ],
   "mmoitem:UTILS:LORESTONE": ["Drag & Click onto an item to add a line of custom lore."],
-  "mmoitem:UTILS:NAMESTONE": ["Drag & Click onto an item to give it a custom name."],
-  "mmoitem:UTILS:GRAVE_INSURANCE": [
-    "Allows you to fetch your Grave",
-    "Chest from anywhere in the world.",
-    "WARNING: Usage in PvP or RP is strictly forbidden!"
-  ]
+  "mmoitem:UTILS:NAMESTONE": ["Drag & Click onto an item to give it a custom name."]
 }

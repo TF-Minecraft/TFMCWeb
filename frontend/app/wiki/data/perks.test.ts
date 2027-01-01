@@ -41,12 +41,13 @@ describe("perk list", () => {
     }
   });
 
-  it("marks exactly the perks that only make mythril things", () => {
-    expect(perks.filter(({ later }) => later).map(({ id }) => id)).toEqual(
+  it("marks mythril perks with later: true and Potion Brewer II with an Act 2 note", () => {
+    expect(perks.filter(({ later }) => later === true).map(({ id }) => id)).toEqual(
       perks
         .filter(({ unlocks }) => unlocks.length > 0 && unlocks.every((name) => /^Mythril|Demonwood/.test(name)))
         .map(({ id }) => id),
     );
+    expect(getPerk("Potion Brewer II").later).toBe("No use yet: available in Act 2");
   });
 
   it("splits longer names first", () => {

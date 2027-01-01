@@ -38,9 +38,13 @@ export const factionVehicleCommands: WikiCommandSet = {
     },
     {
       command: "/faction vehicle take",
-      aliases: ["/faction vehicle give <player>"],
-      description: "Takes a faction vehicle as your own, or gives it to a player.",
+      description: "Takes a faction vehicle as your own personal vehicle.",
       notes: "Faction leader.",
+    },
+    {
+      command: "/faction vehicle give <player>",
+      description: "Gives a faction vehicle to another player as their personal vehicle.",
+      notes: "Faction leader. The player must be online and accept with /faction accept.",
     },
     {
       command: "/faction vehicle handover <player>",

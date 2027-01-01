@@ -4,6 +4,7 @@ import type { CatalogMaterial, MaterialAcquisition, WikiSection } from "./types"
 
 /** Gun parts are forged from any metal or wood the Smith perks allow, so the material pages point at the guide. */
 const guns = { href: "/wiki/guns", label: "Guns & Gunsmithing" };
+const advancedCrafting = { href: "/wiki/advanced-crafting", label: "Advanced Crafting" };
 
 // ---------- Materials ----------
 //
@@ -49,11 +50,15 @@ const trialRooms: MaterialAcquisition = {
   method: "Trial Rooms",
   detail: "Part of the spoils you bring home for the fights you cleared.",
 };
-const gradedAnimalProduct = (kind: string, animals: string): MaterialAcquisition[] => [
-  {
-    method: "Fishing",
-    detail: `A better fishing rod brings up better ${kind} with your catch.`,
-  },
+const gradedAnimalProduct = (kind: string, animals: string, includeFishing: boolean): MaterialAcquisition[] => [
+  ...(includeFishing
+    ? [
+        {
+          method: "Fishing",
+          detail: `A better fishing rod brings up better ${kind} with your catch.`,
+        },
+      ]
+    : []),
   {
     method: "Animal Husbandry",
     detail: `Owned ${animals} with good genetics give Good, Great or Perfect Quality ${kind}. The higher their star tier, the better the quality.`,
@@ -61,7 +66,7 @@ const gradedAnimalProduct = (kind: string, animals: string): MaterialAcquisition
 ];
 const forgingUse = (kind: string) => `Used in Forging Station recipes for ${kind}.`;
 const refinedWoodUse = `${forgingUse("bows, shields and banners")} Also used for gun stocks and grips, and as an alloy base at the Alloy Forge.`;
-const crystalUse = "Used as a crystal at the Forging Station and the Alloy Forge.";
+const crystalUse = "Used as a crystal (a stat-adding modifier) at the Forging Station and the Alloy Forge.";
 
 /** Sources of the current act's materials. Which materials they give changes from act to act. */
 const activity: MaterialAcquisition = {
@@ -269,6 +274,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       battles("Fighters still in a battle when it ends get it."),
     ],
     usedFor: crystalUse,
+    guide: advancedCrafting,
   },
   {
     name: "Tin",
@@ -288,6 +294,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       battles("Fighters still in a battle when it ends sometimes get it."),
     ],
     usedFor: crystalUse,
+    guide: advancedCrafting,
   },
   {
     name: "Abyssalite Fragment",
@@ -306,6 +313,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       battles("Fighters still in a battle when it ends sometimes get it."),
     ],
     usedFor: crystalUse,
+    guide: advancedCrafting,
   },
   {
     name: "Mythril Fragment",
@@ -314,6 +322,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
     lore: "A metal of legend, the raw material of mythril.",
     acquisition: [laterAct],
     usedFor: crystalUse,
+    guide: advancedCrafting,
   },
   {
     name: "Mythrilite",
@@ -526,6 +535,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
         : kind === "Wool"
           ? "sheep and goats"
           : "chickens and llamas",
+      grade !== "Perfect",
     ),
     usedFor: forgingUse(
       kind === "Feather"

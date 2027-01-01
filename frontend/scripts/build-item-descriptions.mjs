@@ -4,8 +4,9 @@ import { fileURLToPath } from "node:url";
 import { stripColours } from "./build-station-recipes.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-// Archaeology descriptions come from the gameplay guide, not item tooltips.
-const supersededLore = new Set([
+// Descriptions for these items are maintained in `app/wiki/data/items.ts` instead of
+// copying raw MMOItems tooltips (typos, raw HINT/WARNING banners, balance numbers, or shorthand).
+export const supersededLore = new Set([
   "HAND_PICK",
   "POINTING_TROWEL",
   "MATTOCK",
@@ -16,6 +17,51 @@ const supersededLore = new Set([
   "ARCHAEO_PROSPECT",
   "ARCHAEO_ESTABLISH",
   "ARCHAEO_PENCIL",
+  "ARCHEOLOGY_KNIFE",
+  "ARCHEOLOGY_SPOON",
+  "ARCHEOLOGY_HANDPICK",
+  "ARCHEOLOGY_TROWEL",
+  "ARCHEOLOGY_PICK",
+  "ARCHEOLOGY_SHOVEL",
+  "DOCTORS_MASK",
+  "DOCTORS_COAT",
+  "DOCTORS_LEGGINGS",
+  "DOCTORS_BOOTS",
+  "INFUSION_TOKEN",
+  "ENCHANTED_CHARGE_1",
+  "ENCHANTED_CHARGE_2",
+  "ENCHANTED_CHARGE_3",
+  "ENCHANTED_CHARGE_4",
+  "MINOR_FOCUS_POTION",
+  "MEAT_TREAT",
+  "FISH_TREAT",
+  "SCRIBE_PAPER",
+  "LOST_KNOWLEDGE_SCRAP",
+  "RARE_RESEARCH_PAPER",
+  "STEEL_HOE",
+  "ABYSSALITE_HOE",
+  "MYTHRIL_HOE",
+  "IRON_ALCHEMY_COLLECTOR",
+  "STEEL_ALCHEMY_COLLECTOR",
+  "ABYSSALITE_ALCHEMY_COLLECTOR",
+  "MYTHRIL_ALCHEMY_COLLECTOR",
+  "GOLDSMITH_HAMMER",
+  "SMALL_GOLDSMITH_HAMMER",
+  "GOLDSMITH_TINKER_TOOL",
+  "FORGING_HAMMER",
+  "FORGING_SMALL_HAMMER",
+  "FORGING_ENGRAVING_TOOL",
+  "FORGING_WHITTLING_TOOL",
+  "FORGING_ETCHING_TOOL",
+  "FORGING_SEWING_NEEDLE",
+  "SKIN_BRANDING_TOOL",
+  "HAMMER_TOOL",
+  "SMALL_HAMMER_TOOL",
+  "ENGRAVING_TOOL",
+  "WHITTLING_TOOL",
+  "ETCHING_TOOL",
+  "SEWING_NEEDLE",
+  "GRAVE_INSURANCE",
 ]);
 export function parseItemDescriptions(text, type, used) {
   const descriptions = {};

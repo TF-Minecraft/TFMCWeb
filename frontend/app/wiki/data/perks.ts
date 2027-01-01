@@ -10,8 +10,8 @@ export type Perk = {
   does: string;
   /** Guide page about what the perk is for. */
   page: string;
-  /** True while nothing in the current act can be made with it. */
-  later?: boolean;
+  /** True (default mythril note) or custom note while nothing in the current act can be made with it. */
+  later?: boolean | string;
   /** Everything Main checks this perk for, by item name. */
   unlocks: string[];
 };

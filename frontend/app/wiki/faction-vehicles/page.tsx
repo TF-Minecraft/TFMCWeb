@@ -10,7 +10,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function FactionVehiclesPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Faction & Guild Vehicles"
       intro="A faction can take vehicles into its own fleet and use them in battle. A faction or guild can also pay the upkeep of a member's vehicle."
     >
@@ -127,6 +127,11 @@ export default function FactionVehiclesPage() {
         , nothing can be berthed or added to the pool. A vehicle also can&apos;t be berthed or taken out at an
         installation that is under a battle or raid embargo.
       </p>
+      <p className={`mt-3 ${body}`}>
+        To list where vehicles are, anyone can run <code className={code}>/faction findvehicles personal</code>. The
+        faction leader can also run it with <code className={code}>pool</code> or an installation id to list the
+        faction&apos;s fleet.
+      </p>
 
       <WikiSectionHeading id="boarding">Who can board</WikiSectionHeading>
       <p className={body}>
@@ -144,11 +149,6 @@ export default function FactionVehiclesPage() {
       <p className={`mt-3 ${body}`}>
         In Ownership Settings, the leader can only switch Allies and Vassals on or off. The whitelist, the list and
         Tickets are locked, so decide on the whitelist before the transfer.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        To find vehicles, anyone can run <code className={code}>/faction findvehicles personal</code>. Only the leader
-        can run it with <code className={code}>pool</code> or an installation id instead of{" "}
-        <code className={code}>personal</code>.
       </p>
 
       <WikiSectionHeading id="taking-out">Take a vehicle out</WikiSectionHeading>

@@ -31,19 +31,23 @@ const ammoName = (name: string) => {
       </>
     );
   }
+  if (name.includes("small_bomb") && name.includes("small_bomb_rack")) {
+    return (
+      <>
+        <WikiItemLink name="Small Bomb" /> or <WikiItemLink name="Small Bomb Rack" />
+      </>
+    );
+  }
   const display = name
     .replaceAll("flak_bullet", "Flak Shells")
     .replaceAll("bullet", "Bullet Box")
     .replaceAll("cannonball", "Cannonball")
-    .replaceAll("clusterbomb", "Clusterbomb");
+    .replaceAll("clusterbomb", "Clusterbomb")
+    .replaceAll("torpedo", "Torpedo");
   return <WikiItemLink name={display} />;
 };
 
-const ammunitionName = (name: string) => {
-  const display = name === "Bullets" ? "Bullet Box" : name;
-  const canonical = name === "Small Bomb (rack)" ? "Small Bomb Rack" : display;
-  return <WikiItemLink name={canonical}>{display}</WikiItemLink>;
-};
+const ammunitionName = (name: string) => <WikiItemLink name={name} />;
 
 export default function VehiclesPage() {
   return (
@@ -155,8 +159,9 @@ export default function VehiclesPage() {
           minutes away, that only works if the aircraft is still near where you left.
         </li>
         <li>
-          If someone has taken your seat, your first fall does no damage. If the aircraft was destroyed, you get
-          neither.
+          If someone else took your seat while you were away, you spawn outside the aircraft and your first fall does no
+          damage. If the aircraft was destroyed while you were away, you neither return to a seat nor get fall
+          protection.
         </li>
       </ul>
 
@@ -273,8 +278,9 @@ export default function VehiclesPage() {
         <Link href="/wiki/trains#coupling" className={link}>
           coupled train
         </Link>
-        , only the Locomotive&apos;s tickets count. On the Wooden Cart, the storage is opened from a passenger seat, so
-        anyone with a ticket can open it.
+        , only the Locomotive&apos;s tickets count. On vehicles whose hold opens from a passenger seat (such as the
+        Wooden Cart, Karve, Windrider, Cloudskimmer, Behemoth and Coal Car), anyone with a ticket for that seat can open
+        it.
       </p>
       <p className={`mt-3 ${body}`}>
         To throw a passenger out, the owner clicks their seat in the seat menu. Occupied seats are yellow. That
@@ -461,8 +467,8 @@ export default function VehiclesPage() {
       />
       <DataTable
         className="mt-4"
-        columns={[{ header: "Ammunition" }, { header: "Rounds per item" }]}
-        rows={vehicleAmmunition.map((row) => [ammunitionName(row[0]), row[3]])}
+        columns={[{ header: "Ammunition" }, { header: "Rounds per item", align: "right" }, { header: "Use" }]}
+        rows={vehicleAmmunition.map((row) => [ammunitionName(row[0]), row[3], row[4]])}
       />
       <p className={`mt-3 ${body}`}>
         Ammunition for mounted weapons is made at the <StationLink name="Engineer Station" />.

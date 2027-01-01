@@ -18,6 +18,37 @@ const sources: Array<[string, string, string]> = [
     "Many materials are made from others, such as ingots, alchemy powders and Slime Balls.",
   ],
   [
+    "Herbs and Alchemist Collectors",
+    "/wiki/materials#herbs",
+    "Harvest wild herbs with an Alchemist Collector made at the Alchemy Station.",
+  ],
+  [
+    "Gathering",
+    "/wiki/gathering",
+    "Gathering spots found with /gather hold treasure including Niter, Enchanted Dust and Arcane Crystals.",
+  ],
+  [
+    "Arcane Trace Detector",
+    "/wiki/arcane-trace-detector",
+    "Follow a trace with the detector to dig up caches of rare metals, dust, Niter and Arcane Crystals.",
+  ],
+  ["Trial Rooms", "/wiki/dungeons", "Cleared fights award spoils including Enchanted Dust and current-act metals."],
+  [
+    "Infestations",
+    "/wiki/infestations",
+    "Monsters spawned by an infestation can drop Enchanted Dust and current-act metals.",
+  ],
+  [
+    "Faction battles",
+    "/wiki/war",
+    "Fighters still in a campaign battle when it ends can receive Ignitium, Tin and Abyssalite Fragments.",
+  ],
+  [
+    "Activity and referrals",
+    "/wiki/activity",
+    "Weekly activity goals and referral milestones award current-act metals and other resources.",
+  ],
+  [
     "Fishing",
     "/wiki/fishing",
     "Any rod brings up Raw Iron, Raw Gold and Diamond Fragments. A Steel Rod also brings up Good Quality leather, wool and feathers, and an Abyssalite Rod brings up Great Quality ones. Away from the sea and rivers you can also catch String and Spider Eyes.",
@@ -34,7 +65,7 @@ export default function MaterialsPage() {
 
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Materials"
       width="lg"
       intro="The server's own materials you craft with. Open one to see where to find it and everything it makes."

@@ -431,9 +431,10 @@ export const stations: StationInfo[] = [
     group: "Smithing and tools",
     blurb:
       "Turns metals, woods, crystals, leather, feathers, wool and Enchanted Dust into forging ingredients, and shows the stats they give.",
-    usage: "Hold the material in your hand when you click.",
+    usage: "Hold the material in your hand and right-click the converter to turn it into a forging ingredient.",
     icon: T("stations/ingredient-converter.png"),
     interaction: "Right click",
+    noMenu: true,
     guide: { href: "/wiki/advanced-crafting", label: "Advanced Crafting guide" },
     model: converterModel,
     craftRecipe: ingredientConverterRecipe,
@@ -447,6 +448,7 @@ export const stations: StationInfo[] = [
       "Right-click it with a metal or wood, then with up to 4 crystals, then with a Lava Bucket to forge. The bucket is emptied.",
     icon: T("stations/alloy-forge.png"),
     interaction: "Right click",
+    noMenu: true,
     guide: { href: "/wiki/advanced-crafting", label: "Advanced Crafting guide" },
     model: alloyModel,
     craftRecipe: alloyForgeRecipe,
@@ -602,6 +604,7 @@ export const stations: StationInfo[] = [
     icon: T("pets/horse_whistle.png"),
     interaction: "Right click",
     guide: { href: "/wiki/companion-pets", label: "Companion Pets guide" },
+    extraGuides: [{ href: "/wiki/animal-husbandry", label: "Animal Husbandry guide" }],
     model: animalModel,
     craftRecipe: animalStationCraft,
   },
@@ -781,6 +784,7 @@ export const stations: StationInfo[] = [
 
 /** The sentence that tells a player how to open a station. */
 export function stationOpening(station: StationInfo): string {
+  if (station.noMenu) return "";
   if (station.interaction === "Shift + Right click") {
     return `Sneak and right-click it to open the station. A plain right-click still uses the ${station.vanillaBlock?.name ?? "block"} as normal.`;
   }

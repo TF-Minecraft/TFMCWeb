@@ -1,5 +1,5 @@
 {
-  "verified": "2026-12-31",
+  "verified": "2027-01-01",
   "maxPoints": 40,
   "topics": {
     "tools": "Tools",
@@ -390,7 +390,7 @@
           "cost": 4,
           "needs": "Breeder III",
           "topic": "animals",
-          "does": "You can breed animals. Without it, none of the animals below will breed for you.",
+          "does": "You can breed animals. Without it, none of the locked animals will breed for you.",
           "page": "/wiki/animal-husbandry#breeding",
           "unlocks": [
             "Goat",
@@ -418,7 +418,7 @@
           "name": "Vegetable Enjoyer",
           "cost": 2,
           "topic": "crops",
-          "does": "You can plant and harvest these crops, and ripe field crops can drop their seeds.",
+          "does": "You can plant and harvest custom vegetable crops, and ripe field crops can drop their seeds.",
           "page": "/wiki/farming#custom-crops",
           "unlocks": ["Corn", "Cucumber", "Garlic", "Lettuce", "Olive", "Onion", "Rhubarb", "Yeast"]
         },
@@ -427,7 +427,7 @@
           "name": "Fruit Connoisseur",
           "cost": 2,
           "topic": "crops",
-          "does": "You can plant and harvest these crops, and ripe field crops can drop their seeds.",
+          "does": "You can plant and harvest custom fruit crops, and ripe field crops can drop their seeds.",
           "page": "/wiki/farming#custom-crops",
           "unlocks": [
             "Apple",
@@ -450,7 +450,7 @@
           "name": "Spice Lover",
           "cost": 2,
           "topic": "crops",
-          "does": "You can plant and harvest these crops, and ripe field crops can drop their seeds.",
+          "does": "You can plant and harvest custom spice crops, and ripe field crops can drop their seeds.",
           "page": "/wiki/farming#custom-crops",
           "unlocks": ["Basil", "Black Pepper", "Cinnamon", "Nutmeg", "Spice Leaf", "Vanilla"]
         },
@@ -614,7 +614,7 @@
           "cost": 2,
           "needs": "Transmutation I",
           "topic": "alchemy",
-          "does": "You can make Focus Potions and the two weaker strengths of health and mana potion.",
+          "does": "You can make Focus Potions and the two lower tiers of health and mana potion.",
           "page": "/wiki/stations/alchemy-station",
           "unlocks": [
             "Focus Potion",
@@ -630,8 +630,9 @@
           "cost": 2,
           "needs": "Potion Brewer I",
           "topic": "alchemy",
-          "does": "Adds the two stronger strengths of health and mana potion. None of them can be made until Act 2.",
+          "does": "Adds the two higher tiers of health and mana potion. None of them can be made until Act 2.",
           "page": "/wiki/stations/alchemy-station",
+          "later": "No use yet: available in Act 2",
           "unlocks": []
         },
         {
