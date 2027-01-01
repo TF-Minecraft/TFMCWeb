@@ -140,6 +140,24 @@ it("closes when its address is left, and still shows the code of a send that was
   expect(screen.getByText(code)).toBeTruthy();
 });
 
+it("comes back with the code when a send ends unclearly after closing, also once the box is shut", async () => {
+  let fail = () => {};
+  api.sendFeedback.mockReturnValue(
+    new Promise<void>((_, reject) => (fail = () => reject(new FeedbackApiError("offline", "No answer.")))),
+  );
+  render(<FeedbackWindow />);
+  await screen.findByText("Ash, Birch");
+  type("What went wrong?", "it broke");
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  api.getFeedbackStaff.mockRejectedValue(new FeedbackApiError("feedback_closed", "Not open."));
+  fail();
+  expect(await screen.findByText(api.sendFeedback.mock.calls[0][1])).toBeTruthy();
+  expect(await screen.findByText("Not open.")).toBeTruthy();
+  expect(screen.getByText(api.sendFeedback.mock.calls[0][1])).toBeTruthy();
+});
+
 it("sends to the picked staff only, and never to nobody", async () => {
   api.sendFeedback.mockResolvedValue(undefined);
   render(<FeedbackWindow />);

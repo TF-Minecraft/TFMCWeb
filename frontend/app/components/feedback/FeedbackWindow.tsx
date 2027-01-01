@@ -140,7 +140,6 @@ function WriteForm({
   onDraft,
   onSent,
   onUnsure,
-  unsure,
 }: {
   draft: FeedbackDraft;
   busy: boolean;
@@ -149,7 +148,6 @@ function WriteForm({
   onDraft: (next: FeedbackDraft) => void;
   onSent: (sent: SentMessage) => void;
   onUnsure: (code: string) => void;
-  unsure: string[];
 }) {
   const id = useId();
   const [staff, setStaff] = useState<StaffPick[] | null>(null);
@@ -367,7 +365,6 @@ function WriteForm({
 
       <Privacy />
       <Problem text={error} />
-      <UnsureCodes codes={unsure} />
       <button type="submit" className={`${buttonClass} min-h-11 w-full sm:w-auto sm:px-6`} disabled={busy || !ready}>
         {busy ? "Sending…" : "Send"}
       </button>
@@ -661,8 +658,11 @@ export default function FeedbackWindow() {
                 setUnsure((codes) => codes.filter((code) => code !== result.code));
                 setDraft((now) => (now === result.draft ? EMPTY : now));
               }}
-              unsure={unsure}
-              onUnsure={(code) => setUnsure((codes) => (codes.includes(code) ? codes : [...codes, code]))}
+              onUnsure={(code) => {
+                setUnsure((codes) => (codes.includes(code) ? codes : [...codes, code]));
+                // Closed meanwhile or not, the sender has to see this code.
+                setOpen(true);
+              }}
             />
           ) : (
             <Replies
@@ -678,6 +678,11 @@ export default function FeedbackWindow() {
               }}
             />
           )}
+          {unsure.length ? (
+            <div className="mt-5">
+              <UnsureCodes codes={unsure} />
+            </div>
+          ) : null}
         </>
       )}
     </dialog>
