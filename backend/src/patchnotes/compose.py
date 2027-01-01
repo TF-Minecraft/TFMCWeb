@@ -51,6 +51,12 @@ _EMOJI = re.compile(
     r"|[\uFE0F\u200D\u20E3]"
 )
 _FENCE = re.compile(r"^```[a-z]*\n?|\n?```$")
+# Discord adds its own margins around headings and bullet lists, so extra blank lines next to
+# `##`/`###` headings or `-`/`*` bullets create uneven double gaps. Top-level `#` headings,
+# standalone paragraphs (such as the sign-off) and `-#` subtext keep their blank lines.
+_TIGHT_AFTER_HEADING = re.compile(r"(?m)^(#{1,3} [^\n]+)\n{2,}")
+_TIGHT_BEFORE = re.compile(r"\n{2,}(?=(?:##|###) |[ \t]*[-*] )")
+_TIGHT_HEAD = re.compile(r"(?:##|###) |[ \t]*[-*] ")
 _MONTHS = (
     "January", "February", "March", "April", "May", "June", "July",
     "August", "September", "October", "November", "December",
@@ -133,12 +139,14 @@ Rules:
 - Use **bold** sparingly elsewhere: mainly when scanning a list of 3+ different items, skills or classes, or
   a long section with many unrelated bullets. Never start every bullet inside a single-topic section with
   `**Bold Subject**` or `**Bold Subject:**`, and don't bold something a heading already names.
-- Group changes by what a player does with them, the biggest first. A subheading can start with a sentence when
-  there is a reason or something to know.
+- Group changes by what a player does with them, the biggest first. Keep related changes under the same subheading
+  rather than spilling one into `## Other changes`. A subheading can start with a sentence when there is a reason or
+  something to know; don't repeat that reason in the bullets right below it.
 - When many values moved by the same share, say the share once and give the old and new numbers of the ones players
   know best. Put several changes to one class or item into one bullet.
 - Write numbers as `Old --> New`. Use only numbers that appear in the facts. Never invent a number or a reason.
   Say what a number is: "cooldown 20 --> 17 s". When a whole list is cooldowns, one sentence above it can say so.
+  Avoid cramming three or more `Old --> New` arrows into one sentence; split them or state the change plainly.
 - Give a number when it changed or when players need it to act. Other settings, such as a radius or a timer of
   something new, are better in words.
 - Say who an effect reaches exactly as the facts do: you, your allies, or both. What several classes or items share
@@ -163,12 +171,19 @@ Rules:
 - Leave out runtime data, staff-only tools, logging. Put concrete technical work in under_the_hood.
 - `(hidden)` stands for a name players must not learn. Leave out what it belongs to.
 - Never name or describe anything under hidden. You may say there are new things to discover.
-- Never reveal lore items, codex or research entries, dungeon names or details, hidden magic schools,
+- Never reveal lore items, codex or research entries, secret dungeon names or details, hidden magic schools,
   exact crafting recipes or hit counts, coordinates, commands, permissions or exploits.
 - Never write @everyone, @here or any mention. The bot adds the role ping itself.
 - Never use an em dash or emojis.
 - In Discord write only about changes general players notice and care about. Leave out single players, admin and
   staff commands, the world border, edge-case fixes and technical cleanup.
+- Include player-facing Website and Gameplay Guide updates in Discord (such as new site tools like skin preview, or
+  new and substantially reorganised guide pages) under a `## Website and Gameplay Guide` subheading or in
+  `## Other changes`, rather than burying them in `web_extras`. Small wording tweaks or routine guide refreshes can
+  stay in `web_extras`.
+- Improvements to the Tutorial or Lobby servers mentioned in commits or staff notes are live for players on those
+  servers: include them in Discord (for example under `## Tutorial server` or `## Other changes`) instead of dropping
+  them because Main's configs do not enable them.
 - Never mention a skin a player made, even when a commit or a note does. A new way for players to
   make or upload skins is fine.
 - Never give drop chances, roll counts, resource costs of hidden systems or creature stats, and never the caps and
@@ -191,7 +206,7 @@ Rules:
   admin or console tools, build scaffolding, internal manifests, and spelling/capitalisation fixes. Never prefix
   bullets with a plugin or repo name. Return `[]` when nothing extra belongs on the website.
 
-- Use "under_the_hood" for concrete performance, reliability, website and system changes. Name what changed
+- Use "under_the_hood" for concrete performance, reliability, internal website and system changes. Name what changed
   and what it does in British English. No vague improvements, internal names, config keys, hidden numbers,
   exploits or unsupported speed claims. Require a commit or staff note for speed claims. Never pad a list,
   split one change to make more lines or repeat a point across sections. Both lists can be empty.
@@ -651,7 +666,9 @@ def clean_message(text: str) -> str:
     # Removed emojis and mentions leave double spaces. Leading indentation stays for nested lists.
     text = re.sub(r"(?<=\S) {2,}", " ", text)
     lines = [line.rstrip() for line in text.splitlines() if not unsafe_line(line)]
-    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    text = _TIGHT_AFTER_HEADING.sub(r"\1\n", text)
+    return _TIGHT_BEFORE.sub("\n", text)
 
 
 def split_message(text: str, limit: int) -> list[str]:
@@ -686,8 +703,9 @@ def pack_messages(messages: list[str]) -> list[str]:
     packed: list[str] = []
     for message in messages:
         limit = FIRST_LIMIT if len(packed) < 2 else DISCORD_LIMIT - 50
-        if packed and len(packed[-1]) + 2 + len(message) <= limit:
-            packed[-1] += "\n\n" + message
+        sep = "\n" if _TIGHT_HEAD.match(message) else "\n\n"
+        if packed and len(packed[-1]) + len(sep) + len(message) <= limit:
+            packed[-1] += sep + message
         else:
             packed.append(message)
     return packed

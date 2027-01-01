@@ -133,6 +133,9 @@ class PromptTest(unittest.TestCase):
         self.assertIn("- Juggernaut (changed): attributes.max_health.base: 30 --> 28", prompt)
         self.assertIn("  - Make armour take time to put on", prompt)
         self.assertIn("- Codex: 3 changed entries", prompt)
+        self.assertIn("Website and Gameplay Guide", prompt)
+        self.assertIn("Tutorial or Lobby servers", prompt)
+        self.assertIn("secret dungeon names or details", prompt)
         self.assertNotIn("Staff feedback", prompt)
 
     def test_act_weeks_are_titled_with_the_act(self) -> None:
@@ -280,6 +283,56 @@ class MessagesTest(unittest.TestCase):
         self.assertLessEqual(len(packed[0]), compose.FIRST_LIMIT)
         self.assertEqual("".join(packed).replace("\n", ""), "x" * sum(sizes))
         self.assertEqual(compose.pack_messages([]), [])
+
+    def test_discord_spacing_is_tightened_around_subheadings_and_lists(self) -> None:
+        raw = (
+            "# Update 5.15\n"
+            "-# 1 January 2027\n\n"
+            "Hi folks!\n\n"
+            "# Balance Changes\n\n"
+            "Fights last longer.\n\n"
+            "## Potions\n\n"
+            "Intro line.\n\n"
+            "- First bullet\n\n"
+            "  - Nested bullet\n\n"
+            "### Minor tweaks\n\n"
+            "- Second bullet\n\n"
+            "See you in game!\n\n"
+            "-# Smaller changes are on the website: <https://example.net/updates/2026-W53>"
+        )
+        expected = (
+            "# Update 5.15\n"
+            "-# 1 January 2027\n\n"
+            "Hi folks!\n\n"
+            "# Balance Changes\n"
+            "Fights last longer.\n"
+            "## Potions\n"
+            "Intro line.\n"
+            "- First bullet\n"
+            "  - Nested bullet\n"
+            "### Minor tweaks\n"
+            "- Second bullet\n\n"
+            "See you in game!\n\n"
+            "-# Smaller changes are on the website: <https://example.net/updates/2026-W53>"
+        )
+        self.assertEqual(compose.clean_message(raw), expected)
+
+    def test_pack_messages_joins_subheadings_without_blank_line(self) -> None:
+        packed = compose.pack_messages([
+            "# Gameplay Changes\n## Dungeons\n- Procedural dungeons open.",
+            "## Tutorial server\n- `/tutorial` menu added.",
+            "# Fixes\n- Fixed a crash.",
+            "See you in game!\n\n-# Read on the website: <https://example.net/updates/2026-W53>",
+        ])
+        self.assertEqual(
+            packed,
+            [
+                "# Gameplay Changes\n## Dungeons\n- Procedural dungeons open.\n"
+                "## Tutorial server\n- `/tutorial` menu added.\n\n"
+                "# Fixes\n- Fixed a crash.\n\n"
+                "See you in game!\n\n-# Read on the website: <https://example.net/updates/2026-W53>"
+            ],
+        )
 
     def test_empty_or_missing_posts_fail(self) -> None:
         with self.assertRaises(FeedbackError):

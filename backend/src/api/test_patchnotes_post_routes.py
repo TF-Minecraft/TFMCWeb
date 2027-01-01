@@ -307,7 +307,7 @@ class PostRoutesTest(unittest.TestCase):
         report = {"writer": "claude:claude-opus-5-5", "checks": 2, "unconfirmed": [["- Bash 9 --> 7 s", "9 --> 7"]]}
         url = "/patchnotes/staff/jobs/22222222-2222-2222-2222-222222222222/result"
         # A rewrite after feedback keeps the messages as staff asked for them.
-        for feedback, stored in ((None, ["# Update 5.3\n\n- Bash 9 --> 7 s"]), ("Split it", messages)):
+        for feedback, stored in ((None, ["# Update 5.3\n- Bash 9 --> 7 s"]), ("Split it", messages)):
             with mock.patch(f"{_ROUTES}.get_job", return_value=_job(status="running", feedback=feedback)), mock.patch(
                 f"{_ROUTES}.save_post"
             ) as save, mock.patch(f"{_ROUTES}.finish_job", return_value=_job(status="done")):
@@ -400,6 +400,40 @@ class PublicPostTest(unittest.TestCase):
         with mock.patch(f"{_ROUTES}.names_hidden", side_effect=lambda text: "Red Stone" in text):
             cleaned = _public_post({"messages": ["# Update 5.12\n\nFound the Red\n  Stone vault.\n\nKept line."]})
         self.assertEqual(cleaned["messages"], ["# Update 5.12\n\nKept line."])
+
+    def test_tightly_spaced_sections_hide_only_the_unsafe_bullet(self) -> None:
+        from src.api.patchnotes_routes import _public_post
+
+        raw = (
+            "## Mining\n"
+            "- Found the Red\n"
+            "  Stone vault.\n"
+            "- Safe ore buff.\n"
+            "  - Red Stone sub-item.\n"
+            "  - Safe sub-item.\n"
+            "## Combat\n"
+            "- Fixed knockouts.\n\n"
+            "See you in game!"
+        )
+        expected = (
+            "## Mining\n"
+            "- Safe ore buff.\n"
+            "  - Safe sub-item.\n"
+            "## Combat\n"
+            "- Fixed knockouts.\n\n"
+            "See you in game!"
+        )
+        with mock.patch(f"{_ROUTES}.names_hidden", side_effect=lambda text: "Red Stone" in text):
+            cleaned = _public_post({"messages": [raw]})
+        self.assertEqual(cleaned["messages"], [expected])
+
+    def test_hidden_name_spanning_heading_and_following_line_is_dropped(self) -> None:
+        from src.api.patchnotes_routes import _public_post
+
+        raw = "## Red\nStone vault.\n## Combat\n- Fixed knockouts."
+        with mock.patch(f"{_ROUTES}.names_hidden", side_effect=lambda text: "Red Stone" in text):
+            cleaned = _public_post({"messages": [raw]})
+        self.assertEqual(cleaned["messages"], ["## Combat\n- Fixed knockouts."])
 
 
 if __name__ == "__main__":
