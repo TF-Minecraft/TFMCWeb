@@ -427,6 +427,14 @@ class PublicPostTest(unittest.TestCase):
             cleaned = _public_post({"messages": [raw]})
         self.assertEqual(cleaned["messages"], [expected])
 
+    def test_hidden_name_spanning_heading_and_following_line_is_dropped(self) -> None:
+        from src.api.patchnotes_routes import _public_post
+
+        raw = "## Red\nStone vault.\n## Combat\n- Fixed knockouts."
+        with mock.patch(f"{_ROUTES}.names_hidden", side_effect=lambda text: "Red Stone" in text):
+            cleaned = _public_post({"messages": [raw]})
+        self.assertEqual(cleaned["messages"], ["## Combat\n- Fixed knockouts."])
+
 
 if __name__ == "__main__":
     unittest.main()

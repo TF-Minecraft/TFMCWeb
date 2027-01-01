@@ -355,6 +355,31 @@ def _split_public_blocks(paragraph: str) -> list[str]:
     return ["\n".join(lines) for lines in blocks]
 
 
+def _filter_public_blocks(paragraph: str) -> list[str]:
+    """Drop hidden-word blocks from a paragraph while still catching names split across blocks."""
+    kept: list[str] = []
+    for block in _split_public_blocks(paragraph):
+        # Collapse wrapped lines so a hidden name split across lines ("Red\n  Stone") still matches.
+        if names_hidden(" ".join(block.split())):
+            continue
+        kept_lines = [line for line in block.splitlines() if not names_hidden(line)]
+        joined = "\n".join(kept_lines).rstrip()
+        if joined.strip():
+            kept.append(joined)
+    if not kept or not names_hidden(" ".join("\n".join(kept).split())):
+        return kept
+    # A hidden name spans adjacent surviving blocks (e.g. a heading and the line below it).
+    drop: set[int] = set()
+    for i in range(len(kept) - 1):
+        if names_hidden(" ".join((kept[i] + " " + kept[i + 1]).split())):
+            drop.add(i)
+            drop.add(i + 1)
+    kept = [block for i, block in enumerate(kept) if i not in drop]
+    if kept and names_hidden(" ".join("\n".join(kept).split())):
+        return []
+    return kept
+
+
 def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
     if hidden_words() is None:
         return None
@@ -365,16 +390,7 @@ def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
     for raw in post.get("messages") or []:
         kept_paragraphs: list[str] = []
         for paragraph in re.split(r"\n\s*\n", str(raw)):
-            kept_blocks: list[str] = []
-            for block in _split_public_blocks(paragraph):
-                # Collapse wrapped lines so a hidden name split across lines ("Red\n  Stone") still matches.
-                if names_hidden(" ".join(block.split())):
-                    continue
-                kept_lines = [line for line in block.splitlines() if not names_hidden(line)]
-                joined = "\n".join(kept_lines).rstrip()
-                if joined.strip():
-                    kept_blocks.append(joined)
-            joined_paragraph = "\n".join(kept_blocks).strip()
+            joined_paragraph = "\n".join(_filter_public_blocks(paragraph)).strip()
             if joined_paragraph:
                 kept_paragraphs.append(joined_paragraph)
         text = "\n\n".join(kept_paragraphs).strip()
