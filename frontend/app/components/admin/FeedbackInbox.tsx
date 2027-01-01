@@ -157,6 +157,7 @@ function Message({ message, onChange }: { message: InboxMessage; onChange: (next
 export default function FeedbackInbox({ initial }: { initial: InboxRow[] }) {
   const [rows, setRows] = useState(initial);
   const [closed, setClosed] = useState(false);
+  const closedNow = useRef(false); // for an action that ends after the tab was changed
   const [message, setMessage] = useState<InboxMessage | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Only the newest request may fill the page.
@@ -167,6 +168,7 @@ export default function FeedbackInbox({ initial }: { initial: InboxRow[] }) {
   async function show(wantClosed: boolean) {
     const call = ++listCall.current;
     setClosed(wantClosed);
+    closedNow.current = wantClosed;
     setError(null);
     try {
       const found = await listInbox(wantClosed);
@@ -251,7 +253,7 @@ export default function FeedbackInbox({ initial }: { initial: InboxRow[] }) {
               openCall.current++;
               setMessage(next);
             }
-            void show(closed);
+            void show(closedNow.current);
           }}
         />
       ) : null}

@@ -11,6 +11,7 @@ import {
   STEPS_MAX,
   TEXT_MAX,
   answerFeedback,
+  feedbackBody,
   formatDay,
   getFeedbackStaff,
   lookUpFeedback,
@@ -553,7 +554,7 @@ export default function FeedbackWindow() {
   // The code of the last try. The same draft is sent again under it, in case the first try arrived.
   const attempt = useRef<{ draft: string; code: string } | null>(null);
   const codeFor = (next: FeedbackDraft) => {
-    const same = JSON.stringify(next);
+    const same = JSON.stringify(feedbackBody(next));
     if (attempt.current?.draft !== same) attempt.current = { draft: same, code: newReplyCode() };
     return attempt.current.code;
   };

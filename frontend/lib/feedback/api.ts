@@ -119,23 +119,22 @@ export async function getFeedbackStaff(): Promise<StaffPick[]> {
   return (await call<{ staff: StaffPick[] }>("staff")).staff;
 }
 
+/** What a draft sends, without the fields its type or sender doesn't use. */
+export function feedbackBody(draft: FeedbackDraft) {
+  const { kind, text, sender } = draft;
+  return {
+    kind,
+    text,
+    to: draft.to === "all" ? "all" : draft.to.map((pick) => pick.id),
+    sender,
+    ...(kind === "bug" ? { place: draft.place, steps: draft.steps } : {}),
+    ...(sender === "typed" ? { name: draft.name.trim() } : {}),
+  };
+}
+
 /** Sending the same draft again with the same code is safe: the server keeps the first. */
 export async function sendFeedback(draft: FeedbackDraft, code: string): Promise<void> {
-  const { kind, text, sender } = draft;
-  const to = draft.to === "all" ? "all" : draft.to.map((pick) => pick.id);
-  await call(
-    "send",
-    {
-      code,
-      kind,
-      text,
-      to,
-      sender,
-      ...(kind === "bug" ? { place: draft.place, steps: draft.steps } : {}),
-      ...(sender === "typed" ? { name: draft.name.trim() } : {}),
-    },
-    sender === "linked",
-  );
+  await call("send", { code, ...feedbackBody(draft) }, draft.sender === "linked");
 }
 
 export function lookUpFeedback(code: string): Promise<Conversation> {

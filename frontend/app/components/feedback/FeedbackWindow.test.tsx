@@ -105,19 +105,32 @@ it("runs one send at a time, also after leaving the form and coming back", async
 });
 
 it("keeps the code of a try that may have arrived when the message is then changed", async () => {
-  api.sendFeedback.mockRejectedValueOnce(new FeedbackApiError("offline", "No answer.")).mockResolvedValue(undefined);
+  api.sendFeedback
+    .mockRejectedValueOnce(new FeedbackApiError("offline", "No answer."))
+    .mockRejectedValueOnce(new FeedbackApiError("offline", "No answer."))
+    .mockResolvedValue(undefined);
   render(<FeedbackWindow />);
   await screen.findByText("Ash, Birch");
   type("What went wrong?", "it broke");
   fireEvent.click(screen.getByRole("button", { name: "Send" }));
   await screen.findByText("No answer.");
-  type("What went wrong?", "it broke badly");
+  // A field the message no longer sends doesn't make it a new one.
+  type("Where did it happen? (optional)", "mill");
+  type("Where did it happen? (optional)", "");
+  fireEvent.click(screen.getByLabelText("Idea or balance"));
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  await waitFor(() => expect(api.sendFeedback).toHaveBeenCalledTimes(2));
+  await screen.findByText("No answer.");
+  fireEvent.click(screen.getByLabelText("Bug"));
+  type("Where did it happen? (optional)", "mill");
+  fireEvent.click(screen.getByLabelText("Idea or balance"));
   fireEvent.click(screen.getByRole("button", { name: "Send" }));
   await screen.findByText("Save your code");
-  const [first, second] = api.sendFeedback.mock.calls.map((call) => call[1]);
-  expect(first).not.toBe(second);
-  expect(screen.getByText(first)).toBeTruthy();
-  expect(screen.getByText(second)).toBeTruthy();
+  const [bug, idea, again] = api.sendFeedback.mock.calls.map((call) => call[1]);
+  expect(bug).not.toBe(idea);
+  expect(again).toBe(idea);
+  expect(screen.getByText(bug)).toBeTruthy();
+  expect(screen.getByText(idea)).toBeTruthy();
 });
 
 it("closes when its address is left, and still shows the code of a send that was under way", async () => {

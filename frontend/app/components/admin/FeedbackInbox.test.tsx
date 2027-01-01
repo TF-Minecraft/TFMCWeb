@@ -59,8 +59,10 @@ it("keeps the message picked while a reply was still on its way", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Send reply" }));
   expect(screen.getByLabelText<HTMLTextAreaElement>("Reply").readOnly).toBe(true);
   fireEvent.click(screen.getByRole("button", { name: /Idea/ }));
+  fireEvent.click(screen.getByRole("button", { name: "Closed" }));
   finishReply();
-  await waitFor(() => expect(api.listInbox).toHaveBeenCalled());
+  await waitFor(() => expect(api.listInbox).toHaveBeenCalledTimes(2));
+  expect(api.listInbox).toHaveBeenLastCalledWith(true); // the tab open now, not when the reply began
   openOther();
   expect(await screen.findByText("other")).toBeTruthy();
 });
