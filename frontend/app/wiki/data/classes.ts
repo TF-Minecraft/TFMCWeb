@@ -747,12 +747,6 @@ export const classesCommands: WikiCommandSet = {
       description: "Opens your skill list, where you bind skills to slots and spend skill points.",
       notes: "Upgrading a skill costs 1 skill point.",
     },
-    {
-      command: "/mmoparty",
-      description: "Opens the class party menu, where you create a party, invite players and see your members.",
-      notes:
-        "Up to 8 players. Class EXP is split within 48 blocks. Start a message with @ for party chat. Not the same as /party.",
-    },
   ],
 };
 

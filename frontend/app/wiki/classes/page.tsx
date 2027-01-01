@@ -323,21 +323,15 @@ export default function ClassesPage() {
 
       <WikiSectionHeading id="parties">Parties</WikiSectionHeading>
       <p className={body}>
-        <code className={code}>/mmoparty</code> opens the class party menu, where you create a party and invite players.
-        They accept by clicking the invite in chat. A party holds up to 8 players. Class EXP is split between members
-        within 48 blocks of each other, but profession EXP is not. Start a chat message with{" "}
-        <code className={code}>@</code> to talk to your party.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        <code className={code}>/party</code> is a different party. You use it for{" "}
+        Use <code className={code}>/party</code> to group up with other players for{" "}
         <Link href="/wiki/characters#chat" className={link}>
-          party chat
+          out-of-character party chat
         </Link>{" "}
-        out of character and to enter{" "}
+        and{" "}
         <Link href="/wiki/dungeons#party" className={link}>
           Trial Rooms
-        </Link>{" "}
-        together. It doesn&apos;t share class EXP.
+        </Link>
+        .
       </p>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>

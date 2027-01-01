@@ -94,13 +94,6 @@ export default function DungeonsPage() {
           what,
         ])}
       />
-      <Callout className="mt-4">
-        <code className={code}>/mmoparty</code> is a different party, for{" "}
-        <Link href="/wiki/classes#parties" className={link}>
-          sharing class EXP
-        </Link>
-        . It doesn&apos;t bring anyone into a Trial Room with you.
-      </Callout>
 
       <WikiSectionHeading id="key">Find an Unknown Key</WikiSectionHeading>
       <p className={body}>
@@ -186,6 +179,11 @@ export default function DungeonsPage() {
           the first player. If nobody clicks it, they open on their own after 10 minutes.
         </li>
       </ul>
+      <Callout className="mt-4">
+        Your own main-world gear is never lost in a Trial Room, even on Mythic, and you don&apos;t need insurance
+        tickets. If you put on a Trial Room loadout, your own gear is kept safe and returned when the run ends. If you
+        fight in your own gear, going down never drops it.
+      </Callout>
       <p className={`mt-3 ${body}`}>
         Your health doesn&apos;t come back on its own during a run, and the Recovery skill is paused. Potions and other
         healing or mana items from outside don&apos;t work either. You heal with healers, lifesteal, the campfire before
@@ -293,8 +291,9 @@ export default function DungeonsPage() {
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        Mythic has higher rewards, but bleeding out there destroys the Trial Room gear you are wearing. In the entrance
-        room you can pay marks to insure one piece with <code className={code}>/tr dungeon insure</code>.
+        Mythic has higher rewards, but bleeding out there destroys the Trial Room gear you are wearing. Your own
+        main-world gear is never affected. In the entrance room you can pay Trial Room marks to insure one worn piece of
+        Trial Room gear with <code className={code}>/tr dungeon insure</code> (no insurance tickets needed).
       </p>
       <p className={`mt-3 ${body}`}>
         Some treasure rooms have an early way out. Right-click it to leave alone with part of your finds. On Nightmare

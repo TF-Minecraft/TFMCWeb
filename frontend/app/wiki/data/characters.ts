@@ -52,7 +52,7 @@ export const charactersCommands: WikiCommandSet = {
       description:
         "Parties for chat and Trial Rooms. Members stay in when they log out, and the party ends when its leader leaves.",
       notes:
-        "Shortcut: /party, such as /party invite <player>. Invites expire after 60 seconds. Talk to your party with /pooc. Class EXP parties use /mmoparty.",
+        "Shortcut: /party, such as /party invite <player>. Invites expire after 60 seconds. Talk to your party with /pooc.",
     },
     {
       command: "/rpcharacter profile [player]",
