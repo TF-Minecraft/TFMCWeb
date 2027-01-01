@@ -105,7 +105,7 @@ function AmmoYield({ recipe }: { recipe: Recipe }) {
 export default function GunsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Guns & Gunsmithing"
       intro={
         <>
@@ -306,8 +306,8 @@ export default function GunsPage() {
       <p className={body}>
         Guns built before you could choose a material for each part are taken apart automatically. It happens when you
         join with one, select it on your hotbar, click it in your inventory or right-click the Gunsmithing Station while
-        holding it. You get back the materials it cost and any shots loaded in it. A gun that was free or given by staff
-        is removed with nothing back. An old gun in a chest stays as it is until someone takes it out.
+        holding it. You get back the materials it cost and any shots loaded in it. An old gun in a chest stays as it is
+        until someone takes it out.
       </p>
 
       <SeeAlso hrefs={["/wiki/classes", "/wiki/advanced-crafting", "/wiki/recycler", "/wiki/stations"]} />

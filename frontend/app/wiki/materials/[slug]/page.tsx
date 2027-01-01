@@ -7,7 +7,7 @@ import { rewardHref, rewardItems } from "../../data/rewards";
 
 /** Sources that have their own guide page. The heading links there instead of to an item. */
 const sourcePages: Record<string, string> = {
-  Dungeons: "/wiki/dungeons",
+  "Trial Rooms": "/wiki/dungeons",
   Infestations: "/wiki/infestations",
 };
 
@@ -24,7 +24,9 @@ export default async function MaterialDetailPage({ params }: { params: Promise<{
   return (
     <WikiPage
       lastModified={
-        slug === "niter" || slug === "arcane-crystal"
+        slug === "niter" ||
+        slug === "arcane-crystal" ||
+        material.acquisition?.some((source) => source.method === "Trial Rooms")
           ? "2027-01-01"
           : rewardItems.includes(material.name)
             ? "2026-12-29"

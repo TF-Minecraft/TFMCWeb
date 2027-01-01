@@ -84,7 +84,8 @@ export const skills: Record<string, Skill> = {
   RECOVERY: {
     name: "Recovery",
     always: true,
-    description: "Out of combat, you heal every second on top of your normal regeneration. Wounded weakens it.",
+    description:
+      "Out of combat, you heal every second on top of your normal regeneration. Wounded weakens it, and it is paused during Trial Room runs.",
   },
   // Archer
   STEADY_AIM: { name: "Steady Aim", passive: true, description: "Your arrows deal extra damage." },
@@ -745,11 +746,6 @@ export const classesCommands: WikiCommandSet = {
       aliases: ["/s"],
       description: "Opens your skill list, where you bind skills to slots and spend skill points.",
       notes: "Upgrading a skill costs 1 skill point.",
-    },
-    {
-      command: "/party",
-      description: "Opens the party menu, where you create a party, invite players and see your members.",
-      notes: "Up to 8 players. Class EXP is split within 48 blocks. Start a message with @ for party chat.",
     },
   ],
 };

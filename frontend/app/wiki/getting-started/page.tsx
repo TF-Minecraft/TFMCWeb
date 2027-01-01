@@ -25,7 +25,7 @@ const nextGuides = [
 export default function GettingStartedPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title={gettingStartedSection.nav.label}
       intro="How to get from the server address to your first day as a character. Each step links to the page with the details."
     >
@@ -49,7 +49,7 @@ export default function GettingStartedPage() {
         have to wait before you can try again. Passing makes you a <RankName rank="Commoner" />.
       </p>
       <p className={`mt-3 ${body}`}>
-        Then right-click the <strong>TFMC Roleplay</strong> figure to queue for the main server. Next to it,{" "}
+        Then right-click the <strong>TFMC Roleplay</strong> NPC to queue for the main server. Next to it,{" "}
         <strong>TFMC Tutorial</strong> takes you to the Tutorial world at any time, even before the quiz. It explains
         the server&apos;s features and lets you try them out. Characters and items from the Tutorial do not carry over
         to the main server.

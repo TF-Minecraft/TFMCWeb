@@ -45,8 +45,8 @@ const gathering: MaterialAcquisition = {
   method: "Gathering",
   detail: "Part of the treasure in the gathering spots you find with /gather.",
 };
-const dungeons: MaterialAcquisition = {
-  method: "Dungeons",
+const trialRooms: MaterialAcquisition = {
+  method: "Trial Rooms",
   detail: "Part of the spoils you bring home for the fights you cleared.",
 };
 const gradedAnimalProduct = (kind: string, animals: string): MaterialAcquisition[] => [
@@ -262,7 +262,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       treeGatherer("IV"),
       detector,
       fishing,
-      dungeons,
+      trialRooms,
       activity,
       referrals,
       infestationMonsters,
@@ -281,7 +281,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       treeGatherer("IV"),
       detector,
       actFishing,
-      dungeons,
+      trialRooms,
       activity,
       referrals,
       infestationMonsters,
@@ -299,7 +299,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       treeGatherer("IV"),
       detector,
       actFishing,
-      dungeons,
+      trialRooms,
       activity,
       referrals,
       infestationMonsters,
@@ -471,7 +471,7 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
       fishing,
       gathering,
       infestationMonsters,
-      dungeons,
+      trialRooms,
       activity,
       {
         method: "Recycling",

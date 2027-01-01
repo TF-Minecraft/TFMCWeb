@@ -9,7 +9,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function FactionsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Factions"
       intro={
         <>
@@ -20,6 +20,52 @@ export default function FactionsPage() {
         </>
       }
     >
+      <WikiSectionHeading id="joining" intro="The easiest start is to join a faction that already exists.">
+        Joining a faction
+      </WikiSectionHeading>
+      <p className={body}>
+        Ask a faction&apos;s leader to invite you. Click Accept on the invite, or type{" "}
+        <code className={code}>/faction join</code>. <code className={code}>/faction list</code> shows every faction.
+        Each faction is split into{" "}
+        <Link href="/wiki/guilds" className={link}>
+          guilds
+        </Link>
+        . You start in the main guild, which the faction leader runs. The main guild holds up to 64 members.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        To leave, type <code className={code}>/faction leave</code>. If you are in another guild than the main one,
+        leave that first with <code className={code}>/guild leave</code>. A leader has to hand over or delete the guild
+        or faction before leaving. <code className={code}>/guild setleader &lt;player&gt;</code> hands over a guild, and{" "}
+        <code className={code}>/faction setleader &lt;player&gt;</code> a faction.
+      </p>
+
+      <WikiSectionHeading id="founding" intro="You become the leader of a faction of one.">
+        Founding a faction
+      </WikiSectionHeading>
+      <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
+        <li>
+          <code className={code}>/faction create &lt;name&gt;</code> founds the faction.
+        </li>
+        <li>
+          Stand in an unclaimed province and run <code className={code}>/faction setcapital &lt;name&gt;</code> to claim
+          it as your capital.
+        </li>
+        <li>
+          Stand in a chunk of your capital province and run <code className={code}>/faction setbank</code>. This is
+          where members pay in and where everyone banks their own{" "}
+          <Link href="/wiki/economy" className={link}>
+            money
+          </Link>
+          .
+        </li>
+        <li>
+          Invite players with <code className={code}>/faction invite &lt;player&gt;</code>.
+        </li>
+      </ol>
+
+      <WikiSectionHeading id="terms" intro="Words you will meet in the menus and on this page.">
+        Faction terms
+      </WikiSectionHeading>
       <DataTable
         columns={[{ header: "Term", nowrap: true, width: "10rem" }, { header: "What it means" }]}
         rows={[
@@ -137,49 +183,6 @@ export default function FactionsPage() {
           ],
         ]}
       />
-
-      <WikiSectionHeading id="joining" intro="The easiest start is to join a faction that already exists.">
-        Joining a faction
-      </WikiSectionHeading>
-      <p className={body}>
-        Ask a faction&apos;s leader to invite you. Click Accept on the invite, or type{" "}
-        <code className={code}>/faction join</code>. <code className={code}>/faction list</code> shows every faction.
-        Each faction is split into{" "}
-        <Link href="/wiki/guilds" className={link}>
-          guilds
-        </Link>
-        . You start in the main guild, which the faction leader runs. The main guild holds up to 64 members.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        To leave, type <code className={code}>/faction leave</code>. If you are in another guild than the main one,
-        leave that first with <code className={code}>/guild leave</code>. A leader has to hand over or delete the guild
-        or faction before leaving. <code className={code}>/guild setleader &lt;player&gt;</code> hands over a guild, and{" "}
-        <code className={code}>/faction setleader &lt;player&gt;</code> a faction.
-      </p>
-
-      <WikiSectionHeading id="founding" intro="You become the leader of a faction of one.">
-        Founding a faction
-      </WikiSectionHeading>
-      <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
-        <li>
-          <code className={code}>/faction create &lt;name&gt;</code> founds the faction.
-        </li>
-        <li>
-          Stand in an unclaimed province and run <code className={code}>/faction setcapital &lt;name&gt;</code> to claim
-          it as your capital.
-        </li>
-        <li>
-          Stand in a chunk of your capital province and run <code className={code}>/faction setbank</code>. This is
-          where members pay in and where everyone banks their own{" "}
-          <Link href="/wiki/economy" className={link}>
-            money
-          </Link>
-          .
-        </li>
-        <li>
-          Invite players with <code className={code}>/faction invite &lt;player&gt;</code>.
-        </li>
-      </ol>
 
       <WikiSectionHeading id="land" intro="Land is claimed one province at a time.">
         Land and prestige

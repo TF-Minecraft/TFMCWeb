@@ -18,7 +18,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function CharactersPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Characters"
       intro={
         <>
@@ -315,7 +315,7 @@ export default function CharactersPage() {
             ["Guild OOC", "/gooc", "Your guild", "Out-of-character talk with your guild"],
             ["Faction OOC", "/fooc", "Your faction", "Out-of-character talk with your faction"],
             ["Realm OOC", "/rooc", "Your whole realm", "Includes your overlord and subject factions"],
-            ["Party OOC", "/pooc", "Your RP party", "Out-of-character talk with your /rpcharacter party"],
+            ["Party OOC", "/pooc", "Your RP party", "Out-of-character talk with the party you made with /party"],
           ]}
         />
       </div>

@@ -50,8 +50,9 @@ export const charactersCommands: WikiCommandSet = {
     {
       command: "/rpcharacter party create <name> | invite <player> | join | leave | kick <player> | info",
       description:
-        "RP party chat groups. Members stay in when they log out, and the party ends when its leader leaves.",
-      notes: "Invites expire after 60 seconds. Talk to your party with /pooc. Not the same as /party.",
+        "Parties for chat and Trial Rooms. Members stay in when they log out, and the party ends when its leader leaves.",
+      notes:
+        "Shortcut: /party, such as /party invite <player>. Invites expire after 60 seconds. Talk to your party with /pooc.",
     },
     {
       command: "/rpcharacter profile [player]",

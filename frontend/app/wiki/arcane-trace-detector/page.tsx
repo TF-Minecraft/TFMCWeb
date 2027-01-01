@@ -84,7 +84,7 @@ export default function ArcaneTraceDetectorPage() {
       <p className={`mt-3 ${body}`}>
         Now and then a cache also holds an <strong>Unknown Key</strong>. Keep it, because it opens a gate to a{" "}
         <Link href="/wiki/dungeons" className={link}>
-          dungeon
+          Trial Room
         </Link>
         .
       </p>

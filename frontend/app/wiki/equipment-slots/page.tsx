@@ -7,9 +7,9 @@ const link = "text-[var(--tfmc-accent)] hover:underline";
 export default function EquipmentSlotsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2027-01-01"
       title="Equipment Slots"
-      intro="Your inventory has 4 extra slots for jewellery: 1 ring, 1 amulet and 2 artifacts."
+      intro="Four spaces in your inventory are reserved for accessories: 1 ring, 1 amulet and 2 artifacts."
     >
       <WikiSectionHeading id="slots">The 4 slots</WikiSectionHeading>
       <p className={body}>
@@ -42,7 +42,14 @@ export default function EquipmentSlotsPage() {
         </Link>{" "}
         for every piece and how to make it.
       </p>
-      <SeeAlso hrefs={["/wiki/gem-infusion", "/wiki/classes"]} />
+      <p className={`mt-3 ${body}`}>
+        You can also win jewellery in{" "}
+        <Link href="/wiki/dungeons#rewards" className={link}>
+          Trial Rooms
+        </Link>
+        . It goes in the same slots, but you can only wear it inside a Trial Room.
+      </p>
+      <SeeAlso hrefs={["/wiki/gem-infusion", "/wiki/dungeons", "/wiki/classes"]} />
     </WikiPage>
   );
 }

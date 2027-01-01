@@ -1,47 +1,65 @@
 import Link from "next/link";
-import { CommandTable, DataTable, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import {
+  Callout,
+  CommandTable,
+  DataTable,
+  SeeAlso,
+  WikiItemLink,
+  WikiPage,
+  WikiSectionHeading,
+} from "@/app/components/wiki";
 import { dungeonsCommands } from "../data/dungeons";
 
 const code = "text-[var(--tfmc-accent)]";
 const link = "text-[var(--tfmc-accent)] hover:underline";
 const body = "text-sm text-[var(--tfmc-mist)]";
 const list = `mt-3 list-disc space-y-2 pl-5 ${body}`;
+const steps = `mt-3 list-decimal space-y-2 pl-5 ${body}`;
 
 export default function DungeonsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
-      title="Dungeons"
-      intro="A dungeon is a chain of rooms full of enemies, with a boss at the end. Beat the boss and step into the vault behind it to win the run."
+      lastModified="2027-01-01"
+      title="Trial Rooms"
+      intro="A Trial Room is a chain of rooms full of enemies, with a boss and a vault at the end. Beat the boss and step into the vault to win."
     >
-      <WikiSectionHeading id="key">The Unknown Key</WikiSectionHeading>
-      <p className={body}>
-        Opening a gate costs one <strong>Unknown Key</strong> for your whole party.
-      </p>
+      <WikiSectionHeading id="run">How a run works</WikiSectionHeading>
+      <ol className={steps}>
+        <li>
+          Find an{" "}
+          <a href="#key" className={link}>
+            Unknown Key
+          </a>
+          .
+        </li>
+        <li>
+          <a href="#party" className={link}>
+            Form a party
+          </a>
+          , or go alone if the gate leads to a Delve.
+        </li>
+        <li>
+          <a href="#entering" className={link}>
+            Open a gate
+          </a>{" "}
+          with the key and choose a difficulty.
+        </li>
+        <li>
+          <a href="#ready" className={link}>
+            Get ready
+          </a>{" "}
+          in the entrance room: choose your gear and pack supplies.
+        </li>
+        <li>Fight through the rooms and beat the boss.</li>
+        <li>Step into the vault. That wins the run, and what you found comes home with you.</li>
+      </ol>
       <p className={`mt-3 ${body}`}>
-        Look for keys in Arcane Caches with an{" "}
-        <Link href="/wiki/arcane-trace-detector" className={link}>
-          Arcane Trace Detector
-        </Link>
-        . They also come from{" "}
-        <Link href="/wiki/gathering#treasure" className={link}>
-          treasure at gathering spots
-        </Link>
-        , from{" "}
-        <Link href="/wiki/infestations#loot" className={link}>
-          infestation monsters
-        </Link>{" "}
-        and from winning a{" "}
-        <Link href="/wiki/infestations#lure" className={link}>
-          Lure
-        </Link>
-        .
+        In game, chat and menus call a Trial Room a dungeon, and its commands start with{" "}
+        <code className={code}>/tr dungeon</code>.
       </p>
 
-      <WikiSectionHeading id="entering">Choosing a gate</WikiSectionHeading>
-      <p className={body}>
-        Dungeons are entered through gates. Finding them is up to you. Each one leads to one size of dungeon:
-      </p>
+      <WikiSectionHeading id="party">Form a party</WikiSectionHeading>
+      <p className={body}>There are 3 sizes of Trial Room, and each gate leads to one of them:</p>
       <DataTable
         className="mt-4"
         columns={[{ header: "Size" }, { header: "Players" }, { header: "Shared lives" }]}
@@ -52,195 +70,291 @@ export default function DungeonsPage() {
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        Shared lives belong to the whole party. Bigger dungeons are longer and have a tougher boss. More players means
-        more enemies, and tougher ones.
+        The whole party uses the same lives. Bigger sizes are longer and have a tougher boss. The more players you
+        bring, the more enemies there are, and they get tougher too.
       </p>
       <p className={`mt-3 ${body}`}>
-        Only the party leader can open the gate, by right-clicking it with the key in hand. Party members within 8
-        blocks come along. You can do a Delve alone. The leader is asked for a party name for the leaderboards. If every
-        dungeon is taken, your party waits in line and is told when one is free.
+        You don&apos;t need a party to do a Delve alone. To go with others, one of you makes a party and becomes its
+        leader:
       </p>
-      <p className={`mt-3 ${body}`}>
-        You choose the difficulty at the gate. Above Normal, the leader must have won the one before it in that same
-        dungeon. Dungeon gear is gear you win in dungeons, and it never leaves them.
+      <DataTable
+        className="mt-4"
+        columns={[{ header: "Command" }, { header: "What it does" }]}
+        rows={[
+          ["/party create <name>", "Makes a party with you as its leader."],
+          ["/party invite <player>", "Invites a player. The invite expires after 60 seconds."],
+          ["/party join", "Accepts an invite."],
+          ["/party info", "Shows who is in your party."],
+          ["/party leave", "Leaves the party. If the leader leaves, the party ends."],
+          ["/party kick <player>", "Removes a player from your party."],
+        ].map(([command, what]) => [
+          <code key={command} className={code}>
+            {command}
+          </code>,
+          what,
+        ])}
+      />
+
+      <WikiSectionHeading id="key">Find an Unknown Key</WikiSectionHeading>
+      <p className={body}>
+        Opening a gate uses up one <strong>Unknown Key</strong>, which covers the whole party. You can get keys from:
       </p>
+      <ul className={list}>
+        <li>
+          Arcane Caches, which you find with an{" "}
+          <Link href="/wiki/arcane-trace-detector" className={link}>
+            Arcane Trace Detector
+          </Link>
+          .
+        </li>
+        <li>
+          <Link href="/wiki/gathering#treasure" className={link}>
+            Treasure
+          </Link>{" "}
+          at gathering spots.
+        </li>
+        <li>
+          <Link href="/wiki/infestations#loot" className={link}>
+            Infestation monsters
+          </Link>
+          .
+        </li>
+        <li>
+          Winning a{" "}
+          <Link href="/wiki/infestations#lure" className={link}>
+            Lure
+          </Link>
+          .
+        </li>
+      </ul>
+
+      <WikiSectionHeading id="entering">Open a gate</WikiSectionHeading>
+      <p className={body}>Where the gates are is for you to find out. Once you have found one:</p>
+      <ol className={steps}>
+        <li>Gather your party at the gate. Only members within 8 blocks of it come along.</li>
+        <li>The party leader right-clicks the gate with the Unknown Key in hand. Nobody else can open it.</li>
+        <li>
+          The leader names the party for the leaderboards with{" "}
+          <code className={code}>/tr dungeon name &lt;name&gt;</code>, or clicks the last name in chat to use it again.
+          Typing <code className={code}>cancel</code> steps back from the gate.
+        </li>
+        <li>The leader chooses a difficulty.</li>
+      </ol>
       <DataTable
         className="mt-4"
         columns={[{ header: "Difficulty" }, { header: "Made for" }, { header: "Weekly effects" }]}
         rows={[
           ["Normal", "This act's normal gear", "None"],
-          ["Hard", "Rare dungeon gear", "1"],
-          ["Nightmare", "Epic and Legendary dungeon gear", "2"],
-          ["Mythic", "The best geared players", "2"],
+          ["Hard", "Rare Trial Room gear", "1"],
+          ["Nightmare", "Epic and Legendary Trial Room gear", "2"],
+          ["Mythic", "The best geared players. The Trial Room gear you wear is at risk", "2"],
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        Weekly effects make the enemies harder and change every Monday. The gate shows this week&apos;s. Each difficulty
-        also has a par time. Reach the vault faster than that for a better vault.
+        Everyone starts on Normal. To open a higher difficulty, the leader must have won the one below it in that same
+        Trial Room.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        Weekly effects make the enemies harder. They change every Monday, and the gate shows the current ones. Each
+        difficulty also has a par time. If you reach the vault within it, you get a better vault.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        When every Trial Room is in use, your party joins a queue. Chat tells you when one is free. The leader then has
+        60 seconds to open the gate again, or the spot goes to the next party.
       </p>
 
-      <WikiSectionHeading id="ready">Getting ready</WikiSectionHeading>
+      <WikiSectionHeading id="ready">Get ready</WikiSectionHeading>
       <p className={body}>You start in an entrance room with its doors shut. Click these in chat:</p>
       <ul className={list}>
         <li>
-          <strong>[Locker]</strong>: your dungeon gear is kept here. Put on a loadout (a set of dungeon gear) or keep
-          your own gear.
+          <strong>[Locker]</strong> holds your Trial Room gear, your gems and the Mark shop. Put on a loadout (a saved
+          set of Trial Room gear) or keep your own gear. You can only put on a loadout before the doors open.
         </li>
         <li>
-          <strong>[Supplies]</strong>: buy supplies and pack them in your pouch. They cost dungeon marks, which you earn
-          in dungeons.
+          <strong>[Supplies]</strong> is where you buy supplies and pack them in your pouch, which has 4 slots. They
+          cost Trial Room marks, which you earn in runs.
         </li>
         <li>
-          <strong>[Ready]</strong>: the doors open when everyone is ready, or 2 minutes after the first player is.
+          <strong>[Ready]</strong> tells the party you are ready. The doors open when everyone is, or 2 minutes after
+          the first player. If nobody clicks it, they open on their own after 10 minutes.
         </li>
       </ul>
+      <Callout className="mt-4">
+        Your own main-world gear is never lost in a Trial Room, even on Mythic, and you don&apos;t need insurance
+        tickets. If you put on a Trial Room loadout, your own gear is kept safe and returned when the run ends. If you
+        fight in your own gear, going down never drops it.
+      </Callout>
       <p className={`mt-3 ${body}`}>
-        Nothing heals on its own in a dungeon. Golden apples and potions from outside don&apos;t work. Healers and
-        lifesteal do. You can also pack these supplies:
+        Your health doesn&apos;t come back on its own during a run, and the Recovery skill is paused. Potions and other
+        healing or mana items from outside don&apos;t work either. You heal with healers, lifesteal, the campfire before
+        the boss and the supplies you pack:
       </p>
-      <ul className={list}>
-        <li>
-          <strong>Health Potion</strong> and <strong>Mana Potion</strong> give you health and mana.
-        </li>
-        <li>
-          <strong>Field Bandage</strong> heals you, but not during a fight.
-        </li>
-        <li>
-          <strong>Smelling Salts</strong> bring back an ally who has dropped to zero health.
-        </li>
-        <li>
-          <strong>Frost Draught</strong> stops the next effect that would slow or freeze you.
-        </li>
-      </ul>
+      <DataTable
+        className="mt-4"
+        columns={[{ header: "Supply", nowrap: true }, { header: "What it does" }]}
+        rows={[
+          ["Health Potion", "Gives you health."],
+          ["Mana Potion", "Gives you mana."],
+          ["Field Bandage", "Heals you outside a fight. Taking damage stops it."],
+          ["Smelling Salts", "Gets a downed ally back up."],
+          ["Frost Draught", "Blocks the next effect that would slow or freeze you."],
+        ]}
+      />
       <p className={`mt-3 ${body}`}>
-        Your pouch has 4 slots. You sometimes find more on the way, and leftovers go back to your locker.
+        You are handed your supplies when the doors open. Right-click one to use it. You may find more during the run,
+        and what you don&apos;t use goes back to your locker.
       </p>
 
-      <WikiSectionHeading id="inside">Inside</WikiSectionHeading>
+      <WikiSectionHeading id="inside">Inside the rooms</WikiSectionHeading>
       <p className={body}>
-        The rooms are put together anew for every run. Once your party is in a fight room, the doors seal until all the
-        enemies are dead. Players can&apos;t hurt each other.
+        The layout is different every run. When your party enters a fight room, its doors close until all the enemies
+        are dead. Players can&apos;t hurt each other.
       </p>
       <p className={`mt-3 ${body}`}>
-        Some enemies lead a pack and have a special trait, which chat tells you about. When an enemy glows, the colour
+        Some enemies lead a pack and have a special trait, which chat tells you about. When an enemy glows, its colour
         tells you what to do:
       </p>
+      <DataTable
+        className="mt-4"
+        columns={[{ header: "Glow", nowrap: true }, { header: "What to do" }]}
+        rows={[
+          ["Orange", "Dodge its attack."],
+          ["Red", "Get out of the area it is about to hit."],
+          ["Blue", "Stop its spell with heavy damage, a stun or a silence."],
+          ["White", "Attack it now. It is open and takes extra damage."],
+        ]}
+      />
+      <p className={`mt-4 ${body}`}>Some rooms also give you a task:</p>
       <ul className={list}>
-        <li>
-          <strong>Orange</strong>: dodge its attack.
-        </li>
-        <li>
-          <strong>Red</strong>: get out of the area it is about to hit.
-        </li>
-        <li>
-          <strong>Blue</strong>: break its spell by hitting it hard enough, or by stunning or silencing it.
-        </li>
-        <li>
-          <strong>White</strong>: it is open and takes extra damage.
-        </li>
+        <li>Light the cold braziers. Right-click each one and stay beside it until it burns.</li>
+        <li>Hold out against the enemies for a set time.</li>
+        <li>Watch the order in which rune stones light up, then right-click them in that order.</li>
       </ul>
       <p className={`mt-3 ${body}`}>
-        Some rooms have a task. To light the cold braziers, right-click each one and stay beside it. Other rooms have
-        you hold out for a time, or right-click rune stones in the order they light up.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        Side paths end in treasure rooms. Before the boss there is a rest room with a campfire. Crouch next to it for 3
-        seconds, once per run, to get back all your health and mana on Normal or half on harder difficulties.
+        Side paths end in treasure rooms. Just before the boss there is a rest room with a campfire. Crouch next to it
+        for 3 seconds to get your health and mana back: all of it on Normal, half on the other difficulties. You can do
+        this once per run.
       </p>
 
       <WikiSectionHeading id="down">When you go down</WikiSectionHeading>
       <p className={body}>
-        At zero health you are down, not dead. A dungeon can&apos;t kill your character or injure it.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        A party member can get you up by crouching beside you for 3 seconds. If you are the last one left, with every
-        other party member out or offline, crouch for 5 seconds to get up yourself. That works once per fight.
-      </p>
-      <p className={`mt-3 ${body}`}>
-        After 30 seconds down you bleed out, or after 10 if you are the last one left and have already got up by
-        yourself in that fight. This uses a shared life and puts you back in the fight, or in the last safe room if the
-        fight is over. With no lives left, you are out and can only watch. The run fails when no lives are left and
-        nobody can get up any more.
-      </p>
-
-      <WikiSectionHeading id="finds">Keeping what you find</WikiSectionHeading>
-      <p className={body}>
-        What you find is carried at first. If you bleed out, or the run fails, you lose what you carry. Banked finds are
-        safe when you bleed out. If you are online when someone in the party steps into the vault, everything you still
-        carry or have banked comes home. If you are offline, only your banked finds do.
+        At zero health you are downed, not dead. Your character can&apos;t die or get injured in a Trial Room.
       </p>
       <ul className={list}>
+        <li>A party member can get you up by crouching beside you for 3 seconds.</li>
+        <li>If everyone else is out or offline, crouch for 5 seconds to get yourself up. This works once per fight.</li>
         <li>
-          <strong>Normal</strong>: finds are banked after every second fight you clear, in treasure rooms and at the
-          rest room. If the run fails, you keep all that was banked.
-        </li>
-        <li>
-          <strong>Hard</strong>: finds are banked only in treasure rooms and at the rest room. If the run fails, you can
-          lose some or all of that.
-        </li>
-        <li>
-          <strong>Nightmare</strong>: nothing is ever banked.
-        </li>
-        <li>
-          <strong>Mythic</strong>: nothing is banked either, but marks and item chances are doubled. Bleeding out
-          destroys the dungeon gear you wear. In the entrance room you can pay marks to insure one piece.
+          If nobody gets you up within 30 seconds, you bleed out. When you are alone and have already got yourself up in
+          that fight, it takes 10 seconds.
         </li>
       </ul>
       <p className={`mt-3 ${body}`}>
-        Some treasure rooms have a way out. Right-click it to leave alone with part of your finds. On Nightmare and
-        Mythic, that is the only way to bring something home without winning.
+        Bleeding out uses one shared life. You come back in the fight, or in the last safe room if the fight is over.
+        With no lives left you can only watch. The run fails when the lives are gone and nobody can get back up.
+      </p>
+
+      <WikiSectionHeading id="finds">Keep what you find</WikiSectionHeading>
+      <p className={body}>You find 3 kinds of things in a Trial Room:</p>
+      <ul className={list}>
+        <li>
+          <strong>Trial Room gear and gems</strong> go to your locker. You only use them in Trial Rooms, and they never
+          enter your normal inventory.
+        </li>
+        <li>
+          <strong>Trial Room marks</strong> are spent on supplies and in the locker&apos;s Mark shop.
+        </li>
+        <li>
+          <strong>Spoils and trophies</strong> are yours to take home and use in the normal world.
+        </li>
+      </ul>
+      <p className={`mt-3 ${body}`}>
+        Everything you find is <strong>carried</strong> at first. You lose what you carry if you bleed out or the run
+        fails. <strong>Banked</strong> finds are safe when you bleed out.{" "}
+        <code className={code}>/tr dungeon finds</code> shows which is which.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        When anyone in the party steps into the vault, every member who is online keeps all they have carried and
+        banked. A member who is offline keeps only what was banked.
+      </p>
+      <DataTable
+        className="mt-4"
+        columns={[{ header: "Difficulty" }, { header: "When finds are banked" }, { header: "If the run fails" }]}
+        rows={[
+          [
+            "Normal",
+            "After every second fight you clear, in treasure rooms and at the rest room",
+            "You keep everything that was banked",
+          ],
+          ["Hard", "In treasure rooms and at the rest room", "You can lose some or all of what was banked"],
+          ["Nightmare", "Never", "You lose everything you found"],
+          ["Mythic", "Never", "You lose everything you found"],
+        ]}
+      />
+      <p className={`mt-3 ${body}`}>
+        Mythic has higher rewards, but bleeding out there destroys the Trial Room gear you are wearing. Your own
+        main-world gear is never affected. In the entrance room you can pay Trial Room marks to insure one worn piece of
+        Trial Room gear with <code className={code}>/tr dungeon insure</code> (no insurance tickets needed).
+      </p>
+      <p className={`mt-3 ${body}`}>
+        Some treasure rooms have an early way out. Right-click it to leave alone with part of your finds. On Nightmare
+        and Mythic this is the only way to bring something home without winning.
       </p>
 
       <WikiSectionHeading id="rewards">Rewards</WikiSectionHeading>
       <p className={body}>
-        <strong>Dungeon gear</strong> is for your own class: weapons, armour and jewellery. It comes in Uncommon, Rare,
-        Epic and Legendary, and it never breaks. Several pieces of one set give a bonus. Dungeon gems fit its sockets.
+        <strong>Trial Room gear</strong> is weapons, armour and jewellery for your own class. It comes in Uncommon,
+        Rare, Epic and Legendary, and it never breaks. Wearing several pieces of one set gives a bonus, and Trial Room
+        gems fit its sockets.
       </p>
       <p className={`mt-3 ${body}`}>
-        <strong>Dungeon marks</strong> also buy the Rare or Epic item you want in the locker&apos;s{" "}
-        <strong>Mark shop</strong>. There is a weekly limit on marks.
+        <strong>Trial Room marks</strong> let you buy the Rare or Epic piece you want in the locker&apos;s Mark shop.
+        There is a weekly limit on marks.
       </p>
       <p className={`mt-3 ${body}`}>
-        <strong>Spoils</strong> are for your normal life outside. You can find some after each fight you clear. They are
-        carried and banked like your other finds, and you get them once you are out. They are{" "}
+        <strong>Spoils</strong> come from the fights you clear, and you get them once you are out. They are{" "}
         <WikiItemLink name="Ignitium" />, iron, denars and{" "}
         <Link href="/wiki/gem-infusion" className={link}>
           gemstone pouches
         </Link>
-        , and now and then <WikiItemLink name="Tin" />,{" "}
+        . Now and then there is also <WikiItemLink name="Tin" />,{" "}
         <WikiItemLink name="Abyssalite Fragment">Abyssalite Fragments</WikiItemLink> or{" "}
         <WikiItemLink name="Enchanted Dust" />.
       </p>
       <p className={`mt-3 ${body}`}>
-        <strong>Trophies</strong> for your home come from bosses. Your first win over a boss on each difficulty gives a
-        banner. On Hard and above, the vault can also unlock{" "}
+        <strong>Trophies</strong> come from bosses and go in your home. Your first win over a boss on each difficulty
+        gives a banner. On Hard and above, the vault can also unlock{" "}
         <Link href="/wiki/armour-shop" className={link}>
           Armour Shop
         </Link>{" "}
-        looks for your own gear.
+        looks for your normal gear.
       </p>
       <p className={`mt-3 ${body}`}>
-        Each week, only your first 3 runs of each dungeon can give gear, gems, trophies and looks. Later runs still pay
-        marks and spoils.
+        Each week, only your first 3 runs of each Trial Room can give gear, gems, trophies and looks. After that you
+        still get marks and spoils.
       </p>
 
-      <WikiSectionHeading id="leaving">Leaving</WikiSectionHeading>
+      <WikiSectionHeading id="leaving">Leaving and losing connection</WikiSectionHeading>
       <p className={body}>
-        You can leave at any time with <code className={code}>/tr dungeon leave</code>. Until someone steps into the
-        vault, that counts as a failed run for you, even if the boss is already dead. On Mythic, leaving while you are
-        down or in the middle of a fight also destroys the dungeon gear you wear.
+        <code className={code}>/tr dungeon leave</code> takes you out at any time, or out of the queue. If you leave
+        before someone steps into the vault, the run counts as failed for you, even if the boss is already dead. On
+        Mythic, leaving while you are downed or in the middle of a fight also destroys the Trial Room gear you are
+        wearing.
       </p>
       <p className={`mt-3 ${body}`}>
-        If you log out or lose connection, your place is held for 5 minutes. If it happens in the middle of a fight or
-        while you are down, you lose what you carry, and on Mythic the dungeon gear you wear. While you are down it also
-        uses a shared life.
+        If you log out or lose connection, your place is held for 5 minutes. In the middle of a fight or while downed,
+        disconnecting loses what you carry, and on Mythic the Trial Room gear you are wearing. Doing it while downed
+        also uses a shared life.
       </p>
       <p className={`mt-3 ${body}`}>If the server restarts during a run, you get the key back.</p>
+      <p className={`mt-3 ${body}`}>
+        If your inventory is too full for your spoils and trophies, make room once you are outside and run{" "}
+        <code className={code}>/tr dungeon claim</code>.
+      </p>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>
       <CommandTable commands={dungeonsCommands.commands} />
 
-      <SeeAlso hrefs={["/wiki/arcane-trace-detector", "/wiki/infestations", "/wiki/gathering"]} />
+      <SeeAlso hrefs={["/wiki/arcane-trace-detector", "/wiki/infestations", "/wiki/gathering", "/wiki/classes"]} />
     </WikiPage>
   );
 }

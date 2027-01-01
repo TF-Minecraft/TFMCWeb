@@ -26,7 +26,7 @@ export default function AnimalHusbandryPage() {
   return (
     <WikiPage
       title="Animal Husbandry"
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       intro="Claim farm animals, keep them fed and clean, and breed them for better meat, milk, eggs and materials."
     >
       <WikiSectionHeading id="tools">What you need</WikiSectionHeading>
@@ -267,16 +267,16 @@ export default function AnimalHusbandryPage() {
       </p>
       <p className={`mt-4 ${body}`}>
         If someone who isn&apos;t allowed to use your animal leads it away, <code className={code}>/animals</code> stops
-        showing where it is and only counts it as no longer where you left it. A piece of lead stays behind at that spot
-        for a while, and later chat tells you which way the rope marks go. The animal is still yours. It is back on the
-        list as soon as you, a co-owner or a guild member leads it or right-clicks it. An animal that wanders off by
-        itself keeps its place on the list.
+        showing where it is and marks it as missing. A piece of lead stays behind at that spot for a while, and later
+        chat tells you which way the rope marks go. The animal is still yours. It is back on the list as soon as you, a
+        co-owner or a guild member leads it or right-clicks it. An animal that wanders off by itself keeps its place on
+        the list.
       </p>
       <p className="mt-4 text-sm text-[var(--tfmc-mist)]">
         Right-click an <StationLink name="Animal Station" /> to craft a <WikiItemLink name="Mount Whistle" />. Blow it
-        with a right-click and every horse, donkey, mule, llama and trader llama within 64 blocks glows for 5 seconds,
-        so you can spot it through walls. It finds all of them, not only yours, and chat tells you how many answered.
-        Camels do not answer. Other players can hear the whistle, and it has a 3-second cooldown.
+        with a right-click and every horse, donkey, mule and llama within 64 blocks glows for 5 seconds, so you can spot
+        it through walls. It finds all of them, not only yours, and chat tells you how many answered. Camels do not
+        answer. Other players can hear the whistle, and it has a 3-second cooldown.
       </p>
 
       <SeeAlso hrefs={["/wiki/cooking", "/wiki/farming", "/wiki/companion-pets", "/wiki/materials"]} />

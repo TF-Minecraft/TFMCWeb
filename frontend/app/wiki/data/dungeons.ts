@@ -1,6 +1,8 @@
 import type { WikiCommandSet, WikiSection } from "./types";
 
-// ---------- Dungeons (TrialRooms 0.4.0) ----------
+// ---------- Trial Rooms (TrialRooms 0.4.0) ----------
+//
+// The game and its commands still say "dungeon"; the guide says Trial Room. The address stays /wiki/dungeons.
 //
 // Sources: `dungeons/recipes.yml`, `settings.yml` and `loot.yml`, `messages.yml`, RunManager, RunFinds
 // and DungeonCommand (PLAYER_SUBCOMMANDS). The Unknown Key is MMOItems `m.loot.trial_key`, found in
@@ -8,26 +10,31 @@ import type { WikiCommandSet, WikiSection } from "./types";
 // mark prices and enemy multipliers stay off the page.
 
 export const dungeonsCommands: WikiCommandSet = {
-  system: "Dungeons",
+  system: "Trial Rooms",
   href: "/wiki/dungeons",
   commands: [
     {
+      command: "/tr dungeon name <name>",
+      description: "Names your party for the leaderboards.",
+      notes: "For the party leader, when the gate asks for a name.",
+    },
+    {
       command: "/tr dungeon locker",
-      description: "Opens your dungeon locker: gear, loadouts, gems and the Mark shop.",
+      description: "Opens your locker: Trial Room gear, loadouts, gems and the Mark shop.",
       notes: "You can only put a loadout on in the entrance room, before the doors open.",
     },
     {
       command: "/tr dungeon supplies",
-      description: "Buys supplies with dungeon marks and packs them for your next run.",
+      description: "Buys supplies with Trial Room marks and packs them for your next run.",
     },
     {
       command: "/tr dungeon ready",
-      description: "Says you are ready. The doors open once everyone is.",
-      notes: "In the entrance room.",
+      description: "Says you are ready. The doors open once everyone is, or 2 minutes after the first player.",
+      notes: "In the entrance room. If nobody readies, the doors open on their own after 10 minutes.",
     },
     {
       command: "/tr dungeon insure",
-      description: "Insures one worn piece of dungeon gear for marks.",
+      description: "Insures one worn piece of Trial Room gear for marks.",
       notes: "In the entrance room of a Mythic run.",
     },
     {
@@ -36,16 +43,16 @@ export const dungeonsCommands: WikiCommandSet = {
     },
     {
       command: "/tr dungeon sets",
-      description: "Shows the bonuses of the dungeon gear you are wearing.",
+      description: "Shows the set bonuses of the Trial Room gear you are wearing.",
     },
     {
       command: "/tr dungeon leave",
-      description: "Leaves the dungeon, or the line for one.",
+      description: "Leaves the Trial Room, or the queue for one.",
     },
     {
       command: "/tr dungeon claim",
-      description: "Hands over spoils and trophies that had no room in your bags.",
-      notes: "Outside the dungeon.",
+      description: "Hands over spoils and trophies that did not fit in your inventory.",
+      notes: "Outside the Trial Room.",
     },
     {
       command: "/tr dungeon top <dungeon> [difficulty] [week]",
@@ -61,10 +68,9 @@ export const dungeonsCommands: WikiCommandSet = {
 export const dungeonsSection: WikiSection = {
   nav: {
     href: "/wiki/dungeons",
-    label: "Dungeons",
+    label: "Trial Rooms",
     category: "combat",
-    blurb:
-      "Open a gate with an Unknown Key, fight through its rooms and bring home materials, trophies and dungeon gear.",
+    blurb: "Open a gate with an Unknown Key, fight through the rooms and win materials, trophies and Trial Room gear.",
   },
   commands: dungeonsCommands,
 };
