@@ -72,6 +72,9 @@ it("is anonymous and for all staff unless changed, with the agreed privacy text"
   fireEvent.click(screen.getByRole("button", { name: "Send" }));
   // The first try may have arrived, so the second goes out under the same code.
   await screen.findByText("No answer.");
+  fireEvent.click(screen.getByRole("button", { name: "Read replies" }));
+  fireEvent.click(screen.getByRole("button", { name: "Send a message" }));
+  await screen.findByText("Ash, Birch");
   fireEvent.click(screen.getByRole("button", { name: "Send" }));
   const shown = await screen.findByText(/^([A-Z2-9]{5}-){3}[A-Z2-9]{5}$/);
   expect(api.sendFeedback.mock.calls.map((call) => call[1])).toEqual([shown.textContent, shown.textContent]);

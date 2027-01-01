@@ -372,6 +372,7 @@ def test_an_answer_held_back_during_a_reply_or_close_is_not_lost(app, staff, clo
     assert not any(m["status"] == "waiting" for m in inbox(app, staff["Ash"]))
     clock.to(6, 9)
     assert [m["status"] for m in inbox(app, staff["Ash"])] == ["waiting"]
+    assert post(client(app), "lookup", code=code).json()["closed"] is False  # for the sender as well, at once
     clock.now += timedelta(days=100)  # past the 90 days from the close, but it was opened again
     assert store.delete_expired() == 0
     assert post(client(app), "answer", code=code, text="still here").status_code == 200

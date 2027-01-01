@@ -117,10 +117,12 @@ function Privacy() {
 
 function WriteForm({
   draft,
+  codeFor,
   onDraft,
   onSent,
 }: {
   draft: FeedbackDraft;
+  codeFor: (draft: FeedbackDraft) => string;
   onDraft: (next: FeedbackDraft) => void;
   onSent: (sent: { code: string; delayed: boolean }) => void;
 }) {
@@ -129,8 +131,6 @@ function WriteForm({
   const [staffProblem, setStaffProblem] = useState<FeedbackApiError | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  // The code of the last try. The same draft is sent again under it, in case the first try arrived.
-  const attempt = useRef<{ draft: FeedbackDraft; code: string } | null>(null);
   const set = (change: Partial<FeedbackDraft>) => onDraft({ ...draft, ...change });
 
   const loadStaff = useCallback(async () => {
@@ -153,9 +153,9 @@ function WriteForm({
     setBusy(true);
     setError(null);
     try {
-      if (attempt.current?.draft !== draft) attempt.current = { draft, code: newReplyCode() };
-      await sendFeedback(draft, attempt.current.code);
-      onSent({ code: attempt.current.code, delayed: draft.sender === "anonymous" });
+      const code = codeFor(draft);
+      await sendFeedback(draft, code);
+      onSent({ code, delayed: draft.sender === "anonymous" });
     } catch (err) {
       setError(problem(err));
       if (err instanceof FeedbackApiError && err.code === "staff_changed") void loadStaff();
@@ -516,6 +516,12 @@ export default function FeedbackWindow() {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<"write" | "replies">("write");
   const [draft, setDraft] = useState(EMPTY);
+  // The code of the last try. The same draft is sent again under it, in case the first try arrived.
+  const attempt = useRef<{ draft: FeedbackDraft; code: string } | null>(null);
+  const codeFor = (next: FeedbackDraft) => {
+    if (attempt.current?.draft !== next) attempt.current = { draft: next, code: newReplyCode() };
+    return attempt.current.code;
+  };
   const [sent, setSent] = useState<{ code: string; delayed: boolean } | null>(null);
 
   useEffect(() => {
@@ -595,6 +601,7 @@ export default function FeedbackWindow() {
           {view === "write" ? (
             <WriteForm
               draft={draft}
+              codeFor={codeFor}
               onDraft={setDraft}
               onSent={(result) => {
                 setSent(result);

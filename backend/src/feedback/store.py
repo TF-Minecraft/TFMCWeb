@@ -219,6 +219,13 @@ def _has_reader(conn, message_id: str) -> bool:
     ).fetchone() is not None
 
 
+def _closed(conn, message: dict) -> bool:
+    """Closed for the sender too, unless an answer that was held back is out and opens it again."""
+    return message["closed_on"] is not None and (message["spam"] or conn.execute(
+        f"SELECT 1 FROM ({_VISIBLE}) v WHERE v.message_id = %(id)s AND v.author = 'sender' AND v.seq > %(handled)s",
+        _params(id=message["id"], handled=message["handled_seq"])).fetchone() is None)
+
+
 def _sender_view(conn, message: dict) -> dict:
     entries = conn.execute(
         "SELECT author, sent_on, body FROM feedback_entries WHERE message_id = %s ORDER BY seq", (message["id"],),
@@ -228,7 +235,7 @@ def _sender_view(conn, message: dict) -> dict:
         "sent_on": message["sent_on"].isoformat(),
         "place": message["place"],
         "steps": message["steps"],
-        "closed": message["closed_on"] is not None,
+        "closed": _closed(conn, message),
         "delayed": message["sender_kind"] == "anonymous",
         "has_reader": _has_reader(conn, message["id"]),
         "entries": [{"from": e["author"], "on": e["sent_on"].isoformat(), "text": e["body"]} for e in entries],
@@ -245,7 +252,7 @@ def answer(code, text) -> dict:
     text = clean(text, TEXT_MAX)
     with database.connect() as conn:
         message = _by_code(conn, code, lock=True)
-        if message["closed_on"] is not None:
+        if _closed(conn, message):
             raise FeedbackError("closed", 409)
         if not _has_reader(conn, message["id"]):
             raise FeedbackError("no_reader", 409)
@@ -253,12 +260,14 @@ def answer(code, text) -> dict:
                             (message["id"],)).fetchone()["n"]
         if sent > MAX_ANSWERS:
             raise FeedbackError("too_many_answers", 409)
-        last = conn.execute("SELECT author, body FROM feedback_entries WHERE message_id = %s ORDER BY seq DESC LIMIT 1",
+        last = conn.execute("SELECT author, body, sent_on FROM feedback_entries "
+                            "WHERE message_id = %s ORDER BY seq DESC LIMIT 1",
                             (message["id"],)).fetchone()
-        if (last["author"], last["body"]) == ("sender", text):  # sent again after a lost reply
+        if (last["author"], last["body"], last["sent_on"]) == ("sender", text, _today()):  # sent again after a lost reply
             return _sender_view(conn, message)
         _add_entry(conn, message["id"], "sender", text)
-        conn.execute("UPDATE feedback_messages SET last_activity_on = %s WHERE id = %s", (_today(), message["id"]))
+        conn.execute("UPDATE feedback_messages SET last_activity_on = %s, closed_on = NULL, closed_by = NULL WHERE id = %s",
+                     (_today(), message["id"]))
         return _sender_view(conn, message)
 
 
