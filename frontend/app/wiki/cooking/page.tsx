@@ -115,7 +115,7 @@ export default function CookingPage() {
             piece("Saucepan"),
             <WikiItemText
               key="saucepan"
-              text="Fill with a cup of water or milk, add ingredients, then ladle the sauce onto food on a Plate. Flour makes a Thick sauce, and without it the sauce is Thin. Use a finished brew instead of the water or milk for a Reduced sauce."
+              text="Fill with a cup of water or milk, add ingredients, then ladle the sauce onto food on a Plate. Flour makes a Thick sauce, and without it the sauce is Thin. Use a finished alcoholic brew instead of the water or milk for a Reduced sauce."
             />,
           ],
           [
