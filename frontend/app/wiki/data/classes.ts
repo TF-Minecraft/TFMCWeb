@@ -158,7 +158,8 @@ export const skills: Record<string, Skill> = {
   ENCORE: {
     name: "Encore",
     passive: true,
-    description: "When an enemy you recently hit dies, you and the players around you heal and move faster.",
+    description:
+      "When an enemy you recently hit dies, you and the players around you (except the enemy you are fighting) heal and move faster.",
   },
   MARCHING_SONG: {
     name: "Marching Song",
@@ -234,7 +235,8 @@ export const skills: Record<string, Skill> = {
   VIGIL: {
     name: "Vigil",
     passive: true,
-    description: "Regularly gives you and the players around you damage resistance.",
+    description:
+      "Regularly gives you and the players around you (except the enemy you are fighting) damage resistance.",
   },
   INTERCEPT: {
     name: "Intercept",
@@ -356,13 +358,14 @@ export const skills: Record<string, Skill> = {
   RALLY: {
     name: "Rally",
     passive: true,
-    description: "Every few hits you land, you and the players around you gain extra melee damage.",
+    description:
+      "Every few hits you land, you and the players around you (except the enemy you are fighting) gain extra melee damage.",
   },
   EARTHSHAKER: { name: "Earthshaker", passive: true, description: "Your hits slow every enemy near you." },
   HOLD_THE_LINE: {
     name: "Hold the Line",
     passive: true,
-    description: "When an enemy hits you, you and the players around you gain damage resistance.",
+    description: "When an enemy hits you, you and the players around you (except the attacker) gain damage resistance.",
   },
   INTIMIDATE: { name: "Intimidate", passive: true, description: "Your hits make the target attack slower." },
   FIRE_SHARD: { name: "Fire Shard", description: "Fire a shard that deals magic damage to the target it hits." },

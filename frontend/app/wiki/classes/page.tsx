@@ -259,7 +259,8 @@ export default function ClassesPage() {
         <a href="#skills" className={link}>
           Skill slots and points
         </a>
-        ). The in-game tooltips show each skill&apos;s effect, mana cost and cooldown at every skill level.
+        ). The in-game tooltips show each skill&apos;s effect, along with any mana cost, cooldown or timing at every
+        skill level.
       </p>
       <h3 id="statuses" className={h3}>
         Statuses
