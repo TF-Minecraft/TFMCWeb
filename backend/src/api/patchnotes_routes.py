@@ -335,6 +335,26 @@ def published_notes(limit: int = 8, before: str | None = None):
     }
 
 
+_PUBLIC_SINGLE_LINE_BLOCK = re.compile(r"^(?:#{1,3} |-#(?:\s|$))")
+_PUBLIC_BULLET_START = re.compile(r"^[ \t]*[-*\u2022] ")
+
+
+def _split_public_blocks(paragraph: str) -> list[str]:
+    """Split a blank-line-delimited paragraph into headings, subtext, bullets and wrapped blocks."""
+    blocks: list[list[str]] = []
+    single_line = False
+    for line in paragraph.splitlines():
+        if _PUBLIC_SINGLE_LINE_BLOCK.match(line):
+            blocks.append([line])
+            single_line = True
+        elif _PUBLIC_BULLET_START.match(line) or single_line or not blocks:
+            blocks.append([line])
+            single_line = False
+        else:
+            blocks[-1].append(line)
+    return ["\n".join(lines) for lines in blocks]
+
+
 def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
     if hidden_words() is None:
         return None
@@ -345,13 +365,18 @@ def _public_post(post: dict[str, Any] | None) -> dict[str, Any] | None:
     for raw in post.get("messages") or []:
         kept_paragraphs: list[str] = []
         for paragraph in re.split(r"\n\s*\n", str(raw)):
-            # Collapse wrapped lines so a hidden name split across lines ("Red\n  Stone") still matches.
-            if names_hidden(" ".join(paragraph.split())):
-                continue
-            kept_lines = [line for line in paragraph.splitlines() if not names_hidden(line)]
-            joined = "\n".join(kept_lines).strip()
-            if joined:
-                kept_paragraphs.append(joined)
+            kept_blocks: list[str] = []
+            for block in _split_public_blocks(paragraph):
+                # Collapse wrapped lines so a hidden name split across lines ("Red\n  Stone") still matches.
+                if names_hidden(" ".join(block.split())):
+                    continue
+                kept_lines = [line for line in block.splitlines() if not names_hidden(line)]
+                joined = "\n".join(kept_lines).rstrip()
+                if joined.strip():
+                    kept_blocks.append(joined)
+            joined_paragraph = "\n".join(kept_blocks).strip()
+            if joined_paragraph:
+                kept_paragraphs.append(joined_paragraph)
         text = "\n\n".join(kept_paragraphs).strip()
         if text:
             messages.append(text)

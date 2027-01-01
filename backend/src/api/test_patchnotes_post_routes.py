@@ -401,6 +401,32 @@ class PublicPostTest(unittest.TestCase):
             cleaned = _public_post({"messages": ["# Update 5.12\n\nFound the Red\n  Stone vault.\n\nKept line."]})
         self.assertEqual(cleaned["messages"], ["# Update 5.12\n\nKept line."])
 
+    def test_tightly_spaced_sections_hide_only_the_unsafe_bullet(self) -> None:
+        from src.api.patchnotes_routes import _public_post
+
+        raw = (
+            "## Mining\n"
+            "- Found the Red\n"
+            "  Stone vault.\n"
+            "- Safe ore buff.\n"
+            "  - Red Stone sub-item.\n"
+            "  - Safe sub-item.\n"
+            "## Combat\n"
+            "- Fixed knockouts.\n\n"
+            "See you in game!"
+        )
+        expected = (
+            "## Mining\n"
+            "- Safe ore buff.\n"
+            "  - Safe sub-item.\n"
+            "## Combat\n"
+            "- Fixed knockouts.\n\n"
+            "See you in game!"
+        )
+        with mock.patch(f"{_ROUTES}.names_hidden", side_effect=lambda text: "Red Stone" in text):
+            cleaned = _public_post({"messages": [raw]})
+        self.assertEqual(cleaned["messages"], [expected])
+
 
 if __name__ == "__main__":
     unittest.main()
