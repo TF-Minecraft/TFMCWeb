@@ -8,10 +8,10 @@ CREATE TABLE feedback_messages (
     audience text COLLATE "C" NOT NULL CHECK (audience IN ('all', 'picked')),
     -- anonymous: nothing about the sender. typed: a name nobody checked. linked: the linked player's name.
     sender_kind text COLLATE "C" NOT NULL CHECK (sender_kind IN ('anonymous', 'typed', 'linked')),
-    sender_name text,
+    sender_name text COLLATE "C",
     -- Bug reports only: where it happened and how to make it happen again.
-    place text,
-    steps text,
+    place text COLLATE "C",
+    steps text COLLATE "C",
     -- SHA-256 of the reply code; the code itself is shown once and never stored.
     code_hash text COLLATE "C" NOT NULL UNIQUE,
     sent_on date NOT NULL,
@@ -31,7 +31,7 @@ CREATE TABLE feedback_entries (
     author text COLLATE "C" NOT NULL CHECK (author IN ('sender', 'staff')),
     staff_user_id bigint REFERENCES users(id) ON DELETE SET NULL,
     sent_on date NOT NULL,
-    body text NOT NULL,
+    body text COLLATE "C" NOT NULL,
     PRIMARY KEY (message_id, seq),
     CHECK (author = 'staff' OR staff_user_id IS NULL)
 );
