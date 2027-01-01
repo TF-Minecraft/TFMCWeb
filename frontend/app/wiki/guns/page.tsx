@@ -137,7 +137,11 @@ export default function GunsPage() {
         </li>
         <li>
           Pick the metal to make the part from. Stocks and grips are made from wood instead, and each takes a fitting of
-          leather, wool or feathers. Pick its quality: plain, Good, Great or Perfect.
+          leather, wool or feathers. Pick its quality: plain, or{" "}
+          <Link href="/wiki/animal-husbandry#products" className={link}>
+            Good, Great or Perfect
+          </Link>
+          .
         </li>
         <li>
           The finished gun appears on the right with a list of its stats, such as damage, armour pierce, spread, reload
@@ -163,7 +167,8 @@ export default function GunsPage() {
         <Link href="/wiki/advanced-crafting#before-you-start" className={link}>
           Advanced Crafting
         </Link>
-        , and each needs the one before it. Iron Smith is enough to build every type of gun. Fittings need no perk.
+        , and each needs the one before it. Iron Smith is enough to build every type of gun, though the Multi-Tube
+        Chamber needs at least steel. Fittings need no perk.
       </p>
       <p className={`mt-3 ${body}`}>A better material is not better at everything.</p>
       <DataTable
@@ -181,7 +186,12 @@ export default function GunsPage() {
         <Link href="#parts" className={link}>
           parts table
         </Link>{" "}
-        says what that is. Plain leather is the Leather that animals drop, and plain wool has to be White Wool.
+        says what that is. Plain leather is the Leather that animals drop, and plain wool has to be White Wool; higher
+        qualities come from{" "}
+        <Link href="/wiki/animal-husbandry#products" className={link}>
+          animal husbandry
+        </Link>
+        .
       </p>
 
       <WikiSectionHeading id="firing">Loading and firing</WikiSectionHeading>

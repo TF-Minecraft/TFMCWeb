@@ -63,7 +63,16 @@ export default function WarPage() {
             </>,
           ],
           ["Tributary", "The defender becomes your tributary and pays you tribute."],
-          ["Transfer Subject", "One of the defender's subjects becomes yours. The route leads to that subject."],
+          [
+            "Transfer Subject",
+            <>
+              One of the defender&apos;s subjects becomes yours. The war&apos;s{" "}
+              <a href="#winning" className={link}>
+                route
+              </a>{" "}
+              leads to that subject.
+            </>,
+          ],
           [
             "De Jure Annex",
             <>
@@ -246,8 +255,9 @@ export default function WarPage() {
       <h3 className={subheading}>The route</h3>
       <p className={`mt-3 ${body}`}>
         The war follows a route of provinces from the attacker&apos;s land to an objective: the defender&apos;s capital,
-        or a regional objective if that is closer. The first battle is at the border, then about one every 3 provinces.
-        An enemy fort on the route means a{" "}
+        or a closer province picked for the war&apos;s goal (such as the contested title, target subject or pillage
+        settlement). The first battle is at the border, then about one every 3 provinces. An enemy fort on the route
+        means a{" "}
         <a href="#in-battle" className={link}>
           siege
         </a>
@@ -324,7 +334,8 @@ export default function WarPage() {
         </li>
         <li>
           The two leaders can agree on an automatic result. One asks for it, and the other answers with{" "}
-          <code className={code}>/faction accept</code> within 60 seconds.
+          <code className={code}>/faction accept</code> within 60 seconds. The game compares both sides&apos; available
+          forces (with a small luck roll) to pick the winner and calculate casualties.
         </li>
       </ul>
       <p className={`mt-3 ${body}`}>
@@ -342,7 +353,9 @@ export default function WarPage() {
         </a>{" "}
         can leave you with no forces able to fight.
       </p>
-      <h3 className={subheading}>Installations in war</h3>
+      <h3 id="installations" className={subheading}>
+        Installations in war
+      </h3>
       <p className={`mt-3 ${body}`}>
         Leaders commit installations to the next battle from the campaign menu. Committing one lets your side use its
         vehicles, but it also puts it at risk.
@@ -409,10 +422,12 @@ export default function WarPage() {
       <p className={body}>
         A raid is a 10-minute attack on one enemy installation. While it runs, that installation and the one the raid
         was launched from{" "}
-        <a href="#winning" className={link}>
+        <a href="#installations" className={link}>
           lose their protection
         </a>
-        . Afterwards the raided installation can&apos;t berth or take out vehicles for 48 hours.
+        , giving attackers a window to damage or destroy berthed vehicles and structures there. As soon as the raid
+        begins fighting, the raided installation is also locked from berthing or taking out vehicles for 48 hours,
+        however the fight ends.
       </p>
       <p className={`mt-3 ${body}`}>Launching a raid:</p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
@@ -475,8 +490,9 @@ export default function WarPage() {
         rows={regiments.map((r) => [r.unit, r.upkeep, r.note])}
       />
       <p className={`mt-3 ${body}`}>
-        New slots take hours to fill. The Military law changes which slots you get for free. If the faction bank
-        can&apos;t pay, regiments shrink.
+        Each Professional Army or Militia slot adds 5 shared lives to your side in a battle; Field Artillery slots hold
+        1 artillery piece each in the faction&apos;s vehicle pool. New slots take hours to fill. The Military law
+        changes which slots you get for free. If the faction bank can&apos;t pay, regiments shrink.
       </p>
       <p className={`mt-3 ${body}`}>
         Each side&apos;s lives in a battle come from its regiments, its levies (soldiers its subjects send to its
@@ -495,10 +511,13 @@ export default function WarPage() {
       </WikiSectionHeading>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>
-          A guild leader whose character has the Mercenary trait founds a company with{" "}
-          <code className={code}>/company found &lt;name&gt;</code>. It costs 100 d from the guild bank and is ready a
-          day later. Every mercenary needs the Mercenary trait. Each place in the company costs the guild 8 d a day,
-          filled or not.
+          A guild leader whose character has the{" "}
+          <Link href="/wiki/characters#creating" className={link}>
+            Mercenary trait
+          </Link>{" "}
+          founds a company with <code className={code}>/company found &lt;name&gt;</code>. It costs 100 d from the guild
+          bank and is ready a day later. Every mercenary needs the Mercenary trait. Each place in the company costs the
+          guild 8 d a day, filled or not.
         </li>
         <li>
           The company leader writes a contract with <code className={code}>/company draft</code>, signs it, and sends it

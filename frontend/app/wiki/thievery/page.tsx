@@ -17,7 +17,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function ThieveryPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2027-01-01"
       title="Thievery"
       intro={
         <>
@@ -72,6 +72,10 @@ export default function ThieveryPage() {
         failed try, you have to wait a minute before trying the same lock again.
       </p>
       <p className={`mt-3 ${body}`}>
+        A lock can only be picked while its owner, or someone from the guild it belongs to, is online, and for a short
+        while after.
+      </p>
+      <p className={`mt-3 ${body}`}>
         Your Dexterity and your lockpick both matter (the bar, the ring and the pins are explained in the next two
         sections). Higher Dexterity makes the lockpicking bar and the chest tumbler ring move slower. A Strong Lockpick
         puts more green and less red on the bar. Both leave fewer seized pins in a chest and make a clue less likely to
@@ -119,7 +123,8 @@ export default function ThieveryPage() {
       <WikiSectionHeading id="pickpocketing">Pickpocketing</WikiSectionHeading>
       <ol className={`mt-2 list-decimal space-y-2 pl-5 ${body}`}>
         <li>
-          Run <code className={code}>/pickpocket start</code> and right-click someone within 4 blocks.
+          Run <code className={code}>/pickpocket start</code> and right-click someone within 4 blocks. You have 30
+          seconds to pick a target, and you can sneak if you change your mind.
         </li>
         <li>You are held in place. Press jump quickly to fill the ring twice within 30 seconds.</li>
         <li>
@@ -136,9 +141,9 @@ export default function ThieveryPage() {
       <WikiSectionHeading id="robbery">Robbery</WikiSectionHeading>
       <p className={body}>
         A robbery is a hold-up both players agree to play out. As a Bandit, run{" "}
-        <code className={code}>/robbery start</code> and right-click someone within 4 blocks. They have 30 seconds to
-        click Accept in chat. If they lose sight of it, <code className={code}>/robbery accept</code> shows the button
-        again.
+        <code className={code}>/robbery start</code> and right-click someone within 4 blocks (you have 30 seconds to
+        pick a target; sneak to cancel). They have 30 seconds to click Accept in chat. If they lose sight of it,{" "}
+        <code className={code}>/robbery accept</code> shows the button again.
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
@@ -152,10 +157,6 @@ export default function ThieveryPage() {
         <li>Closing the menu ends the robbery. If your victim logs out during it, everything they carry drops.</li>
         <li>The same person can only be robbed once every 3 days by you or anyone in your guild.</li>
       </ul>
-
-      <p className={`mt-3 ${body}`}>
-        You have 30 seconds to pick someone to rob or pickpocket. Sneak if you change your mind.
-      </p>
 
       <WikiSectionHeading id="clues">Clues</WikiSectionHeading>
       <p className={body}>

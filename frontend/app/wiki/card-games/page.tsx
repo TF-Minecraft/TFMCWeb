@@ -20,7 +20,7 @@ function Word({ children }: { children: string }) {
 export default function CardGamesPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Card Games"
       intro="Set up a card table almost anywhere and play for real denars: Blackjack, Tenceur Hold'em, Five-Draw or Free play with no rules at all."
     >
@@ -78,11 +78,6 @@ export default function CardGamesPage() {
         <Word>/games help</Word> opens a rule book for each game.
       </p>
 
-      <p className={`mt-3 ${body}`}>
-        Type <Word>/wager</Word> on its own to commit the coins you have put out this round. If that is less than the
-        bet you have to match, you fold and get the coins back.
-      </p>
-
       <WikiSectionHeading id="blackjack">Blackjack</WikiSectionHeading>
       <p className={body}>
         Blackjack tables are run by guilds. Every guild has 1, and each level of its <strong>Auto Dealer Tables</strong>{" "}
@@ -124,8 +119,10 @@ export default function CardGamesPage() {
         </li>
         <li>
           On your turn, put your coins on the felt first, then say <Word>check</Word>, <Word>call</Word>,{" "}
-          <Word>raise</Word> or <Word>fold</Word>. The table only counts coins you actually put out. <Word>allin</Word>{" "}
-          puts in every coin you carry, and you can only call for less than the bet once you have no coins left.
+          <Word>raise</Word> or <Word>fold</Word> (or type <Word>/wager</Word> on its own to commit the coins you have
+          put out this round; if that is less than the bet you have to match, you fold and get the coins back). The
+          table only counts coins you actually put out. <Word>allin</Word> puts in every coin you carry, and you can
+          only call for less than the bet once you have no coins left.
         </li>
         <li>
           Walk away mid-hand and you only get back what nobody has matched yet this round. After folding, you get
@@ -219,7 +216,7 @@ export default function CardGamesPage() {
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>
       <CommandTable commands={gamesCommands.commands} showAliases={false} showNotes={false} />
 
-      <SeeAlso hrefs={["/wiki/economy", "/wiki/factions"]} />
+      <SeeAlso hrefs={["/wiki/economy", "/wiki/guilds"]} />
     </WikiPage>
   );
 }

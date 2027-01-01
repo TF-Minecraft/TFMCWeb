@@ -105,12 +105,12 @@ export const factionsCommands: WikiCommandSet = {
     {
       command: "/faction donate <guild id> <amount>",
       description: "Moves money from the faction bank to one of the faction's guilds.",
-      notes: "Leader. The guild needs a bank.",
+      notes: "Leader. Tab-complete fills in your faction's guild IDs. The guild needs a bank.",
     },
     {
       command: "/faction assign <guild id> <member>",
       description: "Moves a member into one of the faction's guilds, even while they are offline.",
-      notes: "Leader. Not yourself or a guild's leader.",
+      notes: "Leader. Tab-complete fills in your faction's guild IDs. Not yourself or a guild's leader.",
     },
     { command: "/faction rename <name>", description: "Renames the faction.", notes: "Leader." },
     {
@@ -376,7 +376,7 @@ export const warCommands: WikiCommandSet = {
     {
       command: "/mercenaries hire <company>",
       description:
-        "Checks whether you can sign that company's contract where you are standing. Contracts are signed in the province of the company's guild capital.",
+        "Checks whether you are eligible and in the right place to sign that company's contract (signing itself is done with the offered contract book in the company's guild capital province).",
     },
   ],
 };

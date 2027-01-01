@@ -323,7 +323,7 @@ export default function VehiclesPage() {
       <p className={`mt-3 ${body}`}>
         The same list has a Delete button next to each of your personal vehicles. It works from anywhere, and you have
         30 seconds to confirm. The vehicle is gone for good, with its fuel and ammunition. First empty its storage, get
-        everyone out, uncouple or unhitch it and take out any route tape.
+        everyone out, unhitch it and take out any route tape.
       </p>
       <p className={`mt-3 ${body}`}>
         Only a civilian vehicle built since 21 December 2026 gives its building materials back. They go to its owner,

@@ -220,8 +220,11 @@ export default function FactionsPage() {
           from them. Smaller patches elsewhere don&apos;t stop you.
         </li>
         <li>
-          A vassal can hand a province to its overlord with <code className={code}>/faction cede</code>. Any
-          installation there goes with it.
+          A vassal can hand a province to its overlord with <code className={code}>/faction cede</code>. Any{" "}
+          <Link href="/wiki/guilds#installations" className={link}>
+            installation
+          </Link>{" "}
+          there goes with it.
         </li>
       </ul>
 
@@ -317,8 +320,11 @@ export default function FactionsPage() {
         each hour.
       </p>
       <p className={`mt-3 ${body}`}>
-        Taxes take a share of what members and guilds earn. Money is settled once a day, and{" "}
-        <code className={code}>/ledger</code> shows your own daily earnings, taxes and upkeep.
+        Taxes take a share of what members and guilds earn. Money is settled{" "}
+        <Link href="/wiki/guilds#new-day" className={link}>
+          once a day
+        </Link>
+        , and <code className={code}>/ledger</code> shows your own daily earnings, taxes and upkeep.
       </p>
 
       <WikiSectionHeading id="council" intro="A council session votes on the proposals that are waiting.">
@@ -356,10 +362,11 @@ export default function FactionsPage() {
 
       <WikiSectionHeading id="elections">Elections</WikiSectionHeading>
       <p className={body}>
-        When the laws allow elections, members vote at a <WikiItemLink name="Voting Booth" />. Only the faction leader
-        can set one up. To stand, sign up as a candidate at your faction&apos;s Voting Booth before voting begins. Each
-        guild other than the main guild may put forward one candidate for leader and one for council. Leaders of other
-        guilds can&apos;t stand for faction leader.
+        The <strong>Leadership</strong> law is either <strong>Fixed</strong> (no leader elections) or{" "}
+        <strong>Elected</strong>. When Leadership is Elected, members vote for faction leader at a{" "}
+        <WikiItemLink name="Voting Booth" />. Only the faction leader can set one up. To stand, sign up as a candidate
+        at your faction&apos;s Voting Booth before voting begins. Each guild other than the main guild may put forward
+        one candidate for leader and one for council. Leaders of other guilds can&apos;t stand for faction leader.
       </p>
       <p className={`mt-3 ${body}`}>
         An election starts on a Monday, at least 21 days after the last one ended, and only if someone has signed up.
@@ -385,7 +392,7 @@ export default function FactionsPage() {
         <li>Declining an ally&apos;s call to arms.</li>
         <li>Giving in to a movement&apos;s demands.</li>
         <li>Evicting a guild.</li>
-        <li>Losing a war with a Forced Market Open or Forced Government Change demand.</li>
+        <li>Losing a war with an Open Market or Change Government goal.</li>
         <li>Bankruptcy, which drops stability to nothing.</li>
       </ul>
       <p className={`mt-3 ${body}`}>The temporary hits wear off with time.</p>
@@ -536,9 +543,9 @@ export default function FactionsPage() {
         </li>
       </ul>
       <p className={`mt-3 ${body}`}>
-        While every member of a faction at war is away, the faction slowly loses prestige. Once it can no longer hold
-        its land, it loses provinces too, with the capital last. Its guilds keep their upgrade levels, but the output
-        from those upgrades fades until someone returns.
+        While every member of a faction is away, the faction slowly loses prestige. Once it can no longer hold its land,
+        it loses provinces too, with the capital last (unless a civil war has locked its borders). Its guilds keep their
+        upgrade levels, but the output from those upgrades fades until someone returns.
       </p>
 
       <WikiSectionHeading
@@ -554,11 +561,26 @@ export default function FactionsPage() {
       </p>
       <p className={`mt-3 ${body}`}>Your Spymaster hides your military from other factions:</p>
       <ul className={`mt-2 list-disc space-y-2 pl-5 ${body}`}>
-        <li>Your regiments.</li>
-        <li>Your faction&apos;s vehicles and where each one is berthed. The installations themselves stay visible.</li>
         <li>
-          The military entries in your ledger: military and vehicle upkeep, plus mercenary contracts. The totals still
-          include them.
+          Your{" "}
+          <Link href="/wiki/war#regiments" className={link}>
+            regiments
+          </Link>
+          .
+        </li>
+        <li>
+          Your faction&apos;s vehicles and where each one is berthed. The{" "}
+          <Link href="/wiki/guilds#installations" className={link}>
+            installations
+          </Link>{" "}
+          themselves stay visible.
+        </li>
+        <li>
+          The military entries in your ledger: military and vehicle upkeep, plus{" "}
+          <Link href="/wiki/war#mercenaries" className={link}>
+            mercenary contracts
+          </Link>
+          . The totals still include them.
         </li>
       </ul>
       <p className={`mt-3 ${body}`}>
