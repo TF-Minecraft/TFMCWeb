@@ -18,7 +18,7 @@ const link = "text-[var(--tfmc-accent)] hover:underline";
 export default function BrewingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Brewing"
       width="lg"
       intro={
@@ -54,16 +54,17 @@ export default function BrewingPage() {
         </li>
       </ol>
       <p className={`mt-4 ${body}`}>
-        A normal Minecraft barrel holds up to 6 brews. You can also build a bigger barrel out of wooden stairs and
-        planks. Every block of one barrel must be the same wood: oak, spruce, birch, jungle, acacia, dark oak, mangrove,
-        cherry, pale oak, bamboo, crimson or warped. The type of wood matters for some recipes.
+        A normal Minecraft barrel ages up to 6 bottles with no sign needed. For bigger batches, or when a recipe calls
+        for a specific wood type, build a Small or Large barrel out of wooden stairs and planks. Every block of a built
+        barrel must be the same wood: oak, spruce, birch, jungle, acacia, dark oak, mangrove, cherry, pale oak, bamboo,
+        crimson or warped.
       </p>
       <p className={`mt-3 ${body}`}>
-        Both sizes are finished with a sign. One line of the sign must read &quot;Barrel&quot; with nothing else on it,
-        in any capitals. Chat says <em>&quot;Barrel created&quot;</em> when it works.
+        Both built sizes are finished with a sign. One line of the sign must read &quot;Barrel&quot; with nothing else
+        on it, in any capitals. Chat says <em>&quot;Barrel created&quot;</em> when it works.
       </p>
       <p className={`mt-4 ${body}`}>
-        <strong>Small barrel.</strong> It holds 1 row of bottles.
+        <strong>Small barrel.</strong> Holds 9 bottles (1 row).
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Place 8 wooden stairs as a block 2 long, 2 wide and 2 high.</li>
@@ -74,7 +75,7 @@ export default function BrewingPage() {
         <li>Put the sign on the front of one of the 2 lower front stairs. If nothing happens, try the other one.</li>
       </ol>
       <p className={`mt-4 ${body}`}>
-        <strong>Large barrel.</strong> It holds 3 rows of bottles and opens from any of its blocks.
+        <strong>Large barrel.</strong> Holds 27 bottles (3 rows) and opens from any of its blocks.
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>
@@ -91,9 +92,10 @@ export default function BrewingPage() {
       <p className={`mt-4 ${body}`}>
         Every brew shows its quality as 1 to 5 stars. Alcoholic drinks are marked <em>Alcoholic</em>, but their exact
         strength stays hidden. Each drink tells you how drunk you are, and <code className={code}>/brew info</code>{" "}
-        shows it again. Bread and milk sober you up a little. When very drunk, you can stumble and vomit, and your chat
-        messages become slurred. Log off very drunk and you may come back with a hangover. If you reconnect while
-        extremely drunk, you may be refused entry and have to try again.
+        shows your drunkenness percentage along with its quality (1 to 10, reflecting the quality of the drinks you had;
+        lower quality brings worse side effects and hangovers). Bread and milk sober you up a little. When very drunk,
+        you can stumble and vomit, and your chat messages become slurred. Log off very drunk and you may come back with
+        a hangover. If you reconnect while extremely drunk, you may be refused entry and have to try again.
       </p>
       <p className={`mt-3 ${body}`}>
         Empty an unwanted brew into a hopper to discard the drink and keep the glass bottle.
@@ -119,12 +121,7 @@ export default function BrewingPage() {
           <Link href="/profile?tab=drinks" className={link}>
             profile
           </Link>{" "}
-          and choose New drink, or run <code className={code}>/token create drink</code> in game for a code. Skins and
-          drinks share one cooldown. It starts when you submit, and a denied drink gives it back. How long it lasts{" "}
-          <Link href="/wiki/server-features#uploads" className={link}>
-            depends on your rank
-          </Link>
-          .
+          and choose New drink, or run <code className={code}>/token create drink</code> in game for a code.
         </li>
         <li>
           Fill in the recipe: ingredients from a fixed list, cooking time, distilling, barrel wood and age, difficulty
@@ -160,8 +157,12 @@ export default function BrewingPage() {
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        Skins and drinks share one wait, which starts when you submit. Opening a new drink or taking a code costs
-        nothing, and if staff turn the drink down, you get the wait back.
+        Skins and drinks share one{" "}
+        <Link href="/wiki/server-features#uploads" className={link}>
+          upload cooldown
+        </Link>
+        , which starts when you submit. Opening a new drink or taking a code costs nothing, and if staff turn the drink
+        down, you get the cooldown back.
       </p>
       <h3 id="editing-a-drink" className="mt-6 text-sm font-semibold uppercase tracking-wide text-[var(--tfmc-mist)]">
         Changing a drink that is already in game

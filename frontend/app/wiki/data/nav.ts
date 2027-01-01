@@ -21,7 +21,8 @@ const CATEGORY_DEFS: Record<WikiCategoryKey, Omit<WikiCategory, "key">> = {
   },
   character: {
     label: "Character & Identity",
-    blurb: "Your character, class and chat, roleplay tools, medicine, pets, letters, jewellery slots and your account.",
+    blurb:
+      "Your character, class, injuries and death, chat, roleplay tools, medicine, pets, letters, jewellery slots and your account.",
     order: 2,
   },
   professions: {

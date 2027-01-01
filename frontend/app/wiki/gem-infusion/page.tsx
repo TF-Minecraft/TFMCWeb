@@ -217,12 +217,20 @@ export default function GemInfusionPage() {
         character&apos;s Dexterity helps too. A rarer gem can sometimes raise the piece&apos;s stat further.
       </p>
       <p className={`mt-3 ${body}`}>
-        Unfinished projects survive restarts. If someone breaks the Smithing Table, the gold and gem go to whoever broke
-        it.
+        Finished jewellery goes into the accessory slots in your inventory (see{" "}
+        <Link href="/wiki/equipment-slots" className={link}>
+          Equipment Slots
+        </Link>
+        ). Unfinished projects survive restarts. If someone breaks the Smithing Table, the gold and gem go to whoever
+        broke it.
       </p>
       <Callout variant="warning" title="Golden Key">
-        The Golden Key needs no gem, but it has to be made exactly: the right gold mix and the right hits. Anything else
-        ruins it and the gold is lost.
+        The Golden Key locks doors with a stronger lock that needs a Strong Lockpick to pick (see{" "}
+        <Link href="/wiki/locks" className={link}>
+          Locks &amp; Keys
+        </Link>
+        ). It needs no gem, but it has to be made exactly: the right gold mix and the right hits. Anything else ruins it
+        and the gold is lost.
       </Callout>
 
       <h3 className={subheading}>Gold</h3>

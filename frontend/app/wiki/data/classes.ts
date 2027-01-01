@@ -94,8 +94,12 @@ export const skills: Record<string, Skill> = {
     passive: true,
     description: "Your arrows make the target glow and slow it.",
   },
-  FLEET_FOOTED: { name: "Fleet-Footed", passive: true, description: "Gain Speed II when an enemy comes close." },
-  EVASION: { name: "Evasion", passive: true, description: "When an enemy hits you, leap back and gain Speed II." },
+  FLEET_FOOTED: {
+    name: "Fleet-Footed",
+    passive: true,
+    description: "Gain a burst of speed when an enemy comes close.",
+  },
+  EVASION: { name: "Evasion", passive: true, description: "When an enemy hits you, leap back with a burst of speed." },
   FINISHER: { name: "Finisher", passive: true, description: "Your arrows deal extra damage to badly hurt enemies." },
   POISON_ARROW: {
     name: "Poison Arrow",
@@ -136,7 +140,7 @@ export const skills: Record<string, Skill> = {
     description: "Cover a large area where you look in frost. Anyone inside is slowed and cannot cast spells.",
   },
   // Bard
-  RHAPSODY: { name: "Rhapsody", description: "Play a song that keeps you and players around you at Speed II." },
+  RHAPSODY: { name: "Rhapsody", description: "Play a song that speeds up you and the players around you." },
   SOUND_WAVE: { name: "Sound Wave", description: "Send three spreading waves that damage and slow enemies." },
   ANGELIC_SERENADE: {
     name: "Angelic Serenade",
@@ -144,7 +148,7 @@ export const skills: Record<string, Skill> = {
   },
   SHIELD_OF_HARMONY: {
     name: "Shield of Harmony",
-    description: "A ring of notes gives you and the players around you Resistance II.",
+    description: "A ring of notes gives you and the players around you damage resistance.",
   },
   CRESCENDO: {
     name: "Crescendo",
@@ -154,7 +158,8 @@ export const skills: Record<string, Skill> = {
   ENCORE: {
     name: "Encore",
     passive: true,
-    description: "When an enemy you recently hit dies, you and the players around you heal and gain Speed II.",
+    description:
+      "When an enemy you recently hit dies, you and the players around you (except the enemy you are fighting) heal and move faster.",
   },
   MARCHING_SONG: {
     name: "Marching Song",
@@ -170,7 +175,8 @@ export const skills: Record<string, Skill> = {
   ICE_WAVE: { name: "Ice Wave", description: "Push the enemies in front of you away, damaging and slowing them." },
   TELEPORT: {
     name: "Teleport",
-    description: "After a few seconds standing still, carry you and the players around you a long way ahead.",
+    description:
+      "After standing still for a few seconds, teleport yourself and the players around you a long way ahead.",
   },
   VIBRATIVE_STRIKE: {
     name: "Vibrative Strike",
@@ -203,14 +209,14 @@ export const skills: Record<string, Skill> = {
   SECOND_WIND: {
     name: "Second Wind",
     passive: true,
-    description: "When a hit leaves you badly hurt, heal and gain Resistance II.",
+    description: "When a hit leaves you badly hurt, heal and gain damage resistance.",
   },
   SHIELD_BASH: { name: "Shield Bash", passive: true, description: "Your hits knock the target back and slow it." },
   UNBROKEN: {
     name: "Unbroken",
     passive: true,
     description:
-      "As soon as you are Slowed, Weakened or Frozen, shake them off and gain Resistance I for a moment. It needs to recharge after each cleanse.",
+      "As soon as you are Slowed, Weakened or Frozen, shake them off and gain damage resistance for a moment. It needs to recharge after each cleanse.",
   },
   TANK_PULL: { name: "Tank Pull", description: "Pull the enemies in front of you towards you and slow them." },
   GROUND_SMASH: {
@@ -219,14 +225,19 @@ export const skills: Record<string, Skill> = {
   },
   SUBSTITUTE: {
     name: "Substitute",
-    description: "Swap places with a player. They gain an absorption shield and you gain Resistance I.",
+    description: "Swap places with a player. They gain an absorption shield and you gain damage resistance.",
   },
   SHIELD_WALL: {
     name: "Shield Wall",
     description:
-      "Raise a wall of shields: you gain Resistance II, and players close to you take no damage. You cannot move while it lasts.",
+      "Raise a wall of shields: you gain damage resistance, and players close to you take no damage. You cannot move while it lasts.",
   },
-  VIGIL: { name: "Vigil", passive: true, description: "Regularly gives you and the players around you Resistance I." },
+  VIGIL: {
+    name: "Vigil",
+    passive: true,
+    description:
+      "Regularly gives you and the players around you (except the enemy you are fighting) damage resistance.",
+  },
   INTERCEPT: {
     name: "Intercept",
     passive: true,
@@ -255,7 +266,7 @@ export const skills: Record<string, Skill> = {
   },
   // Paladin
   ZEAL: { name: "Zeal", passive: true, description: "Your hits deal extra damage." },
-  STEADFAST: { name: "Steadfast", passive: true, description: "When an enemy hits you, gain Resistance I." },
+  STEADFAST: { name: "Steadfast", passive: true, description: "When an enemy hits you, gain damage resistance." },
   AURA_OF_VALOR: {
     name: "Aura of Valor",
     passive: true,
@@ -264,7 +275,7 @@ export const skills: Record<string, Skill> = {
   RIGHTEOUS_FURY: {
     name: "Righteous Fury",
     passive: true,
-    description: "When an enemy you recently hit dies, heal and gain Strength I and Speed I.",
+    description: "When an enemy you recently hit dies, heal and gain extra melee damage and speed.",
   },
   JUDGEMENT: { name: "Judgement", passive: true, description: "Your hits weaken the target and make it glow." },
   SPELLBREAKER: {
@@ -312,7 +323,7 @@ export const skills: Record<string, Skill> = {
   HAND_CURE: { name: "Hand Cure", description: "Lay hands on a player right next to you to heal them." },
   BLESSING_OF_SWIFTNESS: {
     name: "Blessing of Swiftness",
-    description: "Bless a player near you with Speed II.",
+    description: "Bless a player near you with extra speed.",
   },
   HEAL_AURA: { name: "Heal Aura", description: "Create an aura that heals you and the players around you." },
   RESTORATION: {
@@ -332,11 +343,11 @@ export const skills: Record<string, Skill> = {
   // Warrior
   BLOODLUST: { name: "Bloodlust", passive: true, description: "Your hits heal you." },
   CLEAVE: { name: "Cleave", passive: true, description: "Your hits also damage every enemy near you." },
-  FRENZY: { name: "Frenzy", passive: true, description: "Killing an enemy gives you Strength I and Speed I." },
+  FRENZY: { name: "Frenzy", passive: true, description: "Killing an enemy gives you extra melee damage and speed." },
   UNDYING_RAGE: {
     name: "Undying Rage",
     passive: true,
-    description: "When a hit leaves you at low health, gain Resistance I, Regeneration I and Strength I.",
+    description: "When a hit leaves you at low health, gain damage resistance, regeneration and extra melee damage.",
   },
   REND: { name: "Rend", passive: true, description: "Your hits make the target bleed." },
   WAR_CHANT: {
@@ -347,13 +358,14 @@ export const skills: Record<string, Skill> = {
   RALLY: {
     name: "Rally",
     passive: true,
-    description: "Every few hits you land, you and the players around you gain Strength I.",
+    description:
+      "Every few hits you land, you and the players around you (except the enemy you are fighting) gain extra melee damage.",
   },
   EARTHSHAKER: { name: "Earthshaker", passive: true, description: "Your hits slow every enemy near you." },
   HOLD_THE_LINE: {
     name: "Hold the Line",
     passive: true,
-    description: "When an enemy hits you, you and the players around you gain Resistance I.",
+    description: "When an enemy hits you, you and the players around you (except the attacker) gain damage resistance.",
   },
   INTIMIDATE: { name: "Intimidate", passive: true, description: "Your hits make the target attack slower." },
   FIRE_SHARD: { name: "Fire Shard", description: "Fire a shard that deals magic damage to the target it hits." },
@@ -404,7 +416,7 @@ export const subclasses: Subclass[] = [
     type: "Martial",
     equipment: "Longbows, Light Armour",
     lore: "Lives off the wild and never misses twice.",
-    skills: ["RECOVERY", "STEADY_AIM", "HUNTERS_MARK", "FLEET_FOOTED", "EVASION", "FINISHER"],
+    skills: ["STEADY_AIM", "HUNTERS_MARK", "FLEET_FOOTED", "EVASION", "FINISHER"],
   },
   {
     id: "trapper",
@@ -414,7 +426,7 @@ export const subclasses: Subclass[] = [
     equipment: "Crossbows, Light Armour",
     magic: "Cerrith, Mitlan, Oseni, Seithr",
     lore: "Covers the ground with mines, poison and frost glyphs, then waits unseen.",
-    skills: ["RECOVERY", "POISON_ARROW", "ARCHER_STEP", "TOTEM_MINE", "SEITHR_GLYPH", "VENOM_TIPS", "CAMOUFLAGE"],
+    skills: ["POISON_ARROW", "ARCHER_STEP", "TOTEM_MINE", "SEITHR_GLYPH", "VENOM_TIPS", "CAMOUFLAGE"],
   },
   {
     id: "arcane_archer",
@@ -424,7 +436,7 @@ export const subclasses: Subclass[] = [
     equipment: "Shortbows, Light Armour",
     magic: "Seithr, Mitlan",
     lore: "Turns every shot into a spell: frozen arrows, volleys, marking shots and silencing shards.",
-    skills: ["RECOVERY", "ICE_SHARD", "SILENCING_SHARD", "FREEZING_SHOT", "HAWK_EYE", "ARROW_VOLLEY", "FROSTVEIL"],
+    skills: ["ICE_SHARD", "SILENCING_SHARD", "FREEZING_SHOT", "HAWK_EYE", "ARROW_VOLLEY", "FROSTVEIL"],
   },
   {
     id: "minstrel",
@@ -436,7 +448,6 @@ export const subclasses: Subclass[] = [
     lore: "A travelling musician whose songs heal, hasten and protect.",
     skills: [
       "FOE_SENSE",
-      "RECOVERY",
       "RHAPSODY",
       "SOUND_WAVE",
       "ANGELIC_SERENADE",
@@ -454,7 +465,7 @@ export const subclasses: Subclass[] = [
     equipment: "Lutes, Light Armour",
     magic: "Oseni, Seithr, Mitlan",
     lore: "Plays music that withers, freezes and tears a battlefield apart.",
-    skills: ["RECOVERY", "MEMENTO_MORI", "ICE_WAVE", "TELEPORT", "VIBRATIVE_STRIKE", "SYMPHONY_OF_DESTRUCTION"],
+    skills: ["MEMENTO_MORI", "ICE_WAVE", "TELEPORT", "VIBRATIVE_STRIKE", "SYMPHONY_OF_DESTRUCTION"],
   },
   {
     id: "siren",
@@ -464,7 +475,7 @@ export const subclasses: Subclass[] = [
     equipment: "Lutes, Light Armour",
     magic: "Mitlan",
     lore: "Sings with the voice of the water plane, luring enemies in and drowning them in waves.",
-    skills: ["RECOVERY", "TIDE_SHARD", "SOUND_WAVE", "SIRENS_CALL", "CRASHING_WAVE", "MITLAN_GLYPH", "MAELSTROM"],
+    skills: ["TIDE_SHARD", "SOUND_WAVE", "SIRENS_CALL", "CRASHING_WAVE", "MITLAN_GLYPH", "MAELSTROM"],
   },
   {
     id: "juggernaut",
@@ -473,7 +484,7 @@ export const subclasses: Subclass[] = [
     type: "Martial",
     equipment: "Warhammers, Battleaxes, Greataxes, Greathammers, Shields, Heavy Armour",
     lore: "A wall of iron that shrugs off blows, punishes attackers and refuses to fall.",
-    skills: ["RECOVERY", "BULWARK", "RETALIATION", "SECOND_WIND", "SHIELD_BASH", "UNBROKEN"],
+    skills: ["BULWARK", "RETALIATION", "SECOND_WIND", "SHIELD_BASH", "UNBROKEN"],
   },
   {
     id: "warden",
@@ -485,7 +496,6 @@ export const subclasses: Subclass[] = [
     lore: "Holds the line, pulling and pinning enemies with frost to protect the group.",
     skills: [
       "FOE_SENSE",
-      "RECOVERY",
       "TANK_PULL",
       "GROUND_SMASH",
       "SUBSTITUTE",
@@ -507,7 +517,6 @@ export const subclasses: Subclass[] = [
     lore: "Guards with frost runes instead of steel, shielding allies and locking enemies in ice.",
     skills: [
       "FOE_SENSE",
-      "RECOVERY",
       "SILENCING_SHARD",
       "MENDING",
       "ICE_SHIELD",
@@ -525,16 +534,7 @@ export const subclasses: Subclass[] = [
     type: "Martial",
     equipment: "Warhammers, Greathammers, Longswords, Shields, Battle Standards, Medium Armour",
     lore: "Carries faith on the edge of a blade, hitting harder and mending allies nearby.",
-    skills: [
-      "FOE_SENSE",
-      "RECOVERY",
-      "ZEAL",
-      "STEADFAST",
-      "AURA_OF_VALOR",
-      "RIGHTEOUS_FURY",
-      "JUDGEMENT",
-      "SPELLBREAKER",
-    ],
+    skills: ["FOE_SENSE", "ZEAL", "STEADFAST", "AURA_OF_VALOR", "RIGHTEOUS_FURY", "JUDGEMENT", "SPELLBREAKER"],
   },
   {
     id: "templar",
@@ -544,17 +544,7 @@ export const subclasses: Subclass[] = [
     equipment: "Swords, Warhammers, Spears, Polearms, Shields, Medium Armour",
     magic: "Cerrith",
     lore: "A sworn knight who fights at the front with holy strikes, blessings and protective oaths.",
-    skills: [
-      "RECOVERY",
-      "HEALING_STRIKE",
-      "BLESS",
-      "SMITE",
-      "CHALLENGE",
-      "DUEL_INSTINCT",
-      "HOLY_WARD",
-      "CONSECRATION",
-      "PURITY",
-    ],
+    skills: ["HEALING_STRIKE", "BLESS", "SMITE", "CHALLENGE", "DUEL_INSTINCT", "HOLY_WARD", "CONSECRATION", "PURITY"],
   },
   {
     id: "cleric",
@@ -566,7 +556,6 @@ export const subclasses: Subclass[] = [
     lore: "Sets down the sword to heal, shield and cleanse the group through the hardest fights.",
     skills: [
       "FOE_SENSE",
-      "RECOVERY",
       "HEALING_ORB",
       "SHIELDING_ORB",
       "HAND_CURE",
@@ -584,7 +573,7 @@ export const subclasses: Subclass[] = [
     type: "Martial",
     equipment: "Greataxes, Battleaxes, Greathammers, Shortswords, Medium Armour",
     lore: "Trades technique for fury and is most dangerous when nearly dead.",
-    skills: ["RECOVERY", "BLOODLUST", "CLEAVE", "FRENZY", "UNDYING_RAGE", "REND"],
+    skills: ["BLOODLUST", "CLEAVE", "FRENZY", "UNDYING_RAGE", "REND"],
   },
   {
     id: "warlord",
@@ -593,7 +582,7 @@ export const subclasses: Subclass[] = [
     type: "Martial",
     equipment: "Longswords, Swords, Spears, Polearms, Battleaxes, Battle Standards, Medium Armour",
     lore: "Leads from the front, driving allies forward with chants and rallying cries.",
-    skills: ["FOE_SENSE", "RECOVERY", "WAR_CHANT", "RALLY", "EARTHSHAKER", "HOLD_THE_LINE", "INTIMIDATE"],
+    skills: ["FOE_SENSE", "WAR_CHANT", "RALLY", "EARTHSHAKER", "HOLD_THE_LINE", "INTIMIDATE"],
   },
   {
     id: "spellblade",
@@ -604,7 +593,6 @@ export const subclasses: Subclass[] = [
     magic: "Oseni",
     lore: "Channels fire through steel, mixing blade techniques with fire spells.",
     skills: [
-      "RECOVERY",
       "FIRE_SHARD",
       "WARRIOR_DASH",
       "WARRIOR_LUNGE",
@@ -622,7 +610,7 @@ export const subclasses: Subclass[] = [
     type: "Full caster",
     equipment: "Mage Staffs, Mage Armour",
     lore: "Stands back with the great staff and its 4 runes and breaks whole lines. Has the widest choice of spells any Mage can hold at once.",
-    skills: ["RECOVERY"],
+    skills: [],
   },
   {
     id: "conjurer",
@@ -631,7 +619,7 @@ export const subclasses: Subclass[] = [
     type: "Full caster",
     equipment: "Mage Wands, Mage Armour",
     lore: "Carries a wand with fewer runes than a staff, but calls them up again sooner than any other Mage.",
-    skills: ["RECOVERY"],
+    skills: [],
   },
   {
     id: "battlemage",
@@ -640,7 +628,7 @@ export const subclasses: Subclass[] = [
     type: "Full caster",
     equipment: "Mage Blades, Mage Armour",
     lore: "Fights in the front line with a blade, hardier than other Mages, and casts runes between strokes.",
-    skills: ["RECOVERY"],
+    skills: [],
   },
 ];
 
@@ -709,7 +697,7 @@ export const attributes: AttributeInfo[] = [
   {
     name: "Charisma",
     inCombat:
-      "Guns aim tighter and reload faster. More magic damage, the kind class spells deal, and a higher critical strike chance. The extra magic damage also makes your spell heals and shields stronger.",
+      "Guns aim tighter and reload faster. More magic damage, for class spells and Mage rune spells, and a higher critical strike chance. The extra magic damage also makes your spell heals and shields stronger.",
     outside: [
       { text: "You make out more of what a muffled voice says.", href: "/wiki/characters#chat", label: "Chat" },
     ],

@@ -10,7 +10,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function ArchaeologyPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Archaeology"
       width="lg"
       intro="Find a ruin nobody has claimed, set up a camp beside it, dig by listening for sound cues, then clean and register what you find so you can display it."
@@ -127,7 +127,7 @@ export default function ArchaeologyPage() {
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
-          <strong>Archaeologist</strong>: can dig and lift finds.
+          <strong>Archaeologist</strong>: can dig, lift finds and classify registered finds.
         </li>
         <li>
           <strong>Excavator</strong>: can dig, but can&apos;t lift finds.
@@ -148,7 +148,9 @@ export default function ArchaeologyPage() {
           <strong>Primary color</strong> and <strong>Secondary color</strong> change the wool colours of the tents.
         </li>
         <li>
-          <strong>Move camp</strong> lets you move the camp.
+          <strong>Move camp</strong> opens the camp placement preview again so you can relocate the camp to another side
+          of the ruin (right-click to place it, or left-click or type <code className={code}>cancel</code> to leave it
+          where it is).
         </li>
         <li>
           <strong>Close excavation</strong> closes it. See{" "}
@@ -294,9 +296,11 @@ export default function ArchaeologyPage() {
         an Archaeologist can classify, and they still can after the camp is closed.
       </p>
       <p className={`mt-3 ${body}`}>
-        Each find has 3 questions with 3 readings each. Click a reading to sign it. A signed reading can&apos;t be
+        Each find has 3 questions with 3 readings each. Readings are roleplay interpretations rather than right-or-wrong
+        answers. Click a reading to sign it into the find&apos;s permanent record. A signed reading can&apos;t be
         changed (&quot;Once signed, it cannot be unpicked.&quot;). You can stop at any time and your signed answers
-        stay. The find is done when chat says &quot;The record on this piece is complete.&quot;
+        stay. Once all 3 are signed, chat says &quot;The record on this piece is complete.&quot; and the completed
+        readings appear on the item and its display plaque.
       </p>
 
       <WikiSectionHeading id="museum">8. Display your finds</WikiSectionHeading>

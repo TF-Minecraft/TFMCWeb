@@ -16,7 +16,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function ActivityPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title={activitySection.nav.label}
       intro={
         "Your daily tasks earn points towards weekly rewards. There are also rewards for coming back after a long break and for bringing new players to the server."
@@ -49,10 +49,14 @@ export default function ActivityPage() {
         clicking the bar.
       </p>
       <p className={`mt-3 ${body}`}>
-        The first four rewards, up to 20 points, are materials. Each one gives you <WikiItemLink name="Ignitium" />,
-        iron and coal for making steel, along with some copper, <WikiItemLink name="Tin" /> and{" "}
-        <WikiItemLink name="Abyssalite Fragment">Abyssalite Fragments</WikiItemLink>. On top of that you get one of
-        these:
+        The first four rewards, up to 20 points, are materials for the{" "}
+        <Link href="/wiki/classes#acts" className={link}>
+          current story act
+        </Link>{" "}
+        (currently Act 1). Each milestone gives you <WikiItemLink name="Ignitium" />, iron and coal for making steel,
+        along with some copper, <WikiItemLink name="Tin" /> and{" "}
+        <WikiItemLink name="Abyssalite Fragment">Abyssalite Fragments</WikiItemLink>. On top of that, each milestone
+        rolls one of these bonuses at random:
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>More Ignitium, iron and coal.</li>
@@ -82,10 +86,10 @@ export default function ActivityPage() {
         included.
       </p>
       <p className={`mt-3 ${body}`}>
-        <RankName rank="Noble" /> rank and above also get a daily Skin Scroll once they have clicked that day&apos;s
-        Voting card. <RankName rank="Ascended" /> rank and above can reroll their daily tasks once a day, as long as no
-        task other than Voting, Time Played and Roleplay Chat has earned them points yet. A reroll only swaps the tasks
-        they haven&apos;t started, and they keep their points.
+        With <RankName rank="Noble" /> rank or above, you also get a daily Skin Scroll once you click that day&apos;s
+        Voting card. With <RankName rank="Ascended" /> rank or above, you can reroll your daily tasks once a day, as
+        long as no task other than Voting, Time Played and Roleplay Chat has earned you points yet. A reroll only swaps
+        the tasks you haven&apos;t started, and you keep your points.
       </p>
 
       <WikiSectionHeading id="return-week">Coming back after a break</WikiSectionHeading>
@@ -104,13 +108,10 @@ export default function ActivityPage() {
         columns={[{ header: "Goal" }, { header: "Reward" }]}
         rows={[
           ["Play for 60 minutes", "50 denars"],
-          [
-            "Finish 3 different daily tasks, not counting Voting and Time Played",
-            "Metals of the current act and other resources",
-          ],
-          ["Play on 3 days, at least 20 minutes each", "Metals of the current act and other resources"],
+          ["Finish 3 different daily tasks, not counting Voting and Time Played", "Current-act material bundle"],
+          ["Play on 3 days, at least 20 minutes each", "Current-act material bundle"],
           ["Earn 20 activity points", "1 Skin Scroll"],
-          ["Reach all 4 goals above", "Metals of the current act and other resources, twice"],
+          ["Reach all 4 goals above", "2 current-act material bundles"],
         ]}
       />
       <p className={`mt-3 ${body}`}>
@@ -126,8 +127,9 @@ export default function ActivityPage() {
         before it is saved. You can only name one inviter, and you cannot change them later.
       </p>
       <p className={`mt-3 ${body}`}>
-        Referrals run in seasons. During the first 14 days of a season, any player can name an inviter. After that, only
-        accounts in their first week on the server can. Your playtime this season counts even before you name anyone.
+        Referrals run in seasons. When a new season starts, previous links and counted playtime reset. During the first
+        14 days of a season, any player can name an inviter. After that, only accounts in their first 7 days on the
+        server can. Your playtime this season counts even before you name anyone.
       </p>
       <p className={`mt-3 ${body}`}>
         Rewards unlock at 1, 4, 12 and 24 hours of the invited player&apos;s playtime, without idle time. You both claim

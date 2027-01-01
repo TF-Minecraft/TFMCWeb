@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { RankText } from "@/app/components/wiki";
 import type { Perk, PerkProfession } from "../data/perks";
 import { accent, checkedOn, field } from "../drops/rewardUi";
 
@@ -161,10 +162,14 @@ export default function PerkList({ professions, topics, verified, totals }: Prop
                       Needs {perk.needs} first. {points(totals[perk.id])} in all.
                     </p>
                   )}
-                  <p className="mt-1">{perk.does}</p>
+                  <p className="mt-1">
+                    <RankText text={perk.does} />
+                  </p>
                   {perk.later && (
                     <p className="mt-1">
-                      <span className={badge}>No use yet: mythril comes in a later act</span>
+                      <span className={badge}>
+                        {typeof perk.later === "string" ? perk.later : "No use yet: mythril comes in a later act"}
+                      </span>
                     </p>
                   )}
                   {matches.length > 0 && (

@@ -193,7 +193,7 @@ const recipeCount = armorRecipeTemplates.length + weaponRecipeTemplates.length +
 export default function AdvancedCraftingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Advanced Crafting"
       intro={
         <>
@@ -208,8 +208,8 @@ export default function AdvancedCraftingPage() {
       <p className={body}>
         Every metal and wood needs a perk from the <strong>Crafter</strong> profession. You earn points by levelling
         Crafter and spend them in <code className={code}>/profession</code>. Each perk needs the one before it. Without
-        the perk, the station refuses the material and chat names the skill you are missing. Crystals, leather,
-        feathers, wool and Enchanted Dust need no perk.
+        the perk, the station refuses the material and chat names the perk you are missing. Crystals, leather, feathers,
+        wool and Enchanted Dust need no perk.
       </p>
       <DataTable
         className="mt-4"
@@ -225,13 +225,19 @@ export default function AdvancedCraftingPage() {
         ])}
       />
       <p className={`mt-3 ${body}`}>
-        Raw materials have to be turned into ingredients before a station will take them. Right-click an{" "}
+        Ingots, refined wood, crystals, leather, feathers, wool and Enchanted Dust have to be turned into crafting
+        ingredients before a Forging Station or Alloy Forge will take them. Right-click an{" "}
         <StationLink name="Ingredient Converter" /> while holding them. The whole stack is converted and a{" "}
         <strong>Stat Preview</strong> shows which stats the material adds to each kind of item. Right-click the
         converter holding an ingredient or alloy to see its Stat Preview too. Nothing is converted.
       </p>
       <p className={`mt-3 ${body}`}>
         The forging tools are made at the <StationLink name="Tool Station" /> (sneak and right-click a crafting table).
+        See{" "}
+        <a href="#stations" className={link}>
+          Building the stations
+        </a>{" "}
+        below to craft the stations themselves.
       </p>
 
       <WikiSectionHeading id="crafting-a-weapon">Forging an item</WikiSectionHeading>
@@ -266,9 +272,11 @@ export default function AdvancedCraftingPage() {
       <WikiSectionHeading id="quality">Quality and sockets</WikiSectionHeading>
       <p className={body}>
         When you finish, you see your <strong>Hit Percentage</strong>: how close your work came to what the materials
-        needed. Working too much costs as much as working too little, and only exact work can reach Masterwork. The
-        grade decides which socket the item gets. It doesn&apos;t change the stats, which come from the materials. A
-        higher percentage also gives more Crafter EXP.
+        needed. Working too much costs as much as working too little, and only exact work can reach Masterwork. Because
+        the action bar only shows the total for each tool group, smiths learn a material mix by tracking their hits and
+        comparing the Hit Percentage from one piece to the next until they find the exact split. The grade decides which
+        socket the item gets. It doesn&apos;t change the stats, which come from the materials. A higher percentage also
+        gives more Crafter EXP.
       </p>
       <DataTable
         className="mt-4"

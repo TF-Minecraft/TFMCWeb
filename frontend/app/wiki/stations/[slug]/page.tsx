@@ -62,10 +62,20 @@ export default async function StationDetailPage({ params }: { params: Promise<{ 
   // The station's own craft note only repeats "Using it" below, so this page leaves it off.
   const craft = station.craftRecipe ?? station.vanillaBlock?.recipe;
   const acquisitionRecipe = craft ? { ...craft, note: undefined } : undefined;
+  const opening = stationOpening(station);
+  const guides = [station.guide, ...(station.extraGuides ?? [])].filter(
+    (entry): entry is { href: string; label: string } => Boolean(entry),
+  );
 
   return (
     <WikiPage
-      lastModified={slug === "alchemy-station" ? "2026-12-31" : "2026-11-21"}
+      lastModified={
+        slug === "alloy-forge" || slug === "ingredient-converter" || slug === "animal-station"
+          ? "2027-01-01"
+          : slug === "alchemy-station"
+            ? "2026-12-31"
+            : "2026-11-21"
+      }
       title={station.name}
       beforeTitle={
         <Link href="/wiki/stations" className="text-xs text-[var(--tfmc-mist)] hover:text-[var(--tfmc-cream)]">
@@ -108,21 +118,26 @@ export default async function StationDetailPage({ params }: { params: Promise<{ 
 
       <WikiSectionHeading id="using">Using it</WikiSectionHeading>
       <p className={body}>
-        <WikiItemText text={stationOpening(station)} excludeHref={self} />
+        {opening ? <WikiItemText text={opening} excludeHref={self} /> : null}
         {station.usage ? (
           <>
-            {" "}
+            {opening ? " " : null}
             <WikiItemText text={station.usage} excludeHref={self} />
           </>
         ) : null}
       </p>
-      {station.guide ? (
+      {guides.length ? (
         <p className={body}>
           The{" "}
-          <Link href={station.guide.href} className={link}>
-            {station.guide.label}
-          </Link>{" "}
-          explains the whole process.
+          {guides.map((guide, index) => (
+            <span key={guide.href}>
+              {index > 0 ? (index === guides.length - 1 ? " and " : ", ") : null}
+              <Link href={guide.href} className={link}>
+                {guide.label}
+              </Link>
+            </span>
+          ))}{" "}
+          {guides.length === 1 ? "explains" : "explain"} the whole process.
         </p>
       ) : null}
 

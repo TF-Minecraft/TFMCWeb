@@ -201,8 +201,8 @@ export default function DungeonsPage() {
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        You are handed your supplies when the doors open. Right-click one to use it. You may find more during the run,
-        and what you don&apos;t use goes back to your locker.
+        You are handed the supplies packed in your pouch when the doors open. Right-click one to use it. You may find
+        more during the run, and any supplies you don&apos;t use go back to your locker when the run ends.
       </p>
 
       <WikiSectionHeading id="inside">Inside the rooms</WikiSectionHeading>
@@ -303,8 +303,8 @@ export default function DungeonsPage() {
       <WikiSectionHeading id="rewards">Rewards</WikiSectionHeading>
       <p className={body}>
         <strong>Trial Room gear</strong> is weapons, armour and jewellery for your own class. It comes in Uncommon,
-        Rare, Epic and Legendary, and it never breaks. Wearing several pieces of one set gives a bonus, and Trial Room
-        gems fit its sockets.
+        Rare, Epic and Legendary, and it never loses durability. Wearing several pieces of one set gives a bonus, and
+        Trial Room gems fit its sockets.
       </p>
       <p className={`mt-3 ${body}`}>
         <strong>Trial Room marks</strong> let you buy the Rare or Epic piece you want in the locker&apos;s Mark shop.

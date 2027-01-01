@@ -97,7 +97,7 @@ export const charactersCommands: WikiCommandSet = {
     {
       command: "/players",
       description:
-        "Opens the list of online players. Hover a name for the account, rank and ping. Click it for the sheet.",
+        "Opens the list of online players. Hover a name for the account, rank and ping. Click it for their character card.",
       notes: "Also Who's online in the Quick Actions menu (G key).",
     },
     {

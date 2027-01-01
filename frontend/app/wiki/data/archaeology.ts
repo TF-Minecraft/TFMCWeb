@@ -53,7 +53,7 @@ export const archaeologyRecipes: Recipe[] = [
     "archeology-cabinet",
   ].map((key) => stationRecipe(`gen-archeology-station-${key}`)),
 ];
-export const archaeologyCommands: WikiCommandSet = { system: "Archaeo", href: "/wiki/archaeology", commands: [] };
+export const archaeologyCommands: WikiCommandSet = { system: "Archaeology", href: "/wiki/archaeology", commands: [] };
 export const archaeologySection: WikiSection = {
   nav: {
     href: "/wiki/archaeology",

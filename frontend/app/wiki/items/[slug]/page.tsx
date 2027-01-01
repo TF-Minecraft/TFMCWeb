@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CraftingGrid from "../../../components/wiki/CraftingGrid";
 import RecipeItemIcon from "../../../components/wiki/RecipeItemIcon";
-import { WikiItemText, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { SeeAlso, WikiItemText, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import { getItemBySlug, itemDetails } from "../../data/items";
 import { stations } from "../../data";
 
@@ -21,7 +21,7 @@ export default async function ItemDetailPage({ params }: { params: Promise<{ slu
     : { href: "/wiki/stations", label: "Crafting Stations" };
   return (
     <WikiPage
-      lastModified={slug === "lesser-health-potion" ? "2026-12-31" : "2026-11-06"}
+      lastModified="2027-01-01"
       title={item.name}
       beforeTitle={
         <Link href={back.href} className="text-xs text-[var(--tfmc-mist)] hover:text-[var(--tfmc-cream)]">
@@ -53,6 +53,7 @@ export default async function ItemDetailPage({ params }: { params: Promise<{ slu
       ) : (
         <p className="mt-2 text-sm text-[var(--tfmc-mist)]">No station recipe uses it.</p>
       )}
+      {item.guides.length ? <SeeAlso hrefs={item.guides} /> : null}
     </WikiPage>
   );
 }

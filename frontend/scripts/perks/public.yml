@@ -213,22 +213,22 @@ perks:
     read_by: [MMOItems/crafting-stations/animal-station.yml]
   breeder_4:
     topic: animals
-    does: You can breed animals. Without it, none of the animals below will breed for you.
+    does: You can breed animals. Without it, none of the locked animals will breed for you.
     page: /wiki/animal-husbandry#breeding
     read_by: []
   vegetables:
     topic: crops
-    does: You can plant and harvest these crops, and ripe field crops can drop their seeds.
+    does: You can plant and harvest custom vegetable crops, and ripe field crops can drop their seeds.
     page: /wiki/farming#custom-crops
     read_by: [CustomCrops, TFMCCore/drops.yml]
   fruits:
     topic: crops
-    does: You can plant and harvest these crops, and ripe field crops can drop their seeds.
+    does: You can plant and harvest custom fruit crops, and ripe field crops can drop their seeds.
     page: /wiki/farming#custom-crops
     read_by: [CustomCrops, TFMCCore/drops.yml]
   spices:
     topic: crops
-    does: You can plant and harvest these crops, and ripe field crops can drop their seeds.
+    does: You can plant and harvest custom spice crops, and ripe field crops can drop their seeds.
     page: /wiki/farming#custom-crops
     read_by: [CustomCrops, TFMCCore/drops.yml]
   pet_master_1:
@@ -301,13 +301,14 @@ perks:
     read_by: [MMOItems/crafting-stations/alchemy-station.yml]
   potion_brewer_1:
     topic: alchemy
-    does: You can make Focus Potions and the two weaker strengths of health and mana potion.
+    does: You can make Focus Potions and the two lower tiers of health and mana potion.
     page: /wiki/stations/alchemy-station
     read_by: [MMOItems/crafting-stations/alchemy-station.yml]
   potion_brewer_2:
     topic: alchemy
-    does: Adds the two stronger strengths of health and mana potion. None of them can be made until Act 2.
+    does: Adds the two higher tiers of health and mana potion. None of them can be made until Act 2.
     page: /wiki/stations/alchemy-station
+    later: "No use yet: available in Act 2"
     read_by: [MMOItems/crafting-stations/alchemy-station.yml]
   physician:
     topic: alchemy

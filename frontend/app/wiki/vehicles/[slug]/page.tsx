@@ -15,7 +15,7 @@ export default async function VehicleDetail({ params }: { params: Promise<{ slug
   const seats = getSeatCounts(vehicle);
   const seatless = seats.total === 0;
   return (
-    <WikiPage lastModified="2026-11-21" title={vehicle.name}>
+    <WikiPage lastModified="2027-01-01" title={vehicle.name}>
       <Link href="/wiki/vehicles" className="text-sm text-[var(--tfmc-accent)] underline">
         All vehicles and operating guide
       </Link>
@@ -51,8 +51,22 @@ export default async function VehicleDetail({ params }: { params: Promise<{ slug
                 </Link>
                 .
               </>
+            ) : vehicle.category === "train" ? (
+              <>
+                Up to {vehicle.personalLimit} per account, separate from your{" "}
+                <Link href="/wiki/trains#building" className="underline">
+                  personal vehicle limit
+                </Link>
+                .
+              </>
             ) : (
-              vehicle.personalLimit
+              <>
+                Up to {vehicle.personalLimit} per account, counting towards your 3 non-civilian{" "}
+                <Link href="/wiki/vehicles#limits" className="underline">
+                  personal vehicle places
+                </Link>
+                .
+              </>
             ),
           ],
           ["Daily upkeep", vehicle.upkeep ? `${vehicle.upkeep} d` : "None"],
@@ -107,7 +121,13 @@ export default async function VehicleDetail({ params }: { params: Promise<{ slug
                 ? "The Behemoth can also refuel and reload in flight."
                 : vehicle.weapons === "N/A"
                   ? "Land before you refuel."
-                  : "Land before you refuel. Bomb bays and the Monoplane's and Biplane's front rifles also reload on the ground only. Other mounted guns can reload in flight."
+                  : vehicle.id === "monoplane"
+                    ? "Land before you refuel or reload. Both the front rifles and the bomb bay reload on the ground only."
+                    : vehicle.id === "biplane"
+                      ? "Land before you refuel. The front rifles and bomb bay reload on the ground only; the rear rifle can reload in flight."
+                      : vehicle.id === "gyrobomber"
+                        ? "Land before you refuel. The bomb bays reload on the ground only; mounted guns can reload in flight."
+                        : "Land before you refuel. The bomb bay reloads on the ground only; mounted guns can reload in flight."
               : null}{" "}
             A running engine burns fuel at the same rate at any throttle, so going slowly saves nothing. At zero
             throttle it burns none.
@@ -117,9 +137,21 @@ export default async function VehicleDetail({ params }: { params: Promise<{ slug
       ) : (
         <Callout>
           This vehicle needs no fuel.{" "}
-          {vehicle.fuel.includes("wind")
-            ? "Its sails use the wind."
-            : "Train cars follow the train they are coupled to, and fixed guns have no engine."}
+          {vehicle.fuel.includes("wind") ? (
+            "Its sails use the wind."
+          ) : vehicle.category === "carts" ? (
+            <>
+              Hitch up to 2 horses, donkeys or mules to pull it (see{" "}
+              <Link href="/wiki/vehicles#horses" className="underline">
+                hitching horses
+              </Link>
+              ).
+            </>
+          ) : vehicle.category === "train" ? (
+            "It follows the locomotive it is coupled to."
+          ) : (
+            "This emplacement has no engine."
+          )}
         </Callout>
       )}
       {vehicle.category === "train" ? (
@@ -147,8 +179,9 @@ export default async function VehicleDetail({ params }: { params: Promise<{ slug
             Right-click it to pick a seat.{" "}
             {seats.captain > 0 ? (
               <>
-                Only the captain steers. Run <code className="text-[var(--tfmc-accent)]">/vf keybinds</code> in your
-                seat to see this vehicle&apos;s keys.{" "}
+                {vehicle.category === "fixed" ? null : "Only the captain steers. "}
+                Run <code className="text-[var(--tfmc-accent)]">/vf keybinds</code> in your seat to see this
+                vehicle&apos;s keys.{" "}
               </>
             ) : null}
             {vehicle.category === "airships"

@@ -18,7 +18,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function MusicalInstrumentsPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2027-01-01"
       title="Musical Instruments"
       intro={
         <>
@@ -112,7 +112,8 @@ export default function MusicalInstrumentsPage() {
         Publishing over a disc that already has a song needs a second click to confirm. Copies made before keep the old
         version. You can publish once every 30 seconds, and up to 20 new or changed versions across your account in any
         24 hours. Publishing an unchanged version again doesn&apos;t count. Every button in the Music Station also has a{" "}
-        <code className={code}>/music</code> command, and <code className={code}>/music copy</code> copies a recorded
+        <code className={code}>/music</code> command: <code className={code}>/music blank</code> turns an ordinary music
+        disc in your hand into a blank recording disc, and <code className={code}>/music copy</code> copies a recorded
         disc onto a blank one.
       </p>
 

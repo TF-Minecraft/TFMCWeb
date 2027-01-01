@@ -148,7 +148,7 @@ def generate(root, public):
                 perk["needs"] = names[needs[0]]
             perk.update(topic=text["topic"], does=text["does"], page=text["page"])
             if text.get("later"):
-                perk["later"] = True
+                perk["later"] = text["later"]
             perk["unlocks"] = unlocks
             perks.append(perk)
         result.append(dict(id=profession, name=config["name"], perks=perks))

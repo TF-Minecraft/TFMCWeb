@@ -7,9 +7,27 @@ import { rewardHref, rewardItems } from "../../data/rewards";
 
 /** Sources that have their own guide page. The heading links there instead of to an item. */
 const sourcePages: Record<string, string> = {
-  "Trial Rooms": "/wiki/dungeons",
+  "Arcane Trace Detector": "/wiki/arcane-trace-detector",
+  "Animal Husbandry": "/wiki/animal-husbandry",
+  "Faction battles": "/wiki/war",
+  Fishing: "/wiki/fishing",
+  Gathering: "/wiki/gathering",
+  "Harvest with an Alchemist Collector": "/wiki/stations/alchemy-station",
   Infestations: "/wiki/infestations",
+  "Made in a Trough": "/wiki/animal-husbandry",
+  Recycling: "/wiki/recycler",
+  "Referral rewards": "/wiki/activity",
+  "Trial Rooms": "/wiki/dungeons",
+  "Weekly activity rewards": "/wiki/activity",
 };
+
+function sourceMethodHref(method: string): string | undefined {
+  if (sourcePages[method]) return sourcePages[method];
+  if (method.startsWith("Mining")) return "/wiki/mining";
+  if (method.startsWith("Logging")) return "/wiki/woodcutting";
+  if (method.includes(" on a ")) return "/wiki/dowsing";
+  return undefined;
+}
 
 export function generateStaticParams() {
   return Array.from(materialCatalog.values()).map((m) => ({ slug: m.slug }));
@@ -23,15 +41,7 @@ export default async function MaterialDetailPage({ params }: { params: Promise<{
 
   return (
     <WikiPage
-      lastModified={
-        slug === "niter" ||
-        slug === "arcane-crystal" ||
-        material.acquisition?.some((source) => source.method === "Trial Rooms")
-          ? "2027-01-01"
-          : rewardItems.includes(material.name)
-            ? "2026-12-29"
-            : "2026-11-12"
-      }
+      lastModified="2027-01-01"
       title={material.name}
       beforeTitle={
         <Link href="/wiki/materials" className="text-xs text-[var(--tfmc-mist)] hover:text-[var(--tfmc-cream)]">
@@ -57,8 +67,11 @@ export default async function MaterialDetailPage({ params }: { params: Promise<{
               className="rounded-md border border-[color-mix(in_srgb,var(--tfmc-cream)_12%,transparent)] p-4"
             >
               <h3 className="font-semibold text-[var(--tfmc-cream)]">
-                {sourcePages[source.method] ? (
-                  <Link href={sourcePages[source.method]} className="hover:text-[var(--tfmc-accent)] hover:underline">
+                {sourceMethodHref(source.method) ? (
+                  <Link
+                    href={sourceMethodHref(source.method)!}
+                    className="hover:text-[var(--tfmc-accent)] hover:underline"
+                  >
                     {source.method}
                   </Link>
                 ) : (

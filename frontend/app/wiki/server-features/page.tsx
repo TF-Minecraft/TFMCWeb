@@ -10,7 +10,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function ServerFeaturesPage() {
   return (
     <WikiPage
-      lastModified="2026-12-01"
+      lastModified="2027-01-01"
       title="Account & Website"
       intro="Link your Minecraft account to Discord, sign in to the website and see what supporter ranks unlock."
     >
@@ -74,11 +74,70 @@ export default function ServerFeaturesPage() {
         You get a supporter rank through Patreon. Run <code className={code}>/patreon</code> to link your Patreon
         account and see your status, and <code className={code}>/patreon unlink</code> to remove the link. The{" "}
         <RankName rank="Noble" />, <RankName rank="Gilded" /> and <RankName rank="Ascended" /> ranks follow your Patreon
-        tier. <code className={code}>/tfmc patreon</code> shows the Patreon page.
+        tier. <RankName rank="Legacy" /> is a retired supporter rank that is no longer open to new pledges; accounts
+        that hold it keep every <RankName rank="Ascended" /> perk along with shorter cooldowns.{" "}
+        <code className={code}>/tfmc patreon</code> shows the Patreon page.
       </p>
-      <p className={`mt-3 ${body}`}>
-        Supporter ranks get priority in the queue to join the main server. <RankName rank="Noble" /> rank and above can
-        also use emotes and images in chat.
+      <p className={`mt-3 ${body}`}>Supporter ranks unlock perks across the server:</p>
+      <ul className={`mt-2 list-disc space-y-1 pl-5 ${body}`}>
+        <li>
+          Priority in the queue to join the main server, and emotes and images in chat (<RankName rank="Noble" /> and
+          above).
+        </li>
+        <li>
+          Shorter character switch cooldowns, extra living character slots, name colours, wardrobe slots, chat colours
+          and <code className={code}>/plushie</code> (
+          <Link href="/wiki/characters#rank-benefits" className={link}>
+            Character rank benefits
+          </Link>
+          ).
+        </li>
+        <li>
+          Uploading your own{" "}
+          <Link href="/wiki/armour-shop" className={link}>
+            skins
+          </Link>{" "}
+          and{" "}
+          <Link href="/wiki/brewing#custom-drinks" className={link}>
+            drinks
+          </Link>{" "}
+          on the website (
+          <a href="#uploads" className={link}>
+            cooldowns above
+          </a>
+          ).
+        </li>
+        <li>
+          A daily Skin Scroll from voting (<RankName rank="Noble" /> and above) and a daily task reroll (
+          <RankName rank="Ascended" /> and above) in{" "}
+          <Link href="/wiki/activity#activity" className={link}>
+            Activity &amp; Rewards
+          </Link>
+          .
+        </li>
+        <li>
+          Supporter companion eggs in{" "}
+          <Link href="/wiki/companion-pets#hatching" className={link}>
+            Companion Pets
+          </Link>
+          .
+        </li>
+        <li>
+          A 1-hour server-wide profession EXP booster with <code className={code}>/tfmc booster</code> (
+          <RankName rank="Ascended" /> and above, once every 3 days).
+        </li>
+      </ul>
+
+      <WikiSectionHeading id="utility">Handy commands</WikiSectionHeading>
+      <p className={body}>
+        A few account and server shortcuts are always available in game. <code className={code}>/tfmc pack</code>{" "}
+        reloads the server resource pack if textures go missing, and{" "}
+        <code className={code}>/tfmc tips &lt;enable|disable&gt;</code> turns the periodic chat tips on or off.{" "}
+        <code className={code}>/tfmc map</code> links to the nations map on the website,{" "}
+        <code className={code}>/tfmc drinks</code> links to the custom drink builder (<RankName rank="Noble" /> and
+        above) and <code className={code}>/tfmc date</code> shows today&apos;s date in the in-world calendar. You can
+        also view your own stats with <code className={code}>/tcore stats &lt;category&gt;</code> (for example,{" "}
+        <code className={code}>/tcore stats skills</code>).
       </p>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>

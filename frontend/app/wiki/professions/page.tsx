@@ -40,7 +40,7 @@ function total(name: string): string {
 export default function ProfessionsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Professions & Perks"
       width="lg"
       intro="Crafter, Forager and Herborist level up while you mine, farm and chop. Every level you gain gives you a point to spend on perks, and perks decide what you can make, grow and find."
@@ -102,8 +102,11 @@ export default function ProfessionsPage() {
         </li>
         <li>
           <strong>Grow food.</strong> <PerkLink name="Vegetable Enjoyer" />, <PerkLink name="Fruit Connoisseur" /> and{" "}
-          <PerkLink name="Spice Lover" /> cost {total("Spice Lover")} each. Look up which one has the crops you want to
-          cook with and take only that one.
+          <PerkLink name="Spice Lover" /> cost {total("Spice Lover")} each. Look up the{" "}
+          <Link href="/wiki/farming#custom-crops" className={link}>
+            custom crops
+          </Link>{" "}
+          each one unlocks and take only the one you want to cook with.
         </li>
         <li>
           <strong>Breed animals.</strong> Most animals need the whole line up to <PerkLink name="Breeder IV" />,{" "}

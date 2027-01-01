@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Callout, StationLink, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import { Callout, SeeAlso, StationLink, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
 import CraftingGrid from "@/app/components/wiki/CraftingGrid";
 import { detectorRecipes } from "../data/detector";
 import { cacheSizes, getRewardActivity, rewardLinks } from "../data/rewards";
@@ -75,7 +75,7 @@ export default function ArcaneTraceDetectorPage() {
       <WikiSectionHeading id="rewards">What a cache can hold</WikiSectionHeading>
       <p className={body}>
         A cache comes in one of four sizes. Every size always holds Ignitium and iron ingots, and one more set of items
-        on top. You can open one cache every 23 hours 30 minutes.
+        on top.
       </p>
       <p className={`mt-3 ${body}`}>
         Every gemstone pouch opens into 1 random gemstone of its grade: Basic, Polished, Radiant or Mythical.
@@ -92,9 +92,9 @@ export default function ArcaneTraceDetectorPage() {
       <WikiSectionHeading id="limits">Limits</WikiSectionHeading>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
-          You can open one cache every 23 hours 30 minutes. The limit is per player, so switching characters
-          doesn&apos;t give you another. If you hold a powered detector before then, chat tells you how long is left. It
-          still leads you to your cache, and both stay as they are until you can open it.
+          Each character has their own cache location, but the 23 hours 30 minutes cooldown is per player, so switching
+          characters doesn&apos;t let you open another cache early. If you hold a powered detector before then, chat
+          tells you how long is left. It still leads you to your cache, and both stay as they are until you can open it.
         </li>
         <li>
           If the cache lies under protected land you can&apos;t dig, chat says <em>This ground is warded</em> and the
@@ -105,6 +105,8 @@ export default function ArcaneTraceDetectorPage() {
       <Callout title="Events">
         During some events, staff switch the detectors to a single shared cache that everyone hunts at once.
       </Callout>
+
+      <SeeAlso hrefs={["/wiki/dungeons", "/wiki/drops", "/wiki/materials", "/wiki/stations"]} />
     </WikiPage>
   );
 }

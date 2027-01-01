@@ -84,7 +84,7 @@ export const companionPetsSection: WikiSection = {
     blurb: "Hatch a pet from an egg, feed and brush it, play fetch and teach it tricks with your own words.",
   },
   commands: {
-    system: "CompanionPets",
+    system: "Companion Pets",
     href: "/wiki/companion-pets",
     commands: [],
   },

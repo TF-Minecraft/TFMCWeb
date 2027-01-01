@@ -1,6 +1,14 @@
 import Link from "next/link";
 
-import { DataTable, PerkLink, SeeAlso, WikiItemLink, WikiPage, WikiSectionHeading } from "@/app/components/wiki";
+import {
+  DataTable,
+  PerkLink,
+  SeeAlso,
+  StationLink,
+  WikiItemLink,
+  WikiPage,
+  WikiSectionHeading,
+} from "@/app/components/wiki";
 import CropGallery from "@/app/components/wiki/CropGallery";
 import { cropPlantModels } from "../data/crop-plant-models";
 import { perkPoints } from "../data/perks";
@@ -113,26 +121,44 @@ export default function FarmingPage() {
 
       <WikiSectionHeading id="field-crops">Field crops and hoes</WikiSectionHeading>
       <p className={body}>
-        Wheat, potatoes, carrots, beetroots and nether wart are ordinary Minecraft crops and need no perk. Harvest them
-        by breaking a ripe crop with one of the server&apos;s hoes. Every ripe crop in the hoe&apos;s area is cut at
-        once, the produce goes into your inventory, and each spot replants itself a moment later. Unripe crops are left
-        alone. Crops broken by hand drop as normal, but their produce is always 1 star. Bone meal does not work on field
-        crops.
+        Wheat, potatoes, carrots and beetroots need no perk and earn{" "}
+        <Link href="/wiki/professions#profession-forager" className={link}>
+          Forager EXP
+        </Link>{" "}
+        when harvested. Nether wart needs no perk and earns{" "}
+        <Link href="/wiki/professions#profession-herborist" className={link}>
+          Herborist EXP
+        </Link>{" "}
+        when harvested. Harvest them by breaking a ripe crop with one of the server&apos;s hoes. Every ripe crop in the
+        hoe&apos;s area is cut at once, the produce goes into your inventory, and each spot replants itself a moment
+        later. Unripe crops are left alone. Breaking a crop by hand or with a plain crafting-table hoe does not
+        area-harvest or replant, and the produce is always 1 star. Bone meal does not work on field crops.
       </p>
       <DataTable
         className="mt-4"
-        columns={[{ header: "Hoe" }, { header: "Area", align: "center" }, { header: "Durability", align: "right" }]}
+        columns={[
+          { header: "Hoe" },
+          { header: "Area", align: "center" },
+          { header: "Perk to make it" },
+          { header: "Durability", align: "right" },
+        ]}
         rows={[
-          [<WikiItemLink key="iron" name="Iron Hoe" />, "1 crop", "600"],
-          [<WikiItemLink key="steel" name="Steel Hoe" />, "3×3", "1,200"],
-          [<WikiItemLink key="abyssalite" name="Abyssalite Hoe" />, "5×5", "2,400"],
-          [<WikiItemLink key="mythril" name="Mythril Hoe" />, "7×7", "4,800"],
+          [<WikiItemLink key="iron" name="Iron Hoe" />, "1 crop", "None", "600"],
+          [<WikiItemLink key="steel" name="Steel Hoe" />, "3×3", <PerkLink key="p1" name="Hoe Maker I" />, "1,200"],
+          [
+            <WikiItemLink key="abyssalite" name="Abyssalite Hoe" />,
+            "5×5",
+            <PerkLink key="p2" name="Hoe Maker II" />,
+            "2,400",
+          ],
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        Steel, abyssalite and mythril hoes sometimes add a star to what they harvest, more often the better the hoe.
-        Each crop harvested costs the hoe 1 durability. Crafting the steel, abyssalite and mythril hoes needs the{" "}
-        <PerkLink name="Hoe Maker I">Hoe Maker</PerkLink> perks from the Forager profession.
+        Craft these hoes at the <StationLink name="Tool Station" /> (sneak and right-click a crafting table). Anyone can
+        make an Iron Hoe with no perk; Steel and Abyssalite Hoes need the{" "}
+        <PerkLink name="Hoe Maker I">Hoe Maker</PerkLink> perks from Forager. Mythril Hoes are not available in Act 1.
+        Steel and abyssalite hoes sometimes add a star to what they harvest, more often the better the hoe. Each crop
+        harvested costs the hoe 1 durability.
       </p>
       <p className={`mt-3 ${body}`}>
         Jumping on farmland with a field crop on it does not turn it back to dirt, but the crop drops back to a
@@ -198,14 +224,10 @@ export default function FarmingPage() {
         Seeds also come from{" "}
         <Link href="/wiki/gathering" className={link}>
           gathering spots
-        </Link>
-        , which you find with <code className={code}>/gather</code>.
-      </p>
-
-      <p className={`mt-3 ${body}`}>
-        Harvesting ripe field crops can also turn up a custom seed, though{" "}
+        </Link>{" "}
+        (<code className={code}>/gather</code>) and, rarely, from{" "}
         <a href="#drops" className={link}>
-          the chance is tiny
+          harvesting ripe field crops
         </a>
         .
       </p>

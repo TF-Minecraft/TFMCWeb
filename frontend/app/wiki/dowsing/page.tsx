@@ -36,21 +36,26 @@ export default function DowsingPage() {
       <WikiSectionHeading id="setup">Setting up a node</WikiSectionHeading>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Place the node on the floor and right-click it to open its menu.</li>
-        <li>Pick a node type, then a production focus and fittings such as tools, a refinery, light or irrigation.</li>
         <li>
-          Put a barrel directly under the node and fill it with the materials the fittings use. Put a hopper directly
-          above the node to collect what it produces. The node will not start without both.
+          Pick a node type, then choose a production focus and fittings (such as tool tier, a refinery, light or
+          irrigation) inside the menu. Fittings are menu settings, not crafted tools you drop into the barrel.
+        </li>
+        <li>
+          Put a barrel directly under the node and stock it with the materials your chosen focus and fittings ask for
+          (the node&apos;s menu lists each item and daily amount, such as Cobblestone and Sticks for stone tools, Iron
+          Ingots for iron tools, or Enchanted Dust for an Artifact Mine). Put a hopper directly above the node to
+          collect what it produces. The node will not start without both.
         </li>
         <li>Activate the node. The guild bank must hold at least one day&apos;s upkeep.</li>
       </ol>
       <p className={`mt-3 ${body}`}>
         The node takes its fitting materials from the barrel when you activate it and again every 24 hours. If the
-        barrel or hopper is missing at that point, the node shuts off. Output goes into the hopper. Once the hopper is
-        full, the rest drops on top of it, where it can be lost.
+        barrel, hopper or materials are missing at that point, the node shuts off. Output goes into the hopper. Once the
+        hopper is full, the rest drops on top of it, where it can be lost.
       </p>
       <p className={`mt-3 ${body}`}>
-        A node keeps working when nobody is near it. The hoppers and machines around it only run for a short while each
-        time the node gives its output or takes materials from the barrel.
+        A node keeps working when nobody is near it. Its chunk only loads briefly when the node drops output or draws
+        materials from the barrel, so extra hoppers or sorting lines around it only run during those short windows.
       </p>
       <p className={`mt-3 ${body}`}>
         The node must be inactive before you change its type, focus or fittings, change its level, or delete it.
@@ -75,8 +80,8 @@ export default function DowsingPage() {
       />
       <p className={`mt-3 ${body}`}>
         The focus decides what the node produces. Fittings mostly change how long a cycle takes, and better fittings are
-        faster. Only steel, abyssalite and mythril tools raise the yield, while stone and iron tools sometimes produce
-        nothing. Some choices need another one first:
+        faster. Only steel, abyssalite and mythril tools raise the yield (mythril tools are not available in Act 1),
+        while stone and iron tools sometimes produce nothing. Some choices need another one first:
       </p>
       <ul className={`mt-3 list-disc space-y-1 pl-5 ${body}`}>
         <li>
@@ -120,8 +125,8 @@ export default function DowsingPage() {
       <p className={body}>
         Efficiency, shown in the node&apos;s menu, changes the cycle length too: at 0% a cycle takes 4 times as long as
         at 100%. A new node starts at 50%. Each active guild member adds 0.1% an hour (1% an hour at most for the whole
-        guild). A node can&apos;t stay above 25% for each active member, so a guild needs 2 active members to keep a new
-        node at 50% and 4 to reach 100%. Changing the node type takes 40% off.
+        guild), capped at 25% per active member. A 1-member guild is therefore capped at 25% efficiency, 2 active
+        members can hold a new node at 50%, and 4 active members can reach 100%. Changing the node type takes 40% off.
       </p>
       <p className={`mt-3 ${body}`}>
         A member whose player hasn&apos;t logged in for 4 weeks is{" "}
@@ -152,7 +157,8 @@ export default function DowsingPage() {
       </ol>
       <p className={`mt-3 ${body}`}>
         An active node also costs upkeep, taken from the guild bank at the start of each new day. Upkeep is 4 denars a
-        day per level, plus extra for the focus and fittings.
+        day per level, plus extra for the focus and fittings. If the guild bank cannot cover a day&apos;s upkeep, the
+        node cannot run and shows <strong>Lacking upkeep</strong> until the bank is topped up.
       </p>
 
       <WikiSectionHeading id="manage">Transferring or deleting</WikiSectionHeading>

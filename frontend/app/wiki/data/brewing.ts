@@ -1,23 +1,19 @@
 import type { WikiCommandSet, WikiSection } from "./types";
 
-/**
- * BreweryX (base command /breweryx, aliases /brewery and /brew). The
- * `brewery.user` permission group is `default: true`, so every player has its
- * children. The public guide lists the player-facing help and info commands.
- */
+/** Player-facing brewing help and info commands verified against Main's brewing config aliases. */
 export const brewingCommands: WikiCommandSet = {
-  system: "BreweryX",
+  system: "Brewing",
   href: "/wiki/brewing",
   commands: [
     {
       command: "/brew help [page]",
-      aliases: ["/brewery help", "/breweryx help"],
+      aliases: ["/brewery help"],
       description: "Shows the paged command list.",
       notes: "Available to every player.",
     },
     {
       command: "/brew info",
-      aliases: ["/brewery info", "/breweryx info"],
+      aliases: ["/brewery info"],
       description: "Shows your current drunkenness percentage and quality.",
       access: "player",
     },

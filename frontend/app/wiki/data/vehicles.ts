@@ -219,7 +219,7 @@ export const vehicles: VehicleInfo[] = [
     name: "Gunboat",
     kind: "Sailing ship",
     seats: "1/1/3",
-    fuel: "none: wind",
+    fuel: "none (wind)",
     weapons: "Front Cannon",
     cargo: "N/A",
     slug: "gunboat",
@@ -242,7 +242,7 @@ export const vehicles: VehicleInfo[] = [
     name: "Sloop",
     kind: "Sailing ship",
     seats: "1/1/10",
-    fuel: "none: wind",
+    fuel: "none (wind)",
     weapons: "4 × Naval Cannon (2 per broadside)",
     cargo: "N/A",
     slug: "sloop",
@@ -265,7 +265,7 @@ export const vehicles: VehicleInfo[] = [
     name: "Karve",
     kind: "Sailing boat, no weapons",
     seats: "1/1/3",
-    fuel: "none: wind",
+    fuel: "none (wind)",
     weapons: "N/A",
     cargo: "Cargo Hold, 54 slots, opened from the Passenger 1 seat",
     slug: "karve",
@@ -830,7 +830,7 @@ export const vehiclesSection: WikiSection = {
 };
 
 export const vehicleAmmunition: string[][] = [
-  ["Bullets", "bullet", "m.utils.bullet_box", "100", "Used by rifles and Anti-Air Turrets"],
+  ["Bullet Box", "bullet", "m.utils.bullet_box", "100", "Used by rifles and Anti-Air Turrets"],
   [
     "Flak Shells",
     "flak_bullet",
@@ -839,20 +839,20 @@ export const vehicleAmmunition: string[][] = [
     "Explosive. Used by the Autocannon and the Anti-Air Flak Cannon",
   ],
   ["Cannonball", "cannonball", "m.utils.cannonball", "1", "Explosive, sets fire and applies Poison"],
-  ["Small Bomb", "small_bomb", "m.utils.small_bomb", "1", "Explosive, dropped from bomb bays"],
+  ["Small Bomb", "small_bomb", "m.utils.small_bomb", "1", "Explosive, dropped from Monoplane and Biplane bomb bays"],
   [
-    "Small Bomb (rack)",
+    "Small Bomb Rack",
     "small_bomb_rack",
     "m.utils.small_bomb_rack",
     "8",
-    "Same bomb, 8 per load. Bomber, Cloudskimmer, Gyrobomber",
+    "Same bomb, 8 per load. Bomber, Cloudskimmer and Gyrobomber",
   ],
   [
     "Clusterbomb",
     "clusterbomb",
     "m.utils.clusterbomb",
     "1",
-    "Splits into submunitions. Behemoth, Cruiser, Fixed Artillery, Ironclad Front Cannon",
+    "Splits into submunitions. Behemoth, Cruiser, Fixed Artillery and Ironclad Front Cannon",
   ],
   ["Torpedo", "torpedo", "m.utils.torpedo", "1", "Torpedoboat only"],
 ];
@@ -864,6 +864,8 @@ export const vehicleWeapons: string[][] = [
   ["aa_turret", "Anti-Air Turret", "bullet", "W/S tilt, A/D turn"],
   ["autocannon", "Autocannon", "flak_bullet", "W/S tilt, A/D turn"],
   ["flak_cannon", "Flak Cannon (Anti-Air)", "flak_bullet", "W/S tilt, A/D turn"],
+  ["bomb_bay", "Bomb Bay", "small_bomb / small_bomb_rack", "Fixed downward (drops beneath aircraft)"],
+  ["torpedo_launcher", "Torpedo Launcher", "torpedo", "Fixed forward (fires straight ahead)"],
 ];
 
 export const vehicleTrackItems: string[][] = [

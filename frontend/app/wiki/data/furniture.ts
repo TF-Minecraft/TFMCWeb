@@ -46,8 +46,7 @@ export const carriableFurniture = [
 
 export const furnitureRecipes = [
   {
-    pieces:
-      "Cutting Knife, Ladle, Masher, Frying Pan, Saucepan, Pot, Meat Hook, Sausage Maker, Liquid Container, Bread Tray",
+    pieces: "Frying Pan, Saucepan, Pot, Meat Hook, Sausage Maker, Liquid Container, Bread Tray",
     station: "Meal Prep Station",
     cost: "1 Iron Ingot each",
     time: "2 s",
@@ -55,7 +54,7 @@ export const furnitureRecipes = [
   { pieces: "Oven Bottom, Oven Top, Milling Stone", station: "Meal Prep Station", cost: "1 Stone each", time: "2 s" },
   { pieces: "Trough", station: "Animal Station", cost: "1 Oak Planks", time: "2 s" },
   {
-    pieces: "Tool Shelf, Fire Pit, Cutting Board, Butter Churn, Butter Plate, Mixing Bowl, Empty Cup, Plate, Bowl",
+    pieces: "Tool Shelf, Fire Pit, Cutting Board, Butter Churn, Butter Plate, Mixing Bowl, Plate, Bowl",
     station: "Meal Prep Station",
     cost: "1 Oak Planks each",
     time: "2 s",
@@ -64,7 +63,7 @@ export const furnitureRecipes = [
   { pieces: "Lure", station: "Block Station", cost: "2 Oak Planks", time: "2 s" },
 ];
 export const furnitureCommands: WikiCommandSet = {
-  system: "InteractibleFurniture",
+  system: "Interactive Furniture",
   href: "/wiki/furniture",
   commands: [],
 };

@@ -115,7 +115,7 @@ export default function CookingPage() {
             piece("Saucepan"),
             <WikiItemText
               key="saucepan"
-              text="Fill with a cup of water or milk, add ingredients, then ladle the sauce onto food on a Plate. Flour makes a Thick sauce, and without it the sauce is Thin. Use a finished alcoholic brew instead of the water or milk for a Reduced sauce."
+              text="Over a lit Oven Bottom, fill with a cup of water or milk (or a finished alcoholic brew for a Reduced sauce). Once hot, add seasonings (salt, pepper, garnishes or spices) or sweeteners, plus flour for a Thick sauce (without it the sauce stays Thin), then ladle it onto food on a Plate."
             />,
           ],
           [
@@ -179,7 +179,7 @@ export default function CookingPage() {
             "2 raw carrots, potatoes, beetroots, pumpkins, tomatoes, onions, lettuce, cucumbers or corn",
             "1 cut vegetable",
           ],
-          ["Chop vegetables", "1 cut vegetable", "1 chopped vegetable"],
+          ["Chop vegetables", "1 cut vegetable", "1 chopped vegetable (used as a garnish)"],
           ["Chop", "1 olive, pistachio, rhubarb or garlic", "1 chopped garnish"],
           ["Cut seafood", "1 whole fish, jellyfish or octopus", "1 fish fillet, jellyfish cubes or octopus pieces"],
         ]}
@@ -194,15 +194,16 @@ export default function CookingPage() {
       <DataTable
         className="mt-4"
         minWidth="34rem"
-        columns={[{ header: "Hanging on the hook", width: "14rem" }, { header: "Yields in order" }]}
+        columns={[{ header: "Hanging on the hook", width: "14rem" }, { header: "Maximum yield (in order)" }]}
         rows={[
-          ["Whole chicken", "2 chicken legs, 3 chicken, then 2 bones"],
-          ["Other roasts", "7 pieces of that meat, then 4 bones"],
+          ["Whole chicken", "Up to 2 chicken legs and 3 chicken, then 2 bones"],
+          ["Other roasts", "Up to 7 pieces of that meat, then 4 bones"],
           ["Sausage chain", "5 sausages"],
         ]}
       />
       <p className={`mt-3 ${body}`}>
-        How many pieces a roast actually holds depends on how well the animal was bred and cared for (see{" "}
+        A roast always gives at least 1 meat cut (or 2 legs and 1 chicken for a whole chicken) before the bones, and
+        scales up to the maximums above based on how well the animal was bred and cared for (see{" "}
         <Link href="/wiki/animal-husbandry#quality" className={link}>
           Animal Husbandry
         </Link>
@@ -214,9 +215,9 @@ export default function CookingPage() {
         Each character has its own hunger, and a full stomach does not heal you the way it does in normal Minecraft. As
         you play, your hunger drains. Filling your hunger bar and keeping a good diet are separate goals. Fresher food
         and more stars improve your diet, but eating at full hunger does not. Your diet is rated from Terrible to
-        Fantastic. A better diet gives you more damage, health, mana and critical chance, and shorter cooldowns. It also
-        slowly restores your health, in and out of combat. Eating the same few ingredients over and over lowers your
-        rating, so vary your meals.
+        Fantastic, and chat announces your new rating whenever eating moves you to a different tier. A better diet gives
+        you more damage, health, mana and critical chance, and shorter cooldowns. It also slowly restores your health,
+        in and out of combat. Eating the same few ingredients over and over lowers your rating, so vary your meals.
       </p>
       <p className={`mt-3 ${body}`}>
         A dish&apos;s stars come from the average of its main ingredients. A seasoning with fewer stars than that can

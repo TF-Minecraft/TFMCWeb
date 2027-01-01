@@ -23,7 +23,7 @@ const partLink = (slug: string, name: string) => (
 export default function TrainsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Trains"
       intro="Carry people and cargo along track you lay yourself. Once you teach a train its route, it can drive without you."
     >
@@ -101,21 +101,39 @@ export default function TrainsPage() {
 
       <WikiSectionHeading id="coupling">Couple the cars</WikiSectionHeading>
       <p className={body}>
-        To couple two cars, sneak and right-click one train car, then the next. Who may do this depends on the
-        car&apos;s{" "}
+        To couple a car to a train, sneak and right-click the car you want to attach, then sneak and right-click the
+        Simple Locomotive or the last coupled car. Who may do this depends on each car&apos;s{" "}
         <Link href="/wiki/vehicles#ownership" className={link}>
           whitelist
         </Link>
-        . Once coupled, each car keeps its own whitelist, but the Locomotive&apos;s tickets count for the whole train.
+        . Once coupled, each car keeps its own whitelist, the Locomotive&apos;s tickets count for the whole train, and
+        the car stays attached to that train (there is no uncouple action).
       </p>
       <p className={`mt-3 ${body}`}>
         Couple a Coal Car behind the Simple Locomotive and fill its Coal Bunker with Coal Blocks. It then feeds the
         engine along the way.
       </p>
-      <p className={`mt-3 ${body}`}>
-        You can push the Simple Locomotive above 100% throttle. This is called overdrive and burns more fuel. The panel
-        at the side of your screen shows it.
+
+      <WikiSectionHeading id="driving">Drive a train</WikiSectionHeading>
+      <p className={body}>
+        Right-click the Simple Locomotive to board the driver&apos;s seat, then use{" "}
+        <code className="text-[var(--tfmc-accent)]">/vf keybinds</code> to check your controls at any time:
       </p>
+      <ul className={`mt-2 list-disc space-y-2 pl-5 ${body}`}>
+        <li>
+          <strong>W</strong> speeds up and <strong>S</strong> slows down or reverses.
+        </li>
+        <li>
+          Pushing <strong>W</strong> above 100% throttle activates <strong>overdrive</strong>, which burns more fuel.
+          The panel at the side of your screen shows when overdrive is ready, active or cooling down.
+        </li>
+        <li>
+          <strong>A</strong> and <strong>D</strong> pick the left or right branch when approaching a junction.
+        </li>
+        <li>
+          <strong>Sneak</strong> opens the seat menu to dismount or change settings.
+        </li>
+      </ul>
 
       <WikiSectionHeading id="routes">Teach a train a route</WikiSectionHeading>
       <p className={body}>
@@ -202,7 +220,7 @@ export default function TrainsPage() {
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>The whole train moves up to 576 items at each stop, which is 9 stacks of 64.</li>
-        <li>A car only takes the items it accepts, and Coal Cars are skipped.</li>
+        <li>Docks load and unload Flat Cars only; Coal Cars are skipped.</li>
         <li>A dock only works with cars owned by the character who marked it.</li>
         <li>Docks keep working while the train runs with nobody near.</li>
       </ul>

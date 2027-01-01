@@ -18,7 +18,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function InjuryAndDeathPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Injury & Death"
       intro="What happens when your character is beaten, hurt or killed, and who gets their belongings if they die for good."
     >
@@ -156,8 +156,9 @@ export default function InjuryAndDeathPage() {
           , your items go into a grave they can loot.
         </li>
         <li>
-          If you are in an evil RP session and your character survives the death, your grave is unlocked and anyone can
-          loot it.
+          If you are in an evil RP session and survive the death (for example, because that same killer already struck
+          you within the last 24 hours and cannot strike you again), your items go into an unlocked grave that anyone
+          can loot.
         </li>
         <li>A strike that kills your character always leaves a grave that only the killer can open.</li>
       </ul>
@@ -396,9 +397,10 @@ export default function InjuryAndDeathPage() {
         .
       </p>
       <p className={`mt-3 ${body}`}>
-        The will is fixed when your character dies for good. 24 hours later the heir receives everything, and collects
-        stored items with <code className={code}>/estate collect</code>. Letters still waiting for your character go to
-        the heir too.
+        The will is fixed when your character dies for good. 24 hours later, your money, property, pets and pending
+        letters pass to the heir automatically. Any items left in your character&apos;s inventory, armour, off hand or
+        ender chest (such as after using End character, or items not put into a grave) are collected by the heir with{" "}
+        <code className={code}>/estate collect</code>.
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>

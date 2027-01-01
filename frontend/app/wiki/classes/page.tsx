@@ -56,14 +56,18 @@ export default function ClassesPage() {
       </p>
       <p className={`mt-3 ${body}`}>
         Archer, Bard, Guardian, Paladin and Warrior are starting points. They have no skills and no class equipment of
-        their own. At class level 2 each of them splits into 3 <strong>subclasses</strong>, and the subclass you pick
+        their own. You earn Class EXP by killing creatures and from{" "}
+        <Link href="/wiki/codex" className={link}>
+          Codex
+        </Link>{" "}
+        discoveries. At class level 2 each of them splits into 3 <strong>subclasses</strong>, and the subclass you pick
         decides your gear and skills. The game reminds you to pick one with <code className={code}>/class</code>, and
         your level carries over.
       </p>
       <p className={`mt-3 ${body}`}>
         Mage is a starting point too. Its 3 subclasses are called <strong>paths</strong>: Invoker, Conjurer and
-        Battlemage. You can pick a path from class level 1. A Mage without a path has no class equipment, so it cannot
-        use Mage weapons or Mage Armour, and chat reminds it every 10 minutes to pick one with{" "}
+        Battlemage. You can pick a path from class level 1. A Mage without a path has no class equipment, so you cannot
+        use Mage weapons or Mage Armour, and chat reminds you every 10 minutes to pick one with{" "}
         <code className={code}>/class</code>.
       </p>
       <p className={`mt-3 ${body}`}>Musketeer has no subclasses and keeps its own equipment from the start.</p>
@@ -125,6 +129,16 @@ export default function ClassesPage() {
             <p className={`mt-2 ${body}`}>
               <strong>Equipment:</strong> <WikiItemText text={base.equipment} />.
             </p>
+          ) : base.id === "mage" ? (
+            <DataTable
+              className="mt-2"
+              columns={[{ header: "Path", nowrap: true }, { header: "Equipment" }, { header: "Role" }]}
+              rows={pathsOf(base.id).map((path) => [
+                path.name,
+                <WikiItemText key={`${path.id}-equipment`} text={path.equipment} />,
+                path.lore,
+              ])}
+            />
           ) : (
             <DataTable
               className="mt-2"
@@ -189,6 +203,11 @@ export default function ClassesPage() {
         />
       </div>
       <p className={`mt-3 ${body}`}>
+        For Martial and Semi-caster subclasses, Slot III opens at level 7 before Slot II at level 12 because Slot III is
+        the restricted slot (a weaker passive for Martial, or passive-only for Semi-caster), while Slot II is a full
+        slot saved for Act 2.
+      </p>
+      <p className={`mt-3 ${body}`}>
         Mage paths and Musketeers have no skills for the skill bar, so the table does not apply to them.
       </p>
       <p className={`mt-3 ${body}`}>
@@ -219,12 +238,7 @@ export default function ClassesPage() {
       <p className={body}>
         The current story act sets the highest level a subclass, a Mage (with or without a path) or a Musketeer can
         reach. The server is in <strong>Act 1</strong>, so the cap is 11. Archer, Bard, Guardian, Paladin and Warrior
-        stop at level 6 whatever the act, which is another reason to pick your subclass at level 2. Class EXP comes from
-        killing creatures and from{" "}
-        <Link href="/wiki/codex" className={link}>
-          Codex
-        </Link>{" "}
-        discoveries.
+        stop at level 6 whatever the act, which is another reason to pick your subclass at level 2.
       </p>
       <div className="mt-4">
         <DataTable
@@ -240,8 +254,13 @@ export default function ClassesPage() {
 
       <WikiSectionHeading id="path-skills">Subclass skills</WikiSectionHeading>
       <p className={body}>
-        Each subclass&apos;s skills are listed below. The in-game tooltips show each skill&apos;s effect, mana cost and
-        cooldown at every skill level.
+        Each subclass&apos;s skills are listed below. Every subclass also has <strong>Recovery</strong>, which is always
+        on and needs no slot (see{" "}
+        <a href="#skills" className={link}>
+          Skill slots and points
+        </a>
+        ). The in-game tooltips show each skill&apos;s effect, along with any mana cost, cooldown or timing at every
+        skill level.
       </p>
       <h3 id="statuses" className={h3}>
         Statuses
@@ -255,22 +274,28 @@ export default function ClassesPage() {
       <p className={`mt-2 ${body}`}>
         Skills that remove statuses, such as Bless and Restoration, do not end Stunned or Bleeding.
       </p>
-      {subclasses.map((path) => (
-        <div key={path.id}>
-          <h3 id={`path-${path.id}`} className={h3}>
-            {path.name}
-          </h3>
-          <p className={`mt-1 ${body}`}>
-            {`${path.type} ${baseClasses.find((b) => b.id === path.base)?.name} subclass.`} {path.lore}
-            {path.magic ? ` Magic: ${path.magic}.` : ""}
-          </p>
-          <DataTable
-            className="mt-2"
-            columns={[{ header: "Skill", nowrap: true }, { header: "Kind", nowrap: true }, { header: "What it does" }]}
-            rows={path.skills.map((id) => [skills[id].name, skillKind(id), skills[id].description])}
-          />
-        </div>
-      ))}
+      {subclasses
+        .filter((path) => path.skills.length > 0)
+        .map((path) => (
+          <div key={path.id}>
+            <h3 id={`path-${path.id}`} className={h3}>
+              {path.name}
+            </h3>
+            <p className={`mt-1 ${body}`}>
+              {`${path.type} ${baseClasses.find((b) => b.id === path.base)?.name} subclass.`} {path.lore}
+              {path.magic ? ` Magic: ${path.magic}.` : ""}
+            </p>
+            <DataTable
+              className="mt-2"
+              columns={[
+                { header: "Skill", nowrap: true },
+                { header: "Kind", nowrap: true },
+                { header: "What it does" },
+              ]}
+              rows={path.skills.map((id) => [skills[id].name, skillKind(id), skills[id].description])}
+            />
+          </div>
+        ))}
 
       <WikiSectionHeading id="attributes">Attributes</WikiSectionHeading>
       <p className={body}>
@@ -317,19 +342,6 @@ export default function ClassesPage() {
         you can buy are on{" "}
         <Link href="/wiki/professions" className={link}>
           Professions &amp; Perks
-        </Link>
-        .
-      </p>
-
-      <WikiSectionHeading id="parties">Parties</WikiSectionHeading>
-      <p className={body}>
-        Use <code className={code}>/party</code> to group up with other players for{" "}
-        <Link href="/wiki/characters#chat" className={link}>
-          out-of-character party chat
-        </Link>{" "}
-        and{" "}
-        <Link href="/wiki/dungeons#party" className={link}>
-          Trial Rooms
         </Link>
         .
       </p>

@@ -10,7 +10,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function GuildsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Guilds & Trade"
       intro={
         <>
@@ -126,6 +126,13 @@ export default function GuildsPage() {
       <p className={`mt-3 ${body}`}>
         The main guild can also upgrade Max Administrative Power, Max Diplomatic Capacity and Administrative Power Gain.
       </p>
+      <p className={`mt-3 ${body}`}>
+        A guild can also{" "}
+        <Link href="/wiki/faction-vehicles#upkeep-only" className={link}>
+          pay the upkeep of its members&apos; vehicles
+        </Link>
+        .
+      </p>
 
       <h3 className={subheading}>Loans</h3>
       <p className={`mt-3 ${body}`}>If you lead a guild, you can lend money to another guild:</p>
@@ -176,7 +183,9 @@ export default function GuildsPage() {
 
       <WikiSectionHeading id="leader-actions">Leader actions</WikiSectionHeading>
       <p className={body}>
-        These buttons are in <code className={code}>/guild menu</code>:
+        A guild leader opens their own guild with <code className={code}>/guild menu</code>. To open another
+        guild&apos;s menu inside the faction, the faction leader opens <code className={code}>/faction menu</code>, goes
+        to <strong>Guilds</strong> and clicks that guild:
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
@@ -232,8 +241,8 @@ export default function GuildsPage() {
           at level 1 is removed.
         </li>
         <li>
-          Train stations can be upgraded. Level 2 costs 35 d a day, takes 3 days to build and holds 3 fixed guns. Level
-          3 costs 100 d a day, takes 5 days and holds 4.
+          Train stations can be upgraded. Level 2 costs 35 d a day, takes 3 days to build and holds 3 emplacements.
+          Level 3 costs 100 d a day, takes 5 days and holds 4.
         </li>
         <li>
           Installations have no train slot. Trains go in the{" "}
@@ -243,13 +252,6 @@ export default function GuildsPage() {
           instead.
         </li>
       </ul>
-      <p className={`mt-3 ${body}`}>
-        A guild can also{" "}
-        <Link href="/wiki/faction-vehicles#upkeep-only" className={link}>
-          pay the upkeep of its members&apos; vehicles
-        </Link>
-        .
-      </p>
 
       <WikiSectionHeading id="trade-income" intro="Where a guild's trade income comes from, and how to get more of it.">
         Trade income
@@ -295,9 +297,14 @@ export default function GuildsPage() {
         same way. A faction that closes its economy or embargoes you cuts most of that share off.
       </p>
       <p className={`mt-3 ${body}`}>
-        Trade and production can also travel along railways, sea lanes and air routes between installations. Railways
-        carry the most, then sea lanes. Air routes carry trade but no production. Some is lost over long distances.
-        Whose installations your guilds can use is under{" "}
+        Trade and production can also travel between finished installations along railways, sea lanes and air routes.
+        Ports link across water, airports link directly to other airports, and railways link installations connected by
+        laid{" "}
+        <Link href="/wiki/trains" className={link}>
+          train tracks
+        </Link>
+        . Railways carry the most, then sea lanes. Air routes carry trade but no production. Some is lost over long
+        distances. Whose installations your guilds can use is under{" "}
         <a href="#trade" className={link}>
           Trade between realms
         </a>
@@ -351,7 +358,7 @@ export default function GuildsPage() {
         </li>
         <li>
           <strong>Embargo</strong>: the embargoed faction&apos;s guilds lose almost all their trade power and production
-          in your provinces. Its members can&apos;t buy at your members&apos; barter shops either.
+          in your provinces. Its members can&apos;t buy at your members&apos; player-run barter shops either.
         </li>
         <li>
           <strong>Vassalage law</strong>: Extractive gives your guilds much more trade power and some production in your
@@ -379,7 +386,11 @@ export default function GuildsPage() {
         </li>
         <li>
           <strong>Strained Government</strong> shows in the guild menu when a guild has more branch levels than the main
-          guild can support. That guild&apos;s trade power is cut.
+          guild can support (see{" "}
+          <Link href="/wiki/factions#stability" className={link}>
+            Weak State
+          </Link>
+          ). That guild&apos;s trade power is cut.
         </li>
       </ul>
       <h3 className={subheading}>Taxes, upkeep and tariffs</h3>
@@ -406,7 +417,9 @@ export default function GuildsPage() {
         </li>
       </ul>
       <p className={`mt-3 ${body}`}>A subject&apos;s vassal tax comes from its main guild&apos;s income.</p>
-      <h3 className={subheading}>The new day</h3>
+      <h3 id="new-day" className={subheading}>
+        The new day
+      </h3>
       <p className={`mt-3 ${body}`}>
         A new faction day starts at 12:00 Paris time. The menus count down to it as <strong>New day in</strong>. If the
         server is down at that time, the new day starts when it is back. At the new day:

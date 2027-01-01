@@ -116,17 +116,27 @@ export default function CharactersPage() {
           <Link href="/wiki/classes" className={link}>
             class
           </Link>{" "}
-          and a race: Human, Elf, Orc, Goblin, Dwarf, Dryad or Oseni.
+          and a race: Human, Elf, Orc, Goblin, Dwarf, Dryad or Oseni. Every race starts with the same attributes; your
+          race sets your maximum age and your automatic race clue.
         </li>
-        <li>Set your character&apos;s age.</li>
+        <li>
+          Set your character&apos;s age. Characters must be at least 18, up to your race&apos;s age cap (90 for Orc and
+          Goblin, 110 for Human, 160 for Dwarf and Oseni, 210 for Elf and Dryad).
+        </li>
         <li>
           Pick background traits: homeland, cataclysm, reclamation, motivation, gift (pick 2), virtue, combat, physical
-          (pick 1 to 3) and celestial.
+          (pick 1 to 3) and celestial. Except for homeland, these traits add attribute points, and cataclysm,
+          reclamation, motivation and physical traits also add profession EXP bonuses. The creator shows each
+          trait&apos;s bonuses as you pick.
         </li>
         <li>
-          Spend all 12 attribute points. Every race starts with 4 in each attribute. Each point you add to an attribute
-          costs double the one before: 1, then 2, then 4. The <strong>Reset</strong> and <strong>Balanced</strong>{" "}
-          buttons help.
+          Spend all 12{" "}
+          <Link href="/wiki/classes#attributes" className={link}>
+            attribute
+          </Link>{" "}
+          points. Every race starts with 4 in each attribute before your background traits are added. Each point you add
+          to an attribute costs double the one before: 1, then 2, then 4. The <strong>Reset</strong> and{" "}
+          <strong>Balanced</strong> buttons help.
         </li>
         <li>
           Pick 3 to 5 personality traits. A callous, cynical, deceitful, greedy or spiteful personality can also take up
@@ -174,8 +184,12 @@ export default function CharactersPage() {
       <WikiSectionHeading id="starter-kit">Starter kit</WikiSectionHeading>
       <p className={body}>
         Once you are playing, <code className={code}>/rpcharacter kit starter</code> gives you an{" "}
-        <WikiItemLink name="Iron Hunting Knife" />, 32 gold coins, 32 dry rations, a writable book, a bundle and a brown
-        bed. Each character can claim it once, and you must wait 48 hours between claims on different characters.
+        <WikiItemLink name="Iron Hunting Knife" />, 32{" "}
+        <Link href="/wiki/economy#coins" className={link}>
+          Gold Denars
+        </Link>
+        , 32 dry rations, a writable book, a bundle and a brown bed. Each character can claim it once, and you must wait
+        48 hours between claims on different characters.
       </p>
       <p className={`mt-3 ${body}`}>
         On your website profile you can give the kit&apos;s knife and book your own look. If you do, you can&apos;t
@@ -251,10 +265,10 @@ export default function CharactersPage() {
         ).
       </p>
       <p className={`mt-3 ${body}`}>
-        <code className={code}>/players</code>, or <strong>Who&apos;s online</strong> in the Quick Actions menu (the G
-        key), lists everyone online. Hover a name to see the account, rank and ping, and click it to open that
-        character&apos;s sheet. The list is out of character, so masks do not hide sheets there. The same menu also has
-        a <strong>Playtime leaderboard</strong>.
+        <code className={code}>/players</code>, or <strong>Who&apos;s online</strong> in Minecraft&apos;s Quick Actions
+        menu (press the G key), lists everyone online. Hover a name to see the account, rank and ping, and click it to
+        open their character card. The list is out of character, so masks do not hide cards there. The Quick Actions
+        menu also has a <strong>Playtime leaderboard</strong>.
       </p>
 
       <WikiSectionHeading id="clues">Clues</WikiSectionHeading>
@@ -299,32 +313,65 @@ export default function CharactersPage() {
         <DataTable
           columns={[
             { header: "Channel", nowrap: true },
+            { header: "ID", nowrap: true },
             { header: "Command" },
             { header: "Who hears it" },
             { header: "What it's for" },
           ]}
           rows={[
-            ["In-character speech", "/rp", "Within 15 blocks", "Normal talking as your character"],
-            ["Shout", "/shout", "Within 24 blocks", "A raised voice"],
-            ["Yell", "/yell (/y)", "Within 48 blocks", "Your loudest shout, in bold red"],
-            ["Whisper", "/whisper (/wh)", "Within 2 blocks", "Quiet words for someone right beside you"],
-            ["Action", "/me", "Within 20 blocks", "Emotes and actions, shown as narration"],
-            ["Scene", "/scene", "Within 20 blocks", "Describing the scene, with no speech bubble"],
-            ["Local OOC", "/looc", "Within 20 blocks", "Out-of-character talk with people nearby"],
-            ["Global OOC", "/ooc", "Everyone online", "Server-wide out-of-character chat"],
-            ["Guild OOC", "/gooc", "Your guild", "Out-of-character talk with your guild"],
-            ["Faction OOC", "/fooc", "Your faction", "Out-of-character talk with your faction"],
-            ["Realm OOC", "/rooc", "Your whole realm", "Includes your overlord and subject factions"],
-            ["Party OOC", "/pooc", "Your RP party", "Out-of-character talk with the party you made with /party"],
+            ["In-character speech", "rp", "/rp", "Within 15 blocks", "Normal talking as your character"],
+            ["Shout", "shout", "/shout", "Within 24 blocks", "A raised voice"],
+            ["Yell", "yell", "/yell (/y)", "Within 48 blocks", "Your loudest shout, in bold red"],
+            ["Whisper", "whisper", "/whisper (/wh)", "Within 2 blocks", "Quiet words for someone right beside you"],
+            ["Action", "action", "/me", "Within 20 blocks", "Emotes and actions, shown as narration"],
+            ["Scene", "scene", "/scene", "Within 20 blocks", "Describing the scene, with no speech bubble"],
+            ["Local OOC", "looc", "/looc", "Within 20 blocks", "Out-of-character talk with people nearby"],
+            ["Global OOC", "ooc", "/ooc", "Everyone online", "Server-wide out-of-character chat"],
+            ["Guild OOC", "gooc", "/gooc", "Your guild", "Out-of-character talk with your guild"],
+            ["Faction OOC", "fooc", "/fooc", "Your faction", "Out-of-character talk with your faction"],
+            ["Realm OOC", "rooc", "/rooc", "Your whole realm", "Includes your overlord and subject factions"],
+            [
+              "Party OOC",
+              "pooc",
+              "/pooc",
+              "Your RP party",
+              "Out-of-character talk with the party you made with /party",
+            ],
           ]}
         />
       </div>
+      <p className={`mt-3 ${body}`}>
+        <code className={code}>/channel &lt;id&gt;</code> accepts <code className={code}>rp</code>,{" "}
+        <code className={code}>ooc</code>, <code className={code}>looc</code>, <code className={code}>whisper</code>,{" "}
+        <code className={code}>shout</code>, <code className={code}>yell</code> and <code className={code}>action</code>
+        . <code className={code}>/channeltoggle &lt;id&gt;</code> accepts <code className={code}>looc</code>,{" "}
+        <code className={code}>ooc</code>, <code className={code}>gooc</code>, <code className={code}>fooc</code> and{" "}
+        <code className={code}>pooc</code>.
+      </p>
       <Callout className="mt-4">
         Walls and distance affect in-character speech. A speaker who is partly blocked or near the edge of range comes
         through with cut-off words. If you can barely hear them, their name shows as <code className={code}>???</code>,
         and at the very edge you only get <em>*muffled voices*</em>. Glass and leaves block very little sound, obsidian
         a lot. A listener with more Charisma makes out more of a muffled speaker&apos;s words.
       </Callout>
+
+      <WikiSectionHeading id="parties">Parties</WikiSectionHeading>
+      <p className={body}>
+        Use <code className={code}>/party</code> (a shortcut for <code className={code}>/rpcharacter party</code>) to
+        group up with other players for <code className={code}>/pooc</code> party chat and{" "}
+        <Link href="/wiki/dungeons#party" className={link}>
+          Trial Rooms
+        </Link>
+        . Run <code className={code}>/party create &lt;name&gt;</code> to start one, then{" "}
+        <code className={code}>/party invite &lt;player&gt;</code>. Invites expire after 60 seconds, and the invited
+        player accepts with <code className={code}>/party join</code>.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        <code className={code}>/party info</code> lists your party members,{" "}
+        <code className={code}>/party kick &lt;player&gt;</code> removes someone and{" "}
+        <code className={code}>/party leave</code> leaves. Members stay in the party when they log out, and the party
+        ends when its leader leaves.
+      </p>
 
       <WikiSectionHeading id="rolling">Rolling dice</WikiSectionHeading>
       <p className={body}>

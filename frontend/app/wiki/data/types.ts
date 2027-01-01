@@ -250,8 +250,12 @@ export type StationInfo = {
   icon: string;
   /** The verified input that opens or operates this station. */
   interaction: "Right click" | "Shift + Right click";
+  /** True when right-clicking uses the block directly without opening a menu. */
+  noMenu?: boolean;
   /** A registered guide that explains non-grid recipes or the station's wider workflow. */
   guide?: { href: string; label: string };
+  /** Additional related guides linked alongside `guide`. */
+  extraGuides?: Array<{ href: string; label: string }>;
   model?: { url: string; texture?: string; textures?: Record<string, string>; textureAnimationUrl?: string };
   fallbackTexture?: string;
   /** How to craft the physical station block/furniture itself, if it has one. */
