@@ -33,6 +33,8 @@ describe("material acquisition", () => {
     const html = renderToStaticMarkup(await MaterialDetailPage({ params: Promise.resolve({ slug }) }));
     expect(html).toContain("Lucky Miner I");
     expect(html).not.toContain("0.05%");
+    expect(html).toContain("Gathering");
+    expect(html).toContain("/gather");
     expect(html).toContain("Rare Ore Mine");
     expect(html).not.toContain("50%");
     expect(html).not.toContain("No crafting recipe. This material comes from loot");

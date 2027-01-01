@@ -19,7 +19,7 @@ const subheading = "mt-6 text-sm font-semibold uppercase tracking-wide text-[var
 export default function GemInfusionPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Gems & Goldsmithing"
       width="lg"
       intro="Blank gemstones are infused with a stat at an Enchanting Table. Infused gems go into the sockets of forged gear, or a goldsmith sets one in gold jewellery."
@@ -73,8 +73,8 @@ export default function GemInfusionPage() {
         <Link href="/wiki/gathering#treasure" className={link}>
           treasure
         </Link>{" "}
-        can be a Pouch of Basic or Polished Gemstones. Right-click a Pouch of Basic, Polished, Radiant or Mythical
-        Gemstones to get 1 random gemstone of that kind.
+        can be a Pouch of Basic, Polished, Radiant or Mythical Gemstones. Right-click a pouch to get 1 random gemstone
+        of that grade.
       </p>
       <ol className={`mt-3 list-decimal space-y-2 pl-5 ${body}`}>
         <li>Right-click the Enchanting Table with a blank gemstone to put it in. A batch holds up to 10.</li>

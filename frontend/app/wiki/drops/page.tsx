@@ -12,7 +12,7 @@ export default function DropsPage() {
   const data = { activities: rewardActivities, items: rewardItems, links };
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Drops & Rewards"
       width="lg"
       intro="Look up an item to see where you can get it and what your chances are. Pick an activity to choose your equipment and perks. All chances are for Act 1."

@@ -21,7 +21,7 @@ const piece = (name: string) => (
 export default function CookingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Cooking"
       width="lg"
       intro="You cook on furniture placed in the world, not in a menu. Food keeps track of how fresh it is, how it was cooked and how it was seasoned, and has a quality from 1 to 5 stars."
@@ -115,7 +115,7 @@ export default function CookingPage() {
             piece("Saucepan"),
             <WikiItemText
               key="saucepan"
-              text="Fill with a cup of water or milk, add ingredients, then ladle the sauce onto food on a Plate. Flour makes a Thick sauce, and without it the sauce is Thin."
+              text="Fill with a cup of water or milk, add ingredients, then ladle the sauce onto food on a Plate. Flour makes a Thick sauce, and without it the sauce is Thin. Use a finished alcoholic brew instead of the water or milk for a Reduced sauce."
             />,
           ],
           [
