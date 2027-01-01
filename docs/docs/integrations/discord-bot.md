@@ -1,7 +1,7 @@
 # TFMC Discord bot
 
 The bot runs as Red-DiscordBot on AMP instance `TFMCDiscordBot01`. MinecraftBan,
-Precedent and PatchNotes sources are maintained under
+Precedent, PatchNotes and Feedback sources are maintained under
 [`TFMCWeb/discord/`](../../../discord).
 Other cogs, including SkinsReview and Patreon, are installed separately on AMP.
 TFMCWeb is the Minecraft plugin; TFMCWeb stores the verified account links.
@@ -19,6 +19,7 @@ TFMCWeb is the Minecraft plugin; TFMCWeb stores the verified account links.
 | Precedent | `/case-log [user]` (staff) logs a case against a Discord account, with its Minecraft identity when linked; `/precedent <info>` (staff+helper) searches precedent — see [precedent.md](precedent.md) |
 | Patreon | `patreon` cog - supporter link/status/unlink, role outbox, DMs, staff lookup and sync tools — see [patreon.md](patreon.md) |
 | Reddit ad | `redditad` cog - opens the weekly Reddit ad run, hands staff their posting-page link, pings after an hour with Skip, posts the links message — see [reddit-ad.md](reddit-ad.md) |
+| Feedback | `feedback` cog - once a day, a count of new feedback box messages to the staff channel or to the picked staff, and `/feedback-post` for the link to the form - see [ops/feedback.md](../ops/feedback.md#discord) |
 | Geopolitics | `geopolitics` cog - posts wars and their battles in the geopolitics channel, one thread per war, and DMs the defenders — see [war-history.md](../map/war-history.md#discord-notifications) |
 
 The bot does **not** execute in-game bans (Essentials owns MC bans).
@@ -118,7 +119,7 @@ From a TFMCWeb checkout:
 ```sh
 python3.11 -m venv .venv-bot
 .venv-bot/bin/python -m pip install -r discord/requirements-test.txt
-.venv-bot/bin/python -m pytest -q discord/test_identity_commands.py
+.venv-bot/bin/python -m pytest -q discord/test_identity_commands.py discord/test_feedback.py
 ```
 
 They exercise real command definitions and modals against a local HTTP server;

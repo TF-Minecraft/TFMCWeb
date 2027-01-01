@@ -74,6 +74,8 @@ const ERROR_MESSAGES: Record<string, string> = {
   query_too_long: "Search for 64 characters or fewer.",
   directory_busy: "The player list is busy. Try again in a moment.",
   report_not_found: "No report with that code in the last 30 days.",
+  message_not_found: "That message is gone, or wasn’t sent to you.",
+  feedback_unavailable: "The feedback box isn’t answering. Try again in a moment.",
   audit_unavailable: "This can’t be shown because the view couldn’t be logged. Try again.",
   staff_alt_not_found: "That staff alt link has already been removed.",
 };

@@ -67,7 +67,8 @@ foreign keys enforced and the same time limits, and the result shows the rows
 changed. SQL runs under a separate Postgres login that owns no persistent objects
 and belongs to no other roles. It may SELECT from public tables and INSERT,
 UPDATE and DELETE ordinary data. Views, `admin_audit`, `schema_migrations`
-and their inherited or partitioned descendants are read only. It cannot reset
+and their inherited or partitioned descendants are read only. It has no access to
+`feedback_*`, whose readers the sender chose ([feedback box](feedback.md)). It cannot reset
 sequence counters, create persistent large objects, create triggers/functions, or
 create, alter, truncate or drop tables. These restrictions are database grants;
 they apply even if a statement bypasses the studio's text checks.

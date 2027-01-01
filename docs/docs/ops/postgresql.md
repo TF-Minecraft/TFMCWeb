@@ -135,7 +135,7 @@ set it to `false` if preview creation, redeployment or teardown stops working.
 
 The trusted controller creates the schema under the preview owner, clones site-table data, scrubs
 credentials and validates Studio before starting branch images. The site tables are Dev's public tables
-except Precedent (`precedent_*`), patch notes (`patchnote_*`) and `schema_migrations`. Its credentials stay
+except Precedent (`precedent_*`), patch notes (`patchnote_*`), feedback messages (`feedback_*`) and `schema_migrations`. Its credentials stay
 inside trusted Dev tooling. Failed creation, redeploy, expiry, branch deletion and orphan cleanup retain
 their metadata until the marked database and roles have been removed. Detailed environment, networking and
 lifecycle behaviour is in [DEPLOY.md](../../DEPLOY.md#branch-previews).

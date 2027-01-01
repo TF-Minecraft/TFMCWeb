@@ -1,0 +1,9 @@
+# Copy to config.yml next to this file and fill in real values. Do not commit config.yml.
+# See TF-Minecraft/TFMCWeb: docs/docs/ops/feedback.md.
+
+api_base_url: "http://127.0.0.1:8000"
+staff_key: "dev-staff-key"
+# Private staff channel for the daily count of messages sent to all staff. 0 sends none.
+staff_channel_id: 0
+# Role that may use /feedback-post. 0 lets nobody use it.
+staff_role_id: 0

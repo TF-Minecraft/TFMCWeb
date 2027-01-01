@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import FeedbackWindow from "./components/feedback/FeedbackWindow";
 import BackToGateButton from "./components/site/BackToGateButton";
 import HubAtmosphere from "./components/site/HubAtmosphere";
 import JoinServer from "./components/site/JoinServer";
@@ -129,6 +130,7 @@ export default function HubPage() {
           <BackToGateButton />
         </div>
       </div>
+      <FeedbackWindow />
     </main>
   );
 }

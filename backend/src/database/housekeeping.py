@@ -3,7 +3,8 @@
 A login code keeps its plaintext only while staff may still hand it out.
 Spending or revoking a code clears it at once; the sweep clears codes that
 expired unused. An expired code session can no longer sign anyone in or hold
-the cosmetic cooldown, so the sweep deletes it.
+the cosmetic cooldown, so the sweep deletes it. Feedback messages go 90 days after
+they were closed or after 6 months without activity, as the form promises.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import asyncio
 import logging
 
 from src import database
+from src.feedback import store as feedback
 
 INTERVAL_SECONDS = 3600
 
@@ -26,7 +28,8 @@ def sweep() -> dict[str, int]:
         ).rowcount
     with database.connect() as conn:
         sessions = conn.execute("DELETE FROM code_sessions WHERE expires_at < now()").rowcount
-    return {"expired_code_plaintext": cleared, "expired_code_sessions": sessions}
+    return {"expired_code_plaintext": cleared, "expired_code_sessions": sessions,
+            "expired_feedback": feedback.delete_expired()}
 
 
 async def housekeeping_loop(stop: asyncio.Event) -> None:

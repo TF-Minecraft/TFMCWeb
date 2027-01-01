@@ -28,6 +28,7 @@ it("puts each staff path under its tab, sub-pages included", () => {
   expect(adminSection("/admin/precedent")).toBe("precedent");
   expect(adminSection("/admin/codes")).toBe("codes");
   expect(adminSection("/admin/servers")).toBe("servers");
+  expect(adminSection("/admin/feedback")).toBe("feedback");
   expect(adminSection("/admin/diagnostics")).toBe("diagnostics");
   expect(adminSection("/admin/database/coreprotect")).toBe("database");
   expect(adminSection("/admin/railway")).toBe("accounts");

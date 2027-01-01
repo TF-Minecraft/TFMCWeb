@@ -1,0 +1,140 @@
+/** @vitest-environment jsdom */
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+
+import FeedbackWindow from "./FeedbackWindow";
+import { FeedbackApiError, type Conversation } from "@/lib/feedback/api";
+
+const api = vi.hoisted(() => ({
+  getFeedbackStaff: vi.fn(),
+  sendFeedback: vi.fn(),
+  lookUpFeedback: vi.fn(),
+  answerFeedback: vi.fn(),
+}));
+vi.mock("@/lib/feedback/api", async (original) => ({
+  ...(await original<typeof import("@/lib/feedback/api")>()),
+  ...api,
+}));
+
+const FOUND: Conversation = {
+  kind: "complaint",
+  sent_on: "2026-05-04",
+  place: null,
+  steps: null,
+  closed: false,
+  delayed: true,
+  has_reader: true,
+  entries: [
+    { from: "sender", on: "2026-05-04", text: "first" },
+    { from: "staff", on: "2026-05-05", text: "thanks" },
+  ],
+};
+
+beforeEach(() => {
+  // jsdom has no modal dialogs.
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  api.getFeedbackStaff.mockResolvedValue(["Ash", "Birch"]);
+  window.history.replaceState(null, "", "/#feedback");
+});
+afterEach(() => {
+  cleanup();
+  Object.values(api).forEach((mock) => mock.mockReset());
+  window.history.replaceState(null, "", "/");
+});
+
+const type = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+
+it("stays out of the page until its address is opened", () => {
+  window.history.replaceState(null, "", "/");
+  render(<FeedbackWindow />);
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(api.getFeedbackStaff).not.toHaveBeenCalled();
+  window.history.replaceState(null, "", "/#feedback");
+  fireEvent(window, new HashChangeEvent("hashchange"));
+  expect(screen.getByRole("dialog")).toBeTruthy();
+});
+
+it("is anonymous and for all staff unless changed, with the agreed privacy text", async () => {
+  api.sendFeedback.mockResolvedValue({ code: "ABCDE-FGHJK", delayed: true });
+  render(<FeedbackWindow />);
+  await screen.findByText("Ash, Birch");
+  expect(
+    screen.getByText(
+      "Staff won’t see who you are. We don’t save your account or IP with your message. Try to leave out details only you would know.",
+    ),
+  ).toBeTruthy();
+  expect(screen.getByText("How private is this?")).toBeTruthy();
+  type("What went wrong?", "it broke");
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  expect(await screen.findByText("ABCDE-FGHJK")).toBeTruthy();
+  expect(api.sendFeedback.mock.calls[0][0]).toMatchObject({ sender: "anonymous", to: "all", text: "it broke" });
+  // Escape must not lose a code that is shown once.
+  fireEvent(screen.getByRole("dialog"), new Event("cancel", { cancelable: true }));
+  expect(screen.getByText("ABCDE-FGHJK")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: /saved it/ }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(window.location.hash).toBe("");
+});
+
+it("sends to the picked staff only, and never to nobody", async () => {
+  api.sendFeedback.mockResolvedValue({ code: "X", delayed: true });
+  render(<FeedbackWindow />);
+  await screen.findByText("Ash, Birch");
+  type("What went wrong?", "it broke");
+  fireEvent.click(screen.getByLabelText("Only the staff I pick"));
+  fireEvent.click(screen.getByLabelText("Ash"));
+  fireEvent.click(screen.getByLabelText("Birch"));
+  expect((screen.getByRole("button", { name: "Send" }) as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.click(screen.getByLabelText("Birch"));
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  await screen.findByText("X");
+  expect(api.sendFeedback.mock.calls[0][0].to).toEqual(["Birch"]);
+});
+
+it("keeps the picks and shows who left when the staff list has changed", async () => {
+  render(<FeedbackWindow />);
+  await screen.findByText("Ash, Birch");
+  type("What went wrong?", "it broke");
+  fireEvent.click(screen.getByLabelText("Only the staff I pick"));
+  api.sendFeedback.mockRejectedValue(new FeedbackApiError("staff_changed", "The staff list has changed."));
+  api.getFeedbackStaff.mockResolvedValue(["Birch"]);
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  expect(((await screen.findByLabelText("Ash (no longer staff)")) as HTMLInputElement).checked).toBe(true);
+  expect(screen.getByRole("alert").textContent).toBe("The staff list has changed.");
+});
+
+it("shows only a notice while the box is shut", async () => {
+  api.getFeedbackStaff.mockRejectedValue(new FeedbackApiError("feedback_closed", "Not open."));
+  render(<FeedbackWindow />);
+  expect(await screen.findByText("Not open.")).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Send" })).toBeNull();
+});
+
+async function open(found: Conversation) {
+  api.lookUpFeedback.mockResolvedValue(found);
+  render(<FeedbackWindow />);
+  fireEvent.click(screen.getByRole("button", { name: "Read replies" }));
+  type("Your reply code", "CODE");
+  fireEvent.click(screen.getByRole("button", { name: "Open" }));
+  await screen.findByText("first");
+}
+
+it("answers with the code that opened the conversation", async () => {
+  api.answerFeedback.mockResolvedValue(FOUND);
+  await open(FOUND);
+  expect(screen.getByText("thanks")).toBeTruthy();
+  type("Your reply code", "OTHER");
+  type("Add something", "more");
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  await waitFor(() => expect(api.answerFeedback).toHaveBeenCalledWith("CODE", "more"));
+});
+
+it("offers to send it again when nobody is left to read it", async () => {
+  await open({ ...FOUND, has_reader: false });
+  expect(screen.queryByLabelText("Add something")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Send it again" }));
+  expect((screen.getByLabelText("What happened?") as HTMLTextAreaElement).value).toBe("first");
+  await screen.findByText("Ash, Birch");
+});

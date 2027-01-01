@@ -1,0 +1,11 @@
+{
+    "author": ["TFMC"],
+    "bot_version": [3, 5, 0],
+    "description": "Tell staff once a day how many feedback box messages are new, and post the link to the form.",
+    "hidden": true,
+    "install_msg": "Feedback installed. Copy config.example.yml to config.yml and fill it in; then reload.",
+    "name": "Feedback",
+    "requirements": ["PyYAML"],
+    "short": "Feedback box notices and form link",
+    "tags": ["feedback", "staff", "tfmc"]
+}
