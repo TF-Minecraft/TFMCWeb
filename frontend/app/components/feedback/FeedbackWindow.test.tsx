@@ -87,6 +87,23 @@ it("is anonymous and for all staff unless changed, with the agreed privacy text"
   expect(window.location.hash).toBe("");
 });
 
+it("runs one send at a time, also after leaving the form and coming back", async () => {
+  let arrive = () => {};
+  api.sendFeedback.mockReturnValue(new Promise<void>((resolve) => (arrive = resolve)));
+  render(<FeedbackWindow />);
+  await screen.findByText("Ash, Birch");
+  type("What went wrong?", "it broke");
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  fireEvent.click(screen.getByRole("button", { name: "Read replies" }));
+  fireEvent.click(screen.getByRole("button", { name: "Send a message" }));
+  await screen.findByText("Ash, Birch");
+  type("What went wrong?", "something else");
+  fireEvent.submit(screen.getByRole("button", { name: "Sending…" }).closest("form")!);
+  expect(api.sendFeedback).toHaveBeenCalledTimes(1);
+  arrive();
+  expect(await screen.findByText(api.sendFeedback.mock.calls[0][1])).toBeTruthy();
+});
+
 it("sends to the picked staff only, and never to nobody", async () => {
   api.sendFeedback.mockResolvedValue(undefined);
   render(<FeedbackWindow />);

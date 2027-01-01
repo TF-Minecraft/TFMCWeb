@@ -117,12 +117,16 @@ function Privacy() {
 
 function WriteForm({
   draft,
+  busy,
   codeFor,
+  onBusy,
   onDraft,
   onSent,
 }: {
   draft: FeedbackDraft;
+  busy: boolean;
   codeFor: (draft: FeedbackDraft) => string;
+  onBusy: (busy: boolean) => void;
   onDraft: (next: FeedbackDraft) => void;
   onSent: (sent: { code: string; delayed: boolean }) => void;
 }) {
@@ -130,7 +134,6 @@ function WriteForm({
   const [staff, setStaff] = useState<StaffPick[] | null>(null);
   const [staffProblem, setStaffProblem] = useState<FeedbackApiError | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
   const set = (change: Partial<FeedbackDraft>) => onDraft({ ...draft, ...change });
 
   const loadStaff = useCallback(async () => {
@@ -150,7 +153,7 @@ function WriteForm({
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (busy) return;
-    setBusy(true);
+    onBusy(true);
     setError(null);
     try {
       const code = codeFor(draft);
@@ -160,7 +163,7 @@ function WriteForm({
       setError(problem(err));
       if (err instanceof FeedbackApiError && err.code === "staff_changed") void loadStaff();
     } finally {
-      setBusy(false);
+      onBusy(false);
     }
   }
 
@@ -516,6 +519,8 @@ export default function FeedbackWindow() {
   const [open, setOpen] = useState(false);
   const [view, setView] = useState<"write" | "replies">("write");
   const [draft, setDraft] = useState(EMPTY);
+  // Kept here so that leaving the form mid-send can't start a second one: only one code can be shown.
+  const [sending, setSending] = useState(false);
   // The code of the last try. The same draft is sent again under it, in case the first try arrived.
   const attempt = useRef<{ draft: FeedbackDraft; code: string } | null>(null);
   const codeFor = (next: FeedbackDraft) => {
@@ -601,7 +606,9 @@ export default function FeedbackWindow() {
           {view === "write" ? (
             <WriteForm
               draft={draft}
+              busy={sending}
               codeFor={codeFor}
+              onBusy={setSending}
               onDraft={setDraft}
               onSent={(result) => {
                 setSent(result);
