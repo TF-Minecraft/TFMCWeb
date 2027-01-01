@@ -43,7 +43,17 @@ class _OAuthQueryFilter(logging.Filter):
         return True
 
 
+class _FeedbackFilter(logging.Filter):
+    """Drop the feedback form's access log lines: a line's time could tell who wrote an anonymous message."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        args = record.args
+        path = args[2] if isinstance(args, tuple) and len(args) >= 3 and isinstance(args[2], str) else ""
+        return path.split("?", 1)[0].rstrip("/") != "/feedback"
+
+
 logging.getLogger("uvicorn.access").addFilter(_OAuthQueryFilter())
+logging.getLogger("uvicorn.access").addFilter(_FeedbackFilter())
 
 # --------------------
 # Startup confirmation
@@ -57,6 +67,10 @@ async def lifespan(app: FastAPI):
     from src.database.migrate import migrate as migrate_postgres
 
     migrate_postgres(seed=True, retained_directory=DATA_DIR / "postgres-migrations")
+    from src.feedback import settings as feedback_settings
+
+    if os.environ.get("FEEDBACK_OPEN", "").strip() == "1" and not feedback_settings.is_open():
+        logger.warning("FEEDBACK_OPEN is set but FEEDBACK_EXCLUDED_ACCOUNTS is missing or unreadable; the form stays shut")
     from src.patreon.config import Config
     from src.patreon.service import sync_loop
 
@@ -185,6 +199,7 @@ from src.api.war_history_routes import war_history_router
 from src.api.patreon_routes import patreon_router
 from src.api.auth_routes import auth_router
 from src.api.diagnostic_routes import diagnostic_router
+from src.api.feedback_routes import feedback_router
 from src.api.reddit_ad_routes import reddit_ad_router
 from src.api.wrapped_routes import wrapped_router
 from src.api import admin_routes
@@ -220,5 +235,6 @@ app.include_router(war_history_router)
 app.include_router(patreon_router)
 app.include_router(auth_router)
 app.include_router(diagnostic_router)
+app.include_router(feedback_router)
 app.include_router(reddit_ad_router)
 admin_routes.install(app)

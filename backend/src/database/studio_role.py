@@ -5,7 +5,8 @@ Run with DATABASE_URL and DATABASE_STUDIO_PASSWORD in the environment:
 
 The login owns no persistent objects and belongs to no other roles. It can
 read public relations and edit ordinary tables, except admin_audit,
-schema_migrations and their descendants. User-defined views stay read-only.
+schema_migrations, the sign-in tables (READ_ONLY_TABLES) and their descendants. User-defined views stay read-only.
+It gets nothing on feedback_*: players choose which staff read those messages.
 Re-run after migrations to grant access to new tables. This changes no rows.
 Initial admin setup must explicitly restrict PUBLIC large-object constructor access.
 """
@@ -19,7 +20,10 @@ from psycopg import sql
 
 from .connection import database_url
 
-READ_ONLY_TABLES = {"admin_audit", "schema_migrations"}
+# Sign-in rows too: a made-up session would open another staff member's feedback messages.
+READ_ONLY_TABLES = {"admin_audit", "schema_migrations", "user_sessions", "discord_oauth_states",
+                    "preview_sign_in_tickets"}
+HIDDEN_TABLES = "feedback\\_%"  # a LIKE pattern
 LARGE_OBJECT_CONSTRUCTORS = ("lo_create", "lo_creat", "lo_from_bytea", "lo_import")
 
 
@@ -87,12 +91,24 @@ def provision(url: str, role: str, password: str, *, restrict_large_objects: boo
             "UNION SELECT i.inhrelid FROM pg_inherits i JOIN protected p ON p.oid = i.inhparent) "
             "SELECT oid FROM protected", (sorted(READ_ONLY_TABLES),),
         )]
+        hidden = conn.execute(
+            "WITH RECURSIVE hidden(oid) AS ("
+            "SELECT c.oid FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
+            "WHERE n.nspname = 'public' AND c.relname LIKE %s AND c.relkind IN ('r', 'p', 'v', 'm', 'f') "
+            "UNION SELECT i.inhrelid FROM pg_inherits i JOIN hidden h ON h.oid = i.inhparent) "
+            "SELECT hidden.oid, n.nspname, c.relname FROM hidden JOIN pg_class c ON c.oid = hidden.oid "
+            "JOIN pg_namespace n ON n.oid = c.relnamespace", (HIDDEN_TABLES,),
+        ).fetchall()
+        for _, schema, table in hidden:
+            conn.execute(sql.SQL("REVOKE ALL ON TABLE {}.{} FROM {}").format(
+                sql.Identifier(schema), sql.Identifier(table), ident))
+        hidden_oids = [oid for oid, *_ in hidden]
         tables = conn.execute(
             "SELECT c.oid, c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace "
             "WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p') ORDER BY c.relname",
         ).fetchall()
         for oid, table in tables:
-            if oid not in protected:
+            if oid not in protected and oid not in hidden_oids:
                 conn.execute(sql.SQL("GRANT INSERT, UPDATE, DELETE ON TABLE public.{} TO {}").format(
                     sql.Identifier(table), ident,
                 ))
@@ -120,6 +136,17 @@ def provision(url: str, role: str, password: str, *, restrict_large_objects: boo
         ).fetchone()[0]
         if unsafe:
             raise StudioRoleError("Effective grants bypass the studio restrictions; review the database grants first")
+        # A PUBLIC grant would still show the hidden tables, and a default grant would show
+        # the next one from the moment a migration creates it.
+        if conn.execute(
+            "SELECT EXISTS (SELECT 1 FROM unnest(%s::oid[]) t "
+            "WHERE has_table_privilege(%s, t, 'SELECT, INSERT, UPDATE, DELETE') "
+            "OR has_any_column_privilege(%s, t, 'SELECT, INSERT, UPDATE')) "
+            "OR EXISTS (SELECT 1 FROM pg_default_acl d CROSS JOIN aclexplode(d.defaclacl) a "
+            "WHERE d.defaclobjtype = 'r' AND a.grantee IN (0, (SELECT oid FROM pg_roles WHERE rolname = %s)))",
+            (hidden_oids, role, role, role),
+        ).fetchone()[0]:
+            raise StudioRoleError("Grants show the studio tables it must not read; review the database and default grants")
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -262,6 +262,23 @@ routes (`view_diagnostics`, see [ops/diagnostic.md](../ops/diagnostic.md)), the 
 routes when no `X-Staff-Key` is sent (`manage_reddit_ad`, see [integrations/reddit-ad.md](../integrations/reddit-ad.md)), and the
 database studio (`use_database`, root only, see [ops/database-studio.md](../ops/database-studio.md)).
 
+### Feedback messages
+
+The feedback inbox (`use_feedback`, moderator and above) is the one place where a staff role is
+not enough, whatever the role: an account reads a message only if it was on that message's list
+when it was sent **and** is still staff. `_MINE` in `backend/src/feedback/store.py` is the only
+query that decides this, for the list, a message, replying, closing, the Discord notices and the
+agent command. A message someone may not read answers exactly like one that doesn't exist.
+
+- `POST /feedback` is public. It reads the session only when someone sends as their linked
+  account, which also needs the site `Origin`. Its uvicorn access lines are dropped.
+- Staff actions on a message write no `admin_audit` row, because staff who weren't picked can read
+  that table. The replies and the closing store who did them, next to the message.
+- Database Studio's login has no rights on `feedback_*`, and provisioning fails if a grant gives it any.
+- `POST /feedback/notices*` needs `X-Staff-Key` and returns counts and Discord ids only.
+
+Details: [ops/feedback.md](../ops/feedback.md).
+
 ### UI dev bypass (non-production only)
 
 When `CHARACTER_UI_DEV=1` and token is `ui-dev-session`, staff map/editor checks bypass for local UI work. **Must be unset in production** (see production guard below).

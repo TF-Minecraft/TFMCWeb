@@ -45,13 +45,13 @@ NOT_COPIED = ("schema_migrations", "war_notification_outbox", "lore_notification
 
 
 def site_tables(url: str) -> list[str]:
-    """Dev's tables that a preview copies: all but Precedent, patch notes, the migration history
+    """Dev's tables that a preview copies: all but Precedent, patch notes, feedback messages, the migration history
     and the notification outboxes' identities."""
     with psycopg.connect(url) as conn:
         names = [row[0] for row in conn.execute(
             "SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename")]
     return [name for name in names
-            if name not in NOT_COPIED and not name.startswith(("precedent_", "patchnote_"))]
+            if name not in NOT_COPIED and not name.startswith(("precedent_", "patchnote_", "feedback_"))]
 
 
 def setup(url: str) -> None:

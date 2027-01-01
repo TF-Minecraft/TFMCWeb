@@ -144,7 +144,8 @@ def test_site_tables_are_dev_tables_without_precedent_patch_notes_history_or_out
     assert tables == sorted(tables) and {"login_codes", "users", "admin_audit"} <= set(tables)
     assert set(everything) - set(tables) == {"schema_migrations", "war_notification_outbox", "lore_notification_outbox",
                                              "reddit_ad", "reddit_ad_subreddits"} | {
-        name for name in everything if name.startswith(("precedent_", "patchnote_"))}
+        name for name in everything if name.startswith(("precedent_", "patchnote_", "feedback_"))}
+    assert "feedback_messages" in everything
 
 
 def test_tables_a_migration_fills_are_not_copied_from_dev():

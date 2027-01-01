@@ -33,6 +33,8 @@ CAPABILITIES = {
     "inspect_codes": "mod",
     # Reports players send from the /diagnostic page.
     "view_diagnostics": "mod",
+    # The feedback inbox; which messages an account sees is decided per message (src/feedback/store.py).
+    "use_feedback": "mod",
     # The weekly Reddit ad the Discord bot posts; the bot reaches it with its own key.
     "manage_reddit_ad": "mod",
     # Take either of Wrapped's pages down for maintenance and put it back; audited.

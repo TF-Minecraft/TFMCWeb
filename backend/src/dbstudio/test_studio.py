@@ -711,3 +711,32 @@ def test_postgres_comment_ends_at_a_carriage_return():
     with pytest.raises(studio.StudioError) as refused:
         studio._check("SELECT 1 --\r; COMMIT; BEGIN READ WRITE; UPDATE t SET v = 'x'", "postgres", False)
     assert refused.value.code == "one_statement"
+
+
+def test_studio_cannot_see_the_feedback_tables(app, env):  # noqa: F811
+    c = client(app, account(env, "rory", "root")[1])
+    # A made-up session would read them as someone else.
+    assert query(c, "UPDATE user_sessions SET user_id = user_id", write=True).status_code == 403
+    for table in ("feedback_messages", "feedback_entries", "feedback_readers", "feedback_notices"):
+        assert query(c, f"SELECT count(*) FROM {table}").status_code == 403
+        assert query(c, f"DELETE FROM {table}", write=True).status_code == 403
+    tables = {t["name"] for t in c.get("/admin/database/site/schema").json()["tables"]}
+    assert "users" in tables and not any(name.startswith("feedback_") for name in tables)
+
+
+@pytest.mark.parametrize("grant, undo", [
+    ("GRANT SELECT ON feedback_messages TO PUBLIC", "REVOKE SELECT ON feedback_messages FROM PUBLIC"),
+    ("GRANT SELECT (body) ON feedback_entries TO PUBLIC", "REVOKE SELECT (body) ON feedback_entries FROM PUBLIC"),
+    ("ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO PUBLIC",
+     "ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE SELECT ON TABLES FROM PUBLIC"),
+])
+def test_provisioning_refuses_grants_that_show_the_feedback_tables(postgres, studio_login, grant, undo):
+    role = f"studio_test_{os.getpid()}"
+    with psycopg.connect(postgres, autocommit=True) as conn:
+        conn.execute(grant)
+        try:
+            with pytest.raises(StudioRoleError, match="must not read"):
+                provision(postgres, role, "studio-test-password")
+        finally:
+            conn.execute(undo)
+    provision(postgres, role, "studio-test-password")
