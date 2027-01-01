@@ -61,7 +61,7 @@ replies 90 days after it was closed, or after 6 months without activity. Deploy 
 | `GET /feedback/inbox?closed=` | `use_feedback` | The account's messages |
 | `GET /feedback/inbox/{id}` | `use_feedback` | One message |
 | `POST /feedback/inbox/{id}/reply` and `/close` | `use_feedback`, site `Origin` | Reply, or close (also as spam) |
-| `POST /feedback/notices`, `/check`, `/sent` | `X-Staff-Key` | Who has news today, one count, and "told them" |
+| `POST /feedback/notices`, `/check`, `/sent` | `X-Staff-Key` | Who has news today, one count with the day it reaches up to, and "told them" up to that day |
 
 Limits for one visitor per hour: 6 messages, 20 answers, 60 lookups, 60 staff lists. Everyone together: 80
 messages and answers per hour. A visitor is an HMAC of their address under a key made at start-up, in memory only.

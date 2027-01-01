@@ -37,8 +37,9 @@ def _load() -> dict[str, Any]:
     except FileNotFoundError:
         logger.warning("Feedback config.yml not found; notices are off")
         return {}
-    except Exception:
-        logger.exception("Failed to read feedback config.yml")
+    except Exception as exc:
+        # The type only: a YAML error quotes the line it stopped at, which can be the key.
+        logger.error("Failed to read feedback config.yml (%s)", type(exc).__name__)
         return {}
     return data if isinstance(data, dict) else {}
 
@@ -109,7 +110,8 @@ class Feedback(commands.Cog):
         if place is None:
             return
         # Asked again right before sending: they may have lost their role, or someone replied meanwhile.
-        count = (await self._api("/check", {"target": target}))["count"]
+        checked = await self._api("/check", {"target": target})
+        count = checked["count"]
         if count < 1:
             return
         words = (f"{_count(count)} for all staff in the feedback box." if target == "channel"
@@ -120,7 +122,7 @@ class Feedback(commands.Cog):
             if target == "channel":
                 raise
             # Their DMs are closed, and trying all day won't open them; the inbox still shows it.
-        await self._api("/sent", {"target": target})
+        await self._api("/sent", {"target": target, "until": checked["until"]})
 
     def _is_staff(self, interaction: discord.Interaction) -> bool:
         return bool(self.staff_role_id) and any(

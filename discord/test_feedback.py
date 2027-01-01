@@ -1,15 +1,16 @@
 """The feedback cog against a local API; no Discord login is used."""
 from pathlib import Path
 import sys
+import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import AsyncMock, Mock
+from unittest.mock import AsyncMock, Mock, patch
 
 from aiohttp import web
 import discord
 
 sys.path.insert(0, str(Path(__file__).parent))
-from feedback.feedback import FORM_URL, POST, Feedback
+from feedback.feedback import FORM_URL, POST, Feedback, _load
 
 PERSON = 323456789012345678
 
@@ -30,10 +31,12 @@ class FeedbackTest(unittest.IsolatedAsyncioTestCase):
             return web.json_response({"open": self.open, "targets": self.listed or list(self.counts)})
 
         async def check(request):
-            return web.json_response({"count": self.counts.get((await request.json())["target"], 0)})
+            return web.json_response({"count": self.counts.get((await request.json())["target"], 0), "until": "2026-05-05"})
 
         async def sent(request):
-            self.sent.append((await request.json())["target"])
+            body = await request.json()
+            assert body["until"] == "2026-05-05"
+            self.sent.append(body["target"])
             return web.json_response({"ok": True})
 
         app = web.Application()
@@ -71,6 +74,14 @@ class FeedbackTest(unittest.IsolatedAsyncioTestCase):
         self.person.send.side_effect = forbidden()
         await self.cog.send_notices()
         self.assertEqual(self.sent, [str(PERSON)])
+
+    def test_a_broken_config_never_logs_its_lines(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "config.yml"
+            path.write_text('staff_key: "secret-key\n', encoding="utf-8")
+            with patch("feedback.feedback.CONFIG_PATH", path), self.assertLogs("red.feedback") as logs:
+                self.assertEqual(_load(), {})
+        self.assertNotIn("secret-key", "".join(logs.output))
 
     def interaction(self, role=7):
         return SimpleNamespace(

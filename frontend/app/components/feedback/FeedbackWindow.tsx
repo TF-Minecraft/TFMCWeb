@@ -14,6 +14,7 @@ import {
   formatDay,
   getFeedbackStaff,
   lookUpFeedback,
+  mayHaveArrived,
   newReplyCode,
   sendFeedback,
   type Conversation,
@@ -61,6 +62,22 @@ function Problem({ text }: { text: string | null }) {
     <p className={errorClass} role="alert">
       {text}
     </p>
+  ) : null;
+}
+
+type SentMessage = { code: string; delayed: boolean; draft: FeedbackDraft };
+
+/** Codes of tries that failed without a clear answer. Without them, one that arrived could never be read. */
+function UnsureCodes({ codes }: { codes: string[] }) {
+  return codes.length ? (
+    <div className={mutedClass}>
+      <p>An earlier try may have arrived after all. If it did, this opens it under “Read replies”:</p>
+      {codes.map((code) => (
+        <p key={code} className="mt-1 select-all break-words font-mono text-[var(--tfmc-cream)]">
+          {code}
+        </p>
+      ))}
+    </div>
   ) : null;
 }
 
@@ -122,13 +139,17 @@ function WriteForm({
   onBusy,
   onDraft,
   onSent,
+  onUnsure,
+  unsure,
 }: {
   draft: FeedbackDraft;
   busy: boolean;
   codeFor: (draft: FeedbackDraft) => string;
   onBusy: (busy: boolean) => void;
   onDraft: (next: FeedbackDraft) => void;
-  onSent: (sent: { code: string; delayed: boolean }) => void;
+  onSent: (sent: SentMessage) => void;
+  onUnsure: (code: string) => void;
+  unsure: string[];
 }) {
   const id = useId();
   const [staff, setStaff] = useState<StaffPick[] | null>(null);
@@ -155,11 +176,12 @@ function WriteForm({
     if (busy) return;
     onBusy(true);
     setError(null);
+    const code = codeFor(draft);
     try {
-      const code = codeFor(draft);
       await sendFeedback(draft, code);
-      onSent({ code, delayed: draft.sender === "anonymous" });
+      onSent({ code, delayed: draft.sender === "anonymous", draft });
     } catch (err) {
+      if (mayHaveArrived(err)) onUnsure(code);
       setError(problem(err));
       if (err instanceof FeedbackApiError && err.code === "staff_changed") void loadStaff();
     } finally {
@@ -186,158 +208,166 @@ function WriteForm({
         straight away.
       </p>
 
-      <fieldset>
-        <legend className={labelClass}>What is it about?</legend>
-        <div className="mt-1 grid gap-x-4 sm:grid-cols-2">
-          {(Object.keys(KIND_LABELS) as FeedbackKind[]).map((kind) => (
-            <Choice key={kind} name={`${id}-kind`} checked={draft.kind === kind} onPick={() => set({ kind })}>
-              {KIND_LABELS[kind]}
-            </Choice>
-          ))}
-        </div>
-      </fieldset>
-
-      <div>
-        <label htmlFor={`${id}-text`} className={labelClass}>
-          {TEXT_LABEL[draft.kind]}
-        </label>
-        <textarea
-          id={`${id}-text`}
-          className={`${fieldClass} mt-1.5 min-h-32`}
-          maxLength={TEXT_MAX}
-          value={draft.text}
-          onChange={(event) => set({ text: event.target.value })}
-        />
-      </div>
-
-      {draft.kind === "bug" ? (
-        <>
-          <div>
-            <label htmlFor={`${id}-place`} className={labelClass}>
-              Where did it happen? (optional)
-            </label>
-            <input
-              id={`${id}-place`}
-              className={`${fieldClass} mt-1.5`}
-              maxLength={PLACE_MAX}
-              autoComplete="off"
-              value={draft.place}
-              onChange={(event) => set({ place: event.target.value })}
-            />
+      <fieldset disabled={busy} className="min-w-0 space-y-5">
+        <fieldset>
+          <legend className={labelClass}>What is it about?</legend>
+          <div className="mt-1 grid gap-x-4 sm:grid-cols-2">
+            {(Object.keys(KIND_LABELS) as FeedbackKind[]).map((kind) => (
+              <Choice key={kind} name={`${id}-kind`} checked={draft.kind === kind} onPick={() => set({ kind })}>
+                {KIND_LABELS[kind]}
+              </Choice>
+            ))}
           </div>
-          <div>
-            <label htmlFor={`${id}-steps`} className={labelClass}>
-              How can we make it happen again? (optional)
-            </label>
-            <textarea
-              id={`${id}-steps`}
-              className={`${fieldClass} mt-1.5 min-h-20`}
-              maxLength={STEPS_MAX}
-              value={draft.steps}
-              onChange={(event) => set({ steps: event.target.value })}
-            />
-          </div>
-        </>
-      ) : null}
+        </fieldset>
 
-      <fieldset>
-        <legend className={labelClass}>Who are you?</legend>
-        <div className="mt-1">
-          {SENDERS.map(([sender, label]) => (
-            <Choice key={sender} name={`${id}-sender`} checked={draft.sender === sender} onPick={() => set({ sender })}>
-              {label}
-            </Choice>
-          ))}
+        <div>
+          <label htmlFor={`${id}-text`} className={labelClass}>
+            {TEXT_LABEL[draft.kind]}
+          </label>
+          <textarea
+            id={`${id}-text`}
+            className={`${fieldClass} mt-1.5 min-h-32`}
+            maxLength={TEXT_MAX}
+            value={draft.text}
+            onChange={(event) => set({ text: event.target.value })}
+          />
         </div>
-        {draft.sender === "anonymous" ? (
-          <p className={`mt-2 ${mutedClass}`}>
-            Staff won’t see who you are. We don’t save your account or IP with your message. Try to leave out details
-            only you would know.
-          </p>
-        ) : draft.sender === "typed" ? (
-          <div className="mt-2">
-            <input
-              aria-label="Minecraft name"
-              placeholder="Minecraft name"
-              className={fieldClass}
-              maxLength={16}
-              autoComplete="off"
-              value={draft.name}
-              onChange={(event) => set({ name: event.target.value })}
-            />
-            <p className={`mt-1.5 ${mutedClass}`}>Staff will see this name marked as not verified.</p>
-          </div>
-        ) : (
-          <p className={`mt-2 ${mutedClass}`}>
-            Staff will see your linked Minecraft name. You need to be signed in on{" "}
-            <Link href="/profile" target="_blank" className={linkClass}>
-              your profile
-            </Link>
-            .
-          </p>
-        )}
-      </fieldset>
 
-      <fieldset>
-        <legend className={labelClass}>Who should get it?</legend>
-        <div className="mt-1">
-          <Choice name={`${id}-to`} checked={!picked} onPick={() => set({ to: "all" })}>
-            All staff
-          </Choice>
-          <Choice name={`${id}-to`} checked={Boolean(picked)} onPick={() => set({ to: picked ?? staff ?? [] })}>
-            Only the staff I pick
-          </Choice>
-        </div>
-        {staffProblem ? (
-          <p className={`mt-2 ${errorClass}`} role="alert">
-            We couldn’t load the staff list.{" "}
-            <button type="button" className={linkClass} onClick={() => void loadStaff()}>
-              Try again
-            </button>
-          </p>
-        ) : !staff ? (
-          <p className={`mt-2 ${mutedClass}`}>Loading the staff list…</p>
-        ) : picked ? (
-          <div className="mt-2 rounded-sm border border-[color-mix(in_srgb,var(--tfmc-cream)_14%,transparent)] p-3">
-            <div className="grid gap-x-4 sm:grid-cols-2">
-              {shown.map((pick) => (
-                <label
-                  key={pick.id}
-                  className="flex min-h-9 cursor-pointer items-center gap-2.5 text-sm text-[var(--tfmc-cream)]"
-                >
-                  <input
-                    type="checkbox"
-                    checked={picked.some((other) => other.id === pick.id)}
-                    onChange={(event) =>
-                      set({
-                        to: event.target.checked ? [...picked, pick] : picked.filter((other) => other.id !== pick.id),
-                      })
-                    }
-                    className="h-4 w-4 shrink-0 accent-[var(--tfmc-accent)]"
-                  />
-                  <span className="min-w-0 break-words">
-                    {pick.name}
-                    {listed(pick) ? "" : " (changed, untick)"}
-                  </span>
-                </label>
-              ))}
+        {draft.kind === "bug" ? (
+          <>
+            <div>
+              <label htmlFor={`${id}-place`} className={labelClass}>
+                Where did it happen? (optional)
+              </label>
+              <input
+                id={`${id}-place`}
+                className={`${fieldClass} mt-1.5`}
+                maxLength={PLACE_MAX}
+                autoComplete="off"
+                value={draft.place}
+                onChange={(event) => set({ place: event.target.value })}
+              />
             </div>
-            <div className="mt-2 flex gap-4">
-              <button type="button" className={quietButtonClass} onClick={() => set({ to: staff })}>
-                Tick everyone
-              </button>
-              <button type="button" className={quietButtonClass} onClick={() => set({ to: [] })}>
-                Untick everyone
-              </button>
+            <div>
+              <label htmlFor={`${id}-steps`} className={labelClass}>
+                How can we make it happen again? (optional)
+              </label>
+              <textarea
+                id={`${id}-steps`}
+                className={`${fieldClass} mt-1.5 min-h-20`}
+                maxLength={STEPS_MAX}
+                value={draft.steps}
+                onChange={(event) => set({ steps: event.target.value })}
+              />
             </div>
+          </>
+        ) : null}
+
+        <fieldset>
+          <legend className={labelClass}>Who are you?</legend>
+          <div className="mt-1">
+            {SENDERS.map(([sender, label]) => (
+              <Choice
+                key={sender}
+                name={`${id}-sender`}
+                checked={draft.sender === sender}
+                onPick={() => set({ sender })}
+              >
+                {label}
+              </Choice>
+            ))}
           </div>
-        ) : (
-          <p className={`mt-1 break-words ${mutedClass}`}>{staff.map((pick) => pick.name).join(", ")}</p>
-        )}
+          {draft.sender === "anonymous" ? (
+            <p className={`mt-2 ${mutedClass}`}>
+              Staff won’t see who you are. We don’t save your account or IP with your message. Try to leave out details
+              only you would know.
+            </p>
+          ) : draft.sender === "typed" ? (
+            <div className="mt-2">
+              <input
+                aria-label="Minecraft name"
+                placeholder="Minecraft name"
+                className={fieldClass}
+                maxLength={16}
+                autoComplete="off"
+                value={draft.name}
+                onChange={(event) => set({ name: event.target.value })}
+              />
+              <p className={`mt-1.5 ${mutedClass}`}>Staff will see this name marked as not verified.</p>
+            </div>
+          ) : (
+            <p className={`mt-2 ${mutedClass}`}>
+              Staff will see your linked Minecraft name. You need to be signed in on{" "}
+              <Link href="/profile" target="_blank" className={linkClass}>
+                your profile
+              </Link>
+              .
+            </p>
+          )}
+        </fieldset>
+
+        <fieldset>
+          <legend className={labelClass}>Who should get it?</legend>
+          <div className="mt-1">
+            <Choice name={`${id}-to`} checked={!picked} onPick={() => set({ to: "all" })}>
+              All staff
+            </Choice>
+            <Choice name={`${id}-to`} checked={Boolean(picked)} onPick={() => set({ to: picked ?? staff ?? [] })}>
+              Only the staff I pick
+            </Choice>
+          </div>
+          {staffProblem ? (
+            <p className={`mt-2 ${errorClass}`} role="alert">
+              We couldn’t load the staff list.{" "}
+              <button type="button" className={linkClass} onClick={() => void loadStaff()}>
+                Try again
+              </button>
+            </p>
+          ) : !staff ? (
+            <p className={`mt-2 ${mutedClass}`}>Loading the staff list…</p>
+          ) : picked ? (
+            <div className="mt-2 rounded-sm border border-[color-mix(in_srgb,var(--tfmc-cream)_14%,transparent)] p-3">
+              <div className="grid gap-x-4 sm:grid-cols-2">
+                {shown.map((pick) => (
+                  <label
+                    key={pick.id}
+                    className="flex min-h-9 cursor-pointer items-center gap-2.5 text-sm text-[var(--tfmc-cream)]"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={picked.some((other) => other.id === pick.id)}
+                      onChange={(event) =>
+                        set({
+                          to: event.target.checked ? [...picked, pick] : picked.filter((other) => other.id !== pick.id),
+                        })
+                      }
+                      className="h-4 w-4 shrink-0 accent-[var(--tfmc-accent)]"
+                    />
+                    <span className="min-w-0 break-words">
+                      {pick.name}
+                      {listed(pick) ? "" : " (changed, untick)"}
+                    </span>
+                  </label>
+                ))}
+              </div>
+              <div className="mt-2 flex gap-4">
+                <button type="button" className={quietButtonClass} onClick={() => set({ to: staff })}>
+                  Tick everyone
+                </button>
+                <button type="button" className={quietButtonClass} onClick={() => set({ to: [] })}>
+                  Untick everyone
+                </button>
+              </div>
+            </div>
+          ) : (
+            <p className={`mt-1 break-words ${mutedClass}`}>{staff.map((pick) => pick.name).join(", ")}</p>
+          )}
+        </fieldset>
       </fieldset>
 
       <Privacy />
       <Problem text={error} />
+      <UnsureCodes codes={unsure} />
       <button type="submit" className={`${buttonClass} min-h-11 w-full sm:w-auto sm:px-6`} disabled={busy || !ready}>
         {busy ? "Sending…" : "Send"}
       </button>
@@ -345,7 +375,7 @@ function WriteForm({
   );
 }
 
-function Sent({ sent, onDone }: { sent: { code: string; delayed: boolean }; onDone: () => void }) {
+function Sent({ sent, unsure, onDone }: { sent: SentMessage; unsure: string[]; onDone: () => void }) {
   const [copied, setCopied] = useState(false);
   const codeRef = useRef<HTMLParagraphElement>(null);
 
@@ -374,6 +404,7 @@ function Sent({ sent, onDone }: { sent: { code: string; delayed: boolean }; onDo
       >
         {sent.code}
       </p>
+      <UnsureCodes codes={unsure} />
       <div className="flex flex-wrap items-center gap-4">
         <button type="button" className={`${buttonClass} min-h-11 px-5`} onClick={() => void copy()}>
           {copied ? "Copied" : "Copy code"}
@@ -496,6 +527,7 @@ function Replies({ onSendAgain }: { onSendAgain: (found: Conversation) => void }
                 id={`${id}-answer`}
                 className={`${fieldClass} min-h-24`}
                 maxLength={TEXT_MAX}
+                readOnly={busy}
                 value={answer}
                 onChange={(event) => setAnswer(event.target.value)}
               />
@@ -522,21 +554,25 @@ export default function FeedbackWindow() {
   // Kept here so that leaving the form mid-send can't start a second one: only one code can be shown.
   const [sending, setSending] = useState(false);
   // The code of the last try. The same draft is sent again under it, in case the first try arrived.
-  const attempt = useRef<{ draft: FeedbackDraft; code: string } | null>(null);
+  const attempt = useRef<{ draft: string; code: string } | null>(null);
   const codeFor = (next: FeedbackDraft) => {
-    if (attempt.current?.draft !== next) attempt.current = { draft: next, code: newReplyCode() };
+    const same = JSON.stringify(next);
+    if (attempt.current?.draft !== same) attempt.current = { draft: same, code: newReplyCode() };
     return attempt.current.code;
   };
-  const [sent, setSent] = useState<{ code: string; delayed: boolean } | null>(null);
+  const [unsure, setUnsure] = useState<string[]>([]);
+  const [sent, setSent] = useState<SentMessage | null>(null);
 
   useEffect(() => {
     const follow = () => {
       if (window.location.hash === HASH) setOpen(true);
+      // Going back closes it, but never over a code that is shown once.
+      else if (!sent) setOpen(false);
     };
     follow();
     window.addEventListener("hashchange", follow);
     return () => window.removeEventListener("hashchange", follow);
-  }, []);
+  }, [sent]);
 
   useEffect(() => {
     if (!open) return;
@@ -582,7 +618,15 @@ export default function FeedbackWindow() {
       </div>
       {sent ? (
         <div className="mt-3">
-          <Sent sent={sent} onDone={close} />
+          <Sent
+            sent={sent}
+            unsure={unsure}
+            onDone={() => {
+              setUnsure([]);
+              attempt.current = null;
+              close();
+            }}
+          />
         </div>
       ) : (
         <>
@@ -612,8 +656,13 @@ export default function FeedbackWindow() {
               onDraft={setDraft}
               onSent={(result) => {
                 setSent(result);
-                setDraft(EMPTY);
+                // It may have been closed meanwhile, and this is the only time the code is shown.
+                setOpen(true);
+                setUnsure((codes) => codes.filter((code) => code !== result.code));
+                setDraft((now) => (now === result.draft ? EMPTY : now));
               }}
+              unsure={unsure}
+              onUnsure={(code) => setUnsure((codes) => (codes.includes(code) ? codes : [...codes, code]))}
             />
           ) : (
             <Replies

@@ -19,6 +19,9 @@ _SESSION_COOKIES = ("__Host-tfmc_session", "tfmc_session")
 _START = re.compile(r"/admin/players/([^/]{1,64})/view-as$")
 # Writes a view still needs: leaving it, and opening or closing its view-only Profile.
 _ALLOWED_SUFFIXES = ("/auth/view-as/stop", "/auth/logout", "/account/profile-session", "/characters/logout")
+# The feedback box reads the cookie only for a message from a linked account, and refuses a view
+# itself there (feedback_routes.py). Everything else on it must work without looking who it is.
+_PUBLIC = "/feedback"
 
 
 def _bearer(request: Request) -> str | None:
@@ -37,12 +40,13 @@ class ViewAsGuard:
             await self.app(scope, receive, send)
             return
         request = Request(scope)
-        if not request.url.path.rstrip("/").endswith(_ALLOWED_SUFFIXES):
+        path = request.url.path.rstrip("/")
+        if path != _PUBLIC and not path.endswith(_ALLOWED_SUFFIXES):
             cookies = [token for name in _SESSION_COOKIES if (token := request.cookies.get(name))]
             bearer = _bearer(request)
             if cookies or bearer:
                 if await run_in_threadpool(view_as.refuses_write, cookies, bearer):
-                    start = _START.search(request.url.path.rstrip("/"))
+                    start = _START.search(path)
                     if start and cookies:
                         await run_in_threadpool(view_as.audit_refused_start, cookies, start[1])
                     response = JSONResponse({"detail": "viewing_as_player"}, status_code=403)

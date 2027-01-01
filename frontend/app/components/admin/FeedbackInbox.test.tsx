@@ -45,6 +45,26 @@ it("opens a message as plain text and never shows a later answer as verified", a
   expect(screen.getByText(/Sent with the reply code \(not verified\)/)).toBeTruthy();
 });
 
+it("keeps the message picked while a reply was still on its way", async () => {
+  const other = { ...MESSAGE, id: "b2", kind: "idea" as const, entries: [{ ...MESSAGE.entries[0], text: "other" }] };
+  let openOther = () => {};
+  let finishReply = () => {};
+  api.getInboxMessage.mockResolvedValueOnce(MESSAGE);
+  api.getInboxMessage.mockReturnValueOnce(new Promise((resolve) => (openOther = () => resolve(other))));
+  api.replyToFeedback.mockReturnValue(new Promise((resolve) => (finishReply = () => resolve(MESSAGE))));
+  api.listInbox.mockResolvedValue([ROW]);
+  render(<FeedbackInbox initial={[ROW, { ...ROW, id: "b2", kind: "idea" }]} />);
+  fireEvent.click(screen.getByRole("button", { name: /Complaint/ }));
+  fireEvent.change(await screen.findByLabelText("Reply"), { target: { value: "hello" } });
+  fireEvent.click(screen.getByRole("button", { name: "Send reply" }));
+  expect(screen.getByLabelText<HTMLTextAreaElement>("Reply").readOnly).toBe(true);
+  fireEvent.click(screen.getByRole("button", { name: /Idea/ }));
+  finishReply();
+  await waitFor(() => expect(api.listInbox).toHaveBeenCalled());
+  openOther();
+  expect(await screen.findByText("other")).toBeTruthy();
+});
+
 it("replies, closes and refreshes the list", async () => {
   api.getInboxMessage.mockResolvedValue(MESSAGE);
   api.replyToFeedback.mockResolvedValue({ ...MESSAGE, status: "open" });

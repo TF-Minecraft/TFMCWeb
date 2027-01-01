@@ -256,15 +256,15 @@ def answer(code, text) -> dict:
             raise FeedbackError("closed", 409)
         if not _has_reader(conn, message["id"]):
             raise FeedbackError("no_reader", 409)
-        sent = conn.execute("SELECT count(*) AS n FROM feedback_entries WHERE message_id = %s AND author = 'sender'",
-                            (message["id"],)).fetchone()["n"]
-        if sent > MAX_ANSWERS:
-            raise FeedbackError("too_many_answers", 409)
         last = conn.execute("SELECT author, body, sent_on FROM feedback_entries "
                             "WHERE message_id = %s ORDER BY seq DESC LIMIT 1",
                             (message["id"],)).fetchone()
         if (last["author"], last["body"], last["sent_on"]) == ("sender", text, _today()):  # sent again after a lost reply
             return _sender_view(conn, message)
+        sent = conn.execute("SELECT count(*) AS n FROM feedback_entries WHERE message_id = %s AND author = 'sender'",
+                            (message["id"],)).fetchone()["n"]
+        if sent > MAX_ANSWERS:
+            raise FeedbackError("too_many_answers", 409)
         _add_entry(conn, message["id"], "sender", text)
         conn.execute("UPDATE feedback_messages SET last_activity_on = %s, closed_on = NULL, closed_by = NULL WHERE id = %s",
                      (_today(), message["id"]))
@@ -416,15 +416,21 @@ def notices() -> dict[str, int]:
         return {row["target"]: row["count"] for row in conn.execute(_NEWS, _params()).fetchall()}
 
 
-def notice_sent(target: str) -> None:
-    """The bot told `target`; no more until the next day."""
+def notice_count(target: str) -> dict:
+    """The count for one target, and the day it reaches up to."""
+    until = _cutoff()  # before counting, so a new day starting in between is announced again, not lost
+    return {"count": notices().get(target, 0), "until": until.isoformat()}
+
+
+def notice_sent(target: str, until: date) -> None:
+    """The bot told `target` about everything up to `until`; no more until the next day."""
     if target not in notices():
         return
     with database.connect() as conn:
         conn.execute(
             "INSERT INTO feedback_notices (target, last_on) VALUES (%s, %s) "
             "ON CONFLICT (target) DO UPDATE SET last_on = greatest(feedback_notices.last_on, excluded.last_on)",
-            (target, _cutoff()))
+            (target, min(until, _cutoff())))
 
 
 # --------------------

@@ -7,6 +7,7 @@ server.py drops that route's access log lines. Nothing here logs a request or it
 from __future__ import annotations
 
 import re
+from datetime import date
 
 import psycopg
 from fastapi import APIRouter, Header, HTTPException, Request, Response
@@ -162,6 +163,10 @@ class TargetIn(BaseModel):
     target: str = Field(..., pattern=r"^(channel|\d{15,20})$")
 
 
+class SentIn(TargetIn):
+    until: date
+
+
 def _bot(key: str | None) -> None:
     try:
         require_staff_key(key)
@@ -180,11 +185,11 @@ def get_notices(x_staff_key: str | None = Header(default=None)):
 def check_notice(body: TargetIn, x_staff_key: str | None = Header(default=None)):
     """The count for one target, worked out again right before the bot sends it."""
     _bot(x_staff_key)
-    return _run(lambda: {"count": store.notices().get(body.target, 0)})
+    return _run(lambda: store.notice_count(body.target))
 
 
 @feedback_router.post("/notices/sent")
-def notice_sent(body: TargetIn, x_staff_key: str | None = Header(default=None)):
+def notice_sent(body: SentIn, x_staff_key: str | None = Header(default=None)):
     _bot(x_staff_key)
-    _run(lambda: store.notice_sent(body.target))
+    _run(lambda: store.notice_sent(body.target, body.until))
     return {"ok": True}

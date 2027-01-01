@@ -70,6 +70,11 @@ export class FeedbackApiError extends Error {
   }
 }
 
+/** True when a send failed without a clear refusal, so the message may be stored after all. */
+export function mayHaveArrived(err: unknown): boolean {
+  return !(err instanceof FeedbackApiError && Object.hasOwn(ERRORS, err.code));
+}
+
 /**
  * Every player action is the same POST with the details in the body, so the address never shows
  * what someone did. The session cookie is left out, except when they send as their linked account.

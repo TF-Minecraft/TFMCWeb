@@ -97,11 +97,47 @@ it("runs one send at a time, also after leaving the form and coming back", async
   fireEvent.click(screen.getByRole("button", { name: "Read replies" }));
   fireEvent.click(screen.getByRole("button", { name: "Send a message" }));
   await screen.findByText("Ash, Birch");
-  type("What went wrong?", "something else");
+  expect(screen.getByLabelText("What went wrong?").matches(":disabled")).toBe(true);
   fireEvent.submit(screen.getByRole("button", { name: "Sending…" }).closest("form")!);
   expect(api.sendFeedback).toHaveBeenCalledTimes(1);
   arrive();
   expect(await screen.findByText(api.sendFeedback.mock.calls[0][1])).toBeTruthy();
+});
+
+it("keeps the code of a try that may have arrived when the message is then changed", async () => {
+  api.sendFeedback.mockRejectedValueOnce(new FeedbackApiError("offline", "No answer.")).mockResolvedValue(undefined);
+  render(<FeedbackWindow />);
+  await screen.findByText("Ash, Birch");
+  type("What went wrong?", "it broke");
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  await screen.findByText("No answer.");
+  type("What went wrong?", "it broke badly");
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  await screen.findByText("Save your code");
+  const [first, second] = api.sendFeedback.mock.calls.map((call) => call[1]);
+  expect(first).not.toBe(second);
+  expect(screen.getByText(first)).toBeTruthy();
+  expect(screen.getByText(second)).toBeTruthy();
+});
+
+it("closes when its address is left, and still shows the code of a send that was under way", async () => {
+  let arrive = () => {};
+  api.sendFeedback.mockReturnValue(new Promise<void>((resolve) => (arrive = resolve)));
+  render(<FeedbackWindow />);
+  await screen.findByText("Ash, Birch");
+  type("What went wrong?", "it broke");
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  const leave = () => {
+    window.history.replaceState(null, "", "/");
+    fireEvent(window, new HashChangeEvent("hashchange"));
+  };
+  leave();
+  expect(screen.queryByRole("dialog")).toBeNull();
+  arrive();
+  const code = api.sendFeedback.mock.calls[0][1];
+  expect(await screen.findByText(code)).toBeTruthy();
+  leave();
+  expect(screen.getByText(code)).toBeTruthy();
 });
 
 it("sends to the picked staff only, and never to nobody", async () => {

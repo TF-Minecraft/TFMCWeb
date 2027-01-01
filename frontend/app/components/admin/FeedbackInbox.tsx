@@ -113,6 +113,7 @@ function Message({ message, onChange }: { message: InboxMessage; onChange: (next
           placeholder="Write a reply. The sender sees it as “Staff”, without your name."
           className={`${inputClass} min-h-24 w-full`}
           maxLength={TEXT_MAX}
+          readOnly={busy}
           value={text}
           onChange={(event) => setText(event.target.value)}
         />
@@ -161,6 +162,7 @@ export default function FeedbackInbox({ initial }: { initial: InboxRow[] }) {
   // Only the newest request may fill the page.
   const listCall = useRef(0);
   const openCall = useRef(0);
+  const picked = useRef<string | null>(null);
 
   async function show(wantClosed: boolean) {
     const call = ++listCall.current;
@@ -179,6 +181,7 @@ export default function FeedbackInbox({ initial }: { initial: InboxRow[] }) {
 
   async function open(id: string) {
     const call = ++openCall.current;
+    picked.current = id;
     setError(null);
     try {
       const found = await getInboxMessage(id);
@@ -243,8 +246,11 @@ export default function FeedbackInbox({ initial }: { initial: InboxRow[] }) {
           key={message.id}
           message={message}
           onChange={(next) => {
-            openCall.current++;
-            setMessage(next);
+            // Another message picked meanwhile stays the one that opens.
+            if (picked.current === next.id) {
+              openCall.current++;
+              setMessage(next);
+            }
             void show(closed);
           }}
         />

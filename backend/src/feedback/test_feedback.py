@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import logging
 import secrets
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 import psycopg
 import pytest
@@ -547,18 +547,29 @@ def test_notices_are_counts_once_a_day_and_checked_again(app, staff, clock):
 
     def check(target):
         return c.post("/feedback/notices/check", json={"target": target}, headers=KEY).json()["count"]
+    assert c.post("/feedback/notices/check", json={"target": birch}, headers=KEY).json()["until"] == "2026-05-05"
     assert (check("channel"), check(birch), check(discord_id_of("ash"))) == (2, 1, 0)
     testing.set_role(discord_id_of("birch"), "player")
     assert check(birch) == 0  # lost the role between the list and the send
     testing.set_role(discord_id_of("birch"), "admin")
     for target in ("channel", birch):
-        c.post("/feedback/notices/sent", json={"target": target}, headers=KEY)
+        c.post("/feedback/notices/sent", json={"target": target, "until": "2026-05-05"}, headers=KEY)
     assert store.notices() == {}
     clock.to(5, 23)
     send(app, to=pick("Birch"))
     assert store.notices() == {}
     clock.to(6, 9)
     assert store.notices() == {birch: 1}  # the older, unanswered ones are not announced again
+
+
+def test_a_notice_covers_only_what_its_count_did(app, staff, clock):
+    send(app)
+    clock.to(5, 9)
+    told = store.notice_count("channel")
+    send(app)
+    clock.to(6, 9)  # a new day started before the bot could say it was delivered
+    store.notice_sent("channel", date.fromisoformat(told["until"]))
+    assert store.notices() == {"channel": 1}
 
 
 def test_handled_and_closed_messages_give_no_notice(app, staff, clock):
@@ -594,3 +605,20 @@ def test_messages_go_after_six_months_without_activity(app, staff, clock):
     assert store.delete_expired() == 0
     clock.now = datetime(2027, 5, 3, 12, tzinfo=timezone.utc)
     assert store.delete_expired() == 1
+
+
+def test_the_view_as_check_leaves_the_public_route_alone(monkeypatch):
+    from src.api import view_as_guard
+
+    asked = []
+    monkeypatch.setattr(view_as_guard.view_as, "refuses_write", lambda *a: asked.append(a) or True)
+    site = FastAPI()
+    site.add_middleware(view_as_guard.ViewAsGuard)
+
+    @site.post("/feedback")
+    @site.post("/feedback/inbox/x/reply")
+    def route():
+        return {}
+    visitor = client(site, "a-session")
+    assert visitor.post("/feedback").status_code == 200 and not asked
+    assert visitor.post("/feedback/inbox/x/reply").status_code == 403
