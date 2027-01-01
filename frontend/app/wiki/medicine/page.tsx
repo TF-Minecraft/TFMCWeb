@@ -19,7 +19,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function MedicinePage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title={medicineSection.nav.label}
       intro="A physician can operate on another character's healing injury to cure it, and makes the prosthetic limbs that replace a lost arm or leg."
     >
@@ -107,7 +107,7 @@ export default function MedicinePage() {
         is waking.
       </p>
       <p className={`mt-3 ${body}`}>
-        The incisions block in the menu turns red while the patient is bleeding. Once a leg wound is dressed, it no
+        The incisions icon in the menu turns red while the patient is bleeding. Once a leg wound is dressed, it no
         longer starts bleeding again on its own. After the dressing, a chat line starting &quot;Still to do:&quot; lists
         the steps you have left.
       </p>

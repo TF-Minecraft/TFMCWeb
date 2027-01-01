@@ -11,7 +11,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function BirdMailPage() {
   return (
     <WikiPage
-      lastModified="2026-12-23"
+      lastModified="2027-01-01"
       title="Letters & Bird Mail"
       intro="Write a letter and seal it, then hand it over yourself or send it by bird to any character on the server."
     >
@@ -62,9 +62,10 @@ export default function BirdMailPage() {
         </aside>
       </div>
       <p className={`mt-4 ${body}`}>
-        If you close the list without confirming, you get the letter back. The bird cannot fly between worlds, so a
-        character in another world is refused at Confirm and the letter stays with you. To keep the character you are
-        playing off the list, run <code className={code}>/rpcharacter mail off</code>.
+        If you close the list without confirming, you get the letter back. The bird cannot fly between worlds. If the
+        character is in another world, for example inside a Trial Room, Confirm is refused and the letter stays with
+        you. To keep the character you are playing off the list, run <code className={code}>/rpcharacter mail off</code>
+        .
       </p>
 
       <WikiSectionHeading id="delivery">Delivery</WikiSectionHeading>

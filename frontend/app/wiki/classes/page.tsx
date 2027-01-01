@@ -26,7 +26,7 @@ const skillKind = (id: string) => {
 
 const statuses: [string, string][] = [
   ["Slowed", "You move slower."],
-  ["Weakened", "You get the Weakness effect."],
+  ["Weakened", "Your melee attacks deal less damage."],
   ["Burnt", "You take damage every second."],
   ["Bleeding", "You take damage every second for a few seconds. Rend causes it."],
   ["Frozen", "You cannot move or jump."],
@@ -41,7 +41,7 @@ const statuses: [string, string][] = [
 export default function ClassesPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Classes"
       intro="Your class decides what equipment you can use and which skills you get."
       width="lg"
@@ -91,11 +91,9 @@ export default function ClassesPage() {
         Switching Mage paths
       </h3>
       <p className={`mt-1 ${body}`}>
-        You get 1 free switch between Mage paths every 24 hours, in the same Subclass Selection menu. While it is ready,
-        the menu shows &quot;Uses your free path switch for 24h&quot; and its info item shows &quot;Path switch: Free
-        now&quot;. After you use it, they show &quot;Free path switch again in &lt;time&gt;&quot; and &quot;Path switch:
-        Free in &lt;time&gt;&quot;. A second switch within those 24 hours is a normal paid class change. During your
-        first 5 days a switch is free and does not use up the daily one.
+        You get 1 free switch between Mage paths every 24 hours, in the same Subclass Selection menu. The menu shows
+        whether your free daily switch is ready or how long is left. A second switch within those 24 hours is a normal
+        paid class change. During your first 5 days a switch is free and does not use up the daily one.
       </p>
       <p className={`mt-3 ${body}`}>
         A path has no class skills or skill points, so you lose nothing by switching. The real cost is building and
@@ -204,7 +202,11 @@ export default function ClassesPage() {
         <a href="#statuses" className={link}>
           Wounded
         </a>{" "}
-        weakens this healing.
+        weakens this healing, and it is paused during a{" "}
+        <Link href="/wiki/dungeons#ready" className={link}>
+          Trial Room
+        </Link>{" "}
+        run.
       </p>
       <p className={`mt-3 ${body}`}>
         To take your skill points back, craft a <WikiItemLink name="Skill Retraining Manual" /> at the{" "}
@@ -321,15 +323,21 @@ export default function ClassesPage() {
 
       <WikiSectionHeading id="parties">Parties</WikiSectionHeading>
       <p className={body}>
-        <code className={code}>/party</code> opens the party menu, where you create a party and invite players. They
-        accept by clicking the invite in chat. A party holds up to 8 players. Class EXP is split between members within
-        48 blocks of each other, but profession EXP is not. Start a chat message with <code className={code}>@</code> to
-        talk to your party. This is a different party from the roleplay chat group made with{" "}
-        <code className={code}>/rpcharacter party</code> (see{" "}
+        <code className={code}>/mmoparty</code> opens the class party menu, where you create a party and invite players.
+        They accept by clicking the invite in chat. A party holds up to 8 players. Class EXP is split between members
+        within 48 blocks of each other, but profession EXP is not. Start a chat message with{" "}
+        <code className={code}>@</code> to talk to your party.
+      </p>
+      <p className={`mt-3 ${body}`}>
+        <code className={code}>/party</code> is a different party. You use it for{" "}
         <Link href="/wiki/characters#chat" className={link}>
-          Chat channels
-        </Link>
-        ).
+          party chat
+        </Link>{" "}
+        out of character and to enter{" "}
+        <Link href="/wiki/dungeons#party" className={link}>
+          Trial Rooms
+        </Link>{" "}
+        together. It doesn&apos;t share class EXP.
       </p>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>

@@ -51,7 +51,7 @@ export default function GemInfusionPage() {
         </Link>{" "}
         monsters,{" "}
         <Link href="/wiki/dungeons" className={link}>
-          dungeons
+          Trial Rooms
         </Link>
         ,{" "}
         <Link href="/wiki/arcane-trace-detector" className={link}>

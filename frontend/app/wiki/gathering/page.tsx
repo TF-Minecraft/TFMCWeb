@@ -124,7 +124,7 @@ export default function GatheringPage() {
         <li>
           An Unknown Key, which opens a gate to a{" "}
           <Link href="/wiki/dungeons" className={link}>
-            dungeon
+            Trial Room
           </Link>
           .
         </li>

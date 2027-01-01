@@ -46,7 +46,7 @@ const CATEGORY_DEFS: Record<WikiCategoryKey, Omit<WikiCategory, "key">> = {
   },
   combat: {
     label: "Combat & Danger",
-    blurb: "Guns, infestations, locks, thievery and dungeons.",
+    blurb: "Guns, infestations, locks, thievery and Trial Rooms.",
     order: 7,
   },
   vehicles: {

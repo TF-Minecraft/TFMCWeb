@@ -25,8 +25,8 @@ const returns = [
   [
     "Guns",
     <span key="gun-returns">
-      Up to half the materials the gun was made from. Broken guns can&apos;t be recycled, and guns given by staff return
-      nothing. Guns built before each part had its own material are taken apart automatically instead (see{" "}
+      Up to half the materials the gun was made from. Broken guns can&apos;t be recycled. Guns built before each part
+      had its own material are taken apart automatically instead (see{" "}
       <Link href="/wiki/guns#old-guns" className={link}>
         Old guns
       </Link>
@@ -37,7 +37,7 @@ const returns = [
     <Link key="magic" href="/wiki/mage-weapons" className={link}>
       Mage weapons
     </Link>,
-    "Up to half the materials paid to craft it. Take any runes out first. Broken ones can't be recycled.",
+    "Up to half the materials paid to craft it. Take any runes out first.",
   ],
   [
     <Link key="gold" href="/wiki/gem-infusion" className={link}>
@@ -60,7 +60,7 @@ const scrap = getRewardActivity("Recycling")
 export default function RecyclerPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Recycling"
       intro={
         <>

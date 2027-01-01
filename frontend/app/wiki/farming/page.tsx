@@ -63,13 +63,13 @@ const cropGalleryItems = crops.map(([name, perk, stages, regrows]) => {
 export default function FarmingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Farming"
       width="lg"
       intro={
         <>
-          Farms grow two kinds of crops: the usual field crops, such as wheat and potatoes, and 27 fruits, vegetables
-          and spices of the server&apos;s own (the guide calls them custom crops) for{" "}
+          Farms grow two kinds of crops: the usual field crops, such as wheat and potatoes, and 27 custom crops, which
+          are the server&apos;s own fruits, vegetables and spices for{" "}
           <Link href="/wiki/cooking" className={link}>
             Cooking
           </Link>{" "}

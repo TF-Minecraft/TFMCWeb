@@ -15,7 +15,7 @@ const rewards = getRewardActivity("Resource Nodes");
 export default function DowsingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Resource Nodes"
       intro="A node is a guild's mine, farm, forestry or quarry. Your guild stocks it with tools and other fittings, and it keeps producing resources for as long as it stays active."
       width="lg"
@@ -49,8 +49,8 @@ export default function DowsingPage() {
         full, the rest drops on top of it, where it can be lost.
       </p>
       <p className={`mt-3 ${body}`}>
-        A node keeps working when nobody is near it. Hoppers and other machines around it don&apos;t run the whole time,
-        only for a short while around each output and each time it takes materials from the barrel.
+        A node keeps working when nobody is near it. The hoppers and machines around it only run for a short while each
+        time the node gives its output or takes materials from the barrel.
       </p>
       <p className={`mt-3 ${body}`}>
         The node must be inactive before you change its type, focus or fittings, change its level, or delete it.
