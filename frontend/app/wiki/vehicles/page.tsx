@@ -48,7 +48,7 @@ const ammunitionName = (name: string) => {
 export default function VehiclesPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Vehicles & Construction"
       width="lg"
       intro="Build a vehicle to travel and carry cargo by land, sea or air. Choose one below for its materials, build time, fuel and 3D preview."
@@ -301,7 +301,7 @@ export default function VehiclesPage() {
         <Link href="#limits" className={link}>
           personal limits
         </Link>
-        , and a faction may charge a fee.
+        .
       </p>
 
       <h3 className={subheading}>Finding and deleting</h3>
@@ -379,13 +379,6 @@ export default function VehiclesPage() {
         <code className={code}>/faction vehicle maintenance pay bank</code>, then right-click the vehicle. Anyone can do
         this for any unpaid vehicle, and it comes from their own bank. A faction leader can leave out{" "}
         <code className={code}>bank</code> to pay from their pouch.
-      </p>
-
-      <h3 className={subheading}>Faction tax and fees</h3>
-      <p className={`mt-2 ${body}`}>
-        A faction can put a vehicle tax on its members&apos; personal vehicles, charged with the upkeep. It can also set
-        a transfer fee. You pay that when you hand your vehicle over, or when you claim a vehicle someone else last
-        owned. You see the price first and right-click the vehicle again to agree.
       </p>
 
       <WikiSectionHeading id="repair">Repair and repaint</WikiSectionHeading>

@@ -14,7 +14,7 @@ const rewards = getRewardActivity("Gathering");
 export default function GatheringPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Gathering"
       width="lg"
       intro="In gathering mode, spots turn up on the ground around you. Harvest them for crop seeds and blank gemstones, and now and then for treasure."
@@ -102,9 +102,15 @@ export default function GatheringPage() {
       <WikiSectionHeading id="treasure">Treasure</WikiSectionHeading>
       <p className={body}>Treasure can be any of these:</p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
-        <li>A Pouch of Basic Gemstones or a Pouch of Polished Gemstones.</li>
+        <li>A Pouch of Basic, Polished, Radiant or Mythical Gemstones.</li>
         <li>
           <WikiItemLink name="Enchanted Dust" />.
+        </li>
+        <li>
+          <WikiItemLink name="Niter" />.
+        </li>
+        <li>
+          <WikiItemLink name="Arcane Crystal">Arcane Crystals</WikiItemLink>.
         </li>
         <li>
           A <WikiItemLink name="Lost Knowledge Fragment" />, which makes an{" "}

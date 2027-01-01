@@ -31,7 +31,7 @@ const code = "text-[var(--tfmc-accent)]";
 export default function InfestationsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Infestations"
       intro={
         <>
@@ -161,7 +161,8 @@ export default function InfestationsPage() {
           </li>
           <li>
             If you joined and then leave the province, you lose a heart every second until you come back or give up with{" "}
-            <code className={code}>/lure leave</code>.
+            <code className={code}>/lure leave</code>. A river or lake still counts as inside while you are close to
+            that province&apos;s land.
           </li>
           <li>
             If you die in the fight or give up with <code className={code}>/lure leave</code>, you can&apos;t join that

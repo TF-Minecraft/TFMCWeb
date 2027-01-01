@@ -13,7 +13,7 @@ const rewards = getRewardActivity("Arcane Trace Detector");
 export default function ArcaneTraceDetectorPage() {
   return (
     <WikiPage
-      lastModified="2026-12-31"
+      lastModified="2027-01-01"
       title="Arcane Trace Detector"
       width="lg"
       intro="An Arcane Trace Detector leads you to an Arcane Cache buried somewhere far away. Each character has their own cache, and nobody else can see or open it."

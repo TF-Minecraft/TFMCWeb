@@ -448,7 +448,15 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
     group: "Alchemy and explosives",
     texture: T("materials/niter.png"),
     lore: "A mineral that burns hot. The base of Dynamite and vehicle munitions.",
-    acquisition: [luckyMiner, treeGatherer("IV"), node("Rare Ore Mine", "Ore Mine"), detector, fishing, activity],
+    acquisition: [
+      luckyMiner,
+      treeGatherer("IV"),
+      node("Rare Ore Mine", "Ore Mine"),
+      detector,
+      fishing,
+      gathering,
+      activity,
+    ],
   },
   {
     name: "Enchanted Dust",
@@ -480,7 +488,15 @@ export const dropOnlyMaterials: CatalogMaterial[] = [
     group: "Magic",
     texture: T("materials/arcane_crystal.png"),
     lore: "Found deep below the earth, and not of this Plane.",
-    acquisition: [luckyMiner, treeGatherer("IV"), node("Rare Ore Mine", "Ore Mine"), detector, fishing, activity],
+    acquisition: [
+      luckyMiner,
+      treeGatherer("IV"),
+      node("Rare Ore Mine", "Ore Mine"),
+      detector,
+      fishing,
+      gathering,
+      activity,
+    ],
     usedFor:
       "Building planes and airships, making Arcane Fuel and the Unpowered Trace Detector at the Engineer Station, and upgrading resource nodes.",
   },

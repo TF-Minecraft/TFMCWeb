@@ -75,12 +75,13 @@ it("shows a cache as one size with one set on top", () => {
     for (const set of sets.slice(0, 3)) expect(Object.keys(set).join()).toMatch(/^(Pouch of \w+ Gemstones,?)+$/);
     expect(Object.keys(sets[3]).slice(0, 3)).toEqual(["Enchanted Dust", "Niter", "Arcane Crystal"]);
     expect(Object.keys(sets[4]).join()).toMatch(/Repair Kit/);
-    expect(sets.slice(5).map((set) => Object.keys(set))).toEqual([["Tin"], ["Abyssalite Fragment"]]);
+    expect(sets.slice(5).map((set) => Object.keys(set)[0])).toEqual(["Tin", "Abyssalite Fragment"]);
+    expect(new Set(sets.map((set) => JSON.stringify(Object.entries(set).sort()))).size).toBe(7);
   }
   expect(cacheSizes[0].sets.slice(0, 3)).toEqual([
-    { "Pouch of Basic Gemstones": "12", "Pouch of Polished Gemstones": "4" },
-    { "Pouch of Basic Gemstones": "8", "Pouch of Radiant Gemstones": "2" },
-    { "Pouch of Basic Gemstones": "8", "Pouch of Polished Gemstones": "4", "Pouch of Mythical Gemstones": "1" },
+    { "Pouch of Basic Gemstones": "11", "Pouch of Polished Gemstones": "2", "Pouch of Radiant Gemstones": "1" },
+    { "Pouch of Basic Gemstones": "7", "Pouch of Polished Gemstones": "2", "Pouch of Radiant Gemstones": "2" },
+    { "Pouch of Basic Gemstones": "5", "Pouch of Polished Gemstones": "3", "Pouch of Mythical Gemstones": "1" },
   ]);
   const rows = getRewardActivity("Arcane Trace Detector").rows;
   expect(rows.find(({ item }) => item === "Ignitium")?.sizes).toEqual({

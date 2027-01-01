@@ -1,5 +1,5 @@
 {
-  "verified": "2026-12-31",
+  "verified": "2027-01-01",
   "activities": {
     "Mining": {
       "places": [
@@ -3066,12 +3066,12 @@
           "item": "Pouch of Basic Gemstones",
           "group": "Treasure",
           "per": "cache",
-          "chance": 42.857142857,
+          "chance": 96.714285714,
           "sizes": {
-            "Common": "8 or 12",
-            "Rare": "16 or 20",
-            "Epic": "24 or 28",
-            "Legendary": "64"
+            "Common": "1, 3, 5, 7, 8 or 11",
+            "Rare": "1, 7, 8, 11, 17 or 23",
+            "Epic": "10, 12, 16 or 28",
+            "Legendary": "32, 48, 60 or 64"
           },
           "amount": "",
           "places": [0]
@@ -3083,9 +3083,9 @@
           "chance": 29.0,
           "sizes": {
             "Common": "1",
-            "Rare": "2 or 3",
+            "Rare": "2",
             "Epic": "3 or 4",
-            "Legendary": "6 or 7"
+            "Legendary": "4, 8 or 16"
           },
           "amount": "",
           "places": [0]
@@ -3094,12 +3094,12 @@
           "item": "Pouch of Polished Gemstones",
           "group": "Treasure",
           "per": "cache",
-          "chance": 46.428571429,
+          "chance": 76.0,
           "sizes": {
-            "Common": "4",
-            "Rare": "4, 6 or 8",
-            "Epic": "10",
-            "Legendary": "32"
+            "Common": "1, 2 or 3",
+            "Rare": "1, 2, 3, 4, 5 or 8",
+            "Epic": "1, 4, 5, 6 or 9",
+            "Legendary": "16, 24 or 32"
           },
           "amount": "",
           "places": [0]
@@ -3108,12 +3108,12 @@
           "item": "Pouch of Radiant Gemstones",
           "group": "Treasure",
           "per": "cache",
-          "chance": 34.571428571,
+          "chance": 47.857142857,
           "sizes": {
-            "Common": "2",
-            "Rare": "2 or 4",
-            "Epic": "2, 4 or 6",
-            "Legendary": "12 or 14"
+            "Common": "1 or 2",
+            "Rare": "2 or 3",
+            "Epic": "2, 3, 4 or 8",
+            "Legendary": "8, 16 or 20"
           },
           "amount": "",
           "places": [0]
@@ -3179,35 +3179,42 @@
           },
           "sets": [
             {
-              "Pouch of Basic Gemstones": "12",
-              "Pouch of Polished Gemstones": "4"
+              "Pouch of Basic Gemstones": "11",
+              "Pouch of Polished Gemstones": "2",
+              "Pouch of Radiant Gemstones": "1"
             },
             {
-              "Pouch of Basic Gemstones": "8",
+              "Pouch of Basic Gemstones": "7",
+              "Pouch of Polished Gemstones": "2",
               "Pouch of Radiant Gemstones": "2"
             },
             {
-              "Pouch of Basic Gemstones": "8",
-              "Pouch of Polished Gemstones": "4",
+              "Pouch of Basic Gemstones": "5",
+              "Pouch of Polished Gemstones": "3",
               "Pouch of Mythical Gemstones": "1"
             },
             {
               "Enchanted Dust": "2",
               "Niter": "1",
               "Arcane Crystal": "1",
-              "Pouch of Polished Gemstones": "4",
-              "Pouch of Radiant Gemstones": "2",
+              "Pouch of Basic Gemstones": "1",
+              "Pouch of Radiant Gemstones": "1",
               "Pouch of Mythical Gemstones": "1"
             },
             {
               "Tool Repair Kit": "2",
-              "Weak Repair Kit": "1"
+              "Weak Repair Kit": "1",
+              "Pouch of Basic Gemstones": "8",
+              "Pouch of Polished Gemstones": "2"
             },
             {
-              "Tin": "1"
+              "Tin": "1",
+              "Pouch of Basic Gemstones": "3"
             },
             {
-              "Abyssalite Fragment": "1"
+              "Abyssalite Fragment": "1",
+              "Pouch of Basic Gemstones": "1",
+              "Pouch of Polished Gemstones": "1"
             }
           ]
         },
@@ -3220,37 +3227,44 @@
           },
           "sets": [
             {
-              "Pouch of Basic Gemstones": "20",
-              "Pouch of Polished Gemstones": "6"
+              "Pouch of Basic Gemstones": "23",
+              "Pouch of Polished Gemstones": "8"
             },
             {
-              "Pouch of Basic Gemstones": "16",
-              "Pouch of Polished Gemstones": "8",
-              "Pouch of Radiant Gemstones": "2"
+              "Pouch of Basic Gemstones": "17",
+              "Pouch of Polished Gemstones": "5",
+              "Pouch of Radiant Gemstones": "3"
             },
             {
-              "Pouch of Basic Gemstones": "16",
-              "Pouch of Polished Gemstones": "6",
-              "Pouch of Radiant Gemstones": "4",
-              "Pouch of Mythical Gemstones": "3"
+              "Pouch of Basic Gemstones": "11",
+              "Pouch of Polished Gemstones": "2",
+              "Pouch of Radiant Gemstones": "2",
+              "Pouch of Mythical Gemstones": "2"
             },
             {
               "Enchanted Dust": "3",
               "Niter": "3",
               "Arcane Crystal": "3",
-              "Pouch of Polished Gemstones": "4",
-              "Pouch of Radiant Gemstones": "4",
+              "Pouch of Basic Gemstones": "1",
+              "Pouch of Polished Gemstones": "1",
+              "Pouch of Radiant Gemstones": "2",
               "Pouch of Mythical Gemstones": "2"
             },
             {
               "Medium Repair Kit": "1",
-              "Tool Repair Kit": "4"
+              "Tool Repair Kit": "4",
+              "Pouch of Basic Gemstones": "8",
+              "Pouch of Polished Gemstones": "4",
+              "Pouch of Radiant Gemstones": "2"
             },
             {
-              "Tin": "2"
+              "Tin": "2",
+              "Pouch of Basic Gemstones": "7"
             },
             {
-              "Abyssalite Fragment": "2"
+              "Abyssalite Fragment": "2",
+              "Pouch of Basic Gemstones": "1",
+              "Pouch of Polished Gemstones": "3"
             }
           ]
         },
@@ -3264,37 +3278,42 @@
           "sets": [
             {
               "Pouch of Basic Gemstones": "28",
-              "Pouch of Polished Gemstones": "10",
-              "Pouch of Radiant Gemstones": "4"
+              "Pouch of Polished Gemstones": "9",
+              "Pouch of Radiant Gemstones": "3"
             },
             {
-              "Pouch of Basic Gemstones": "28",
-              "Pouch of Polished Gemstones": "10",
-              "Pouch of Radiant Gemstones": "6",
-              "Pouch of Mythical Gemstones": "3"
+              "Pouch of Basic Gemstones": "16",
+              "Pouch of Polished Gemstones": "5",
+              "Pouch of Radiant Gemstones": "8"
             },
             {
-              "Pouch of Basic Gemstones": "24",
-              "Pouch of Polished Gemstones": "10",
-              "Pouch of Radiant Gemstones": "4",
+              "Pouch of Basic Gemstones": "10",
+              "Pouch of Polished Gemstones": "4",
+              "Pouch of Radiant Gemstones": "2",
               "Pouch of Mythical Gemstones": "4"
             },
             {
               "Enchanted Dust": "4",
               "Niter": "4",
               "Arcane Crystal": "4",
-              "Pouch of Radiant Gemstones": "2"
+              "Pouch of Polished Gemstones": "1",
+              "Pouch of Radiant Gemstones": "4",
+              "Pouch of Mythical Gemstones": "3"
             },
             {
               "Magical Repair Kit": "1",
               "Strong Repair Kit": "1",
-              "Tool Repair Kit": "4"
+              "Tool Repair Kit": "4",
+              "Pouch of Basic Gemstones": "12",
+              "Pouch of Polished Gemstones": "6"
             },
             {
-              "Tin": "3"
+              "Tin": "3",
+              "Pouch of Basic Gemstones": "10"
             },
             {
-              "Abyssalite Fragment": "3"
+              "Abyssalite Fragment": "3",
+              "Pouch of Polished Gemstones": "5"
             }
           ]
         },
@@ -3309,35 +3328,39 @@
             {
               "Pouch of Basic Gemstones": "64",
               "Pouch of Polished Gemstones": "32",
-              "Pouch of Radiant Gemstones": "12"
+              "Pouch of Radiant Gemstones": "8"
             },
             {
-              "Pouch of Basic Gemstones": "64",
-              "Pouch of Polished Gemstones": "32",
-              "Pouch of Radiant Gemstones": "14",
-              "Pouch of Mythical Gemstones": "7"
+              "Pouch of Basic Gemstones": "48",
+              "Pouch of Polished Gemstones": "16",
+              "Pouch of Radiant Gemstones": "20"
             },
             {
-              "Pouch of Basic Gemstones": "64",
-              "Pouch of Polished Gemstones": "32",
-              "Pouch of Radiant Gemstones": "14",
-              "Pouch of Mythical Gemstones": "7"
+              "Pouch of Polished Gemstones": "16",
+              "Pouch of Mythical Gemstones": "16"
             },
             {
               "Enchanted Dust": "8",
               "Niter": "8",
               "Arcane Crystal": "8",
-              "Pouch of Mythical Gemstones": "6"
+              "Pouch of Radiant Gemstones": "16",
+              "Pouch of Mythical Gemstones": "8"
             },
             {
               "Magical Repair Kit": "2",
-              "Strong Repair Kit": "2"
+              "Strong Repair Kit": "2",
+              "Pouch of Basic Gemstones": "60",
+              "Pouch of Polished Gemstones": "24"
             },
             {
-              "Tin": "6"
+              "Tin": "6",
+              "Pouch of Basic Gemstones": "32",
+              "Pouch of Polished Gemstones": "16"
             },
             {
-              "Abyssalite Fragment": "6"
+              "Abyssalite Fragment": "6",
+              "Pouch of Radiant Gemstones": "8",
+              "Pouch of Mythical Gemstones": "4"
             }
           ]
         }

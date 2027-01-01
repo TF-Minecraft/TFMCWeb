@@ -353,7 +353,7 @@ export const warCommands: WikiCommandSet = {
       command: "/company invite <player>",
       aliases: ["/company kick <player>", "/company expand"],
       description: "Offers someone a place, dismisses a mercenary, or adds a place.",
-      notes: "Company leader.",
+      notes: "Company leader. You can only dismiss someone when every place in the company is taken.",
     },
     {
       command: "/company accept",

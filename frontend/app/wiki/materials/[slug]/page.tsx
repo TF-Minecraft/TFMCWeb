@@ -23,7 +23,13 @@ export default async function MaterialDetailPage({ params }: { params: Promise<{
 
   return (
     <WikiPage
-      lastModified={rewardItems.includes(material.name) ? "2026-12-29" : "2026-11-12"}
+      lastModified={
+        slug === "niter" || slug === "arcane-crystal"
+          ? "2027-01-01"
+          : rewardItems.includes(material.name)
+            ? "2026-12-29"
+            : "2026-11-12"
+      }
       title={material.name}
       beforeTitle={
         <Link href="/wiki/materials" className="text-xs text-[var(--tfmc-mist)] hover:text-[var(--tfmc-cream)]">

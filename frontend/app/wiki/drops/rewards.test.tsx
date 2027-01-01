@@ -129,18 +129,17 @@ it("lists the four cache sizes with their items", () => {
     "Epic cache",
     "Legendary cache",
   ]);
-  expect(screen.getAllByText("Plus one of these 7 sets, all equally likely:")).toHaveLength(3);
-  expect(screen.getAllByText(/1 in 7 ·/)).toHaveLength(5);
-  expect(screen.getAllByText(/2 in 7 ·/)).toHaveLength(1);
+  expect(screen.getAllByText("Plus one of these 7 sets, all equally likely:")).toHaveLength(4);
+  expect(screen.queryByText(/in 7 ·/)).toBeNull();
   const common = screen.getByRole("heading", { name: "Common cache" }).closest("section")!;
   expect([...common.querySelectorAll("li")].map((el) => el.textContent)).toEqual([
-    "Gemstone pouches: 12× Basic, 4× Polished",
-    "Gemstone pouches: 8× Basic, 2× Radiant",
-    "Gemstone pouches: 8× Basic, 4× Polished, 1× Mythical",
-    "2× Enchanted Dust, 1× Niter, 1× Arcane Crystal, gemstone pouches: 4× Polished, 2× Radiant, 1× Mythical",
-    "2× Tool Repair Kit, 1× Weak Repair Kit",
-    "1× Tin",
-    "1× Abyssalite Fragment",
+    "Gemstone pouches: 11× Basic, 2× Polished, 1× Radiant",
+    "Gemstone pouches: 7× Basic, 2× Polished, 2× Radiant",
+    "Gemstone pouches: 5× Basic, 3× Polished, 1× Mythical",
+    "2× Enchanted Dust, 1× Niter, 1× Arcane Crystal, gemstone pouches: 1× Basic, 1× Radiant, 1× Mythical",
+    "2× Tool Repair Kit, 1× Weak Repair Kit, gemstone pouches: 8× Basic, 2× Polished",
+    "1× Tin, gemstone pouches: 3× Basic",
+    "1× Abyssalite Fragment, gemstone pouches: 1× Basic, 1× Polished",
   ]);
   expect(screen.getByText("29 December 2026")).toBeTruthy();
 });
@@ -169,7 +168,7 @@ it("finds a gemstone under its grade and shows cache amounts by size", () => {
   expect(screen.getByText("Common cache: 6 · Rare cache: 12 · Epic cache: 18 · Legendary cache: 48")).toBeTruthy();
   cleanup();
   search("Pouch of Basic Gemstones");
-  expect(screen.getByText(/^Common cache: 8 or 12 · /)).toBeTruthy();
+  expect(screen.getByText(/^Common cache: 1, 3, 5, 7, 8 or 11 · /)).toBeTruthy();
 });
 
 it("says how many random bundles an animal gives", () => {
