@@ -105,6 +105,7 @@ function guidesForItem(identity: string, name: string, itemRecipesList: Recipe[]
   for (const recipe of itemRecipesList) {
     const station = stations.find((candidate) => candidate.name === recipe.station);
     if (station?.guide) hrefs.add(station.guide.href);
+    for (const extra of station?.extraGuides ?? []) hrefs.add(extra.href);
   }
   const id = identity.split(":").at(-1) ?? "";
   if (identity.startsWith("mmoitem:INSTRUMENTS:") || identity.startsWith("mmoitem:MUSIC:")) {

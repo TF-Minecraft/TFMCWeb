@@ -121,9 +121,13 @@ export default function FarmingPage() {
 
       <WikiSectionHeading id="field-crops">Field crops and hoes</WikiSectionHeading>
       <p className={body}>
-        Wheat, potatoes, carrots, beetroots and nether wart need no perk and earn{" "}
+        Wheat, potatoes, carrots and beetroots need no perk and earn{" "}
         <Link href="/wiki/professions#profession-forager" className={link}>
           Forager EXP
+        </Link>{" "}
+        when harvested. Nether wart needs no perk and earns{" "}
+        <Link href="/wiki/professions#profession-herborist" className={link}>
+          Herborist EXP
         </Link>{" "}
         when harvested. Harvest them by breaking a ripe crop with one of the server&apos;s hoes. Every ripe crop in the
         hoe&apos;s area is cut at once, the produce goes into your inventory, and each spot replants itself a moment

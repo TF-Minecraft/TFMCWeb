@@ -48,7 +48,9 @@ export default function FishingPage() {
           Fishing Station
         </Link>
         , 4 matching ore fragments combine into Raw Iron, Raw Gold or a Diamond, and 5 Music Disc Fragments combine into
-        a music disc. Follow the{" "}
+        a Broken Music Disc, which a second craft turns into your choice of playable music disc (both steps need{" "}
+        <PerkLink name="Broken Disc Maker" />
+        ). Follow the{" "}
         <Link href="/wiki/materials" className={link}>
           material
         </Link>{" "}

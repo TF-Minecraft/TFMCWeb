@@ -108,10 +108,8 @@ export default function ServerFeaturesPage() {
           ).
         </li>
         <li>
-          A daily Skin Scroll from voting (<RankName rank="Noble" />
-          +) and a daily task reroll (
-          <RankName rank="Ascended" />
-          +) in{" "}
+          A daily Skin Scroll from voting (<RankName rank="Noble" /> and above) and a daily task reroll (
+          <RankName rank="Ascended" /> and above) in{" "}
           <Link href="/wiki/activity#activity" className={link}>
             Activity &amp; Rewards
           </Link>
@@ -138,7 +136,8 @@ export default function ServerFeaturesPage() {
         <code className={code}>/tfmc map</code> links to the nations map on the website,{" "}
         <code className={code}>/tfmc drinks</code> links to the custom drink builder (<RankName rank="Noble" /> and
         above) and <code className={code}>/tfmc date</code> shows today&apos;s date in the in-world calendar. You can
-        also view your own stats with <code className={code}>/tcore stats</code>.
+        also view your own stats with <code className={code}>/tcore stats &lt;category&gt;</code> (for example,{" "}
+        <code className={code}>/tcore stats skills</code>).
       </p>
 
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>

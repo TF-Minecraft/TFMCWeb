@@ -65,11 +65,8 @@ export default function WoodworkingPage() {
         and the right number of hits with each tool. If either is off, it is ruined and the materials are lost. If
         someone breaks the station mid-project, the materials go to whoever broke it. You can&apos;t break the station
         while holding a woodworking tool or the Branding Tool. A piece in progress is kept through server restarts.
-        Finished furniture is placed and picked up the same way as other{" "}
-        <Link href="/wiki/furniture#use" className={link}>
-          Interactive Furniture
-        </Link>
-        .
+        Place a finished piece by right-clicking a block, and hit it to pick it back up (some seats let you right-click
+        to sit).
       </p>
 
       <WikiSectionHeading id="materials">Materials</WikiSectionHeading>

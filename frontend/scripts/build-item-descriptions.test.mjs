@@ -36,29 +36,38 @@ OTHER_ITEM: # another valid top-level block
   });
 
   it("omits raw tooltips whose descriptions are maintained on the web side", () => {
-    const source = `
+    const medicinesSource = `
 MINOR_FOCUS_POTION:
     lore:
     - 'Restores 50 Mental Points.'
 
+KEEP_MEDICINE:
+    lore:
+    - 'Plain medicine tooltip'
+`;
+    const toolsSource = `
 FORGING_HAMMER:
     lore:
     - 'Left Click to peform a regular hammer hit.'
 
-OTHER_ITEM:
+KEEP_TOOL:
     lore:
-    - 'Plain tooltip'
+    - 'Plain tool tooltip'
 `;
     const used = new Set([
       "mmoitem:MEDICINES:MINOR_FOCUS_POTION",
+      "mmoitem:MEDICINES:KEEP_MEDICINE",
       "mmoitem:TOOLS:FORGING_HAMMER",
-      "mmoitem:ITEMS:OTHER_ITEM",
+      "mmoitem:TOOLS:KEEP_TOOL",
     ]);
 
     expect(supersededLore.has("MINOR_FOCUS_POTION")).toBe(true);
     expect(supersededLore.has("FORGING_HAMMER")).toBe(true);
-    expect(parseItemDescriptions(source, "items", used)).toEqual({
-      "mmoitem:ITEMS:OTHER_ITEM": ["Plain tooltip"],
+    expect(parseItemDescriptions(medicinesSource, "medicines", used)).toEqual({
+      "mmoitem:MEDICINES:KEEP_MEDICINE": ["Plain medicine tooltip"],
+    });
+    expect(parseItemDescriptions(toolsSource, "tools", used)).toEqual({
+      "mmoitem:TOOLS:KEEP_TOOL": ["Plain tool tooltip"],
     });
   });
 });
