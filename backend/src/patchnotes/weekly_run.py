@@ -36,7 +36,7 @@ _MAX_COMMITS = 25
 _MAX_DETAIL = 1800
 _MAX_FACTS_BYTES = 1_500_000  # The API refuses 2 MB.
 _HIDDEN_WORK = re.compile(
-    r"\b(hidden|secrets?|codex|lore|dungeons?|dev-only|admins?)\b",
+    r"\b(hidden|secrets?|codex|lore|dev-only|admins?)\b",
     re.IGNORECASE,
 )
 # Work for the staff team. A staff is also a weapon, so only the first words always mean the team.

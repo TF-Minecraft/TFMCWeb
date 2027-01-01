@@ -113,6 +113,10 @@ class CommitSubjectsTest(unittest.TestCase):
             "Pay vehicle upkeep from the bank The leader moves vehicles in, up to three per member.",
         )
         self.assertEqual(weekly_run.commit_detail("Add the hidden path\n\nBody"), "")
+        self.assertEqual(
+            weekly_run.commit_detail("Guide: Dungeons page (#372)\n\nAdds the Dungeons page to the Gameplay Guide."),
+            "Adds the Dungeons page to the Gameplay Guide.",
+        )
         self.assertEqual(weekly_run.commit_detail("Only a subject"), "")
         long = weekly_run.commit_detail("Subject\n\n" + "word " * 2000)
         self.assertLess(len(long), 1830)
