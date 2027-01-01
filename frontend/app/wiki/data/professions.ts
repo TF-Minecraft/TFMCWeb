@@ -79,11 +79,11 @@ export const professions: ProfessionInfo[] = [
   {
     id: "herborist",
     displayName: "Herborist",
-    howItLevels: "Gather Nether fungi and chop logs, wood and mangrove roots.",
+    howItLevels: "Gather Nether fungi and chop logs, stripped logs, wood and mangrove roots.",
     activities: [
       { label: "Nether plants", items: ["Nether Wart", "Crimson Fungus", "Warped Fungus"] },
       {
-        label: "Logs and wood",
+        label: "Logs and wood (including stripped)",
         items: [
           "Oak",
           "Spruce",

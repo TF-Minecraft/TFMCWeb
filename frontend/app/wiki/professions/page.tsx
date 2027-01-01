@@ -102,8 +102,11 @@ export default function ProfessionsPage() {
         </li>
         <li>
           <strong>Grow food.</strong> <PerkLink name="Vegetable Enjoyer" />, <PerkLink name="Fruit Connoisseur" /> and{" "}
-          <PerkLink name="Spice Lover" /> cost {total("Spice Lover")} each. Look up which one has the crops you want to
-          cook with and take only that one.
+          <PerkLink name="Spice Lover" /> cost {total("Spice Lover")} each. Look up the{" "}
+          <Link href="/wiki/farming#custom-crops" className={link}>
+            custom crops
+          </Link>{" "}
+          each one unlocks and take only the one you want to cook with.
         </li>
         <li>
           <strong>Breed animals.</strong> Most animals need the whole line up to <PerkLink name="Breeder IV" />,{" "}

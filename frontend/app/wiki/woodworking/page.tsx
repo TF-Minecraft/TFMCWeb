@@ -24,15 +24,21 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function WoodworkingPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Woodworking"
-      intro={`Woodworkers carve decorative furniture at a Woodworking Station: ${woodworkingProjects.length} pieces in ${woodworkingCategories.length} styles.`}
+      intro={
+        <>
+          Woodworkers carve decorative furniture at a <StationLink name="Woodworking Station" />:{" "}
+          {woodworkingProjects.length} pieces in {woodworkingCategories.length} styles.
+        </>
+      }
       width="lg"
     >
       <Callout title="Artisan perk">
-        You need the Herborist perk <PerkLink name="Artisan" /> ({perkPoints("Artisan")}) to use a Woodworking Station.
-        Without it you get &quot;You are not skilled enough to work wood.&quot; The perk also unlocks the woodworking
-        tools at the <StationLink name="Tool Station" />.
+        You need the Herborist perk <PerkLink name="Artisan" /> ({perkPoints("Artisan")}) to use a{" "}
+        <StationLink name="Woodworking Station" /> (crafted at a crafting table). Without it you get &quot;You are not
+        skilled enough to work wood.&quot; The perk also unlocks the woodworking tools at the{" "}
+        <StationLink name="Tool Station" />.
       </Callout>
 
       <WikiSectionHeading id="making">Making a piece</WikiSectionHeading>
@@ -59,6 +65,11 @@ export default function WoodworkingPage() {
         and the right number of hits with each tool. If either is off, it is ruined and the materials are lost. If
         someone breaks the station mid-project, the materials go to whoever broke it. You can&apos;t break the station
         while holding a woodworking tool or the Branding Tool. A piece in progress is kept through server restarts.
+        Finished furniture is placed and picked up the same way as other{" "}
+        <Link href="/wiki/furniture#use" className={link}>
+          Interactive Furniture
+        </Link>
+        .
       </p>
 
       <WikiSectionHeading id="materials">Materials</WikiSectionHeading>
@@ -88,13 +99,22 @@ export default function WoodworkingPage() {
       <WikiSectionHeading id="tools">Tools</WikiSectionHeading>
       <DataTable
         columns={[{ header: "Action" }, { header: "Tool" }, { header: "Counts as" }]}
-        rows={woodworkingActions.map((row) => [
-          row.action,
-          <WikiItemLink key={row.tool} name={row.tool}>
-            {row.tool}
-          </WikiItemLink>,
-          row.group,
-        ])}
+        rows={[
+          ...woodworkingActions.map((row) => [
+            row.action,
+            <WikiItemLink key={row.tool} name={row.tool}>
+              {row.tool}
+            </WikiItemLink>,
+            row.group,
+          ]),
+          [
+            "Finish, check or cancel",
+            <WikiItemLink key="Branding Tool" name="Branding Tool">
+              Branding Tool
+            </WikiItemLink>,
+            "Project control",
+          ],
+        ]}
       />
 
       <WikiSectionHeading id="catalogue">Furniture pieces</WikiSectionHeading>

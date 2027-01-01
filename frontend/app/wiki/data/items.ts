@@ -43,9 +43,10 @@ const itemDescriptionOverrides: Record<string, string> = {
   "mmoitem:RESEARCH:LOST_KNOWLEDGE_SCRAP": "A rare scrap used to write Research Papers at a Research Station.",
   "mmoitem:RESEARCH:RARE_RESEARCH_PAPER":
     "A rare research paper. Study it at a Lectern to unlock its entry and earn EXP.",
-  "mmoitem:TOOLS:STEEL_HOE": "A steel hoe for farming custom crops.",
-  "mmoitem:TOOLS:ABYSSALITE_HOE": "An abyssalite hoe for farming custom crops.",
-  "mmoitem:TOOLS:MYTHRIL_HOE": "A mythril hoe for farming custom crops. Mythril is not available until a later act.",
+  "mmoitem:TOOLS:STEEL_HOE": "A steel hoe for harvesting field crops in a 3×3 area.",
+  "mmoitem:TOOLS:ABYSSALITE_HOE": "An abyssalite hoe for harvesting field crops in a 5×5 area.",
+  "mmoitem:TOOLS:MYTHRIL_HOE":
+    "A mythril hoe for harvesting field crops in a 7×7 area. Mythril is not available until a later act.",
   "mmoitem:TOOLS:IRON_ALCHEMY_COLLECTOR": "Harvests alchemy herbs.",
   "mmoitem:TOOLS:STEEL_ALCHEMY_COLLECTOR": "Harvests alchemy herbs more often than the Iron Alchemist Collector.",
   "mmoitem:TOOLS:ABYSSALITE_ALCHEMY_COLLECTOR": "Harvests alchemy herbs more often than the Steel Alchemist Collector.",

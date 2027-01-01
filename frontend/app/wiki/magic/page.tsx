@@ -16,7 +16,7 @@ const body = "text-sm text-[var(--tfmc-mist)]";
 export default function MagicPage() {
   return (
     <WikiPage
-      lastModified="2026-11-21"
+      lastModified="2027-01-01"
       title="Magic"
       width="lg"
       intro={
@@ -124,8 +124,16 @@ export default function MagicPage() {
         Artifacts
       </WikiSectionHeading>
       <p className={body}>
-        An artifact&apos;s tooltip lists how much aura it holds in each school. Aura stored in an artifact never fades
-        on its own, but two things reduce what it gives you.
+        Guilds can produce artifacts from an Artifact Mine{" "}
+        <Link href="/wiki/dowsing" className={link}>
+          resource node
+        </Link>
+        , and{" "}
+        <Link href="/wiki/mage-weapons#rune-station" className={link}>
+          Sealed Artifacts
+        </Link>{" "}
+        open into a random artifact when you break the seal. An artifact&apos;s tooltip lists how much aura it holds in
+        each school. Aura stored in an artifact never fades on its own, but two things reduce what it gives you.
       </p>
       <ul className={`mt-3 list-disc space-y-2 pl-5 ${body}`}>
         <li>
@@ -163,8 +171,9 @@ export default function MagicPage() {
           one you hit raises your Resonance and uses one Mental Point.
         </li>
         <li>
-          Blue orbs move your Equilibrium towards Tranquility and red orbs towards Corruption. Hitting a red orb makes
-          you lose focus, and only red orbs appear for a few seconds.
+          Blue orbs move your Equilibrium towards Tranquility and red orbs towards Corruption. Hitting a red orb breaks
+          your concentration for a few seconds so only red orbs appear until you steady yourself again (this does not
+          cost extra Mental Points beyond the normal 1 per hit).
         </li>
         <li>Stand up to stop.</li>
       </ol>
@@ -205,7 +214,7 @@ export default function MagicPage() {
           They refill a little every hour, even while you are offline. Wisdom and Intelligence make them refill faster.
         </li>
         <li>
-          A Focus Potion restores 50. Potion Brewers make them at the <StationLink name="Alchemy Station" />.
+          A Focus Potion restores Mental Points. Potion Brewers make them at the <StationLink name="Alchemy Station" />.
         </li>
       </ul>
 
@@ -220,7 +229,8 @@ export default function MagicPage() {
         <li>
           <strong>Corruption</strong> mostly makes your spells recharge faster and hit harder, with a small mana saving.
           It pays off early: a little Corruption already gives most of the bonus, which peaks part-way and weakens near
-          the extreme. Once you have any, it keeps deepening on its own, faster the deeper you are.
+          the extreme. Once you have any, it keeps deepening on its own, faster the deeper you are. To push Corruption
+          back, cast in <strong>Flow</strong> mode and hit blue orbs while meditating.
         </li>
         <li>
           <strong>Tranquility</strong> mostly makes your spells cheaper and stronger, heals and shields included, with
