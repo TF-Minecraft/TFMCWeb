@@ -85,7 +85,7 @@ export default function GettingStartedPage() {
       <ul className={`list-disc space-y-2 pl-5 ${body}`}>
         <li>
           <code className={code}>/rpcharacter kit starter</code> gives each new character a starter kit.{" "}
-          <Link href="/wiki/characters#creating" className={link}>
+          <Link href="/wiki/characters#starter-kit" className={link}>
             What it holds
           </Link>
         </li>
@@ -118,8 +118,10 @@ export default function GettingStartedPage() {
         </li>
         <li>
           <code className={code}>/helpop &lt;message&gt;</code> reaches the staff and helpers who are online. For
-          anything else, open a ticket in the Discord. Tips show up in chat now and then, and{" "}
-          <code className={code}>/tfmc tips disable</code> turns them off.
+          anything else, open a ticket in the Discord.
+        </li>
+        <li>
+          Tips show up in chat now and then, and <code className={code}>/tfmc tips disable</code> turns them off.
         </li>
       </ul>
 

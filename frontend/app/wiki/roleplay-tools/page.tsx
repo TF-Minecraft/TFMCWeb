@@ -24,7 +24,7 @@ const blindfoldRecipe = stationRecipe("gen-tool-station-blindfold");
 export default function RoleplayToolsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Roleplay Tools"
       intro="Small tools for setting a scene: sit down, lie down or crawl, pose armour stands, put on a mask or a blindfold, hang pictures, edit books and give your items their own names and descriptions. Every player can use them."
     >
@@ -46,8 +46,8 @@ export default function RoleplayToolsPage() {
         <code className={code}>/lay</code>, <code className={code}>/layback</code>,{" "}
         <code className={code}>/bellyflop</code> and <code className={code}>/spin</code> put you in a pose, and{" "}
         <code className={code}>/crawl</code> drops you to a crawl. Sneak to get back up. While posed you cannot use
-        blocks, items or other players, so save poses for a quiet moment. Lying down counts towards skipping the night
-        when someone else is in a bed.
+        blocks, use items or interact with other players, so save poses for a quiet moment. Lying down counts towards
+        skipping the night when someone else is in a bed.
       </p>
 
       <WikiSectionHeading id="armor-statues">Posing armour stands</WikiSectionHeading>
@@ -108,9 +108,9 @@ export default function RoleplayToolsPage() {
 
       <WikiSectionHeading id="images">Pictures</WikiSectionHeading>
       <p className={body}>
-        <code className={code}>/image create &lt;url&gt; [scale]</code> turns a picture from the internet into map art.
-        Run it, then right-click the block where the picture should go (left-click cancels). The scale is a percentage
-        of the picture&apos;s size. To remove a picture, run <code className={code}>/image delete</code> and right-click
+        <code className={code}>/image create &lt;url&gt; [scale]</code> turns an image from a direct web link into map
+        art. Run it, then right-click the block where the picture should go (left-click cancels). You can add a scale
+        percentage to resize it. To remove a picture, run <code className={code}>/image delete</code> and right-click
         it. Anyone can delete any picture.
       </p>
 
@@ -119,7 +119,7 @@ export default function RoleplayToolsPage() {
         Hold a signed book and run <code className={code}>/book</code> to make it editable again. Run it while holding a
         book and quill to sign it. <code className={code}>/book title &lt;title&gt;</code> and{" "}
         <code className={code}>/book author &lt;name&gt;</code> change the title and author of the signed book you hold.{" "}
-        <code className={code}>/anvil</code> opens an anvil wherever you are.
+        <code className={code}>/anvil</code> opens a portable anvil menu wherever you are.
       </p>
 
       <WikiSectionHeading id="lorestones">

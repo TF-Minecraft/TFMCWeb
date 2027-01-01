@@ -77,7 +77,7 @@ export default function MedicinePage() {
         columns={[{ header: "Instrument", nowrap: true }, { header: "What it does" }]}
         rows={[
           ["Stethoscope", "Examines the patient, showing the operation needed and how many incisions reach the injury"],
-          ["Clinical Thermometer", "Takes the patient's temperature, so you can then give the tincture"],
+          ["Clinical Thermometer", "Takes the patient's temperature, so you can then give Willow-Bark Tincture"],
           ["Chloroform", "Puts the patient under. It wears off, and giving more too soon fails the operation"],
           ["Smelling Salts", "Revives a patient who has collapsed"],
           ["Scalpel", "Makes an incision. Never cut a patient who is awake"],
@@ -98,8 +98,9 @@ export default function MedicinePage() {
         The menu shows the patient&apos;s consciousness, pulse and temperature, whether the operation site is clean and
         how many incisions are open. They change with every move. Chloroform wears off, cutting dirties the wound and
         can weaken the pulse, blood loss weakens it further, and a fever keeps climbing. Some injuries bring
-        complications, such as a wound that keeps bleeding, a patient who goes into shock or an infection. Any move can
-        slip, and working in blood makes it more likely.
+        complications: a Broken Leg keeps reopening and bleeding on its own until you dress it, and Half Blind can cause
+        shock (collapsing under chloroform) and a rising fever. Any move can slip, and working in blood makes it more
+        likely.
       </p>
       <p className={`mt-3 ${body}`}>
         Examine the patient first, and sedate them before you cut. Clean the wound with Carbolic Acid after your last
@@ -107,9 +108,9 @@ export default function MedicinePage() {
         is waking.
       </p>
       <p className={`mt-3 ${body}`}>
-        The incisions icon in the menu turns red while the patient is bleeding. Once a leg wound is dressed, it no
-        longer starts bleeding again on its own. After the dressing, a chat line starting &quot;Still to do:&quot; lists
-        the steps you have left.
+        The incisions icon in the menu turns red while the patient is bleeding. Once the injury is dressed,
+        complications such as recurring bleeding stop so you can finish closing and stabilising the patient. After the
+        dressing, a chat line starting &quot;Still to do:&quot; lists the steps you have left.
       </p>
 
       <WikiSectionHeading id="outcome">Success and failure</WikiSectionHeading>
@@ -136,7 +137,7 @@ export default function MedicinePage() {
       <WikiSectionHeading id="commands">Commands</WikiSectionHeading>
       <CommandTable commands={medicineCommands.commands} />
 
-      <SeeAlso hrefs={["/wiki/injury-and-death", "/wiki/classes", "/wiki/stations"]} />
+      <SeeAlso hrefs={["/wiki/injury-and-death", "/wiki/professions", "/wiki/stations"]} />
     </WikiPage>
   );
 }

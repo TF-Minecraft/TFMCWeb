@@ -38,7 +38,7 @@ function MedicineStation() {
 export default function CompanionPetsPage() {
   return (
     <WikiPage
-      lastModified="2026-12-29"
+      lastModified="2027-01-01"
       title="Companion Pets"
       intro="A companion pet follows you around. You hatch it from an egg, name it, feed and brush it, play fetch with it and teach it tricks."
     >
@@ -145,11 +145,13 @@ export default function CompanionPetsPage() {
         warning above your hotbar when one of your pet&apos;s needs runs low.
       </p>
       <p className={`mt-3 ${body}`}>
-        Pets have little habits of their own. They greet you when you come back, and sniff or chase other pets they
-        meet. Sometimes one digs up a small gift: a stick, a bone, a rabbit or leather boots. When you pet it, it may
-        roll over for a belly rub. A frog only greets you and sniffs other pets. Now and then a pet barks at something
-        nearby and settles down again. Two Territorial pets that don&apos;t know each other may bark at each other. To
-        calm yours, right-click it 2 times with an empty hand.
+        Pets have little habits of their own, shaped by their personality. They greet you when you come back, react to
+        toys and sniff or chase other pets they meet. Friendly and Playful pets are more eager to approach, play and
+        chase, while Shy and Grumpy pets are more reserved until they warm up. Sometimes a pet digs up a small gift: a
+        stick, a bone, a rabbit or leather boots. When you pet it, it may roll over for a belly rub. A frog only greets
+        you and sniffs other pets. Now and then a pet barks at something nearby and settles down again. Two Territorial
+        pets that don&apos;t know each other may bark at each other. To calm yours, right-click it 2 times with an empty
+        hand.
       </p>
       <p className={`mt-3 ${body}`}>
         Meals, treats, the Pet Brush and the crafted toys are made at the Animal Station.
@@ -171,10 +173,7 @@ export default function CompanionPetsPage() {
             <WikiItemLink key="item" name="Pet Medicine" />,
             <>
               Made at the <MedicineStation />. Everyone sees the recipe, but crafting it needs the{" "}
-              <Link href="/wiki/medicine#physician" className={link}>
-                Physician
-              </Link>{" "}
-              perk. Right-click a pet that is sick or too weak to stand.
+              <PerkLink name="Physician" /> perk. Right-click a pet that is sick or too weak to stand.
             </>,
           ],
           [

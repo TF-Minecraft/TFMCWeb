@@ -27,6 +27,7 @@ export const movedSections: Readonly<Record<string, string>> = {
   "/wiki/getting-started#activity": "/wiki/activity#activity",
   "/wiki/getting-started#return-week": "/wiki/activity#return-week",
   "/wiki/getting-started#referrals": "/wiki/activity#referrals",
+  "/wiki/classes#parties": "/wiki/characters#parties",
 };
 
 /** The new address of a moved section, or `undefined` when nothing moved. */
